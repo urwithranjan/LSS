@@ -1,0 +1,66 @@
+﻿<div class="panel" ng-cloak lss-page pageName="IAPD" ng-controller="AppealDocumentsCtrl">
+    <div class="popup-pageTitle" ng-cloak>{{Labels.HeaderTitle}}</div>
+    <div  class="container-fluid k-widget" style="padding-top:10px;">
+        <div id="InvoiceAppealDocuments">           
+            <div id="AddAppealDocuments" class="col-xs-8 container-fluid k-widget" style="padding:10px;">
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-10"><label class="label-tmpl" style="width:100%" id="lblHeaderMsg2">{{Labels.HeaderMsg2}}</label></div>
+                    <div>&nbsp;</div>
+                    <div class="col-xs-10 col-sm-10">
+                        <div class="form-group">
+                            <label class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqDocumentName]" id="lblDocumentName">{{Labels.DocumentName}}:</label>
+                            <input id="DocumentName" name="DocumentName" type="text" class="form-control k-textbox" style="width:100%" tabindex="1" />
+                            <span data-for="DocumentName" class="k-DocumentName-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="font-size:.9em;">
+                    <div class="col-xs-10 col-sm-10">
+                        <div class="form-group">
+                            <label class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqFileName]" id="lblFileName">{{Labels.FileName}}:</label>
+                            <input type="file" name="files" id="files" onchange="angular.element(this).scope().setFiles(this)" />
+                            <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-10">
+                    <div class="container-fluid" style="padding-left:40px; float:right;">
+                        <button id="btnSave" data-toggle="tooltip" title="{{Labels.btnSave}}" tabindex="3" ng-click="InvAppealDocSave()" kendo-button style="width:200px">{{Labels.btnSave}}</button>&nbsp;
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="col-xs-10">&nbsp;</div>
+            <div class="col-xs-10"><label class="label-tmpl" style="width:100%" id="lblDocRecCount">{{Labels.HeaderMsg1}}({{DocRecCount}})</label></div>
+            <br />
+            <div>&nbsp;</div>
+            <div id="AppealDocuments" class="col-xs-8 container-fluid" style="padding:10px;">
+                <div class="row" style="font-size:.9em">
+                    <div kendo-grid="AppealDocsGrid" id="AppealDocsGrid" k-options="AppealDocsGridOptions">
+                    </div>
+                </div>
+            </div>
+            <div>&nbsp;</div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/AppealDocumentsController.js"></script>
+
+    <style>
+        .label-letter {
+            text-align: left !important;
+            width: 50%;
+            display: inline-block !important;
+        }
+
+        .label-tmpl {
+            text-align: left !important;
+            display: inline-block;
+        }
+
+        .label-tmpl-vals {
+            text-align: left !important;
+            color: #337ab7;
+            display: inline-block;
+        }
+    </style>

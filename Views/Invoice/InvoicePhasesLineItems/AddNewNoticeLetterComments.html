@@ -1,0 +1,38 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="ANNLC" style="height:400px">
+    <div id="AddNewNoticeLetterCommentsDiv" ng-controller="AddNoticeLetterCommentControllerCtrl" class="container-fluid">
+        <form name="frmAddcustomeComment" novalidate ng-key-pressed>
+            <div class="row">
+                <div class="col-sm-12">
+                   <label class="h4" id="lblNoticeCommentsSubTitle">Add New Notice Comments</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <button id="btnNotesSave" title="Save" kendo-button ng-click="SaveNoticeLettercomment($event)">
+                            <i class="fa fa-check-circle fa-lg"></i>
+                        </button>
+                        <div class="form-group">
+                            <label id="lblnoticelettertext" class="label-tmpl requiredFieldLabel" style="vertical-align:top"></label>
+                            <textarea name="noticelettertext" id="noticelettertext" type="text" class="k-textbox" spellcheck="true" maxlength="4000" rows="9" tabindex="8" required placeholder="New Notice letter comments"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<style>
+    textarea[readonly] {
+        background-color: #dddddd;
+    }
+
+    .label-tmpl {
+        font-weight: 500 !important;
+    }
+</style>
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/AddNewNoticeLetterCommentsController.js"></script>

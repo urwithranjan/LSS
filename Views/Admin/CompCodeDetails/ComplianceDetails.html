@@ -1,0 +1,207 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="COMPL">
+    <div class="panel" id="CompCodeWindow" ng-cloak>
+        <div ng-controller="ComplianceDetailsCtrl" class="main-cntlr" ng-cloak>
+            <div class="page-title-admin h3 fixed" style="padding-bottom: 2px;padding-top: 4px;">
+                <span style="margin-right:25px;">{{Labels.ScreenTitle}}</span>
+                <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                    <i class="mdi mdicolor1 mdi-filter"></i><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="margin-left: -11px;"></i><br />
+                </button>
+            </div>
+            <form name="frmCompCode" novalidate ng-key-pressed class="container-admin" style="margin-top: 38px;">
+                <div class="d-flex" id="wrapper">
+                    <!--<ul id="panelbar" kendo-panel-bar ng-enter="loadComplianceDetailssGrid()">
+                        <li class="k-state-active">
+                            <span style="font-size:12px" id="lblFilterCriteria">{{Labels.FilterCriteria}}</span>
+                            <div class="container-fluid" style="padding-top:10px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label id="lblfltComplianceCodes" ng-bind="Labels.fltComplianceCodes" class="label-tmpl" style="width:100%"></label>
+                                        <div id="ComplianceCodesDiv"><div id="listComplianceCodes" tabindex="1"></div></div>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label id="lblDateRange" ng-bind="Labels.DateRange" class="label-tmpl" style="width:100%"></label>
+                                        <div>
+                                            <label id="lblfltFrom" ng-bind="Labels.fromDateLabel" class="label-tmpl label-wider"></label>
+                                            <input kendo-date-picker id="CCFrom" name="CCFrom" k-options="CCFromOptions" tabindex="2" />
+                                        </div>
+                                        <div style="margin-top:10px;">
+                                            <label id="lblfltTo" ng-bind="Labels.toDateLabel" class="label-tmpl label-wider"></label>
+                                            <input kendo-date-picker id="CCTo" name="CCTo" k-options="CCToOptions" tabindex="3" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label id="lblSelectDataItem" class="label-tmpl" style="width:100%">{{Labels.SelectDataItem}}&nbsp;</label>
+                                        <input id="listDataitem" style="width:100%" tabindex="4" />
+                                    </div>
+                                    <div class="form-group" ng-init="filterType = 'c'">
+                                        <label><input class="rd-margin" id="rdBegin" ng-model="filterType" type="radio" value="b" tabindex="5" />{{Labels.Beginswith}}</label>
+                                        <label><input class="rd-margin" id="rdContain" ng-model="filterType" type="radio" value="c" tabindex="6" />{{Labels.Contains}}</label>
+                                        <label><input class="rd-margin" id="rdExact" ng-model="filterType" type="radio" value="e" tabindex="7" />{{Labels.ExactMatch}}</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label id="lblDatavalue" ng-bind="Labels.Datavalue" class="label-tmpl" style="width:100%"></label>
+                                        <input id="txtDataitem" type="text" class="k-textbox" ng-disabled="dataItemValue" style="width:100%" tabindex="8">
+                                        <span id="errmsg"></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+
+                                    <div class="form-group" style="margin: -1px;">
+                                        <label id="lblSortCriteria" class="label-tmpl" style="width:100%">{{Labels.SortCriteria}}:</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea id="txtSortitem" disabled style="width: 90%;" class="k-textbox" rows="5" cols="30"></textarea>
+                                        <button kendo-button type="submit" id="btnSort" ng-click="sortCriteria()" tabindex="9" style="vertical-align: bottom;"><span class="glyphicon glyphicon-sort"></span></button>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <button kendo-button type="button" title="{{Labels.Cancel}}" ng-click="clearFilter()" tabindex="11" style="float: right;width:50px; margin:0px 6px 10px 0px;"><i class="fa fa-close fa-lg"></i></button>
+                                        <button kendo-button type="submit" title="{{Labels.Search}}" ng-click="loadComplianceDetailssGrid()" tabindex="10" style="float: right;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                                    </div>
+                                </div>
+                                <br /><br />
+                                <div class="col-xs-12 col-sm-8">
+                                </div>
+                            </div>
+                        </li>
+                    </ul>-->
+                    <div class="border-right" id="sidebar-wrapper">
+                        <div class="sidebar-heading k-link k-header k-state-selected">
+                            <span id="FilterCriteriaLbl">Search Criteria</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                        </div>
+                        <div id="style-11" class="list-group">
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <button kendo-button type="submit" ng-click="loadComplianceDetailssGrid()" tabindex="10" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                                    <button kendo-button type="button" ng-click="clearFilter()" tabindex="11" style="width:50px;height:27px" title={{Labels.Cancel}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblfltComplianceCodes" ng-bind="Labels.fltComplianceCodes" class="col-sm-3"></label>
+                                    <div class="col-sm-9">
+                                        <div id="ComplianceCodesDiv"><div id="listComplianceCodes" tabindex="1" style="width:100%"></div></div>
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblDateRange" ng-bind="Labels.DateRange" class="col-sm-3"></label>
+                                    <input kendo-date-picker id="CCFrom" name="CCFrom" k-options="CCFromOptions" tabindex="2" placeholder="{{Labels.fromDateLabel}}" />
+                                    <input kendo-date-picker id="CCTo" name="CCTo" k-options="CCToOptions" tabindex="3" placeholder="{{Labels.toDateLabel}}"/>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblSelectDataItem" class="col-sm-3">{{Labels.SelectDataItem}}&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <input id="listDataitem" style="width:100%" tabindex="4" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters" ng-init="filterType = 'c'">
+                                    <label><input class="rd-margin" id="rdBegin" ng-model="filterType" type="radio" value="b" tabindex="5" />{{Labels.Beginswith}}</label>
+                                    <label><input class="rd-margin" id="rdContain" ng-model="filterType" type="radio" value="c" tabindex="6" />{{Labels.Contains}}</label>
+                                    <label><input class="rd-margin" id="rdExact" ng-model="filterType" type="radio" value="e" tabindex="7" />{{Labels.ExactMatch}}</label>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblDatavalue" ng-bind="Labels.Datavalue" class="col-sm-3"></label>
+                                    <div class="col-sm-9">
+                                        <input id="txtDataitem" type="text" class="k-textbox" ng-disabled="dataItemValue" tabindex="8">
+                                        <span id="errmsg"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblSortCriteria" class="col-sm-3">{{Labels.SortCriteria}}:</label>
+
+                                    <div class="col-sm-9">
+                                        <textarea id="txtSortitem" disabled style="width: 85%;" class="k-textbox" rows="3"></textarea>
+                                        <button kendo-button type="submit" id="btnSort" ng-click="sortCriteria()" tabindex="9" style="vertical-align: bottom;"><span class="glyphicon glyphicon-sort"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="page-content-wrapper">
+                        <div kendo-grid="ComplianceDetailsGrid" id="ComplianceDetailsGrid" k-options="ComplianceDetailsGridOptions" style="table-layout:auto"></div>
+                    </div>
+                </div>
+            </form>
+            <div class="row vwpanel animated hidden">
+                <div class="vwpanel-header" ng-cloak>
+                    {{Name}}
+                    <i class="fa fa-close fa-1x vwpanel-close"></i>
+                    <!--<button aria-hidden="true" class="vwpanel-close" type="button" title="Close">×</button>-->
+                </div>
+                <div>
+                    <ng-include src="navigateToContentTemplate()"></ng-include>
+                </div>
+            </div>
+        </div>
+        <!--<div id="dialogCCSort"></div>-->
+        <div kendo-window="dialogCCSort" id="dialogCCSort" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+        <div id="dlgCCGuidelines"></div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Admin/ComplianceDetailsController.js"></script>
+<script src="Scripts/Controllers/Admin/CompCodeDetailController.js"></script>
+<script src="Scripts/Controllers/Admin/CompCodeGuidelinesController.js"></script>
+
+<script id="addCompCode" type="text/x-kendo-template">
+    <a class="k-button" id="btnAddCompCode" ng-click="ShowCompCodeScreens('I','Compliance Code')"><span class="k-icon k-i-plus"></span>{{Labels.AddCompCode}}</a>
+    <a class="k-button linkDisabled" id="btnEditCompCode" ng-click="ShowCompCodeScreens('U','Compliance Code')"><span class="k-icon k-edit"></span>{{Labels.EditCompCode}}</a>
+    <a class="k-button linkDisabled" id="btnAddCompCodeGuideline" ng-click="ShowCompCodeScreens('I','Compliance Code Guidelines')"><span class="k-icon k-i-plus"></span>{{Labels.AddCompCodeGuideline}}</a>
+    <a class="k-button linkDisabled" id="btnEditCompCodeGuideline" ng-click="ShowCompCodeScreens('U','Compliance Code Guidelines')"><span class="k-icon k-edit"></span>{{Labels.EditCompCodeGuideline}}</a>
+</script>
+<style>
+    .vwpanel {
+        top: 43px !important;
+        height: auto;
+        min-height: 80%;
+        padding-bottom: 53px;
+    }
+
+    .vwpanel-header {
+        margin-top: 1%;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 60px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-wider {
+        width: 130px !important;
+    }
+
+    .linkDisabled {
+        cursor: not-allowed;
+        pointer-events: none;
+        color: grey;
+    }
+
+    .k-multiselect-wrap {
+        max-height: 75px !important;
+        overflow: auto !important;
+    }
+
+    .rd-margin {
+        margin-right: 3px !important;
+    }
+
+    label {
+        font-weight: 500 !important;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 360px !important;
+    }
+</style>

@@ -1,0 +1,71 @@
+﻿<!--<div class="h3" ng-bind="Labels.HeaderTitle"></div>-->
+<div lss-page pageName="EBOPT" class="container-fluid top-margin">
+    <div ng-cloak ng-controller="EditBannerOptsCtrl" class="row" id="EditBannerOptionsForm">
+        <div ng-show="hideLoading" class="divShield modal-backdrop" style="z-index:99999;position:absolute !important; background-color:transparent;"> <div class="loaderImg"><div class="k-loading-mast k-loading-image k-loading-color" style="opacity:.7"></div></div></div>
+        <div class="col-xs-12 ">
+            <div class="form-group">
+                <label id="LabelCode" class="label-tmpl">{{Labels.EBOPT_BannerID}} </label>
+                <input type="text" class="k-textbox" id="txtBannerID" ng-readonly="true" tabindex="1" ng-disabled="true" ng-model="Banner.BANNER_ID" name="txtBannerID" style="min-width:40%;" />
+                <!--<label ng-bind="{{Banner.BANNER_ID}}"></label>-->
+            </div>
+        </div>
+        <div class="col-xs-12 ">
+            <div class="form-group">
+                <label id="LabelParentDesc" class="label-tmpl">{{Labels.EBOPT_Header}}  &nbsp; </label>
+                <input type="text" class="k-textbox" id="txtTITLE" ng-model="Banner.TITLE" tabindex="2" name="txtTITLE" style="min-width:40%" />
+            </div>
+        </div>
+        <div class="col-xs-12 ">
+            <div class="form-group">
+                <label ng-class="{true:'requiredFieldLabel'}[Banner.SHOWCAPTIONBTN]" id="LabelDescription" class="label-tmpl">{{Labels.EBOPT_Caption}} </label>
+                <input type="text" class="k-textbox" id="txtCAPTION" ng-model="Banner.CAPTION" tabindex="3" name="txtCAPTION" style="min-width:40%" />
+            </div>
+        </div>
+        <div class="col-xs-12 ">
+            <div class="form-group">
+                <label id="LabelStatus" ng-class="{true:'requiredFieldLabel'}[Banner.SHOWCAPTIONBTN]" class="label-tmpl">{{Labels.EBOPT_LinkURL}} </label>
+                <input type="text" class="k-textbox" id="txtLINKURL" ng-model="Banner.LINKURL" tabindex="4" name="txtLINKURL" style="min-width:40%" />
+            </div>
+        </div>
+        <div class="col-xs-12 ">
+            <div class="form-group">
+                <label id="LabelStatus" class="label-tmpl">{{Labels.EBOPT_CaptionBtn}}</label>
+                <input type="checkbox" ng-model="Banner.SHOWCAPTIONBTN" id="txtSHOWCAPTIONBTN" tabindex="5" name="txtSHOWCAPTIONBTN" />
+            </div>
+        </div>
+        <!--<div class="col-xs-12 ">
+            <div class="form-group">
+                <label id="LabelStatus" class="label-tmpl">Upload file</label>-->
+        <!--<input type="checkbox" ng-model="Banner.SHOWCAPTIONBTN" id="txtSHOWCAPTIONBTN" tabindex="5" name="txtSHOWCAPTIONBTN" />-->
+        <!--<div class="k-header lightborder" style="border:1px solid;">
+                    <input type="file" name="files" id="files" tabindex="6" onchange="angular.element(this).scope().setFiles(this)" />
+                    <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+                </div>
+            </div>
+        </div>-->
+        <div class="col-xs-12">
+            <div class="k-header lightborder" style="border:1px solid;">
+                <input type="file" name="files" id="files" tabindex="6" onchange="angular.element(this).scope().setFiles(this)" />
+                <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+            </div>
+        </div>
+
+        <div class="form-group col-xs-12" style="padding-top:5px">
+            <button id="btnSave" kendo-button ng-click="Update()" class="k-button" title="Save" tabindex="6" ng-disabled=false><i class="mdi mdicolor2 mdi-content-save"></i></button>
+            <button id="btnReturn" kendo-button ng-click="ReturnToHome()" tabindex="7" class="k-button" title="{{Labels.ReturnMsg}}" ng-disabled=false><i title="Return" class="mdi mdicolor2 mdi-keyboard-return"></i></button>
+        </div>
+
+    </div>
+</div>
+<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block !important;
+        font-weight: 500 !important;
+    }
+
+    .top-margin {
+        margin-top: 10px;
+    }
+</style>

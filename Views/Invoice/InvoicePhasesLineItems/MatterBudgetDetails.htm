@@ -1,0 +1,98 @@
+﻿<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/MatterBudgetDetailsController.js"></script>
+
+<div id="BudgetDetails" class="panel" lss-page pageName="PLIBG">
+    <!--"PLIBG">-->
+    <div ng-controller="MatterBudgetDetailsCtrl" class="m-matter-side-margins">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.BudgetHeader}}</div>
+        <div class="col-md-12 form-group">
+            <div ng-show="BudgetHide" style="width: 100%; padding-top: 30px;">
+                <div class="badge alert-info" style="width: 98%;">
+                    <span id="BudgetNotRequired" class="h4">
+                        <span class="glyphicon glyphicon-hand-right"></span>
+                        {{Labels.BudgetNotRequired}}
+                    </span>
+                </div>
+            </div>
+            <div id="divBudgetDetails" ng-show="BudgetShow">
+                <div class="row" style="padding:3px;">
+                    <div class="col-xs-12 col-sm-12">
+                        <button id="Export" type="button" title="Export" ng-click="Export()" class="menubar-btn-small">
+                            <i class="mdi mdi-file-excel mdicolor1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div id="treelist"></div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div id="firstColumn">
+                            <div class="form-group">
+                                <div kendo-grid="BudgetDetailsGrid" id="BudgetDetailsGrid" k-options="BudgetDetailsGridOptions" style="font-size:11px;">
+                                </div>
+                            </div>
+                        </div><br /><br />
+                        <div id="secondColumn">
+                            <div class="row lightborder" style="border:1px">
+                                <div id="BudgetChart" style="max-height:250px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script id="CdDesctemplate" type="text/x-kendo-template">
+            <div style="display: inline-block">
+
+                # if (data.Cd !== "EXP") { #
+                <div style="display: inline-block">#: Cd #</div>
+                # } #
+                <div style="display: inline-block"></div>
+                <div style="display: inline-block"></div>
+                <div id="#: id #ph" style="display:none">#: LevelId #</div>
+                # if (data.LevelId !== "Detail") { #
+                <div style="display: inline-block">#: Descrip #</div>
+                # } #
+
+                # if (data.LevelId === "Detail" && data.Cd === "") { #
+                <a class="taskdetaildesc amount" id="#: id #task" style="display: inline-block">#: Descrip #</a>
+                # } #
+
+                # if (data.LevelId === "Detail" && data.Cd === "EXP") { #
+                <a class="taskdetaildescExp amount" id="#: id #task" style="display: inline-block">#: Descrip #</a>
+                # } #
+
+            </div>
+
+        </script>
+
+        <script id="Amounttemplate" type="text/x-kendo-template">
+            <div id="Amount" style="display: inline-block">
+                <span class="currencyinput">#:Currencysymbol # <span id="#: id #l" class="amount" name="#: parentId #">#:Amount #</span></span>
+                <input id="#: id #t" type="text" class="k-textbox textbox" value="#= Amount #" style="display:none" />
+            </div>
+        </script>
+
+        <script id="PaidAmountTemplate" type="text/x-kendo-template">
+            <div id="AmountSpend" style="display: inline-block">
+                <span class="currencyinput">#:Currencysymbol # <span id="#: id #z" class="amount">#:ActualAmount #</span></span>
+            </div>
+        </script>
+
+        <script id="AmountSpendtemplate" type="text/x-kendo-template">
+            <div id="PaidAmount" style="display: inline-block">
+                <span class="currencyinput">#:Currencysymbol # <span id="#: id #z" class="amount">#:PaidAmount #</span></span>
+            </div>
+        </script>
+
+        <script id="RemainingAmounttemplate" type="text/x-kendo-template">
+            <div id="PaidAmount" style="display: inline-block">
+                <span class="currencyinput">#:Currencysymbol # <span id="#: id #z" class="amount">#:RemainingAmount #</span></span>
+            </div>
+        </script>
+    </div>
+</div>
+

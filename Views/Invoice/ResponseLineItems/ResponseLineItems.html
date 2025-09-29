@@ -1,0 +1,538 @@
+﻿<script src="Scripts/Controllers/ResponseLineItemsController.js"></script>
+
+<div lss-page pageName="RESLI">
+    <div class="container-fluid" ng-app="" ng-controller="ResponseLineItemsCtrl">
+        <form name="frmResponseLineItems" novalidate ng-key-pressed>
+            <div id="pageDiv">
+                <div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"><span id="ResponseLineItemHeaderLbl">{{Labels.ResponseLineItemHeader}}</span></div>
+                <div class="col-lg-12 col-md-12 menubar-panel" style="padding-top:5px;z-index:9;">
+                    <div class="col-lg-8 col-md-7">
+                        <button id="CompleteResponseButton" title="{{Labels.CompleteResponse}}" ng-click="CompleteResponse()" class="menubar-btn">
+                            <i class="mdi mdi-check mdicolor1"></i>
+                            <!--<br />
+                            <span id="ResponseCompleteLbl">{{Labels.ResponseComplete}}</span>-->
+                        </button>
+                        <button id="ReturnResponseHome" ng-click="ReturnResponse()" title="{{Labels.ReturnResponse}}" class="menubar-btn">
+                            <i class="mdi mdi-undo-variant mdicolor1"></i>
+                            <!--<br /><span id="ResponseReturnLbl">{{Labels.ResponseReturn}}</span>-->
+                        </button>
+                        <button id="ReleaseResponseLock" ng-click="ReleaseResponseLock()" title="{{Labels.ReleaseResponse}}" class="menubar-btn">
+                            <i class="mdi mdi-lock-open mdicolor1"></i>
+                            <!--<br /> <span id="ResponseReleaseandReturnLbl">{{Labels.ResponseReleaseandReturn}}</span>-->
+                        </button>
+                        <label style="text-align:center; margin-left:16px;"><input name="HideRowsInd" id="HideRowsInd" ng-model="checked" ng-change="Checked()" type="checkbox" value="false" />&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight: 500 !important;" id="ResponseHideLockedInvoiceLbl">{{Labels.ResponseHideLockedInvoice}}</span>&nbsp;</label>
+                    </div>
+                    <div class="col-lg-4 col-md-5">
+                        <div>
+                            <label class="labelHead">Firm Invoice:</label>
+                            <label class="labelHead" style="color:darkred">{{ResponseHomeData[0]}}</label>
+                            &nbsp;|&nbsp;
+                            <label class="labelHead">Claim Number:</label>
+                            <label class="labelHead" style="color:darkred">{{ResponseHomeData[3]}}</label>
+
+                        </div>
+                        <div>
+                            <label class="labelHead">Matter Name:</label>
+                            <label class="labelHead" style="color:darkred;display: initial;">{{ResponseHomeData[2]}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div id="tabstrip" kendo-tab-strip class="tab-details" k-options="configOptions">
+                    <ul>
+                        <li class="k-state-active"><span id="ResponseLineItemTabLbl">{{Labels.ResponseLineItemTab}}</span></li>
+                        <li><span id="ResponseDocTabLbl">{{Labels.ResponseDocTab}}</span></li>
+                    </ul>
+                    <div>
+                        <kendo-grid options="mainGridOptions" id="lineitemgrid" style="font-size:11px;">
+                        </kendo-grid>
+                    </div>
+                    <div>
+                        <div >
+                            <div class="container-fluid k-widget docuploadform" style="padding-top:10px;">
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <span id="ResponseDocumentNameLbl" class="lblWeight requiredFieldLabel" style="padding-left:30px;">{{Labels.ResponseDocumentName}}</span>
+                                        <input id="documentName" type="text" style="max-width: none;" class="k-textbox" ng-model="DocumentName" data-bind="value:DocumentName" name="DocumentName" required="required" validationmessage="Document Name is required" />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <span id="ResponseAuthorLbl">{{Labels.ResponseAuthor}}</span>
+                                        <input id="author" type="text" class="k-textbox" disabled="disabled" ng-model="Author" style="margin-left:38px" data-bind="value:author" name="author" required="required" validationmessage="author is required" />
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <span id="ResponseDescriptionLbl" style="padding-left:30px;">{{Labels.ResponseDescription}}</span>&nbsp;&nbsp;&nbsp;
+                                        <textarea id="description" type="text" multiple="true" style="margin-left:22px" class="k-textbox" ng-model="Description" data-bind="value:DocumentName" name="Description" spellcheck="true"></textarea>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <span id="ResponseAuthorDateLbl">{{Labels.ResponseAuthorDate}}</span>
+                                        <input type="text" class="k-textbox" id="authordate" name="authordate" disabled ng-model="date" style="margin-left:9px" />
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <div class="col-xs-12 col-m-2">
+                                        <label ng-bind="Labels.File" style=" padding-left:20px;"></label>
+                                    </div>
+                                    <div class="col-xs-12 col-m-2" style="padding-left:30px;">
+                                        <input type="file" name="files" id="files" />
+                                    </div>
+                                </div>
+                                <hr />
+                                <div>
+                                    <div id="GridOptions"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div kendo-window="window" id="ResponseNotification" k-title="'Complete Response'"
+                 k-width="'70%'" k-height="'90%'" k-visible="false">
+                <div class="pull-left">
+                    <button class="menubar-btn-small" id="btnMail" title="Mail" tabindex="1" ng-hide="showMailPanel"
+                            ng-show="!showMailPanel" ng-click="showMail()">
+                        <i class="mdi mdi-email-outline mdicolor1"></i>
+                    </button>
+                    <button id="Print" title="Print" ng-click="print()" tabindex="7" class="menubar-btn-small">
+                        <i class="mdi mdi-printer mdicolor1"></i>
+                    </button>
+                </div>
+                <!--<div class="menubar-panel">
+                <button class="menubar-btn" title="Send" id="btnMail" ng-click="sendMail()"  tabindex="1">
+
+                    <i class="mdi mdi-email-outline mdicolor1"></i>
+                    </button>
+                <button class="menubar-btn" title="Print" id="btnPrint" ng-click="print()" data-toggle="tooltip"  tabindex="2">
+
+                    <i class="mdi mdi-printer mdicolor1"></i>
+                    </button>
+                </div>-->
+                <div id="ReportHeader" ng-model="ReportHeader" ng-show="showMailPanel" ng-hide="!showMailPanel" class="container-fluid k-widget col-xs-12" style="padding-top:.5%;">
+
+                    <div class="form-group" style="padding-top:1%">                       
+                        <input class="form-control k-textbox label-letter" type="text" tabindex="1" id="mailFrom" name="mailFrom" style="display:none !important;"/>
+                        <span data-for="mailFrom" class="k-firmtaxidvalidation-msg"></span>
+                    </div>
+                    <div class="form-group" style="padding-top:1%">
+                        <label class="label-tmpl requiredFieldLabel" id="lblToAddrs"></label>
+                        <input class="form-control k-textbox label-letter" type="text" tabindex="1"
+                               ng-model="LetterData.LetterFormat.ResponseMail" id="mailTo" name="mailTo" />
+                        <span data-for="mailTo" class="k-firmtaxidvalidation-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl" id="lblCCAddrs">CC</label>
+                        <input class="form-control k-textbox label-letter" type="text" tabindex="3" ng-model="LetterData.LetterFormat.CCMail" id="mailCC" name="mailCC" />
+                        <span data-for="mailCC" class="k-firmtaxidvalidation-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl" id="lblBCCAddrs">BCC</label>
+                        <input class="form-control k-textbox label-letter" type="text" tabindex="3" ng-model="maillBCC" id="maillBCC" name="maillBCC" />
+                        <span data-for="maillBCC" class="k-firmtaxidvalidation-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl requiredFieldLabel" id="lblSubject">Subject</label>
+                        <input type="text" class="form-control k-textbox label-letter" tabindex="4" ng-model="LetterData.LetterFormat.Subject" id="subject" name="subject" />
+                        <span data-for="subject" class="k-firmtaxidvalidation-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="label-tmpl" id="lblbody">Email Text entry area</label>
+                        <textarea id="EmailEntryText" ng-model="EmailEntryText" maxlength="2000" tabindex="5" spellcheck="true" style="height:99px;" class="k-textbox label-letter"></textarea>
+
+                    </div>
+                    <div class="form-group pull-right">
+                        <button id="btnMail" ng-click="sendMail()" title="Send" tabindex="6" class="menubar-btn-small">
+                            <i class="mdi mdi-send mdicolor1"> </i>
+                        </button>
+                        <button id="Close" tabindex="8" title="Close" ng-click="closeReport(this)" class="menubar-btn-small">
+                            <i class="mdi mdi-cancel mdicolor1"></i>
+                        </button>
+
+
+                    </div>
+                </div>
+                <br />
+                <div id="ResponseNotificationLetterBody" class="container-fluid k-widget col-xs-12" style="padding-top:.5%;">
+                    <style>
+                        #ResponseNotificationLetterBody label, #ResponseNotificationLetterBody div, #ResponseNotificationLetterBody span, #ResponseNotificationLetterBody textarea {
+                            font-family: Arial !important;
+                            font-size: 10pt;
+                        }
+                    </style>
+
+
+                    <div class="row">
+                        <div style="padding-top:24px;">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <!--<input name="DivisionAddress" type="text" style="width:100%;" class="table-label" disabled="disabled" readonly ng-model="LetterData.LetterDivisionAddress.Division" />
+                                    <input name="DivisionAddress" type="text" style="width:100%;" class="table-label" disabled="disabled" readonly ng-model="LetterData.LetterDivisionAddress.AddressLine1" />
+                                    <input name="DivisionAddress" type="text" style="width:100%;" class="table-label" disabled="disabled" readonly ng-model="LetterData.LetterDivisionAddress.CityStatePostLine" />-->
+                                    <!--<label style="font-size:22px;padding-bottom: 10px;">Firm Response Letter</label>-->
+                                    <div style="font-size:22px;float:right;margin-top: -34px;color: #337ab7;">
+                                        Firm Response Letter
+                                    </div>
+                                    <div>
+                                        <hr>
+                                        <span style="float:right;">{{LetterData.CurrentDate}}</span>
+                                    </div>
+                                    <div ng-repeat="letterAdd in LetterData.LetterDivisionAddress">
+                                        <div><label class="table-label" style="width:100%;">{{letterAdd.Division}}</label></div>
+                                        <div><label class="table-label" style="width:100%;">{{letterAdd.AddressLine1}}</label></div>
+                                        <div><label class="table-label" style="width:100%;">{{letterAdd.CityStatePostLine}}</label></div><br/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div style="padding-top:10px;">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="label-letter-title">Reference:</label>
+                                    <label id="re" class="label-letter-value">{{LetterData.Re}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-letter-title">Invoice:</label>
+                                    <label id="re" class="label-letter-value">{{LetterData.Invoice}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-letter-title">Dated:</label>
+                                    <label id="re" class="label-letter-value">{{LetterData.InvoiceDt}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-letter-title">Claim No.:</label>
+                                    <label id="re" class="label-letter-value">{{LetterData.ClaimNumber}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div style="padding-top:10px;">
+                            <div class="col-xs-12 col-sm-10 col-md-8">
+                                <div class="form-group">
+                                    Kindly review comments to line items in question:
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table ng-repeat="lineItem in LetterData.NotificationLetterLineItems" border="1" id="lineItemDetailTable" style="border-collapse: collapse; border-style: none; table-layout: fixed; width: 800px; " rules="all">
+                        <tr style="border-style: none; border-color: transparent; height: 1px;">
+                            <td style="width: 8%; border-style: none; "></td>
+                            <td style="width:2%; border-style:none;"></td>
+                            <td style="width: 8%; border-style: none; "></td>
+                            <td style="width: 2%; border-style: none;"></td>
+                            <td style="width: 5%; border-style: none; "></td>
+                            <td style="width: 2%; border-style: none;"></td>
+                            <td style="width: 32%; border-style: none; "></td>
+                            <td style="width: 2%; border-style: none;"></td>
+                            <td style="width: 7%; border-style: none; "></td>
+                            <td style="width: 2%; border-style: none;"></td>
+                            <td style="width: 7%; border-style: none; "></td>
+                            <td style="width: 2%; border-style: none;"></td>
+                            <td style="width: 9%; border-style: none; "></td>
+                            <td style="width: 2%; border-style: none;"></td>
+                            <td style="width: 9%; border-style: none; "></td>
+                        </tr>
+                        <tr style="height: 10px; border-style: none; border-color: transparent">
+                            <td colspan="12" align="left" style="FONT-SIZE: 10pt; border-style: none; COLOR: #000000; FONT-FAMILY: Arial">
+                                <span skey="INVOICE_NOTIFICATION_COMMENTS">{{lineItem.NoticeLetterComments}}</span>
+                            </td>
+                        </tr>
+                        <tr style="height: 10px; border-style: none; border-color: transparent">
+                            <td colspan="2" align="left" style="FONT-SIZE:9pt;COLOR:#000000;FONT-FAMILY:Arial;border-style:none;"></td>
+                        </tr>
+                        <tr style="border-style:none;border-color:transparent ">
+                            <td valign="bottom" align="center" style="width:8%; border-bottom-color: #000000; border-right-style: none; border-top-style: none;" lkey="Sequence">Sequence</td>
+                            <td valign="bottom" align="center" style="width:2%;border-style:none;"></td>
+                            <td valign="bottom" align="center" style="width: 8%; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;" lkey="Date">Date</td>
+                            <td valign="bottom" align="center" style="width: 2%; border-style: none;"></td>
+                            <td valign="bottom" align="center" style="width: 5%; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;" lkey="Initals">Initals.</td>
+                            <td valign="bottom" align="center" style="width: 2%; border-style: none;"></td>
+                            <td valign="bottom" align="left" style="width: 32%; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;" lkey="Description">Description</td>
+                            <td valign="bottom" align="center" style="width: 2%; border-style: none;"></td>
+                            <td valign="bottom" align="center" style="width: 7%; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;" lkey="Original Rate">Original Rate</td>
+                            <td valign="bottom" align="center" style="width: 2%; border-style: none;"></td>
+                            <td valign="bottom" align="center" style="width: 7%; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;" lkey="Original Units">Original Units</td>
+                            <td valign="bottom" align="center" style="width: 2%; border-style: none;"></td>
+                            <td valign="bottom" align="center" style="width: 9%; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;" lkey="Original Amount">Original Amount</td>
+                            <td valign="bottom" align="center" style="width: 2%; border-style: none;"></td>
+                            <td valign="bottom" align="center" style="width: 9%; border-bottom-color: #000000; border-left-style: none; border-top-style: none;" lkey="Current Reduction">Current Reduction</td>
+                        </tr>
+                        <tr style="border-style: none;border-color:transparent ">
+                            <td valign="top" align="center" style="width:30px;border-style: none; "><label class="table-label">{{lineItem.LiSeq}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="center" style="width:70px;border-style:none;"><label class=" table-label">{{lineItem.TaskPerformedDt}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="center" style="width:30px;border-style:none;"><label class="table-label">{{lineItem.TimekeeperInitials}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="left" style="width: 250px; border-style: none; font-size: 8pt; font-family: Arial;"><label class="table-label">{{lineItem.Narrative}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="right" style="width:55px;border-style:none;"><label class="table-label">{{lineItem.Rate}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="center" style="width:40px;border-style:none;"><label class="table-label">{{lineItem.Units}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="right" style="width:50px;border-style:none;"><label class="table-label">{{lineItem.OriginalAmt}}</label></td>
+                            <td valign="top" align="center" style="width:05px;border-style:none;"></td>
+                            <td valign="top" align="right" style="width:50px;border-style:none;"><label class="table-label">{{lineItem.AuditedReductionAmt}}</label></td>
+                        </tr>
+                        <tr style="height: 10px; border-style: none; border-color: transparent">
+                            <td colspan="2" align="left" style="FONT-SIZE:9pt;COLOR:#000000;FONT-FAMILY:Arial;border-style:none;"></td>
+                        </tr>
+                        <tr style="FONT-SIZE: 8pt; FONT-FAMILY: Arial; border-style: none; border-color: transparent;">
+                            <td valign="top" align="left" colspan="5" style="width:140px ;border-style:none;"><span lkey="Response Comment:">Response Comment: </span></td>
+                            <td valign="top" align="left" colspan="10" style="border-style: none;"><label class="table-label">{{lineItem.ResponseComment}}</label></td>
+                        </tr>
+                        <tr style="height: 10px; border-style: none; border-color: transparent">
+                            <td colspan="2" align="left" style="FONT-SIZE:9pt;COLOR:#000000;FONT-FAMILY:Arial;border-style:none;"></td>
+                        </tr>
+                    </table>
+
+                    <div class="row">
+                        <div style="padding-top:10px;">
+                            <div class="col-xs-12 col-sm-12 col-md-6">
+                                <div class="form-group" id="addInfoDiv">
+                                    Enter Any Additional Information Below:
+                                    <textarea name="additionalInfo" id="additionalInfo" style="width:100%" class="k-textbox" type="text">{{LetterData.AdditionalData}}</textarea>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-md-12">&nbsp;</div>
+                </div>
+            </div>
+
+            <div kendo-window="ResponseUploadDocument" id="ResponseUploadDocument" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+
+
+
+            
+        </form>
+      
+    </div>
+</div>
+
+<script id="Liseqtemplate" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <div style="display: inline-block">#: liseq #</div>
+        <div style="display: inline-block">
+            #if (data.hasDocument !== "Y")
+            {#
+            <img class="action-icon" src="Content/images/appicons/doc_mgmt.png" data-toggle="tooltip" title="documents" ng-show="true" ng-click="OpenDocument('#=liseq#')" />
+            #}#
+            #if (data.hasDocument === "Y")
+            {#
+            <img class="action-icon" src="Content/images/appicons/doc_mgmt_green.png" data-toggle="tooltip" title="documents" ng-show="true" ng-click="OpenDocument('#=liseq#')" />
+            #}#
+        </div>
+     </div>
+
+
+</script>
+
+<script id="Datetemplate" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <div style="display: inline-block">#: Date #</div><br />
+        <div style="display: inline-block">MI-#: MatterId #</div>   <br />
+        <div style="display: inline-block">#: TypeCD #-#: InvoiceId #.#: liseq #.#: blockseq #</div>
+    </div>
+</script>
+
+<script id="DeleteDocument" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <button kendo-button class="k-button deletedocument" title="Delete" id="#:DocmanFileDetailId #">X</button>
+    </div>
+
+</script>
+
+
+<script id="DownloadDocument" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <a class="downloaddocument download" id="#:DocmanFileDetailId #">#: DocmanName #</a>
+    </div>
+
+</script>
+
+
+<script type="text/x-kendo-tmpl" id="detail-template">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="row">
+
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label id="ResponseNotificationCommentsLbl" class="label-tmpl">{{Labels.ResponseNotificationComments}}</label>
+                    <textarea name="NotificationComment" rows="2" type="text" class="k-textbox" disabled="disabled" style="width:300px; max-width: none;" ng-model="Notes.edit_notice_comment"></textarea>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-5">
+                <div class="form-group">
+                    <label id="ResponseDateLbl" class="label-tmpl">{{Labels.ResponseDate}}</label>
+                    <input kendo-date-picker id="commentDate" ng-model="Notes.edit_date" ng-disabled="!Notes.commentSaveAndClearMode" style="width:300px" />
+                </div>
+            </div>
+            <div class="edit-buttons" style="float:right">
+                <a class="k-button k-button-icontext k-edit-button" ng-show="!Notes.commentSaveAndClearMode" ng-hide="Notes.commentSaveAndClearMode"><span title="Edit" class="k-icon k-edit"></span></a>
+                <a class="k-button k-button-icontext k-update-button" ng-show="Notes.commentSaveAndClearMode" ng-hide="!Notes.commentSaveAndClearMode"><span title="Save" class="k-icon k-update"></span></a>
+
+                <a class="k-button k-button-icontext k-cancel-button" ng-show="emptyComment || (Notes.commentSaveAndClearMode == false)" ng-hide="Notes.commentSaveAndClearMode && (emptycomment == false)"><span title="Cancel" class="k-icon k-cancel"></span></a>
+                <a class="k-button k-button-icontext k-delete-button" ng-show="Notes.commentSaveAndClearMode && (emptycomment == false)" ng-hide="emptyComment || (Notes.commentSaveAndClearMode == false)"><span title="Delete" class="k-icon k-delete"></span></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label id="ResponsePredefinedResponseCommentsLbl" class="label-tmpl">{{Labels.ResponsePredefinedResponseComments}}</label>
+                    <select name="ResponseCommentBox" id="ResponseCommentBox" kendo-drop-down-list ng-disabled="!Notes.commentSaveAndClearMode"
+                            k-data-text-field="'comment'"
+                            k-data-value-field="'comment_id'"
+                            k-data-source="sourceComment"
+                            style="width: 300px;"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-5">
+                <div class="form-group">
+                    <label id="ResponseCommentsLbl" class="label-tmpl">{{Labels.ResponseComments}}</label>                
+                    <textarea name="ResponseComment" id="ResponseComment" type="text" class="k-textbox classtext" style="margin: 0px; width: 300px; height: 50px;"  ng-model="Notes.edit_comment" ng-readonly="!Notes.commentSaveAndClearMode"></textarea>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</script>
+
+<style>
+     .action-icon {
+        width: 12px;
+        margin-left: 1px;
+        margin-right: 1px;
+    }
+    .label-letter {
+        text-align: left !important;
+        width: 89%;
+        display: inline-block !important;
+    }
+    /*.requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }*/
+    .label-tmpl {
+        text-align: left !important;
+        width: 87px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .Export {
+        color: #606060;
+        font-size: 23px !important;
+        line-height: 1 !important;
+    }
+
+    .labelHead {
+        font-weight: 100;
+        line-height: .1;
+        /*display: inline-block;*/
+    }
+
+    .labelAmount {
+        font-weight: 100;
+        line-height: 0.1;
+        display: initial;
+    }
+
+    .menubar-panel {
+        padding-top: 0px !important;
+        z-index: 10000;
+    }
+
+    .modal {
+        z-index: 11111;
+    }
+
+    .label-letter-value {
+        font-weight: 500;
+        width: 74%;
+    }
+
+    .label-letter-title {
+        width: 25%;
+        font-weight: 500;
+    }
+
+    .table-label {
+        background-color: transparent;
+        border: none;
+        font-weight: 500;
+    }
+
+    .document {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        border-radius: 0%;
+        background-size: 15px 15px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 0px;
+        margin-left: 5px;
+    }
+
+    .color {
+        background-color: #daecf4;
+    }
+
+    .bordertree {
+        border: 1px solid #94c0d2;
+    }
+
+    .download {
+        cursor: pointer !important;
+    }
+
+    .k-upload .k-upload-status.k-upload-status-total {
+        display: none;
+    }
+
+    .bordertreechild {
+        border: 2px solid #94c0d2;
+        border-top-style: none;
+        border-left-style: none;
+        border-right-style: none;
+    }
+
+    .bordertreecol2 {
+        border: 2px solid #94c0d2;
+        border-top-style: none;
+        border-bottom-style: none;
+    }
+    /*.requiredSpan {
+            color: red;
+            font-size: 23px;
+            vertical-align: -webkit-baseline-middle;
+            width: 100px;
+        }*/
+</style>

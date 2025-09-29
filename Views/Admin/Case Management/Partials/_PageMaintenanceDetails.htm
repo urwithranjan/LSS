@@ -1,0 +1,21 @@
+﻿<div lss-page pageName="ADPMD">
+    <div ng-controller="PageMaintenanceDetailCtrl" ng-cloak>
+
+        <div class="menubar-panel" style="padding:5px">
+
+            <button id="ReturnBrn1" class="menubar-btn" ng-click="PageFunctions()">
+              <i class="mdicolor1 mdi mdi-undo-variant"></i>
+            </button>
+            <label style="font-weight:500 !important;" class="col-md-offset-7"> <span id="SelectedLbl">Selected Page:</span>{{objPageName}}</label>
+            &nbsp;
+        </div>
+
+        
+        <div kendo-grid="PageMaintenanceDetailGrid" id="PageMaintenanceDetailGrid" k-options="PageMaintenanceDetailGridOptions"></div>
+    </div>
+</div>
+<style>
+    .k-grid-content {
+    position: static !important;
+}
+</style>

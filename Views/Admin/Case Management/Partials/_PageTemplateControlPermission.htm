@@ -1,0 +1,80 @@
+﻿<div lss-page pageName="PTCP">
+    <div ng-controller="PageTemplateControlpermissionCtrl" class="container-fluid k-widget">
+        <div class="row">
+            <div class="col-md-12 menubar-panel" style="padding:5px">
+
+                <button class="menubar-btn" ng-click="Pagetemplatepage()" id="btnReturnToPageTempMaint1">
+                    <i class="mdicolor mdi mdi-undo-variant"></i>
+                </button>
+                &nbsp;
+            </div>
+
+        </div>
+        <div class="row" style="padding: 10px;">
+            <div class="col-lg-2 col-md-4 col-sm-12 col-md-offset-0">
+                <div class="row">
+                    <label id="lblDivisionId" class="label-tmpl col-lg-12">{{Labels.lblDivisionId}}</label>
+                    <select name="Templateddl" id="Templateddl" kendo-drop-down-list class="select-tmpl" tabindex="1"
+                            k-data-text-field="'NAME'"
+                            k-data-value-field="'ID'"
+                            k-min-length="3"
+                            k-data-source="Temlate"
+                            k-on-change="templateddlChange()"
+                            k-on-data-bound="bindtemplateddl()"></select>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-12  col-md-offset-0">
+                <div class="row">
+                    <label id="lblLOB" class="label-tmpl col-lg-12">{{Labels.lblLOB}}</label>
+                    <select name="Pageddl" id="Pageddl" kendo-drop-down-list class="select-tmpl" tabindex="2"
+                            k-data-text-field="'PAGE_NAME'"
+                            k-data-value-field="'PAGE_ID'"
+                            k-min-length="3"
+                            k-data-source="pageData"
+                            k-on-data-bound="bindpageddl()"></select>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-sm-12  col-md-offset-0">
+                <div class="row">
+                    <label id="lblControlId" class="label-tmpl col-lg-12">{{Labels.lblControlId}}</label>
+                    <input type="text" class="k-textbox" ng-model="ControlId" />
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-sm-12  col-md-offset-0">
+                <div class="row">
+                    <label id="lblControlName" class="label-tmpl col-lg-12">{{Labels.lblControlName}}</label>
+                    <input type="text" class="k-textbox" ng-model="ControlName" />
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-sm-12  col-md-offset-0">
+                <div class="row">
+                    <label id="lblCulture" class="label-tmpl col-lg-12">{{Labels.lblCulture}}</label>
+                    <input type="text" id="lblLocaleName" class="k-textbox" disabled="disabled" value="{{localeName}}" />
+                    <!--<label id="lblLocaleName" class="label-tmpl col-lg-12">{{localeName}}</label>-->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-1 col-lg-offset-10" style="width: 20%;">
+                <button id="btnSearch1" kendo-button type="button" ng-click="SearchTemplateData()" title="Search" tabindex="16" style="width:50px; height:27px"><i class="fa fa-search fa-lg"></i></button>
+                <button id="btnCancel1" kendo-button type="button" ng-click="ClearTemplateData()" title="Clear" tabindex="17" style="width:50px;height:27px"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+            </div>
+
+            <div class="col-lg-2">
+
+            </div>
+        </div>
+        <div class="row" style="padding-top:10px">
+            <div kendo-grid="PagetemplateControlpermissionGrid" id="PagetemplateControlpermissionGrid" k-options="PagetemplateControlpermissionGridOptions"></div>
+        </div>
+
+    </div>
+</div>
+<style>
+    .label-tmpl {
+        font-weight: 500 !important;
+    }
+</style>

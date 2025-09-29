@@ -1,0 +1,215 @@
+﻿<div  lss-page pageName="NFLET">
+    <div ng-controller="NotificationFormatEditNewCtrl">
+        <div class="k-widget"><h5 style="padding-left:10px;">{{headerLabel}}</h5></div>
+        <div>
+            <pg-division-search info="SearchData" showdivisonoffice=true showsearchbutton=false on-Search="Search()"> </pg-division-search>
+        </div>
+
+        <div class="container-fluid k-widget">
+            <style>
+                .label-tmpl {
+                    text-align: left !important;
+                    width: 160px;
+                    display: inline-block;
+                }
+            </style>
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-md-4" style="padding: 10px;">
+                                <label id="lblAddressCd1" class="label-tmpl">{{Labels.NotificationLetterFormat1stAddressCd}}</label>
+                                <select name="AddressCd1ComboBox" id="AddressCd1ComboBox" kendo-combo-box class="select-tmpl" tabindex="3"
+                                        k-data-text-field="'Address'"
+                                        k-data-value-field="'AddressCd'"
+                                        k-min-length="3"
+                                        k-data-source="AddressCd1ComboBoxDataSource"
+                                        k-data-bound="AddressCd1ComboBoxDataBound"
+                                        k-ng-model="Address1Cd"></select>
+                            </div>
+                            <div class="col-md-4" style="padding: 10px;">
+                                <label id="lblAddressCd2" class="label-tmpl">{{Labels.NotificationLetterFormat2ndAddressCd}} </label>
+                                <select name="AddressCd2ComboBox" id="AddressCd2ComboBox" kendo-combo-box class="select-tmpl" tabindex="4"
+                                        k-data-text-field="'Address'"
+                                        k-data-value-field="'AddressCd'"
+                                        k-min-length="3"
+                                        k-data-source="AddressCd2n3ComboBoxDataSource"
+                                        k-data-bound="AddressCd2ComboBoxDataBound"></select>
+
+                            </div>
+                            <div class="col-md-4" style="padding: 10px;">
+                                <label id="lblAddressCd3" class="label-tmpl">{{Labels.NotificationLetterFormat3rdAddressCd}}</label>
+                                <select name="AddressCd3ComboBox" id="AddressCd3ComboBox" kendo-combo-box class="select-tmpl" tabindex="5"
+                                        k-data-text-field="'Address'"
+                                        k-data-value-field="'AddressCd'"
+                                        k-min-length="3"
+                                        k-data-source="AddressCd2n3ComboBoxDataSource"
+                                        k-data-bound="AddressCd3ComboBoxDataBound"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-md-4" style="padding: 10px;">
+                                <label id="lblExternalAddress1" class="label-tmpl"> {{Labels.NotificationLetterFormat1stExtAddr}}</label>
+
+                                <select name="ExternalAddress1ComboBox" id="ExternalAddress1ComboBox" kendo-combo-box class="select-tmpl" tabindex="6"
+                                        k-data-text-field="'Address1'"
+                                        k-data-value-field="'AddressId'"
+                                        k-min-length="3"
+                                        k-data-source="dataExternalAddressDataSource"
+                                        k-data-bound="ExternalAddress1ComboBoxDataBound"
+                                        ng-disabled="ExternalAddress1ComboBoxDisabled"></select>
+
+                            </div>
+                            <div class="col-md-4" style="padding: 10px;">
+                                <label id="lblExternalAddress2" class="label-tmpl">{{Labels.NotificationLetterFormat2ndExtAddr}}</label>
+                                <select name="ExternalAddress2ComboBox" id="ExternalAddress2ComboBox" kendo-combo-box class="select-tmpl" tabindex="7"
+                                        k-data-text-field="'Address1'"
+                                        k-data-value-field="'AddressId'"
+                                        k-min-length="3"
+                                        k-data-source="dataExternalAddressDataSource"
+                                        k-data-bound="ExternalAddress2ComboBoxDataBound"
+                                        ng-disabled="ExternalAddress2ComboBoxDisabled"></select>
+
+                            </div>
+                            <div class="col-md-4" style="padding: 10px;">
+                                <label id="lblExternalAddress3" class="label-tmpl"> {{Labels.NotificationLetterFormat3rdExtAddr}}</label>
+                                <select name="ExternalAddress3ComboBox" id="ExternalAddress3ComboBox" kendo-combo-box class="select-tmpl" tabindex="8"
+                                        k-data-text-field="'Address1'"
+                                        k-data-value-field="'AddressId'"
+                                        k-min-length="3"
+                                        k-data-source="dataExternalAddressDataSource"
+                                        k-data-bound="ExternalAddress3ComboBoxDataBound"
+                                        ng-disabled="ExternalAddress3ComboBoxDisabled"></select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatOpeningSalutation" ng-class="{true:'requiredFieldLabel'}">{{Labels.NotificationLetterFormatOpeningSalutation}}</label>
+                                <input name="txtOpenSalutation" id="txtOpenSalutation" type="text" class="k-textbox" ng-model="openingSalutation" tabindex="9" MaxLength="50"
+                                       style="width:80%;" required="required"
+                                       validationmessage="Law firm is required" />
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatOpeningParagraph">{{Labels.NotificationLetterFormatOpeningParagraph}}</label>
+                                <textarea id="txtOpeningParagraph" name="txtOpeningParagraph" type="text" ng-model="openingParagraph" class="k-textbox" tabindex="10" style="width:80%;height:70px"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatReplyDays">{{Labels.NotificationLetterFormatReplyDays}}</label>
+                                <input name="txtReplyDays" id="txtReplyDays" type="number" ng-model="replyDaysNbr" tabindex="11" />
+                                <!--<input  name="txtReplyDays" id="txtReplyDays" min="0" max="360"  k-ng-model ="replyDaysNbr" tabindex="11"   />-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatClosingParagraph">{{Labels.NotificationLetterFormatClosingParagraph}} </label>
+                                <textarea id="txtClosingParagraph" name="txtClosingParagraph" type="text" class="k-textbox" ng-model="closingParagraph" tabindex="12" style="width:80%;height:70px"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatClosing">{{Labels.NotificationLetterFormatClosing}}</label>
+                                <input name="txtClosing" id="txtClosing" type="text" class="k-textbox" ng-model="closingSalutation" tabindex="13" MaxLength="50" style="width:80%;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatTitleDeptName">{{Labels.NotificationLetterFormatTitleDeptName}}</label>
+                                <input name="txtTitleorDeptName" id="txtTitleorDeptName" type="text" class="k-textbox" ng-model="endingSalutation" tabindex="14" MaxLength="50" style="width:80%;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatEmailTextEntry">{{Labels.NotificationLetterFormatEmailTextEntry}}</label>
+                                <input name="txtEmailTextEntry" id="txtEmailTextEntry" type="text" ng-model="emailTextEntry" class="k-textbox" tabindex="15" MaxLength="200" style="width:80%;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatEmailTo">{{Labels.NotificationLetterFormatEmailTo}}</label>
+                                <input name="txtEmailTo" id="txtEmailTo" type="text" class="k-textbox" ng-model="toEmailAddress" tabindex="16" style="width:80%;" MaxLength="255" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatEmailCC"> {{Labels.NotificationLetterFormatEmailCC}} </label>
+                                <input name="txtEmailCC" id="txtEmailCC" type="text" class="k-textbox" ng-model="ccEmailAddress" tabindex="17" style="width:80%;" MaxLength="255" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="NotificationLetterFormatResponseEmail">{{Labels.NotificationLetterFormatResponseEmail}}</label>
+                                <input name="txtResponseEmail" id="txtResponseEmail" type="text" class="k-textbox" ng-model="lfResponseEmailAddress" tabindex="18" MaxLength="255" style="width:80%;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="padding: 10px;">
+                            <div class="form-group">
+
+                                <label class="label-tmpl" id="NotificationLetterFormatAppealEmail">{{Labels.NotificationLetterFormatAppealEmail}}</label>
+                                <input id="EmployeeTypeDropDown" class="select-tmpl" />
+                                <input name="txtAppealEmail" id="txtAppealEmail" type="text" class="k-textbox" ng-model="lfAppealEmailAddress" tabindex="19" MaxLength="255" style="width:68.5%;" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row" style="text-align: center">
+                <div class="col-md-12" style="border: 1px solid #94c0d2;text-align:left;">
+                    <div class="form-group" style="padding: 10px;">
+                    <kendo-button id="commentbutton1" class="menubar-btn" ng-click="Comment()" tabindex="20" title="{{Labels.NotificationLetterFormatComment}}">
+                        <i class="mdi mdicolor mdi-comment-account"></i>
+                        </kendo-button>
+                        <!--<button id="Save" kendo-button data-toggle="tooltip" title=Save ng-click="Save()" tabindex="40" style="width: 50px;" ng-cloak> Save </button>-->
+                    <kendo-button id="savebutton1" class="menubar-btn" ng-click="Save()" tabindex="21" title="{{Labels.NotificationLetterFormatSave}}">
+                        <i class="mdi mdicolor mdi-content-save"></i>
+                        </kendo-button>
+
+                    <kendo-button id="defaultbutton1" class="menubar-btn" ng-click="Default()" tabindex="22" title="{{Labels.NotificationLetterFormatDefault}}">
+                        <i class="mdi mdicolor mdi-backup-restore"></i>
+                        </kendo-button>
+
+                    <kendo-button id="cancelbutton1" class="menubar-btn" ng-click="Cancel()" tabindex="23" title="{{Labels.NotificationLetterFormatCancel}}">
+                        <i class="mdi mdicolor mdi-close-box-outline"></i>
+                        </kendo-button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    </div>

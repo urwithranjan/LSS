@@ -1,0 +1,39 @@
+﻿<!--<div class="h3" ng-bind="Labels.HeaderTitle"></div>-->
+<div lss-page pageName="ASDCP">
+    <div style="padding:1% 2% 0% 2%;" ng-cloak ng-controller="DocPermissionCtrl">
+
+        <label id="lblheaderDocPermission" class="select-tmpl" >{{DocPermissionLabel.headerDocPermission}}</label>
+        <hr />
+        <div class="row" style="padding-top:2% !important;padding-left:2%">
+            <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
+
+                <label class="select-tmpl" id="lblAvailableUG">{{DocPermissionLabel.AvailableUG}}</label>
+                <select id="sourceid" class="select-toggle form-control select-tmpl" multiple="multiple" style="height:200px !important;width:100%">
+                    <option ng-repeat="SourceData in MainDocpermission" ng-if="SourceData.Type == 'M'" id="{{SourceData.UserGroupId}}">{{SourceData.CompanyTypeCode}} - {{SourceData.UserGroupCd}}</option>
+
+                </select>
+
+            </div>
+            <div class="col-lg-1 col-md-1 col-sm-12 col-xs-12" style="left:1% !important;padding-top:8% !important">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"><input type="button" class="k-button" ng-click="movedata()" ng-value="buttondest" /></div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"><input type="button" class="k-button" ng-click="moveDataSource()" ng-value="buttonsrc" /></div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
+
+                <label id="lblProductOverviewUG">{{DocPermissionLabel.ProductOverviewUG}}</label>
+                <select id="destid" class="select-toggle select-tmpl" multiple="multiple" style="height:200px !important;width:100%">
+                    <option ng-repeat="SourceData in MainDocpermission" ng-if="SourceData.Type == 'S'" id="{{SourceData.UserGroupId}}">{{SourceData.CompanyTypeCode}} - {{SourceData.UserGroupCd}}</option>
+
+                </select>
+
+            </div>
+        </div>
+        <hr />
+
+        <div class="col-lg-offset-10" style="left:2%"><input type="button" class="k-button" ng-click="close()" value="Close" /></div>
+    </div>
+</div>

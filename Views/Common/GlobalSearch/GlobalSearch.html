@@ -1,0 +1,363 @@
+﻿<div class="container-fluid" lss-page pageName="GSRCH">
+    <div ng-controller="GlobalSearchCtrl" class="col-xs-12" >
+        <div id="divGlobalSearch" class="h3">{{GlobalSearchLabels.GlobalSearch}}</div>
+        <ul id="panelbar" kendo-panel-bar ng-enter="Search()" ng-escape="ClearFilter()">
+            <li class="k-state-active">
+                <span id="liSearchCriteria">{{GlobalSearchLabels.SearchCriteria}}</span>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6"> 
+                            <div class="form-group">
+                                <label id="lblSearchIn" class="label-tmpl">{{GlobalSearchLabels.SearchIn}}:&nbsp;</label>
+                                <label><input name="searchOption" id="searchOptionC" type="radio" ng-model="searchOption" value="c" /> {{GlobalSearchLabels.Claim}}</label>
+                                <!--<label><input name="searchOption" id="searchOptionD" type="radio" ng-model="searchOption" value="d"  /> {{GlobalSearchLabels.Documents}}</label>-->
+                                <label><input name="searchOption" id="searchOptionI" type="radio" ng-model="searchOption" value="i" checked/> {{GlobalSearchLabels.Invoices}}</label>
+                                <label><input name="searchOption" id="searchOptionM" type="radio" ng-model="searchOption" value="m" /> {{GlobalSearchLabels.Matters}}</label>
+                                <label><input name="searchOption" id="searchOptionP" type="radio" ng-model="searchOption" value="p" /> {{GlobalSearchLabels.Person}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-hide="searchOption!='c'">
+                        <!--Advanced search options for Claims-->
+                        <div class="col-xs-12" ng-init="searchMethod='c'">
+                            <div class="form-group">
+                                <label id="lblTextSearch" class="label-tmpl">{{GlobalSearchLabels.TextSearch}}&nbsp;</label><input id="searchClaimValue" type="text" class="k-textbox" />
+                                <label><input id="rdBeginsWith" type="radio" ng-model="searchMethod" value="b" /> {{GlobalSearchLabels.Beginswith}}</label>
+                                <label><input id="rdContains" type="radio" ng-model="searchMethod" value="c" /> {{GlobalSearchLabels.Contains}}</label>
+                                <label><input id="rdExactMatch" type="radio" ng-model="searchMethod" value="e" /> {{GlobalSearchLabels.ExactMatch}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-hide="searchOption!='i'">
+                        <!--Advanced search options for Invoices-->
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblDivision" class="label-tmpl">{{GlobalSearchLabels.Division}}</label>
+                                <select id="divisionitems" kendo-multi-select k-options="invoiceDivisionMultiselectOptions" k-ng-model="invoiceSelectedValues.divisions"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblFirms" class="label-tmpl">{{GlobalSearchLabels.Firms}}</label>
+                                <select id="firmitems" kendo-multi-select k-options="invoiceFirmMultiselectOptions" k-ng-model="invoiceSelectedValues.firms"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblPhases" class="label-tmpl">{{GlobalSearchLabels.Phases}}</label>
+                                <select id="phaseitems"  kendo-multi-select k-options="invoicePhaseMultiselectOptions" k-ng-model="invoiceSelectedValues.phases"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="label-tmpl"><input name="UseOr" type="checkbox" id="lblUseOr" ng-model="UseOr" />{{GlobalSearchLabels.UseOr}}</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" ng-init="searchMethod='c'">
+                            <div class="form-group">
+                                <label id="lblTextSearch" class="label-tmpl">{{GlobalSearchLabels.TextSearch}}&nbsp;</label><input id="invoiceFilter" type="text" />
+                                <input id="searchInvoiceValue" ng-model="searchInvoiceValue" type="text" class="k-textbox" />
+                                <label><input id="rdBeginsWith" type="radio" ng-model="searchMethod" value="b" /> {{GlobalSearchLabels.Beginswith}}</label>
+                                <label><input id="rdContains" type="radio" ng-model="searchMethod" value="c" /> {{GlobalSearchLabels.Contains}}</label>
+                                <label><input id="rdExactMatch" type="radio" ng-model="searchMethod" value="e" /> {{GlobalSearchLabels.ExactMatch}}</label>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <label id="lblReceiptDate" class="label-tmpl">{{GlobalSearchLabels.ReceiptDate}}</label>
+                                        </td>
+                                        <td>
+                                            <label>
+                                                <span id="lblFrom">{{GlobalSearchLabels.From}}</span>
+                                                <input kendo-date-picker id="receiptFrom" name="receiptFrom" k-options="receiptFromOptions" style="width:90%;" />
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <label>
+                                                <span id="lblTo">{{GlobalSearchLabels.To}}</span>
+                                                <input kendo-date-picker id="receiptTo" name="receiptTo" k-options="receiptToOptions" style="width:90%;" />
+                                            </label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <label id="lblInvoiceDate" class="label-tmpl">{{GlobalSearchLabels.InvoiceDate}}</label>
+                                        </td>
+                                        <td>
+                                            <label>
+                                                <span id="lblFrom">{{GlobalSearchLabels.From}}</span>
+                                                <input kendo-date-picker id="invoiceFrom" name="invoiceFrom" k-options="invoiceFromOptions" style="width:90%;" />
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <label>
+                                                <span id="lblTo">{{GlobalSearchLabels.To}}</span>
+                                                <input kendo-date-picker id="invoiceTo" name="invoiceTo" k-options="invoiceToOptions" style="width:90%;" />
+                                            </label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <label id="lblFinalizedDate" class="label-tmpl">{{GlobalSearchLabels.FinalizedDate}}</label>
+                                        </td>
+                                        <td>
+                                            <label>
+                                                <span id="lblFrom">{{GlobalSearchLabels.From}}</span>
+                                                <input kendo-date-picker id="finalizedFrom" name="finalizedFrom" k-options="finalizedFromOptions" style="width:90%;" />
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <label>
+                                                <span id="lblTo">{{GlobalSearchLabels.To}}</span>
+                                                <input kendo-date-picker id="finalizedTo" name="finalizedTo" k-options="finalizedToOptions" style="width:90%;" />
+                                            </label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-hide="searchOption!='m'">
+                        <!--Advanced search options for Matters-->
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblDivision" class="label-tmpl">{{GlobalSearchLabels.Division}}</label>
+                                <select id="matterDivisionMultiselect" kendo-multi-select k-options="matterDivisionMultiselectOptions" k-ng-model="matterDivisionSelectedIds"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblDivisionOffices" class="label-tmpl">{{GlobalSearchLabels.DivisionOffices}}</label>
+                                <select id="matterDivOfMultiselect" kendo-multi-select k-options="matterDivOfMultiselectOptions" k-ng-model="matterDivOfSelectedIds"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblFirms" class="label-tmpl">{{GlobalSearchLabels.Firms}}</label>
+                                <select id="matterFirmMultiselect" kendo-multi-select k-options="matterFirmMultiselectOptions" k-ng-model="matterFirmSelectedIds"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" ng-init="searchMethod='c'">
+                            <div class="form-group">
+                                <label id="lblTextSearch" class="label-tmpl">{{GlobalSearchLabels.TextSearch}}&nbsp;</label><input id="matterFilter" ng-model="matterFilter" type="text" />
+                                <input id="searchMatterValue" ng-model="searchMatterValue" type="text" class="k-textbox" />
+                                <label><input type="radio" id="searchMethodB" ng-model="searchMethod" value="b" /> {{GlobalSearchLabels.Beginswith}}</label>
+                                <label><input type="radio" id="searchMethodC" ng-model="searchMethod" value="c" /> {{GlobalSearchLabels.Contains}}</label>
+                                <label><input type="radio" id="searchMethodE" ng-model="searchMethod" value="e" /> {{GlobalSearchLabels.ExactMatch}}</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="label-tmpl">
+                                    <span id="lblMyMatters">{{GlobalSearchLabels.MyMatters}}</span>
+                                    <input id="myMatters" name="myMatters" type="checkbox" k-ng-model="myMatters" />
+                                </label>
+                                <label class="label-tmpl">
+                                    <span id="lblExcludeClosedMatters">{{GlobalSearchLabels.ExcludeClosedMatters}}</span>
+                                    <input id="excludeClosedMatters" name="excludeClosedMatters" type="checkbox" k-ng-model="excludeClosedMatters" />
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-hide="searchOption!='p'">
+                        <!--Advanced search options for Person-->
+                        <div class="col-xs-12">
+                            <div class="form-group" ng-init="searchMethod='c'">
+                                <label id="lblTextSearch" class="label-tmpl">{{GlobalSearchLabels.TextSearch}}&nbsp;</label>
+                                <input id="personFilter" type="text" />
+                                <input id="searchPersonValue" type="text" class="k-textbox" />
+                                <label><input id="rdBeginsWith" type="radio" ng-model="searchMethod" value="b" /> {{GlobalSearchLabels.Beginswith}}</label>
+                                <label><input id="rdContains" type="radio" ng-model="searchMethod" value="c" /> {{GlobalSearchLabels.Contains}}</label>
+                                <label><input id="rdExactMatch" type="radio" ng-model="searchMethod" value="e" /> {{GlobalSearchLabels.ExactMatch}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <button kendo-button type="reset" ng-click="ClearFilter()" title="{{GlobalSearchLabels.Clear}}" tabindex="9" style="float: right;width:50px; margin:10px 10px 10px 0px;"><i class="fa fa-close fa-lg"></i></button>
+                                <button kendo-button type="submit" ng-click="Search()" title="{{GlobalSearchLabels.Search}}" tabindex="8" style="float: right;width:50px; margin:10px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <br ng-show="!searchedResult" />
+        <div ng-show="!searchedResult" class="center-block badge alert-info">
+            <span id="spDetermine" class="h4">
+                <span class="glyphicon glyphicon-hand-right"></span>
+                {{GlobalSearchLabels.Information}}
+                <span class="glyphicon glyphicon-search"></span>
+            </span>
+        </div>
+        <br ng-show="searchedResult=='a' || searchedResult=='c'" />
+        <ul id="claimPanel" kendo-panel-bar="claimPanel" ng-cloak ng-show="searchedResult=='a' || searchedResult=='c'">
+            <li class="k-state-active">
+                <span class="spanHeader100">{{GlobalSearchLabels.Claim}}</span>
+                <div kendo-grid="ClaimListGrid" id="ClaimListGrid" k-options="ClaimListGridOptions"></div>
+            </li>
+        </ul>
+        <br ng-show="searchedResult=='a' || searchedResult=='d'" />
+        <ul id="documentsPanel" kendo-panel-bar ng-cloak ng-show="searchedResult=='a' || searchedResult=='d'">
+            <li class="k-state-active">
+                <span class="spanHeader100">{{GlobalSearchLabels.Documents}}</span>
+                <!--<div kendo-grid="claimGrid" id="claimGrid" k-options="MatterGridOptions(dataItem)"></div>-->
+            </li>
+        </ul>
+        <br ng-show="searchedResult=='a' || searchedResult=='i'" />
+        <ul id="invoicesPanel" kendo-panel-bar ng-cloak ng-show="searchedResult=='a' || searchedResult=='i'">
+            <li class="k-state-active">
+                <span class="spanHeader100">{{GlobalSearchLabels.Invoices}}</span>
+                <div kendo-grid="InvoicesGrid" id="InvoicesGrid" k-options="InvoicesGridOptions"></div>
+            </li>
+        </ul>
+        <br ng-show="searchedResult=='a' || searchedResult=='m'" />
+        <ul id="mattersPanel" kendo-panel-bar ng-cloak ng-show="searchedResult=='a' || searchedResult=='m'">
+            <li class="k-state-active">
+                <span class="spanHeader100">{{GlobalSearchLabels.Matters}}</span>
+                <div kendo-grid="matterGrid" id="matterGrid" k-options="MatterGridOptions"></div>
+            </li>
+        </ul>
+        <br ng-show="searchedResult=='a' || searchedResult=='p'" />
+        <ul id="personPanel" kendo-panel-bar ng-cloak ng-show="searchedResult=='a' || searchedResult=='p'">
+            <li class="k-state-active">
+                <span class="spanHeader100">{{GlobalSearchLabels.Person}}</span>
+                <div kendo-grid="PersonGrid" id="PersonGrid" k-options="PersonGridOptions"></div>
+            </li>
+        </ul>
+    </div>
+    <!--<div id="dialog"></div>-->
+    <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+</div>
+    <style>
+        .requiredFieldLabel::before {
+            content: '*';
+            color:red;
+        }
+
+        fieldset {
+            display: block;
+            margin-left: -0.75em;
+            margin-right: 2px;
+            margin-bottom: 10px;
+            padding-top: 0.35em;
+            padding-bottom: 0.625em;
+            padding-left: 0.75em;
+            padding-right: 0.75em;
+            border: 2px groove !important;
+        }
+
+        .vwpanel-close {
+            margin-top: -3px;
+        }
+
+        .directoryBtn {
+            width: 30px;
+            height: 30px;
+        }
+
+        .label-tmpl {
+            text-align: left !important;
+            width: 160px;
+            display: inline-block;
+        }
+
+        .label-opposingcouncel {
+            text-align: left !important;
+            width: 180px;
+            display: inline-block !important;
+        }
+
+        .label-tmpl-val {
+            text-align: left !important;
+            width: 160px;
+            display: inline-block;
+        }
+
+        .spanHeader25 {
+            width: 25%;
+            display: inline-block;
+        }
+
+        .spanHeader30 {
+            width: 30%;
+            display: inline-block;
+        }
+
+        .spanHeader50 {
+            width: 50%;
+            display: inline-block;
+        }
+
+        .spanHeaderMiddle50 {
+            width: 45%;
+            display: inline-block;
+            text-align: right;
+        }
+
+        .spanHeader100 {
+            width: 100%;
+            display: inline-block;
+        }
+
+        .input70 {
+            width: 70%;
+        }
+
+        .select-tmpl {
+            margin-left: -4px;
+        }
+
+        .edit-btns-margin {
+            margin-top: 40px;
+        }
+
+        .edit-buttons {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-height: 80px;
+            padding: 2px 2px 0 3px;
+        }
+
+            .edit-buttons .k-button {
+                display: block;
+                clear: both;
+                margin-bottom: 2px;
+            }
+
+        .claimantsDetailsBorder {
+            border: 2px;
+            border-color: #7ec6e3;
+            border-style: solid;
+        }
+
+        .row {
+            margin-left: 20px;
+            margin-right: 20px;
+        }
+    </style>
+
+    <script src="Scripts/Controllers/GlobalSearchController.js"></script>

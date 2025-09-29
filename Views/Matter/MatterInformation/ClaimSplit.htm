@@ -1,0 +1,168 @@
+﻿<script src="Scripts/Controllers/MatterInfo/ClaimSplit.js"></script>
+<div class="panel" ng-cloak lss-page pageName="STCS" ng-controller="ClaimSplitCtrl">
+    <div class="popup-mpageTitle" ng-cloak>{{Labels.ClaimSplitHeader}}</div>
+    <div class="panel k-widget m-matter-side-margins" style="margin-top:5px; height:auto">
+        <div class="menubar-panel"></div>
+        <label class="ng-binding" style="width:2000px; margin-top:2px;" id="lblClaimSplitHeaderDetails">{{Labels.ClaimSplitHeaderDetails}}</label>
+        <div class="lightborder"style="padding:2px; font-size:12px;">
+            <div>
+
+                <div class="form-group">
+
+                    <div kendo-grid="claimantsplitgrid" id="claimantsplitgrid1" k-options="claimSplitGridOptions">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th id="thClaimNumber">
+                                        {{Labels.ClaimSplitClaimNumber}}
+                                    </th>
+                                    <th id="thClaimName">
+                                        {{Labels.ClaimSplitClaimantName}}
+                                    </th>
+                                    <th id="thClaimSplitStatus">
+                                        {{Labels.ClaimSplitClaimStatus}}
+                                    </th>
+                                    <th id="thClaimSplitPercentage">
+                                        {{Labels.ClaimSplitPercentage}}
+                                    </th>
+                                    <!--<th style="display:none" id="thClaimSplitOccurence">
+                                        {{Labels.ClaimSplitOccurrenceID}}
+                                    </th>
+                                    <th style="display:none" id="thCliamSplitClaimantId">
+                                        {{Labels.ClaimSplitClaimantID}}
+                                    </th>-->
+                                    <th>
+                                    </th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+
+                    <script id="rowTemplate" type="text/x-kendo-tmpl">
+
+                        <tr data-uid="#: uid #">
+                            <td class="claimnumber">
+                                #: ClaimNumber #
+                            </td>
+                            <td class="claimantname" id="tdclaimantname">
+                                #: ClaimantName #
+                            </td>
+                            <td class="claimstatus">
+                                #: ClaimStatus #
+                            </td>
+                            <td class="splitpct">
+                                <input name="SplitPct" type="number" step="0.01" placeholder="0.00" class="k-textbox" value="#:SplitPct#" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" style="width: 100%; max-width: none;"
+                                       id="ClamimSplitPct" />
+                            </td>
+                            <!--<td class="occurrenceid" style="display:none">
+                                #: OccurrenceID #
+                            </td>
+                            <td class="claimantid" style="display:none">
+                                #: ClaimantID #
+                            </td>-->
+                            <td id="tdPrimarydelete">
+                                <a class="k-button k-button-icontext k-grid-delete" id="#: OccurrenceID #"><span class="k-icon k-delete"></span></a>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+
+                <div class="form-group">
+
+                    <style>
+                        legend {
+                            width: auto;
+                            border-bottom: 0px;
+                            font-size: 14px;
+                            color: #003f59;
+                        }
+                        /*fieldset {
+ -                            border: 1px solid #94c0d2 !important;
+ -                        }*/
+                       label{
+                            font-weight: 500 !important;
+                        }
+                        .k-grid-content{
+                            min-height: 40px !important;
+                        }
+                    </style>
+
+                    <ul id="claimntsearchpanelbar" kendo-panel-bar>
+                        <!--<li class="k-state-active">-->
+                        <li>
+                            <label id="lblClaimSplitClaimantSearch">{{Labels.ClaimSplitClaimantSearch}}</label>
+                            <div class="container-fluid" style="padding-top:10px;">
+                                <div class="col-sm-4">
+                                    <fieldset>
+                                        <legend id="legendClaimSplitSearchBy">{{Labels.ClaimSplitSearchBy}}</legend>
+                                        <div class="form-group">
+                                            <input id="claimantname" name="searchgroup" type="radio" value="ClaimantName" ng-Click="searchByRadio('ClaimantName')" /> <label class="label-tmpl" id="lblClaimSplitClaimantName">&nbsp;{{Labels.ClaimSplitClaimantName}}</label>
+                                        </div>
+                                        <div class="form-group">
+                                            <input id="claimnumber" name="searchgroup" type="radio" value="ClaimantNumber" ng-Click="searchByRadio('ClaimantNumber')" /> <label class="label-tmpl" id="lblClaimSplitClaimNumber">&nbsp;{{Labels.ClaimSplitClaimNumber}}</label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="col-sm-4">
+                                    <fieldset>
+                                        <legend id="legendClaimSplitDisplayIf">{{Labels.ClaimSplitDisplayIf}}</legend>
+                                        <div class="form-group">
+                                            <input id="beginwith" name="displaygroup" type="radio" value="BeginsWith" ng-click="displayIfRadio('BeginsWith')" /> <label class="label-tmpl" id="lblClaimSplitBeginsWith">&nbsp;{{Labels.ClaimSplitBeginsWith}}</label>
+                                        </div>
+                                        <div class="form-group">
+                                            <input id="contains" name="displaygroup" type="radio" value="Contains" ng-Click="displayIfRadio('Contains')" /> <label class="label-tmpl" id="lblClaimSplitContains">&nbsp;{{Labels.ClaimSplitContains}}</label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        &nbsp;
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblClaimSplitSearch">{{Labels.ClaimSplitSearch}}</label><input id="searchclaimant" type="text" class="k-textbox" style="width:70%"/>
+                                    </div>
+                                    <div class="form-group">
+                                        <button style="float: left;width:40px; margin:0px 10px 10px 0px;" data-toggle="tooltip" title="{{Labels.ClmSplitCncToolTip}}" kendo-button id="Searchbutton" ng-click="SearchCancel()" ng-hide="true">
+       
+                                        </button>
+                                        <button style="float: left;width:40px; margin:0px 10px 10px 0px;" data-toggle="tooltip" title="{{Labels.ClaimSplitSearch}}" kendo-button  id="Searchbutton" ng-click="SearchClaimaintGrid()">
+                                            <i class="fa fa-search fa-2x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="form-group" style="text-align:right;padding:5px;height:30px">
+
+                       
+                        <label class="label-tmpl" id="lblClaimSplitClaimNumber">{{Labels.ClaimSplitClaimNumber}} :</label><input id="txtClaimNumber" type="text" class="k-textbox" style="width:25%" maxlength="48"  ng-keyup="OnClaimTextKeyPress()"/>
+                        <!--LSS-7082-->
+                        <button data-toggle="tooltip" title={{Labels.lblClaimSplitAddClm}} class="menubar-btn" type="submit" id="addClaimant" ng-click="addClaimant()">
+                            <!--<span id="lblClaimSplitAddClm"></span><br>-->
+                            <i class="mdi mdi-18px mdicolor mdi-file-plus"></i>
+                            
+                        </button>
+                    </div>
+                    <br/>
+                    <div class="grid" id="claimantGrid">
+                    </div>
+
+                </div>
+
+                <div style="text-align:right">
+                    <button data-toggle="tooltip" title={{Labels.lblClaimSplitSave}} class="menubar-btn" id="savebutton" ng-click="SaveClaimSplit()">
+                        <!--<span id="lblClaimSplitSave"></span><br>-->
+                        <i class="mdi  mdi-18px mdi-content-save"></i>
+                    </button>
+                    <!--<button data-toggle="tooltip" title={{Labels.lblClaimSplitCancel}} class="menubar-btn" id="cancelButton" ng-click="CancelClaimSplit()">
+                        <span id="lblClaimSplitCancel"></span><br>
+                        <i class="fa fa-ban fa-2x"></i>
+                    </button>-->
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </div>

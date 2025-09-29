@@ -1,0 +1,235 @@
+﻿<script src="Scripts/Controllers/MatterSummary.js"></script>
+<div lss-page pageName="SRH1" class="panel" style="height:auto;">
+    <div ng-controller="MatterSummaryCtrl" id="MatterSummaryMainDiv">
+        <div class="popup-mpageTitle" ng-cloak id="MatterSummaryTitle"></div>
+        <div class="container-fluid">
+            <!--Main Matter summary Grid-->
+            <div id="DivMatterSummaryGrid" ng-model="DivMatterSummaryGrid" ng-show="ShowMatterSummaryDiv">
+                <div class="row">
+                    <div class="col col-lg-2">
+                        <button id="btnDocuments" class="menubar-btn" data-toggle="tooltip" title={{Labels.lblMatSummDocs}} ng-disabled="disableDocumentButton"
+                                ng-click="OnLoadDocumentsGrid()" style="opacity: 0.5;">
+                            <i class="fa fa-book fa-2x mdicolor"></i>
+                        </button>
+                        <button id="btnRecon" class="menubar-btn" data-toggle="tooltip" title="{{Labels.BtnRecap}}" ng-disabled="disableRecapButton"
+                                ng-click="BtnRecapClick()" style="opacity: 0.5;">
+                            <i class="fa fa-share fa-2x mdicolor"></i>
+                        </button>
+                        <button id="btnLineItems" class="menubar-btn-small" data-toggle="tooltip" title="Invoice Line Items" ng-disabled="disableLIBtn" ng-click="BtnLIClick()" style="opacity: 0.5;">
+                            <i class="mdicolor mdi mdi-clipboard-list-outline"></i>
+                        </button>
+                    </div>
+                    <div class="col col-6 top-padding7">
+                        <div class="form-group col-xs-12 col-sm-12 col-lg-4 ">
+                            <label class="label-tmpl_1">{{Labels.TotalOriginalAmount}}</label>
+                            <label id="InvoiceCount" class="label-tmplVal">{{TotalOriginalAmount}}</label>
+                        </div>
+                        <div class="form-group col-xs-12 col-sm-12 col-lg-4 ">
+                            <label class="label-tmpl_1">{{Labels.TotalFinalAmount}}</label>
+                            <label id="SearchBy" class="label-tmplVal">{{TotalFinalAmount}}</label>
+                        </div>
+                        
+                    </div>
+                    <div class="col col-6">
+                        <div class="form-group col-xs-12 col-sm-12 col-lg-4 ">
+                            <label class="label-tmpl_1">{{Labels.TotalReconAmount}}</label>
+                            <label id="TotalAmountUSD" class="label-tmplVal">{{TotalReconAmount}}</label>
+                        </div>
+                        <div class="form-group col-xs-12 col-sm-12 col-lg-4">
+                            <h5 ng-show="ShowMatterSummaryDiv"><span id="DescriptionLbl" style="font-size:12px;"></span> {{matterId}}</h5>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    </div>
+                    <div class="row">
+                        <div kendo-grid="MatterSummaryGrid" id="SummaryGrid" k-options="MatterSummaryGridOptions" k-on-change="onSelectExpenseReceipt()"></div>
+                    </div>
+                </div>
+
+            <!--View Invoice-->
+            <div class="col-lg-12 form-group">
+
+                <div id="div_invoiceview" ng-model="div_InvoiceView" ng-show="ShowInvoiceDataDiv" ng-hide="HideInvoiceDataDiv">
+                    <div style="width:933px;">
+                        <button id="copyButton" title="{{Labels.CopyInvoice}}" ng-click="copyIt(this)" class="menubar-btn">
+                            <i class="fa fa-files-o fa-2x mdicolor"></i>
+                        </button>
+                        <button id="Close" title="{{Labels.CloseInvoice}}" ng-click="closeIt(this)" class="menubar-btn">
+                            <i class="fa fa-close fa-2x mdicolor"></i>
+                        </button>
+                        <div id="regTitle" class="xReadOnly LssDlgDataContainer" maintainminsize="No"></div><br /><br />
+                    </div>
+                </div>
+            </div>
+
+            <!--Expense Receipt-->
+
+            <div id="DivExpenseReciptDiv" ng-model="DivExpenseReciptDiv" class="form-group" style="padding-top:.5%;" ng-show="ShowDocumentGridDiv">
+                <button id="Close" title="{{Labels.CloseInvoice}}" ng-click="CancelDocumentGrid()" class="menubar-btn">
+                    <i class="fa fa-close fa-2x mdicolor"></i>
+                </button>
+                <div style="margin-top:7px;" kendo-grid="DocumentGrid" id="ReceiptGrid" k-options="DocumentGridOptions">
+                </div>
+                <div class="form-group"></div>
+            </div>
+
+            <!--Line Item Details-->
+            <div id="DivLineItemDetails" ng-model="DivLineItemDetails" class="form-group" ng-show="ShowLineItemDetailsDiv">
+
+                <div class="h3" style="margin-top:3px !important; margin-bottom:3px !important;">
+                    <span id="lblInvoiceLIDetails" style="font-size:19px !important;">{{Labels.lblInvoiceLIDetails}}</span>
+                    <button id="btnLIClose" class="menubar-btn-small" type="button" ng-click="CancelLineItemGrid()" title="Close" style="float: right; margin: 0px 5px 0px 0px;">
+                        <i class="fa fa-close fa-2x mdicolor"></i>
+                    </button>
+                </div>
+                <br />
+                <br />
+                <div kendo-grid="InvoiceLIGrid" id="InvoiceLIGrid" k-options="InvoiceLIGridOptions">
+                </div>
+            </div>
+
+            <!--Report-->
+
+            <div id="DivReport" ng-model="DivReport" ng-show="ShowReportDiv">
+                <div id="ReportHeader" ng-model="ReportHeader" class="rptPnl container-fluid">
+                    <div class="container-fluid k-widget col-xs-12">
+                        <email-template-directive email-object="emailObject" send-email="SendEmailMatterSummaryReport()" print-report="PrintReport(this)" close-report="closeReport(this)"></email-template-directive>
+                    </div>
+                </div>
+                <div id="ReportBody" class="k-widget" style="padding-top:.5%;overflow:auto;height:65vh;">
+                    <div id="ReportContent" ng-model="ReportContent" class="rptPnl container-fluid"></div>
+                </div>
+            </div>
+
+            <!--Reconsideration Versions-->
+
+            <div id="DivRconVersion" ng-model="DivReconVersion" class="form-group" style="padding-top:.5%; width:800px; margin-left:200px" ng-show="ShowReconVersionDiv">
+                <div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"><span id="lblReconVersionHeader" class="label-tmplheader">{{Labels.lblReconVersionHeader}}</span></div>
+                <div class="menubar-panel"></div>
+                <div class="k-block">
+                    <div>
+                        <h5 id="ReconVerMsg"></h5>
+                    </div>
+                    <ul style="list-style-type: none;">
+                        <li ng-repeat="ReconVer in RconVersionList">
+                            <label>
+                                <input type="radio" ng-model="$parent.RconVersions" name="name" value="{{ReconVer.VersionId}}" required />
+                                {{ReconVer.VersionId}}
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <button id="btnReconversionCancel" kendo-button class="directoryBtn" data-toggle="tooltip" title="{{Labels.ReconVersionCancel}}" ng-click="OnCancelReconVersion()" style="float: right; margin:0px 15px 0px 0px; width:100px;">{{Labels.ReconVersionCancel}}</button>
+                    <button id="btnReconversionOK" kendo-button class="directoryBtn" data-toggle="tooltip" title="{{Labels.ReconVersionOk}}" ng-click="OnLoadReconReportWithVersion()" style="float: right; margin:0px 15px 0px 0px; width:100px;">{{Labels.ReconVersionOk}}</button>
+                </div>
+            </div>
+
+            <!--Recap Bulk-->
+
+            <div id="DivRecapBulk" ng-model="DivRecapBulk" ng-show="ShowRecapBulkDiv">
+                <div id="RecapHeader" ng-model="RecapHeader" class="rptPnl container-fluid">
+                    <label class="h4">Sending multiple RECAP letters</label>
+                    <div class="row">
+                        <input class="k-textbox label-letter" tabindex="1" type="text" id="fromMailRecap" name="fromMailRecap" style="display:none !important;" />
+                        <span data-for="fromMailRecap" class="k-mailTo-msg k-invalid-msg"></span>
+                        <div class="col-sm-1">
+                            <button id="sendEmail" title="{{Labels.SendInvoice}}" ng-click="BtnRecapSendClick()" tabindex="6" class="menubar-btn">
+                                <i class="mdi mdi-email-outline mdicolor1"></i>
+                            </button>
+                            <button id="Close" tabindex="8" ng-click="closeRecapSend()" class="menubar-btn">
+                                <i class="mdi mdi-close mdicolor1"></i><br />
+                            </button>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group row">
+                                <label id="ToLblRecap" class="col-md-2 col-form-label requiredFieldLabel">To</label>
+                                <div class="col-md-10">
+                                    <input class="form-control k-textbox label-letter" tabindex="1" type="text" ng-model="ToMailRecap" id="toMailRecap" name="toMailRecap" />
+                                    <span data-for="toMailRecap" class="k-mailTo-msg k-invalid-msg"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label id="CCLblRecap" class="col-md-2 col-form-label">Cc </label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control k-textbox label-letter" tabindex="2" ng-model="CCMailRecap" id="cCMailRecap" name="cCMailRecap" />
+                                    <span data-for="cCMailRecap" class="k-mailCC-msg k-invalid-msg"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label id="BCCLblRecap" class="col-md-2 col-form-label">Bcc </label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control k-textbox label-letter" tabindex="4" ng-model="BCCMailRecap" id="BcCMailRecap" name="BcCMailRecap" />
+                                    <span data-for="BcCMailRecap" class="k-mailBCC-msg k-invalid-msg"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label id="SubjectLblRecap" class="col-md-2 col-form-label requiredFieldLabel">Subject</label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control k-textbox label-letter" ng-model="SubjectMailRecap" id="SubjectMailRecap" tabindex="5" name="SubjectMailRecap" />
+                                    <span data-for="SubjectMailRecap" class="k-subject-msg k-invalid-msg"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group row">
+                                <div id="RecapBody" ng-model="RecapBody">
+                                    <label id="BodyLblRecap" class="col-md-3 col-form-label">Email text entry area</label>
+                                    <div class="col-md-9">
+                                        <textarea ng-model="EmailTextRecap" class="form-control k-textbox label-letter" id="emailTextRecap" name="EmailTextRecap" tabindex="5" spellcheck="true" rows="5"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid k-widget">
+                    <label>Selected Invoice Ids will be send as attachment</label>
+                    <ul id="recapInvoiceIds">
+                        <li ng-repeat="invoice in RecapInvoices | orderBy: 'Id' | limitTo: 100">
+                            <input type="checkbox" id="chkRecap_{{invoice.Id}}" ng-model="invoice.Selected" tabindex="6" style="" /> {{invoice.Id}}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+
+        .k-state-selected a {
+            color: white;
+        }
+
+        .label-tmpl {
+            text-align: left;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .label-letter {
+            width: 100%;
+        }
+
+        ul#recapInvoiceIds li {
+            display: inline;
+        }
+
+        .highlight {
+            background-color: lightgray;
+        }
+        .label-tmpl_1 {
+            text-align: left !important;
+            width: 150px;
+            display: inline-block;
+            font-weight: 500 !important;
+        }
+        label {
+            font-weight: 700;
+        }
+    </style>

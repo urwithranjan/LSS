@@ -1,0 +1,36 @@
+﻿<div lss-page pageName="ADMPM">
+    <!--<div class="container-fluid" style="overflow-y:hidden;">-->
+        <div ng-controller="PageMaintenanceCtrl" class="row gridMargin"  ng-cloak>
+            <div>
+                <div kendo-grid="PageMaintenanceGrid" id="PageMaintenanceGrid" k-options="PageMaintenanceGridOptions"></div>
+
+                <br />
+            </div>
+
+            <script id="Details" type="text/x-kendo-template">
+                <div style="display: inline-block">
+                    <button id="#: PageId #" name="btndetails" kendo-button class="k-button" ng-click="details(dataItem)">
+                        <i class="kendobuttonfade mdi mdi-folder-open mdi-18px"></i> 
+                    </button>
+                </div>
+
+            </script>
+            <script id="Permission" type="text/x-kendo-template">
+                <div style="display: inline-block">
+                    <button id="#: PageId #" name="btnpermission" kendo-button class="k-button" ng-click="permission(dataItem)">
+                        <i class="kendobuttonfade mdi mdi-account-key mdi-18px"></i> 
+                    </button>
+                </div>
+
+            </script>
+
+
+
+        </div>
+    <!--</div>-->
+</div>
+<style>
+    label{
+        font-weight: 500 !important;
+    }
+</style>

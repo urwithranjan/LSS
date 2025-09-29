@@ -1,0 +1,362 @@
+﻿<!-- Carousel
+    ================================================== -->
+<script src="Scripts/Controllers/DiversityController.js"></script>
+<div class="header_box" id="header_id">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-12 row pe-0 ps-0 ">
+        <div class="apps-type ">
+            <ent-tabs class="apps-tab ">
+                <div class="ent-tabs">
+                    <ul class="nav nav-pills">
+                        <li class="active "><a role="button">Apps</a></li>
+                    </ul>
+                </div>
+            </ent-tabs>
+        </div>
+    </div>
+</div>
+<div ng-controller="homeController" style="height:100%">
+
+    <div overflow: auto; height: 100%;">
+        <div id="style-7" class="sidebar main-nav leftBarTop ng-scope quickLinks " ng-style="{ 'width': leftwidth}" ng-init="activ = 'workin'" ng-mouseleave="main.leftbarhover(false);">
+            <div ng-repeat="appLink in appLinks" class="applink_box">
+                <div ng-if="appLink.Key!='LINS'" ng-click="openLink(appLink.Key,appLink.URL)" class="applink_box_inner">
+                    <div class="applink_box_button">
+                        <button kendo-button>
+                            <i class="{{appLink.ImageClass}}"></i>
+                        </button>
+                    </div>
+                    <div class="applink_box_text">
+                        <h6 class="imgText">{{appLink.Title}}</h6>
+                    </div>
+                </div>
+                <div ng-show="EnableLegalFeatures=='Y'" ng-if="appLink.Key=='LINS' && EnableLegalFeatures=='Y'" ng-click="openTab('LINS', $event)" class="applink_box_inner">
+                    <div class="applink_box_button">
+                        <button kendo-button>
+                            <i class="{{appLink.ImageClass}}"></i>
+                        </button>
+                    </div>
+                    <div class="applink_box_text">
+                        <h6 class="imgText">{{appLink.Title}}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="applink_box" ng-show="businessObjectFlag">
+                <div class="applink_box_inner" ng-click="openTab('Business Objects', $event)">
+                    <div class="applink_box_button">
+                        <button kendo-button>
+                            <i class="mdicolor2 mdi-48px  mdi mdi-chart-areaspline"></i>
+                        </button>
+                    </div>
+                    <div class="applink_box_text">
+                        <h6 class="imgText">Assure Legal Reports</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="applink_box" ng-show="siseFlag && SisenseVisible">
+                <div class="applink_box_inner" ng-click="openTab(siseData.key, $event)">
+                    <div class="applink_box_button">
+                        <button kendo-button>
+                            <i class="mdicolor2 mdi-48px  mdi mdi-chart-areaspline"></i>
+                        </button>
+                    </div>
+                    <div class="applink_box_text">
+                        <h6 class="imgText">{{siseData.name}}</h6>
+                    </div>
+                </div>
+            </div>
+
+            <div class="applink_box" ng-show="alirFlag && SisenseVisible">
+                <div class="applink_box_inner" ng-click="openTab(alirData.key, $event)">
+                    <div class="applink_box_button">
+                        <button kendo-button>
+                            <i class="mdicolor2 mdi-48px  mdi mdi-chart-areaspline"></i>
+                        </button>
+                    </div>
+                    <div class="applink_box_text">
+                        <h6 class="imgText">{{alirData.name}}</h6>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="applink_box">
+        <div class="applink_box_inner" ng-click="openTab('ALI', $event)">
+            <div class="applink_box_button">
+                <button kendo-button>
+                    <i class="mdicolor2 mdi-48px  mdi mdi-poll"></i>
+                </button>
+            </div>
+            <div class="applink_box_text">
+                <h6 class="imgText">Assure Legal Insights</h6>
+            </div>
+        </div>
+    </div>-->
+            <div class="applink_box" ng-show="ldaFlag && SisenseVisible">
+                <div class="applink_box_inner" ng-click="openLink(ldaData.Key,ldaData.url)">
+                    <div class="applink_box_button">
+                        <button kendo-button>
+                            <i class="mdicolor2 mdi-48px  mdi mdi-home-analytics"></i>
+                        </button>
+                    </div>
+                    <div class="applink_box_text">
+                        <h6 class="imgText">{{ldaData.name}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="height:63%; padding:0px;">
+        <!--<div class="section-overlay" style=" position: absolute;z-index: 2;width: 100%;height: 100%;top: 0;left: 0;"></div>-->
+        <div id="myCarousel" class="carousel slide" data-ride="carousel" style="height:100%">
+            <div class="carousel-inner" role="listbox" style="height:100%">
+                <div class="loading_details_box">
+                    <div class="details_container">
+                        <div id="landing_detail_boxes">
+                            <div class="title">Recent</div>
+                            <div>
+                                <div class="details_inner_boxes">
+                                    <div class="icon-video"><i class="mdi-24px mdi mdi-bullhorn"></i></div>
+                                    <div class="">
+                                        <div class="title">
+                                            <h4>{{homeBanners[0].Title}}</h4>
+                                        </div>
+                                        <div class="inner_content">
+                                            <p>
+                                                <font><div ng-include="homeBanners[0].ContentPath"></div></font>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="details_inner_boxes">
+                                    <div class="icon-video"><i class="mdi-24px mdi mdi-video-account"></i></div>
+                                    <div class="">
+                                        <div class="title">
+                                            <h4>{{homeBanners[1].Title}}</h4>
+                                        </div>
+                                        <div class="inner_content">
+                                            <font><div ng-include="homeBanners[1].ContentPath"></div></font>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="details_inner_boxes">
+                                    <div class="icon-video"><i class="mdi-24px mdi mdi-cube-outline"></i></div>
+                                    <div class="">
+                                        <div class="title">
+                                            <h4>{{homeBanners[2].Title}}</h4>
+                                        </div>
+                                        <div class="inner_content">
+                                            <font><div ng-include="homeBanners[2].ContentPath"></div></font>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div kendo-window="win1" id="win1" k-width="'100%'" k-height="'95%'" k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="winDocPopup" id="winDocPopup" k-width="'100%'" k-height="'95%'" k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <script src="Scripts/Controllers/HomeController.js"></script>
+
+
+
+
+
+
+
+
+    <style>
+        #header_id .header-part .apps-type {
+            margin-left: 8rem;
+            margin-top: -4rem;
+        }
+
+            #header_id .header-part .apps-type .apps-tab li a {
+                font-size: 1rem;
+                color: #fff;
+                font-weight: 700;
+                line-height: 25px;
+                padding-top: 0;
+                padding-right: 10px;
+                padding-bottom: 1px;
+                padding-left: 10px;
+                display: block;
+                border-radius: 4px;
+                width: 100px;
+                margin-top: 18px;
+            }
+
+        #header_id .apps-type .apps-tab ul li.active:after {
+            margin-top: -8px;
+            margin-left: -10px;
+            border: solid transparent;
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+            border-color: transparent;
+            border-bottom-color: #fff;
+            border-width: 10px;
+        }
+
+        #header_id .nav:after {
+            content: " ";
+        }
+
+        #header_id .nav:after {
+            margin-top: 16px;
+            margin-left: 60px;
+            border: solid transparent;
+            position: absolute;
+            border-color: transparent;
+            border-bottom-color: #fff;
+            border-width: 14px;
+        }
+
+        #header_id .nav-pills > li.active > a, .nav-pills > li.active > a:focus, .nav-pills > li.active > a:hover {
+            color: #fff;
+            cursor: default;
+            padding-left: 57px;
+            background-color: transparent;
+        }
+
+        #header_id .header-part .apps-type {
+            margin-left: 8rem;
+            margin-top: -4rem;
+        }
+
+        .loading_details_box {
+            background-color: #fff;
+        }
+
+        #landing_detail_boxes .details_inner_boxes {
+            display: flex;
+            border-bottom: 1px solid lightgray;
+        }
+
+        #landing_detail_boxes .inner_content {
+            color: black;
+        }
+
+        #landing_detail_boxes .icon-video {
+            width: 35px;
+            border-radius: 28px;
+            height: 35px;
+            margin-top: 11px;
+            margin-right: 13px;
+        }
+
+        #landing_detail_boxes .mdi-24px {
+            margin-left: 5px;
+        }
+
+        .imgText {
+            padding-left: 8%;
+        }
+
+        .details_container {
+            box-shadow: 0px 3px 10px 0px #00000033;
+            border-radius: 10px;
+            border-radius: 10px;
+            margin: 60px;
+            padding: 15px;
+        }
+
+
+        .applink_box {
+            width: 198px;
+            background-color: white;
+            box-shadow: 0px 3px 10px 0px #00000033;
+            border-radius: 10px;
+        }
+
+        .applink_box_inner {
+            background: #f2f2f2;
+            height: 100% !important;
+            width: 100% !important;
+            position: relative !important;
+            min-height: 154px;
+            cursor: pointer;
+        }
+
+        .applink_box_button {
+            height: 70%;
+        }
+
+        .applink_box_text {
+            bottom: 0;
+            Height: 30%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background: #fff;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+
+        .applink_box_inner:hover {
+            background-color: #e6e6e6 !important;
+        }
+
+        .quickLinks {
+            margin-left: 58px;
+            padding-top: 2%;
+            display: grid;
+            grid-gap: 35px;
+            background-color: transparent !important;
+            grid-template-columns: auto auto auto auto auto;
+        }
+
+            .quickLinks button {
+                padding-top: 25px;
+                background-color: transparent !important;
+                border-color: transparent !important;
+                background-image: none;
+            }
+
+                .quickLinks button:hover {
+                    background-color: transparent !important;
+                    background-image: none;
+                }
+
+                .quickLinks button:active {
+                    background-color: transparent !important;
+                    background-image: none;
+                    border-color: transparent !important;
+                }
+
+                .quickLinks button:focus {
+                    box-shadow: none !important;
+                }
+
+                    .quickLinks button:focus:not(.quickLinks button-disabled):not([disabled]) {
+                        box-shadow: none !important;
+                    }
+
+        .carousel-control .glyphicon-chevron-left, .carousel-control .icon-prev {
+            left: 130%;
+        }
+
+        .appImg:hover, .imgText:hover, imgText h4:hover {
+            background-color: transparent !important;
+            color: gray !important;
+        }
+
+
+
+        .carousel .item {
+            height: 100%;
+        }
+
+        .carousel-caption {
+            width: 100%;
+            left: 0px;
+            top: 20%;
+            text-shadow: none;
+        }
+    </style>

@@ -1,0 +1,19 @@
+﻿<div class="panel" ng-cloak lss-page pageName="ATDLA">
+    <div ng-controller="ToDoListAccessCtrl">
+        <div class="page-title h3" ng-cloak>{{Labels.LabelScreenTitle}}</div>
+        <div style="overflow-x:auto; border:0px">
+            <div kendo-grid="ToDoListAccessGrid" id="ToDoListAccessGrid" k-options="ToDoListAccessGridOptions"></div>
+        </div>
+    </div>    
+</div>
+<style>
+    .k-widget.k-tooltip-validation {
+    background-color: rgb(202, 194, 176);
+    border-width: initial;
+    border-style: none;
+    border-color: initial;
+    border-image: initial;
+}
+
+</style>
+<script src="Scripts/Controllers/Admin/ToDoListAccessController.js"></script>

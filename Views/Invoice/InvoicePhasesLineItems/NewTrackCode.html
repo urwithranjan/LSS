@@ -1,0 +1,77 @@
+﻿<div lss-page pageName="NTRCD">
+    <div ng-controller="NewTrackCodeCtrl" class="container-fluid k-widget" style="padding-top:10px;font-size:12px;" id="NewTrackCode">
+        <form name="frmNewTrackCode" novalidate ng-key-pressed>
+            <div style="padding-top:10px;">
+                <label id="addTrackCd">
+                    {{Labels.AddTrackCode}}
+                </label>
+                <label id="editTrackCd">
+                    {{Labels.EditTrackCode}}
+                </label>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-xs-2 col-sm-2">
+                    <div class="form-group">
+                        <label id="lblSelectType">{{Labels.SelectType}}</label>
+                    </div>
+                </div>
+                <div class="col-xs-8 col-sm-8">
+                    <div class="form-group">
+                        <input type="checkbox" id="chkMatter" name="matter" checked /> <label id="lblMatter" class="label-tmpl">{{Labels.Matter}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-2 col-sm-2">
+                    <div class="form-group">
+                        <label id="lblGlobal" class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.Global]">{{Labels.Global}}</label>
+                    </div>
+                </div>
+                <div class="col-xs-8 col-sm-8">
+                    <div class="form-group">
+                        <select name="Global" id="Global" kendo-combo-box style="width:80%;" tabindex="3"
+                                k-placeholder="'Select One'"
+                                k-data-text-field="'GlobalTrackCD'"
+                                k-data-value-field="'TrackId'"
+                                k-min-length="1"
+                                k-data-source="globalTrackCode"
+                                k-data-bound="'GlobalComboBoxDataBound()'"
+                                k-animation="false" ng-disabled="disableGlobal"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-2 col-sm-2">
+                    <div class="form-group">
+                        <label id="lblDescription" class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.Description]">{{Labels.NTRCD_Description}}</label>
+                    </div>
+                </div>
+                <div class="col-xs-8 col-sm-8">
+                    <div class="form-group">
+                        <input class="k-textbox" id="trackDescription" type="text" style="width:80%;" />
+                    </div>
+                </div>
+            </div>
+            <div cass="row">
+                <div class="form-group" style="padding-bottom:110px;padding-top:20px;padding-right:50px;">
+                    <!--<button id="CancelNewTrackCode" style="float:right;margin: 0px 308px 0px 0px;" class="k-button">{{Labels.btnCancel}}</button>-->
+                    <button id="SaveNewTrackCode" style="float:right;margin:0px 15px 0px 0px;" class="k-button">{{Labels.OK}}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/NewTrackCodeController.js"></script>
+
+<style>
+    /*Class for page border*/
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    div.bootbox.modal.fade.in {
+        z-index: 99999 !important;
+    }
+
+</style>

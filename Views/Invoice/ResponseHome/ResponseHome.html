@@ -1,0 +1,60 @@
+﻿<div class="panel" lss-page pageName="HOM">
+    <div ng-controller="ResponseHomeCtrl">
+        <div class="page-title h3" id="lblFirmResponseTitle">{{Labels.lblFirmResponseTitle}}</div>    
+        <form name="frmResponseHome" novalidate ng-key-pressed>
+            <div class="form-group col-md-6" style="margin-bottom:2px !important;">
+                <button kendo-button ng-click="ResponseInvoice()" ng-disabled="!IsInvoiceSelected" tabindex="1" ng-cloak><span id="ResponseTextLbl">{{Labels.ResponseText}}</span></button>
+                <button kendo-button ng-click="ShowSearchPanel()" tabindex="4" ng-cloak>
+                    <span class="k-icon k-i-search"></span><span id="SearchInvoiceTextLbl">{{Labels.SearchInvoiceText}}</span>
+                </button>
+            </div>
+            <div class="panel" ng-show="ShowSearchIndicator" style="margin-bottom:1px !important; width:100%;overflow:hidden;">
+                <ul id="searchCriteriaPanelBar" kendo-panel-bar>
+                    <li id="SearchPanel" class="k-state-active" ng-cloak>
+                        {{Labels.lblSearchCriteria}}
+                        <div class="container-fluid">
+                            <div class="form-group col-md-6 col-md-offset-1">
+                                <div class="row">&nbsp;</div>
+                                <div class="row">
+                                    <select id="SearchCriteria" name="SearchCriteria" kendo-combo-box k-data-source="SearchCriteriaDataSource"
+                                            k-data-text-field="'InvoiceSearchCriteriaDesc'" k-data-value-field="'InvoiceSearchCriteriaID'" ng-model="SearchCriteria"
+                                            k-min-length="3" k-placeholder="'Select'" tabindex="5" ng-cloak ng-change="Criteria_OnChange()"></select>
+                                    <input id="SearchValue" type="text" class="k-textbox" tabindex="6" ng-cloak ng-model="SearchValue" ng-change="SearchValue_OnChange()" />&nbsp;&nbsp;&nbsp;
+                                    <button kendo-button ng-click="SearchInvoice()" style="height:27px" tabindex="7" ng-cloak ng-disabled="DisableSearchButton">
+                                        <i class="fa fa-search fa-lg"></i>
+                                    </button>
+                                    <button kendo-button ng-click="CloseSearchPanel()" tabindex="8" ng-cloak style="height:27px">
+                                        <i class="mdi mdi-18px saveclass mdi-filter-remove"></i>
+                                        <!--<span class="k-icon k-i-close"></span><span id="ClearButtonTextLbl"></span>-->
+                                    </button>
+                                    <label class="label-validation-error" ng-show="showErrorMsg">Only Numeric values are allowed for Invoice Id & Matter Id</label>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="form-group col-md-12">
+                <div kendo-grid="ResponseHomeGrid" id="responseGrid" k-options="ResponseGridOptions"></div>
+            </div>
+        </form>
+    </div>
+    <!--<div id="dialog"></div>-->
+    <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+</div>
+
+    <style>
+        .label-validation-error {
+            text-align: left;
+            color: red;
+        }
+        .k-state-selected a {
+            color: white;
+        }
+    </style>
+
+
+    <script src="Scripts/Controllers/ResponseHomeController.js"></script>
+

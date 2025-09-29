@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+</head>
+<body>
+    <div class="container-fluid k-widget gridMargin" lss-page pageName="SOFCC" ng-controller="FilterCriteriaConfigCtrl" style="padding-top:0px; padding-left:0px; padding-right:0px;padding-bottom: 10px" ng-cloak>
+        <div class="col-xs-12 col-sm-12" style="padding-left:0px; padding-right:0px">
+            <ul id="panelbar" kendo-panel-bar ng-enter="" ng-escape="ClearSearch()">
+                <li class="k-state-active" ng-cloak>
+                    <label id="lblTitleSearchCriteria" class="white">{{Label.TitleSearchCriteria}}</label> 
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12  col-sm-4 col-lg-3">
+                            <div class="form-group">
+                                <label id="lblFirstName" class="label-tmpl" ng-cloak>{{Label.lblFirstName}}&nbsp;</label><input id="Firstname" ng-model="firstname" type="text" class="k-textbox" tabindex="1" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 col-lg-3">
+                            <div class="form-group">
+                                <label id="lblLastName" class="label-tmpl" ng-cloak>{{Label.lblLastName}}&nbsp;</label><input id="LastName" ng-model="lastname" type="text" class="k-textbox" tabindex="2" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 col-lg-4">
+                            <div class="form-group">
+                                <label id="lblPhase" class="label-tmpl" ng-cloak>{{Label.lblPhase}}&nbsp;</label>
+                                <select name="phaseComboBox" id="phaseComboBox" tabindex="3" kendo-combo-box class="select-tmpl" style="width:250px"
+                                        k-data-text-field="'PhaseText'"
+                                        k-data-value-field="'PhaseValue'"
+                                        k-data-source="sourcePhase"
+                                        k-placeholder="'All Phases'"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-2 col-lg-2S">
+                            <div class="form-group" ng-cloak>
+                                <button kendo-button type="submit" id="submitButton" ng-click="LoadCLGrid()" style="float: left; margin:0px 15px 0px 0px;width:50px;" tabindex="4" title="Search"><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button type="reset" ng-click="ResetSearch()" style="float: left; margin:0px 55px 10px 0px;width:50px;" title="Reset" tabindex="5"><i class="fa fa-close fa-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+
+            </ul>
+        </div>
+        <div class="col-xs-12 col-sm-12" style="padding-left:0px; padding-right:0px">
+            <div kendo-grid="divFilterCriteriaGrid" class="gridMargin" id="divFilterCriteriaGrid" k-options="divFilterCriteriaGridOptions"></div>
+
+            <br />
+        </div>
+    </div>
+    <style>
+        label {
+            font-weight: 500 !important;
+        }
+
+        .label-tmpl{
+            width:100px !important;
+        }
+
+    </style>
+</body>
+
+</html>

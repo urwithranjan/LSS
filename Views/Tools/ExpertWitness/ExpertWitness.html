@@ -1,0 +1,188 @@
+﻿<div class="panel" ng-cloak lss-page pageName="EPTWS">
+    <script src="Scripts/Controllers/Tools/Expertwitness/ExpertWitnessController.js"></script>
+    <script src="Scripts/Controllers/MatterController.js"></script>    
+    <div ng-controller="ExpertWitnessCtrl">
+        <div id="lblScreenTitle1" class="page-title h3 fixed" style="padding-top:2px;padding-bottom:2px;">
+            <span style="margin-right:25px;">{{Labels.lblScreenTitle}}</span>
+            <button class="menubar-btn-small" id="addwitnessBtn" ng-click="Callslider(0,true)">
+                <i class="fa fa-user-plus fa-2x mdicolor" title="{{Labels.addexperthdr}}"></i>
+                <br />
+            </button>
+        </div>
+        <div class="row vwpanel animated hidden">
+            <div class="vwpanel-header" ng-cloak>
+                {{hdr}}
+                <i class="fa fa-close fa-1x vwpanel-close"></i>
+                <!--<button aria-hidden="true" class="vwpanel-close" type="button">x</button>-->
+            </div>
+            <div style="height: inherit;">
+                <ng-include src="navigateToContentTemplate()"></ng-include>
+            </div>
+
+        </div>
+
+        <form name="frmWitnessfirm" novalidate ng-key-pressed  style="margin-top: 36px;">
+            <ul id="searchpanelbar" kendo-panel-bar ng-enter="loadWitnessGrid()" ng-escape="clearFilter()">
+                <li class="k-state-active">
+                    <span id="SearchTitleLbl"></span>
+                    <!--Search field here-->
+                    <div class="container-fluid" style="padding-top:10px;">
+
+
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="LastNameLbl">{{Labels.LastNameLbl}}</label>
+                                <input id="LastName" type="text" class="k-textbox" tabindex="1" autocomplete="off" />
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" id="StateLbl">{{Labels.StateLbl}}</label>
+                                <input id="StateList" tabindex="3" />
+
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" id="RateTypeLbl">{{Labels.RateTypeLbl}}</label>
+                                <input id="RateType" tabindex="4" />
+
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="FirstNameLbl">{{Labels.FirstNameLbl}}</label>
+                                <input id="FirstName" type="text" class="k-textbox" tabindex="4" />
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" id="CityLb">{{Labels.CityLb}}</label>
+                                <input id="Cityname" type="text" class="k-textbox" tabindex="5" />
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" id="MaxRateLbl">{{Labels.MaxRateLbl}}</label><input id="Mixrate" type="text" class="k-textbox" tabindex="5" style="margin-left:4px" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="ProfessionalDesignationLbl">{{Labels.ProfessionalDesignationLbl}}</label>
+                                <select name="Professionaldesignation" id="Professionaldesignation" kendo-combo-box class="select-tmpl" tabindex="8"
+                                        k-placeholder="Labels.placeholderforall"
+                                        k-data-text-field="'ProfessionalDesiganation'"
+                                        k-data-value-field="'ProfessionalDesiganationID'"
+                                        k-min-length="3"
+                                        k-data-source="ProfessionalDesignationDataSource"
+                                        onchange="DivisionComboBoxOnChange()"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" id="SpecialityLbl">{{Labels.SpecialityLbl}}</label>
+                                <input id="SpceialLity" tabindex="5" />
+
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" id="SubSpecialityLbl">{{Labels.SubSpecialityLbl}}</label>
+                                <input id="SubSpceialLity"
+                                       tabindex="2"
+                                       kendo-combo-box
+                                       k-placeholder="Labels.placeholderforall" />
+
+                            </div>
+
+
+
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="form-group">
+                                <label class="label-span" id="BeginWith">{{Labels.BeginWith}}</label>
+                                <input id="beginwith" name="display" type="radio" value="BeginsWith" checked="checked" />
+                                &nbsp;&nbsp; <label class="label-span" id="Exactmatch">{{Labels.Exactmatch}}</label>
+                                <input id="Exactmatch" name="display" type="radio" value="Contains" />
+                                &nbsp;&nbsp;  <label class="label-span" id="Contains">{{Labels.Contains}}</label>
+                                <input id="contains" name="display" type="radio" value="Contains" />
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <button kendo-button="" type="submit" id="submitButton" ng-click="loadWitnessGrid()" style="float: left; margin:0px 7px 0px 0px;width:50px;height: 27px;" title="{{Labels.lblSearchExpWit}}" data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="7"><i class="fa fa-search fa-lg"></i></button>
+                            <button kendo-button="" type="reset" ng-click="ClearSearch()" style="float: left; margin:0px 55px 10px 0px;width:50px;height: 27px;" title="{{LabelsCommon.lblGridClear}}" data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="8"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                        </div>
+
+                        <!--<div class="form-group" style="padding-top:5px;">
+                            <button id="BtnClear" kendo-button type="button" ng-click="ClearSearch()" title="Clear" tabindex="11" style="float: right; margin:0px 113px 10px 0px;width:50px;"><i class="fa fa-search fa-lg"></i></button>
+                            <button id="BtnSearch" kendo-button type="button" ng-click="loadWitnessGrid()" title="Search" tabindex="10" style="float: right; margin:0px 53px 0px 0px;width:50px;"><i class="fa fa-close fa-lg"></i></button>
+                        </div>-->
+                    </div>
+
+                </li>
+            </ul>
+            <div ng-show="showMessage" class="center-block badge alert-info ">
+                <span class="h4">
+                    <span class="glyphicon glyphicon-hand-right"></span>
+                    <span id="DetermineSearchCriteriaLabel">{{Labels.findmsg}}</span>
+                    <span class="glyphicon glyphicon-search"></span>
+                </span>
+            </div>
+            <div ng-show="!showMessage">
+                <div kendo-grid="witnessGrid" id="witnessGrid" k-options="witnessGridOptions" class="witnessGrid" ng-show="showgrid">
+
+                </div>
+                </div>
+</form>
+        </div>
+
+        <style>
+            .label-tmpl {
+                text-align: left !important;
+                width: 160px;
+                display: inline-block;
+                font-weight: 500 !important;
+            }
+
+            .panalspn {
+                font-size: 11px;
+                font-weight: 600;
+                color: #fff;
+            }
+
+            .label-span {
+                text-align: left !important;
+                display: inline-block;
+                font-weight: 500 !important;
+            }
+
+            .vwpanel {
+                top: 43px !important;
+                height: auto;
+
+                min-height:700px !important;
+                min-height: 80%;
+            }
+
+            .label-tmpl-val {
+                text-align: left !important;
+                /*width: 160px;*/
+                color: #337ab7;
+                display: inline-block;
+                font-weight: 500 !important;
+            }
+
+            .label-tmpl-valaddr {
+                text-align: left !important;
+                /*width: 160px;*/
+                color: #337ab7;
+                display: inline-block;
+                font-weight: 600 !important;
+            }
+            .k-header {
+            font-size:12px !important;
+            }
+            .borderclass {
+                width: 100%;
+                height: 100px;
+                border-color: #7ec6e3;
+                border-width: 2px;
+                border-style: groove;
+                border-radius: 4px;
+            }
+
+            .innerpanalbar span.k-header {
+                background-color: #003f59;
+            }
+        </style>
+</div>

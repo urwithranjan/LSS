@@ -1,0 +1,93 @@
+﻿<div class="panel" style="padding-top: 3px;height:auto;" lss-page pageName="PLHRR">
+    <div ng-controller="InvoiceHomeRecapReportCtrl">
+        <div id="TitleRecap" class="popup-pageTitle" ng-cloak>{{Labels.TitleRecap}}</div>
+
+        <div id="DivReport" ng-model="DivReport" class="form-group rptPnl container-fluid" ng-hide="ShowReconVersionDiv">
+            <email-template-directive email-object="emailObject" send-email="SendEmailMatterSummaryReport()" print-report="PrintReport()"></email-template-directive>
+            <div id="PdfParentContainer" class="fullsize" style="overflow:auto;background:gray;">
+                <div class="fullsize" id="pdfContainer">
+                    <div id="ReportContent" ng-bind-html="ReportContent" style="width:750px;margin:5px auto;align-content:center;"></div>
+                </div>
+            </div>
+        </div>
+        <!--LSS-5588 - Reconsideration Versions-->
+        <div id="DivRconVersion" ng-model="DivReconVersion" class="form-group rptPnl container-fluid" style="padding-top:.5%;width:70%" ng-show="ShowReconVersionDiv">
+            <div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;">
+                <span id="lblReconVersionHeader" class="label-tmplheader">{{Labels.lblReconVersionHeader}}</span>
+            </div>
+            <div class="menubar-panel"></div>
+            <div>
+                <!--<span class="fa-stack fa-2x">
+                    <i class="fa fa-ul fa-stack-2x"></i>
+                    <i class="fa fa-hand-pointer-o fa-stack-1x"></i>
+                </span>-->
+                <label id="lblReconversionMsg" class="label-tmplheader">{{Labels.lblReconversionMsg}}</label>
+            </div>
+            <br />
+            <div style="padding-left:5px;width:50%;">
+                <fieldset>
+                    <div>
+                        <h5 id="ReconVerMsg"></h5>
+                    </div>
+                    <ul style="list-style-type: none;">
+                        <li ng-repeat="ReconVer in RconVersionList">
+                            <label>
+                                <input type="radio" ng-model="rconVersions" name="rconVersions" value="{{ReconVer.VersionId}}" required />
+                                {{ReconVer.VersionId}}
+                            </label>
+                        </li>
+                    </ul>
+                </fieldset>
+            </div>
+            <div>
+                <button id="btnReconversionOK" kendo-button class="directoryBtn" data-toggle="tooltip" title="OK" ng-click="OnLoadReconReportWithVersion()" style="margin:0px 15px 0px 0px; width:100px;"> OK </button>
+            </div>
+        </div>
+        <!--<div kendo-window="directoryWindow" id="directoryWindow" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true"></div>-->
+    </div>
+</div>
+<style>
+    .k-state-selected a {
+        color: white;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+    /*.requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }*/
+    .label-tmpl {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl_1 {
+        text-align: left !important;
+        display: inline-block;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .popup-pageTitle_home {
+        top: 11px;
+        position: absolute;
+        z-index: 99;
+        color: #fff;
+        padding-left: 3px;
+        width: 30%;
+    }
+
+    .vwpanel {
+        height: auto;
+    }
+</style>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceHomeRecapReportController.js"></script>
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>

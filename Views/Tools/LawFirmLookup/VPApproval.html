@@ -1,0 +1,51 @@
+﻿<div ng-controller="VPApprovalCtrl" class="container-fluid k-widget" style="padding-top:10px;" lss-page pageName="LFL">
+
+    <div id="frmVPApproval"  class="container-fluid" style="padding-top:10px;">
+
+        <div class="col-xs-12">
+                <label id="HeaderName" style="margin-top:12px;margin-bottom:12px">{{Labels.VPApprovalLabelMessage}}</label>
+        </div>
+        <div class="col-xs-12">
+            <div class="form-group">
+                <label id="lblVPApprover" class="requiredFieldLabel label-tmpl" ng-cloak>{{Labels.lblVPApprover}}</label>
+                <select name="cboPacketType" id="cboPacketType"  kendo-combo-box  
+                        k-placeholder="'Select One'"
+                        tabindex="2"
+                         k-data-text-field="'VPApproverName'"
+                        k-data-value-field="'VPApproverID'"
+                        k-data-source="VPApproverSource"
+                        ></select>
+                <span data-for="cboPacketType" class="k-invalid-msg"></span>
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="form-group">
+
+                <label id="lblVPApprovalDate" class="requiredFieldLabel label-tmpl">{{Labels.lblVPApprovalDate}}</label>
+                <input id="dtApprovalDate" name="dtApprovalDate" kendo-date-picker  k-format="'MM/dd/yyyy'"  />
+                <span data-for="dtApprovalDate" class="k-invalid-msg"></span>
+
+
+            </div>
+
+        </div>
+        <div class="col-xs-12">
+            <div class="form-group" style="float:right">
+                <button kendo-button id="btnVPSave" data-toggle="tooltip" title="Save"  type="submit" ng-click="btnSaveClick($event)" >
+                    <i class="fa fa-save fa-lg "></i>
+                </button>
+
+                <button  kendo-button id="btnVPCancel" data-toggle="tooltip" title="Cancel" type="submit" ng-click="btnCancelClick($event)">
+                    <i class="fa fa-close fa-lg "></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<script src="Scripts/Controllers/VPApprovalController.js"></script>

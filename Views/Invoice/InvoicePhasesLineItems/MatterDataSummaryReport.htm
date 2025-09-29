@@ -1,0 +1,127 @@
+﻿<div class="panel" style="padding-top: 3px;height:auto;" lss-page pageName="MATRP">
+    <div ng-controller="MatterDataSummaryReportCtrl" class="rptPnl container-fluid">
+        <div class="popup-pageTitle" ng-cloak>{{LabelsMatter.lblHeader}}</div>
+        <email-template-directive email-object="emailObject" send-email="sendEmail()" print-report="print()"></email-template-directive>
+        <div id="PdfParentContainer" class="fullsize">
+            <div class="fullsize" id="pdfContainer" style="height:inherit;overflow:auto;">
+                <div id="RptParent">
+                    <div id="ReportBody" style="padding: 5px;width: 750px; margin: 0 auto; background-color: white; align-content: center; ">
+                        <style>
+                            .label-tmpl-vals {
+                                text-align: left !important;
+                                color: #337ab7;
+                                display: inline-block;
+                            }
+
+                            #ReportBody table, #ReportBody fieldset, #ReportBody label {
+                                font-size: 10pt;
+                                font-family: Arial;
+                            }
+                            table tr td {
+                                padding-left: 2px;
+                            }
+                        </style>
+                        <table style="font-size:10px;width:100%" ng-repeat="report in ReportData">
+                            <tr>
+                                <td colspan="2" align="left"></td>
+                                <td colspan="2" align="right" style="height: 65px;">
+                                    <label id="LabelHeading"><span id="lblMatterHeading" style="FONT-SIZE:20px;COLOR:#315aad;FONT-FAMILY:Arial;" lkey="invoicesummary:">{{LabelsMatter.Header}}</span></label>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td colspan="4" align="left" width="100%"></td>
+                            </tr>
+
+                            <tr ng-repeat="opt in report.summaryVM|limitTo:(report.summaryVM.length + 1)/2">
+                                <td align="left" valign="top" width="25%">
+                                    <label>{{report.summaryVM[$index*2].fieldName}}</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                </td>
+                                <td align="left" valign="top" width="25%">
+                                    <label class="label-tmpl-vals">{{report.summaryVM[$index*2].fieldValue}}</label>
+                                </td>
+                                <td align="left" valign="top" width="25%">
+                                    <span ng-if="$index*2+1 < report.summaryVM.length + 1">
+                                        <label>{{report.summaryVM[$index*2 +1 ].fieldName}}</label> &nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                </td>
+                                <td align="left" valign="top" width="25%">
+                                    <span ng-if="$index*2+1 < report.summaryVM.length + 1">
+                                        <label class="label-tmpl-vals">{{report.summaryVM[$index*2 +1 ].fieldValue}}</label>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr><td colspan="4"><hr /></td></tr>
+                            <!--<tr><td colspan="4"><b>Claimant Severity:</b></td></tr>-->
+                            <tr><td colspan="4"><label id="Severitylbl" class="label-tmpl">{{Labels.Severitylbl}}</label></td></tr>
+                            <tr ng-repeat="opt in report.Severity|limitTo:(report.Severity.length + 1)">
+                                <td align="left" valign="top" width="50%" colspan="2">
+                                    <label class="label-tmpl-vals">{{report.Severity[$index].Severity}}</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                </td>
+                            </tr>
+
+                            <tr><td colspan="4"><hr /></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/MatterDataSummaryReportController.js"></script>
+
+<style>
+
+    .columns {
+        columns : 2
+    }
+
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    label.label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .vwpanel {
+        height: auto;
+    }
+
+</style>

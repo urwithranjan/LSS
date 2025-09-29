@@ -1,0 +1,336 @@
+﻿<script src="Scripts/Controllers/InterimReportController.js"></script>
+<div ng-controller="InterimReportCtrl" class="panel" lss-page pageName="ECEP">
+    <div class="popup-mpageTitle" ng-cloak>{{ReportTitle}}</div>     
+     <div class="form-group">
+         <button id="btnSubmit" data-toggle="tooltip" title={{Labels.Submit}} class="menubar-btn-small" ng-click="SubmitDoc()">
+
+             <i class="mdi mdi-arrow-up mdicolor1"></i>
+         </button>
+         <button id="btnNewVersion" data-toggle="tooltip" title={{Labels.NewVersion}} class="menubar-btn-small" ng-click="NewVersion()">
+
+             <i class="mdi mdi-folder-plus mdicolor1"></i>
+         </button>
+         <button id="btndownload" data-toggle="tooltip" title="download" class="menubar-btn-small" ng-click="downloadInterimReport()" style="display:none;">
+             <i class="fa fa-download fa-2x"></i>
+         </button>
+         <button id="btnPrint" data-toggle="tooltip" title={{Labels.Print}} class="menubar-btn-small" ng-click="Print()" >
+
+             <i class="mdi mdi-printer mdicolor1"></i>
+         </button>
+         <button id="btnSave" data-toggle="tooltip" title={{Labels.SaveDoc}} class="menubar-btn-small" ng-click="SaveChanges()" >
+
+             <i class="fa mdicolor1 fa-check-circle fa-2x"></i>
+         </button>
+         <button id="btnOpenDocument" class="menubar-btn-small" data-toggle="tooltip" tabindex="12" title={{Labels.OpenDoc}} ng-click="OpenDocument()">
+             <i class="mdi mdi-book-open-variant mdicolor1"></i>
+         </button>
+         <button id="btnSaveDocument" class="menubar-btn-small" data-toggle="tooltip" tabindex="11" title={{Labels.SaveInterimDoc}} type="submit" ng-hide="true" ng-click="SaveDocument()">
+             <i class="mdi mdi-content-save mdicolor1"></i>
+         </button>
+         <button id="btnSaveNSubmitDocument" class="menubar-btn-small" data-toggle="tooltip" tabindex="11" title="Save & Submit" type="submit" ng-click="SaveNSubmit()">
+             <i class="mdi mdi-content-save-all mdicolor1"></i>
+         </button>
+         <button id="btnAddNotes" data-toggle="tooltip" title={{Labels.IR_AddNotes}} ng-click="AddNotes()" class="menubar-btn-small" >
+
+             <i class="mdi mdi-plus-circle mdicolor1"></i>
+         </button>
+     </div>
+    
+    <div>
+        <label id="status" style="float: right; margin:0px 15px 0px 0px;"></label>
+        <label id="lblIntStatus" ng-bind="Labels.Status" style="float: right; margin:0px 15px 0px 0px; font-weight:normal;"></label>
+    </div>
+    <div id="interimReportDiv" class="col-lg-12 form-group m-matter-side-margins">
+        <div id="divShield" ng-cloak ng-show="hideLoading" ng-hide="!hideLoading">
+            <div class="loaderImg">
+                <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px;">
+                    <img src="Imported/kendo/2017.1.223/BlueOpal/loading-image.gif" />
+                </div>
+            </div>
+        </div>
+        <div id="tabstrip" kendo-tab-strip  class="tab-details" k-options="configOptions" style="margin-bottom:6px;">
+            <ul>
+                <li id="lblTabName1" class="k-state-active" ng-click="getselectedtab(Labels.TabName1)">{{Labels.TabName1}}</li>
+                <li id="lblTabName2" ng-click="getselectedtab(Labels.TabName2)">{{Labels.TabName2}}</li>
+                <li id="lblTabName3" ng-click="getselectedtab(Labels.TabName3)">{{Labels.TabName3}}</li>
+            </ul>
+            <div style="height:400px;overflow-x:hidden;overflow:scroll;">
+                <div ng-bind-html="mainviewinfo"></div>
+            </div>
+            <div id="editortabstrip" k-ng-delay="tabsDelayed">
+                <ul>
+                    <li ng-repeat="tab in tabsDelayed" ng-click="onClickTab(tab)" style="width:130px;height:100px;font-size:x-small;font-weight:bold" class="{{tab.headerClass}}">{{tab.title}}</li>
+                </ul>
+                <div ng-repeat="tab in tabsDelayed">
+                    <textarea id={{tab.id}}  ng-show="!recommndShow"  kendo-editor k-ng-model="tabsBodyData[{{tab.id}}]" spellcheck="true"></textarea>
+                    <div id="recommend" ng-show="recommndShow">
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <fieldset style="width: 450px; height :200px">
+                                    <legend style="font-size:medium">Outcome Assessment</legend>
+                                    <div class="row" style="padding-bottom:3px">
+                                        <div class="col-lg-8">
+                                           Fault Allocation Plaintiff (%)
+                                        </div>
+
+                                        <div class="col-lg-4"><input type="number" class="k-textbox" id="FaultCode" ng-model="o.faultText" name="FaultCode" style="width:60%" /></div>
+
+                                    </div>
+                                    <div class="row" style="padding-bottom:3px">
+                                        <div class="col-lg-8">Allocation to other Defendents (%)</div>
+
+                                        <div class="col-lg-4"><input type="number" class="k-textbox" id="DefendentsCd" ng-model="o.DefendantsText" name="DefendentsCd" style="width:60%" /></div>
+
+                                    </div>
+
+                                    <div class="row" style="padding-bottom:3px">
+                                        <div class="col-lg-8">
+                                            Odds of Prevailings (%)
+                                           </div>
+
+                                        <div class="col-lg-4"><input type="number" class="k-textbox" id="Prevailing" ng-model="o.PrevailingText" name="Prevailing" style="width:60%" /></div>
+
+                                    </div>
+
+                                </fieldset>
+
+                            </div>
+
+                            <div class="col-lg-6">
+                                <fieldset style="width: 550px; height :200px;">
+                                    <legend style="margin-bottom:10px;font-size:medium">
+                                        <lable>Claimant</lable>
+                                    </legend>
+                                    <select name="ClaimantComboBox" id="ClaimantComboBox" kendo-combo-box class="select-tmpl" tabindex="1"
+                                            k-data-text-field="'ClaimantName'"
+                                            k-data-value-field="'RecDispId'"
+                                            k-min-length="3"
+                                            k-data-source="ClaimantDataSource"
+                                            k-data-bound="ClaimantDataBound" style="width:345px"></select>
+                                    <fieldset style="margin-top:8px">
+                                        <legend style="font-size:medium">
+                                            <lable>Recommendations Dispositions</lable>
+                                        </legend>
+                                        <select name="DispositionComboBox" id="DispositionComboBox" kendo-combo-box class="select-tmpl" tabindex="2" style="width:345px"
+                                                k-data-text-field="'Description'"
+                                                k-data-value-field="'Id'"
+                                                k-data-source="DispositionDataSource"
+                                                k-animation="false"
+                                                ng-model="selected"
+                                                k-data-bound="ClaimantDataBound"
+                                                ng-change="DispositionComboBoxOnChange(this)"></select>
+                                        <br /><br />
+                                        <div class="row">
+                                            <div class="col-lg-5">
+                                                 Recommended Range
+                                            </div>
+
+                                            <div class="col-lg-3">
+
+                                                <input name="RecommendRange" kendo-numeric-text-box id="RecommendRange" ng-model="o.RecMin" style="width:100%" />
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <input kendo-numeric-text-box id="RecommendRange2" ng-model="o.RecMax" name="RecommendRange2" style="width:100%" />
+                                            </div>
+
+                                        </div>
+
+                                    </fieldset>
+                                </fieldset>
+
+
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <fieldset style="width: 450px; height :200px">
+                                    <legend style="font-size:medium">
+                                        <lable>Gross Estimated Verdict</lable>
+                                    </legend>
+
+                                    <div class="col-lg-5">
+                                        Estimated Range
+                                    </div>
+
+                                    <div class="col-lg-3"><input kendo-numeric-text-box id="EstMin" ng-model="o.EstMin1" style="width:100%" /></div>
+
+
+
+                                    <div class="col-lg-3"><input kendo-numeric-text-box id="EstMax" ng-model="o.EstMax1" style="width:100%" /></div>
+                                </fieldset>
+
+
+                            </div>
+
+                            <div class="col-lg-6">
+                                <fieldset style="width: 550px; height :200px">
+                                    <legend style="font-size:medium">Special Factors (-5 = Unfavorable, +5 = Favorable)</legend>
+                                    <div class="row" style="padding-bottom:3px">
+                                        <div class="col-lg-4">
+                                            Venue
+                                        </div>
+
+                                        <div class="col-lg-2"><input type="number" class="k-textbox" id="venue" ng-model="o.VenueText" name="Venue" style="width:80%" /><br /></div>
+
+                                        <div class="col-lg-4">
+                                            Co-Def's Counsel
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <input type="number" class="k-textbox" id="Counsel" ng-model="o.CounselText" name="Counsel" style="width:80%" />
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row" style="padding-bottom:3px">
+                                        <div class="col-lg-4">
+                                            Trial Judge
+                                        </div>
+
+                                        <div class="col-lg-2"><input type="number" class="k-textbox" id="Tjudge" ng-model="o.TjudgeText" name="Tjudge" style="width:80%" /></div>
+
+                                        <div class="col-lg-4">
+                                             Other Parties
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <input type="number" class="k-textbox" id="other" ng-model="o.otherText" name="other" style="width:80%" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row" style="padding-bottom:3px">
+                                        <div class="col-lg-4">
+                                            Opposite Counsel
+                                        </div>
+
+                                        <div class="col-lg-2"><input type="number" class="k-textbox" id="Ocounsil" ng-model="o.OcounsilText" name="Ocounsil" style="width:80%" /></div>
+
+                                        <div class="col-lg-4">
+                                            Other(Describe)
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <input type="number" class="k-textbox" id="Odesc" ng-model="o.OdesctText" name="Odesc" style="width:80%" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row" style="padding-bottom:3px ;padding-right:27px">
+
+                                        <!--<div class="col-lg-2">
+                        </div>
+                        <div class="col-lg-2">
+                        </div>-->
+                                        <div class="col-lg-push-2">
+                                            <input type="text" class="k-textbox" id="txt" ng-model="o.txt1" name="txt" style="width:270px;float:right" />
+
+                                        </div>
+                                        <div class="col-lg-6">
+                                        </div>
+
+                                    </div>
+                                    <!--<div class="row">
+                        <hr />
+                    </div>-->
+
+                                    <div class="row" style="padding-right:8px">
+                                        <div class="col-lg-4">
+
+                                        </div>
+
+                                        <div class="col-lg-2"></div>
+
+                                        <div class="col-lg-4">
+                                            Average
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control k-textbox" disabled="disabled" id="AvgText" ng-model="o.r" name="AvgText" style="width:90%" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </fieldset>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="light">
+                <div class="container-fluid k-widget docuploadform light" style="padding-top:10px;">
+                    <div class="form-group row">
+                        <label id="lbldocumentName" ng-bind="Labels.DocName" class="lblWeight requiredFieldLabel" style="padding-left:16px;"></label>
+                        <input id="documentName" disabled="disabled" type="text" tabindex="3" style="width: 60%; max-width: none; padding-left:10px;" class="k-textbox" ng-model="DocumentName" data-bind="value:DocumentName" name="DocumentName" required="required" validationmessage="Document Name is required" />
+                    </div>
+                    <div class="row col-xs-12 col-sm-2">
+                        <div class="form-group">
+                            <label id="lblauthor" class="lblWeight requiredFieldLabel" ng-bind="Labels.Author"></label>
+                            <input id="author" type="text" class="k-textbox" tabindex="4" disabled="disabled" ng-model="Author" data-bind="value:author" name="author" required="required" validationmessage="Author is required" />
+                        </div>
+                        <div class="form-group">
+                            <label id="lbldescription" class="lblWeight requiredFieldLabel" ng-bind="Labels.Description"></label>
+                            <textarea id="description" style="height:100px;" type="text" multiple="true" class="k-textbox" tabindex="7" ng-model="Description" data-bind="value:DocumentName" name="Description" required="required" validationmessage="Description is required" spellcheck="true"></textarea>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <div class="form-group">
+                            <label id="lblauthordate" class="lblWeight" ng-bind="Labels.AuthorDate"></label>
+                            <input id="authordate" name="authordate" tabindex="5" />
+                        </div>
+                        <div class="form-group">
+                            <label id="lblkeywords" class="lblWeight requiredFieldLabel" ng-bind="Labels.Keywords"></label>
+                            <textarea id="keywords" style="height:100px;" type="text" class="k-textbox" ng-model="Keywords" tabindex="8" data-bind="value:Keywords" name="Keywords" validationmessage="Keywords is required" required="required" spellcheck="true"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-xs-12 col-m-2">
+                            <label id="lblFile" class="lblWeight requiredFieldLabel" ng-bind="Labels.File" style="padding-left:3px;"></label>
+                            <input id="Filename" disabled="disabled" type="text" class="k-textbox" style="width: 25%;" tabindex="6" ng-model="Filename" data-bind="value:Filename" name="Filename" validationmessage="File Name is required" required="required" />
+                        </div>
+                        <div class="col-xs-12 col-m-2" style="padding-left:30px;">
+                            <input type="file" name="files" id="files" tabindex="9" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+    <!--<div id="addNotesDialog"></div>-->
+    <div kendo-window="addNotesDialog" id="addNotesDialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+</div>
+
+<style>
+.k-table{
+}
+
+.k-table, .k-table td{
+outline: 0;
+border: 1px dotted #ccc;
+}
+.k-table {
+    table-layout: fixed;
+    width: 100%;
+    border-spacing: 0;
+    margin: 0 0 1em;
+}
+
+.k-tabstrip-scrollable .k-tabstrip-items {
+    white-space: inherit !important;
+    overflow: hidden;
+}
+
+</style>
+
+

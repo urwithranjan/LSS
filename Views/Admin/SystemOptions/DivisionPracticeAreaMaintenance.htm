@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+    <style type="text/css">
+        .label-tmpl {
+            min-width: 145px;
+            font-weight: 500 !important;
+        }
+        .deletepanel { 
+      border: 0px solid #0f705d ;
+      padding:6px 0px 6px 10px;
+      font-size: 20px;
+      overflow:hidden;
+      border-bottom:0px; 
+      background-color: #fae5d3 
+        }
+        .delclass {
+            color:white;
+        }
+        @media only screen and (min-device-width : 320px) and (max-device-width : 786px) {
+            .label-tmpl { text-align: left !important; padding-top: 10px; font-weight: 500 !important; }            
+           #btnSave {margin-top:10px;}
+            #btndeleteall {    margin: -5px 0px 3px 12px;}
+            .tophead {display:none;}
+            .slideInLeft {overflow:overlay; }          
+        }
+       
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid" style="overflow-y:hidden;" lss-page pageName="APRAC">
+        <div ng-controller="DivPracticeAreaCtrl" class="row" ng-cloak>
+            <div class="col-xs-12 col-sm-12" style="padding-left:0px; padding-right:0px;">
+                <div style="border:1px solid white;overflow: auto; color: #003f59;   padding: 8px 0px 8px 0px;">
+                    <div class="col-xs-12  col-sm-5">
+                        <label id="Division" class="label-tmpl" ng-cloak>{{Label.Division}}&nbsp;</label>
+                        <select name="divisionComboBox" id="divisionComboBox" kendo-combo-box class="select-tmpl" style="width:250px"
+                                k-data-text-field="'Division'"
+                                k-data-value-field="'DivisionID'"
+                                k-data-source="sourceDivision"
+                                required
+                                validationmessage="A Division must be selected."
+                                k-placeholder="'Division'"></select>
+                    </div>
+                    <div class="col-xs-12  col-sm-5">
+                        <label id="LawPracticeArea" class="label-tmpl" ng-cloak> {{Label.LawPracticeArea}}&nbsp;</label>
+
+                        <select name="LawPracticeAreaComboBox" id="LawPracticeAreaComboBox" kendo-combo-box class="select-tmpl" style="width:250px"
+                                k-data-text-field="'LawDesc'"
+                                k-data-value-field="'LawId'"
+                                k-data-source="sourceLawPracticeArea"
+                                required
+                                validationmessage="A Type Of Law Practice Area must be selected."
+                                k-placeholder="'Type Of Law Practice Area'"></select>
+                    </div>
+                    <div class="col-xs-12  col-sm-2">
+                        <button id="btnDivPractSave" data-toggle="tooltip" title={{Save}} value="Save" ng-click="AddDivPracticeArea()" class="menubar-btn" style="float: left;">
+                            <i class="mdi mdicolor mdi-content-save"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-12" style="padding-left:0px; padding-right:0px;">
+                <div class="deletepanel">
+                    <button id="btndeleteall" data-toggle="tooltip" title={{Delete}} ng-click="DeleteAll()" value="Show selected IDs" class="menubar-btn delclass" style="float: left;"> <i class="fa fa-trash-o"></i></button>
+                </div>
+                <div class="col-xs-12  col-sm-12">
+                    <div kendo-grid="divPracticeAreaGrid" id="divPracticeAreaGrid" class="gridMargin" k-options="divPracticeAreaGridOptions"></div>
+                </div>
+                    <br />
+                </div>
+        </div>
+    </div>
+</body>
+</html>

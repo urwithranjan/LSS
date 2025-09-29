@@ -1,0 +1,48 @@
+﻿<script src="Scripts/Controllers/MatterLawFirmListController.js"></script>
+<div ng-controller="MatterLawFirmListCtrl" class="container-fluid" style="padding-top:10px;" lss-page pageName="MATFM">
+    <h4 id="lblMatterFirms">{{Labels.MatterFirms}}: {{MatterId}}</h4>
+    <div>&nbsp;</div>
+    <div class="row">
+        <div class="col-sm-2"><label id="lblLawFirm">Law Firm</label></div>
+        <div class="col-sm-9">
+            <select name="LawFirmComboBox" id="LawFirmComboBox" kendo-combo-box style="width:100%;" tabindex="3"
+                    k-placeholder="'Select a Law Firm to add'"
+                    k-data-text-field="'VendorName'"
+                    k-data-value-field="'VendorId'"
+                    k-min-length="1"
+                    k-data-source="SearchLawFirmDataSource"
+                    k-animation="false">
+            </select>
+        </div>
+        <div class="col-sm-1">
+            <button class="menubar-btn-small" id="addLF" data-toggle="tooltip" title="Click to add Law Firm to Matter" ng-click="addLawFirm()">
+                <i class="mdi mdi-plus-circle mdicolor1"></i>
+            </button>
+        </div>
+    </div>
+    <div>&nbsp;</div>
+    <div class="row" style="font-size:.9em">
+        <div class="col-xs-12 col-sm-12">
+            <div kendo-grid="MatterLawfirmGrid" id="MatterLawfirmGrid" k-options="MatterLawfirmGridOptions"></div>
+        </div>
+    </div>
+    <div>&nbsp;</div>
+</div>
+
+<script id="command-template-Delete" type="text/x-kendo-template">
+    # if(PrimaryInd != 'Y') { #
+        <button kendo-button type="button" ng-click="DeleteMatterFirmMulti(this)" ng-cloak title="Unassign Firm">
+        <span id="btnDeleteLbl" title="Delete"></span>
+        <span class="fa fa-minus-circle"></span>
+    </button>
+    # } #
+</script>
+
+<script id="command-template-AllowDenyBilling" type="text/x-kendo-template">
+    # if(PrimaryInd != 'Y') { #
+        <button kendo-button type="button" ng-click="AllowDenyBilling(this)" ng-cloak title="Unassign Firm">
+        <span id="btnDeleteLbl" title="Delete"></span>
+        <span class="fa fa-usd"></span>
+    </button>
+    # } #
+</script>

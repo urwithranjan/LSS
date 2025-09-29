@@ -1,0 +1,854 @@
+﻿
+
+<div ng-cloak lss-page pageName="EPTWS" id="EPTWS">
+    <style>
+        /*Button disabled - CSS color class*/
+        .btn-disable {
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+            .btn-disable > span {
+                color: #c0c0c0 !important;
+            }
+
+        .k-autocomplete.k-state-hover > .k-i-close {
+            top: 80% !important;
+        }
+
+        .k-autocomplete > .k-icon {
+            top: 80% !important;
+        }
+
+        .addr-font-capitalize {
+            text-transform: lowercase;
+        }
+
+            .addr-font-capitalize::first-line {
+                text-transform: capitalize;
+            }
+
+        .sample-show-hide {
+            transition: all linear 0.5s;
+        }
+
+        .content-area {
+            background-color: azure;
+        }
+
+
+        .modal-backdrop {
+            z-index: -1;
+        }
+
+        .table-bordered {
+            border: 1px solid #ccc;
+        }
+
+        .mdicolor2 {
+            font-size: 17px !important;
+        }
+
+        #divMyTags div.existingTag {
+            font-size: 15px;
+        }
+
+        #divMyTags2 div.existingTag {
+            font-size: 15px;
+        }
+
+        .modal-sm {
+            width: 50% !important;
+        }
+
+        .modal-dialog {
+            width: 90%;
+            height: 500px;
+        }
+
+        /*.modal-dialog .modal-lg {
+                width: 90%;
+                height: 500px;
+            }*/
+        /*.mattermodel {
+
+            width:90%;
+            height:100%;
+
+        }*/
+        .closeButton {
+            display: block;
+            float: right;
+            width: 27px;
+            height: 27px;
+        }
+
+        .label-tmpl {
+            text-align: left !important;
+            width: 160px;
+            display: inline-block;
+            font-weight: 500 !important;
+        }
+
+        .addwitnessform .k-grid-content {
+            min-height: 100px !important;
+            max-height: 120px !important;
+        }
+
+        .label-tmpl1 {
+            text-align: left !important;
+            width: 160px;
+            display: inline-block;
+            font-weight: 500 !important;
+        }
+
+        .k-button-icontext .k-icon {
+            margin-right: 0px !important;
+        }
+    </style>
+
+
+    <div ng-controller="addWitnessCtrl" class="col-xs-12">
+        <div class="row">
+            <div style="padding-top:2px" class="col-lg-11">
+                <i class="mdi mdi-48px mdicolor2 {{icon}}"></i>
+                <div class="h3" style="font-size:19px !important;  margin-top:6px !important; margin-bottom:3px !important;" ng-click="showaccountinfo()">{{hdr}}</div>
+                <p id="accountlbl">{{desc}}</p>
+            </div>
+            <div style="padding-top:70px" class="col-lg-1">
+                <a class="k-button k-button-icontext k-edit-button" ng-show="notformvisivle" style="float:right" tabindex="18" ng-click="showeditpanel();"><span title="Edit Expert" class="k-icon k-edit"></span></a>
+            </div>
+
+        </div>
+        <div class="addwitnessform" ng-show="formvisivle">
+            <form novalidate id="addWitness">
+
+
+
+
+                <div class="row menubar-panel" style="height: 32px;padding-left: 0px">
+
+                    <div class="col-xs-11 col-sm-10 form-group">
+                        <button class="k-button" ng-click="callnotesdiv()" title="{{Labels.notelink}}"><i class="mdi mdi-18px mdicolor2 mdi-message-text"></i></button>
+                        <button class="k-button" ng-click="showaccountinfo()" title="{{Labels.AccountLink}}"><i class="mdi mdi-18px mdicolor2 mdi-account-box"></i></button>
+
+                    </div>
+                    <div class="col-xs-2 col-sm-2 form-group">
+                        <button type="button" class="k-button k-button-icontext k-delete-button" ng-show="isupdate" ng-click="deleteExpertwitness()" style="float: right;"><span title="Delete" class="k-icon k-delete"></span></button>
+
+                        <button type="submit" title="{{Labels.LblAddWitnessUpdate}}" class="k-button k-button-icontext k-update-button" ng-click="addExpertwitness()" style="float: right;"><i class="mdicolor2 mdi mdi-18px mdi-content-save" aria-hidden="true"></i></button>
+                    </div>
+
+                </div>
+
+                <div class="row panel" id="divMyTags2" ng-show="showdivaccount" style="padding:5px">
+                    <div class="col-xs-12 col-sm-12 form-group">
+                        <div class="row existingTag">
+                            <div class="col-xs-11 col-sm-11">
+                                <i class="mdi mdi-36px mdicolor2 mdi-account-box"></i>
+                                <div class="h3" id="AccountingHdr" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"></div>
+                                <p id="accountlbl">{{Labels.accountlbl}}</p>
+                            </div>
+
+                            <div class="col-xs-1 col-sm-1">
+                                <span class="closeButton k-button" style="cursor:pointer" ng-click="closeshowaccount()"><i class="fa fa-close fa-lg"></i></span>
+
+
+                            </div>
+
+                            <div class="col-xs-12 col-sm-4 form-group">
+                                <label class="label-tmpl1" style="width:15%" id="Vendorlbl"></label>
+                                <input id="vendoridlbl" name="vendoridlbl" style="width:50%" type="text" class="k-textbox" tabindex="30" ng-model="ExpertWitnessInfo.VendorId" />
+                            </div>
+                            <div class="col-xs-12 col-sm-4 form-group">
+                                <label class="label-tmpl1" style="width:15%" id="Taxlbl"></label>
+                                <input id="Taxid" name="Taxid" style="width:50%" type="text" class="k-textbox" tabindex="31" ng-model="ExpertWitnessInfo.TaxId" />
+                            </div>
+                            <div class="col-xs-12 col-sm-4 form-group">
+
+                                <label class="label-tmpl1" style="width:40%" id="dtReceiptLbl"></label>
+                                <input id="dtrepctw9" name="dtrepctw9" style="width:50%" type="text" class="k-textbox" ng-disabled="true" tabindex="32" ng-model="ExpertWitnessInfo.ReceiptDt" />
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row panel" id="divMyTags" ng-show="shownotesdiv" style="padding:5px">
+                    <div class="col-xs-12 col-sm-12 form-group">
+                        <div class="row existingTag">
+                            <div class="col-xs-12 col-sm-11">
+                                <i class="mdi mdi-36px mdicolor2 mdi-message-text"></i>
+                                <div class="h3" id="notehdr" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"></div>
+                                <p id="notedescription"></p>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-1">
+                                <span class="closeButton k-button" style="cursor:pointer" ng-click="closeshownotediv()"><i class="fa fa-close fa-lg"></i></span>
+
+
+                            </div>
+
+                            <div class="col-xs-12 col-sm-12" style="padding-top:10px">
+
+
+                                <div kendo-grid="notesGrid" id="notesGrid" k-options="notesGridOptions"></div>
+
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="row">
+
+                    <div class="col-xs-12 col-sm-6 form-group">
+
+                        <div class="row">
+
+
+                            <div class="col-xs-12 col-sm-5 form-group">
+                                <label class="label-tmpl1 requiredFieldLabel" id="FirstNameLbl" ng-class="requiredFieldLabel"></label>
+                                <input id="firstname" name="firstname" style="width:100%" type="text" class="k-textbox" tabindex="1" ng-model="ExpertWitnessInfo.FirstName" required="required" validationmessage="{{Labels.firstnamevalidation}}" />
+                            </div>
+
+
+                            <div class="col-xs-12 col-sm-2 form-group" style="padding-left:20px;padding-right:20px">
+                                <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplMiddleName]">MI</label>
+                                <input type="text" class="k-textbox" style="width:100%" tabindex="2" ng-model="ExpertWitnessInfo.MiddleName" name="MiddleName" />
+
+
+                            </div>
+                            <div class="col-xs-12 col-sm-5 form-group">
+                                <label class="label-tmpl1 requiredFieldLabel" id="LastNameLbl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplLastName]"></label>
+                                <input type="text" class="k-textbox" style="width:100%" ng-model="ExpertWitnessInfo.LastName" name="LastName" required="required" validationmessage="{{Labels.lastnamevalidation}}" tabindex="3" />
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label class="label-tmpl1 requiredFieldLabel" id="SpecialityLbl"></label>
+                                <input id="specialityCtrl"
+                                       name="speciality"
+                                       tabindex="4"
+                                       kendo-combo-box
+                                       k-placeholder="'please select'" data-specialityvalidation-msg="{{Labels.specialvalidation}}" style="width:100%" />
+
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label class="label-tmpl1" id="SubSpecialityLbl"></label>
+                                <input id="subSpecialityCtrl"
+                                       tabindex="5"
+                                       kendo-combo-box
+                                       k-placeholder="'please select'" style="width:100%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <label class="label-tmpl" id="ProfessionalDesignationLbl"></label>
+
+
+                        <input id="DesiganationCtrl"
+                               tabindex="6"
+                               kendo-combo-box
+                               k-placeholder="'please select'" style="width:100%" />
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <label class="label-tmpl" id="CertificationLbl"></label>
+                        <input id="certificateCtrl"
+                               tabindex="7"
+                               kendo-combo-box
+                               k-placeholder="'please select'" style="width:100%" />
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 form-group input-address1">
+                        <label class="label-tmpl" id="Address1Lbl"></label>
+                        <input type="text" class="k-textbox input-width" id="address1" tabindex="8" name="address1" ng-model="ExpertWitnessInfo.Address1"
+                               style="width:100%" ng-blur="EnableVerAddressBtn()" />
+                        <label class="label-tmpl" id="Address2Lbl"></label>
+                        <input type="text" class="k-textbox input-width" id="address2" tabindex="9" name="address2" ng-model="ExpertWitnessInfo.Address2"
+                               style="width:100%" ng-blur="EnableVerAddressBtn()" />
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 form-group">
+                                <label class="label-tmpl" id="Address3Lbl"></label>
+                                <input type="text" class="k-textbox input-width" id="address3" tabindex="10" name="address3" ng-model="ExpertWitnessInfo.Address3"
+                                       style="width:100%" ng-blur="EnableVerAddressBtn()" />
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label class="label-tmpl" id="CityLb"></label>
+                                <input type="text" class="k-textbox input-width" id="City" name="City" tabindex="11" ng-model="ExpertWitnessInfo.City"
+                                       style="width:100%" ng-disabled="isEditprofile" ng-blur="EnableVerAddressBtn()" />
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label class="label-tmpl requiredFieldLabel" id="stateprovinceLbl"></label>
+                                <input id="stateCtrl"
+                                       tabindex="12"
+                                       name="state"
+                                       kendo-combo-box
+                                       k-placeholder="'please select'" data-statevalidation-msg="{{Labels.statevalidation}}" style="width:100%" />
+
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 form-group">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <label class="label-tmpl" id="ZipLbl"></label>
+                                        <input type="text" class="k-textbox input-width" tabindex="13" id="PostalCode" name="PostalCode" ng-model="ExpertWitnessInfo.Postal"
+                                               style="width:100%" ng-key-pressed="Numeric" maxlength="5" ng-blur="EnableVerAddressBtn()" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <label class="label-tmpl" id="CountryLbl">    </label>
+                                        <input id="countryCtrl"
+                                               tabindex="14"
+                                               kendo-combo-box
+                                               k-placeholder="'please select'" style="width:100%" />
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 form-group">
+
+
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12 form-group">
+                                        <label class="label-tmpl" id="EmailLbl"></label>
+                                        <input type="email" tabindex="15" class="k-textbox input-width" validationmessage="Incorrect Email Format" id="Email" name="Email" ng-model="ExpertWitnessInfo.Email"
+                                               style="width:100%" />
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <label class="label-tmpl" id="PhoneLbl"></label>
+                                        <input type="text" class="k-textbox input-width" tabindex="16" id="Phone" name="Phone" ng-model="ExpertWitnessInfo.Phone"
+                                               style="width:100%" data-phonevalidation-msg="Incorrect Phone Format" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <label class="label-tmpl" id="CellPhoneLbl"></label>
+                                        <input type="text" class="k-textbox input-width" tabindex="17" id="cellphone" name="cellphone" ng-model="ExpertWitnessInfo.CellPhone"
+                                               style="width:100%" data-cellphonevalidation-msg="Incorrect Cell Phone Format" />
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <label class="label-tmpl" id="FaxLbl"></label>
+                                        <input type="text" class="k-textbox input-width" id="Fax" tabindex="18" name="Fax" ng-model="ExpertWitnessInfo.Fax"
+                                               style="width:100%" data-faxvalidation-msg="Incorrect Fax Format" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <label class="label-tmpl" id="OtherOContactLbl"></label>
+                                        <input type="text" class="k-textbox input-width" id="office" tabindex="19" name="office" ng-model="ExpertWitnessInfo.OtherContact"
+                                               style="width:100%" />
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <div class="row">
+                            <div class="col-xs-11 col-sm-11 form-group">
+                                <label class="label-tmpl" id="DegreeschoolLbl"></label>
+                            </div>
+                            <div class="col-xs-1 col-sm-1 form-group">
+                                <button class="k-button" style="float: right" tabindex="20" ng-click="calldegreeschool()" title="{{Labels.editlbl}}"><i class="fa fa-pencil fa-1x" aria-hidden="true"></i></button>
+
+                            </div>
+                        </div>
+                        <div class="row content-area sample-show-hide" ng-show="showdiv">
+
+                            <div class="col-xs-5 form-group">
+                                <label class="label-tmpl" id="DegreeLbl"></label>
+
+                                <input id="degreeCtrl"
+                                       tabindex="21"
+                                       kendo-combo-box
+                                       k-placeholder="'please select'" style="width:100%" />
+                            </div>
+                            <div class="col-xs-5 form-group">
+                                <label class="label-tmpl" id="SchoolLbl"></label>
+                                <input id="schoolCtrl"
+                                       tabindex="22"
+                                       kendo-combo-box
+                                       k-placeholder="'please select'" style="width:100%" />
+                            </div>
+                            <div class="col-xs-2">
+                                <label class="label-tmpl" id="SubSpecialityLbl"></label>
+                                <button type="button" class="k-button" tabindex="23"
+                                        title="Add" ng-click="addCollageDegree()" value="Add">
+                                    <i class="fa fa-plus fa-1x" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="k-widget k-grid">
+                            <div class="k-grid-header">
+                                <div class="k-grid-header-wrap">
+                                    <table class="table table-striped table-bordered" style="font-size:11px!important">
+                                        <thead style="font-size:10px">
+                                            <tr>
+                                                <th>{{Labels.SchoolLbl}}</th>
+                                                <th>{{Labels.DegreeLbl}}</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="k-grid-content">
+                                <div class="k-virtual-scrollable-wrap">
+                                    <table>
+                                        <tbody>
+                                            <tr ng-repeat="SchoolDegreeDetail in SchoolDegreeDetails">
+
+                                                <td>
+                                                    {{SchoolDegreeDetail.DegreeDesc}}
+                                                </td>
+                                                <td>
+                                                    {{SchoolDegreeDetail.CollegeName}}
+                                                </td>
+                                                <td>
+
+                                                    <button type="button" class="k-button k-button-icontext k-delete-button" ng-click="deleteCollageDegree(SchoolDegreeDetail.DirectoryAddressesEducationId)" style="float: right; width:50px; margin: 0px 10px 10px 0px;"><span title="Delete" class="k-icon k-delete"></span></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 form-group">
+                                <label class="label-tmpl" id="statelicenceLbl"></label>
+                                <div id="statecontainerDiv" style="width:100%"><div id="stateitems" tabindex="24"></div></div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 form-group">
+                                <div class="row">
+                                    <div class="col-xs-8 col-sm-8 form-group">
+                                        <label class="label-tmpl requiredFieldLabel" id="EffectiveRatesLbl"></label>
+                                    </div>
+                                    <div class="col-xs-4 col-sm-4 form-group">
+                                        <a class="k-button" style="float: right" tabindex="25" data-toggle="modal" data-target="#viewallratesection" title="{{Labels.viewallratelbl}}"><i class="fa fa-binoculars fa-1x" aria-hidden="true"></i></a>
+
+                                    </div>
+                                </div>
+                                <div class="k-widget k-grid">
+
+                                    <div class="k-grid-header">
+                                        <div class="k-grid-header-wrap">
+                                            <table class="table table-striped table-bordered">
+                                                <thead style="font-size:10px">
+                                                    <tr>
+                                                        <th>{{Labels.RateTypeLbl}}</th>
+                                                        <th>{{Labels.ratelbl}}</th>
+                                                        <th>{{Labels.efctvedt}}</th>
+                                                        <th>{{Labels.exprtndt}}</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="k-grid-content">
+                                        <div class="k-virtual-scrollable-wrap">
+                                            <table>
+
+                                                <tr ng-repeat="rateDetail in RateTypeDetails">
+
+                                                    <td>
+                                                        {{rateDetail.RateTypeDesc}}
+                                                    </td>
+                                                    <td>
+                                                        <input type="number" class="k-textbox input-width" id="rate" name="rate" tabindex="26"
+                                                               style="width:100%" ng-model="rateDetail.HourlyRate" ng-blur="adddate($index)" />
+
+
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" class="Effectivedt k-textbox" tabindex="27" id="Effectivedt" name="Effectivedt" style="width:100%" ng-model="rateDetail.EffectiveDate" data-datevalidation-msg="At least one Rate" />
+                                                    </td>
+                                                    <td>
+                                                        {{rateDetail.ExpirationDate}}
+                                                    </td>
+                                                </tr>
+                                            </table>
+
+
+                                        </div>
+                                    </div>
+                                    <span class="k-widget k-tooltip k-tooltip-validation k-invalid-msg" ng-show="showratemsg">{{rateval}}</span>
+                                    <span class="k-widget k-tooltip k-tooltip-validation k-invalid-msg" ng-show="showdatemsg">{{datemsg}}</span>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div disabled style="background-color:whitesmoke">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 form-group">
+                        <div class="row">
+                            <div class="col-xs-8 col-sm-8 form-group">
+                                <label class="label-tmpl" id="MatterActivityLbl"></label>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 form-group">
+                                <a class="k-button" style="float: right" tabindex="28" ng-click="openmatterclaim()" title="{{Labels.AddMatterLbl}}"><i class="fa fa-plus fa-1x" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <div kendo-grid="matterclaimGrid" id="matterclaimGrid" k-options="matterclaimGridOptions"></div>
+                    </div>
+                </div>
+                <div id="viewallratesection" class="modal fade" role="dialog" data-backdrop="static">
+                    <div class="modal-dialog modal-sm" style="width: 50%;height: 70%; top:31%">
+                        <!-- Modal content-->
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                <span class="modal-title" id="viewallratelbl">View All Rates</span>
+                            </div>
+                            <div class="modal-body">
+                                <div class="k-widget k-grid viewrate">
+                                    <div class="k-grid-header">
+                                        <div class="k-grid-header-wrap">
+                                            <table class="table table-striped table-bordered">
+                                                <thead style="font-size:10px">
+                                                    <tr>
+                                                        <th>{{Labels.RateTypeLbl}}</th>
+                                                        <th>{{Labels.ratelbl}}</th>
+                                                        <th>{{Labels.efctvedt}}</th>
+                                                        <th>{{Labels.exprtndt}}</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="k-grid-content">
+                                        <div class="k-virtual-scrollable-wrap">
+                                            <table>
+                                                <tr ng-repeat="rateDetail in viewallRateTypeDetails">
+                                                    <td>
+                                                        {{rateDetail.RateTypeDesc}}
+                                                    </td>
+                                                    <td>
+                                                        {{rateDetail.HourlyRate}}
+                                                    </td>
+                                                    <td>
+                                                        {{rateDetail.EffectiveDate}}
+                                                    </td>
+                                                    <td>
+                                                        {{rateDetail.ExpirationDate}}
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="editwitnessform" ng-show="notformvisivle">
+            <!--<div kendo-listview class="ExpertWitness" id="ExpertWitnesslist" k-template="listViewTemplateExpertWitness"></div>-->
+            <ul id="panelbarExpertWitness" class="innerpanalbar" kendo-panel-bar ng-escape="clearFilter()">
+                <li class="k-state-active">
+                    <span id="ExpertWitnessLbl" class="panalspn"></span>
+                    <!--Search field here-->
+
+
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-4 form-group">
+                            <label id="lblDDiv" class="label-tmpl">{{Labels.NameLbl}}</label>
+                            <label class="label-tmpl-val">{{ExpertWitnessInfo.FirstName}} {{ExpertWitnessInfo.MiddleName}} {{ExpertWitnessInfo.LastName}}</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-group">
+                            <label class="label-tmpl" id="SpecialityLbl">{{Labels.SpecialityLbl}}</label>
+                            <label class="label-tmpl-val">{{ExpertWitnessInfo.Specialitydesc}}</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-group">
+                            <label class="label-tmpl" id="SubSpecialityLbl">{{Labels.SubSpecialityLbl}}</label>
+                            <label class="label-tmpl-val">{{ExpertWitnessInfo.SubSpecialitydesc}}</label>
+                        </div>
+                    </div>
+
+
+                </li>
+            </ul>
+            <ul id="panelbarDetailInformation" class="innerpanalbar" kendo-panel-bar ng-escape="clearFilter()">
+                <li class="k-state-active">
+                    <span id="detailsTitleLbl" class="panalspn"></span>
+                    <div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-3 form-group">
+                                <div class="col-xs-12 col-sm-12 form-group">
+
+                                    <label class="label-tmpl-valaddr" style="width:100%" ng-if="ExpertWitnessInfo.Address1!=''">{{ExpertWitnessInfo.Address1}}</label>
+                                    <label class="label-tmpl-valaddr" style="width:100%" ng-if="ExpertWitnessInfo.Address2!=''">{{ExpertWitnessInfo.Address2}}</label>
+                                    <label class="label-tmpl-valaddr" style="width:100%" ng-if="ExpertWitnessInfo.Address3!=''">{{ExpertWitnessInfo.Address3}}</label>
+
+                                    <label class="label-tmpl-valaddr" ng-if="ExpertWitnessInfo.City!=''">{{ExpertWitnessInfo.City}},</label>
+
+                                    <label class="label-tmpl-valaddr" ng-if="ExpertWitnessInfo.City!=''"> {{ExpertWitnessInfo.City}} </label>
+
+                                    <label class="label-tmpl-valaddr" ng-if="ExpertWitnessInfo.Postal!=''">{{ExpertWitnessInfo.Postal}}</label>
+                                    <label class="label-tmpl-valaddr" ng-if="ExpertWitnessInfo.Postal!=''" style="width:100%">{{ExpertWitnessInfo.Postal}}</label>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-9 form-group">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="EmailAddressLbl" class="label-tmpl">{{Labels.EmailAddressLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.Email}}</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="PhoneLbl" class="label-tmpl">{{Labels.PhoneLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.Phone}} </label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="CellPhoneLbl" class="label-tmpl">{{Labels.CellPhoneLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.CellPhone}} </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="FaxLbl" class="label-tmpl">{{Labels.FaxLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.Fax}}</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="OtherContactLbl" class="label-tmpl">{{Labels.OtherContactLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.OtherContact}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="TaxIdLbl" class="label-tmpl">{{Labels.TaxIdLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.TaxId}} </label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+
+                                        <label id="CertificationLbl" class="label-tmpl">{{Labels.CertificationLbl}}</label>
+                                        <label class="label-tmpl-val">{{ExpertWitnessInfo.Certificatedesc}} </label>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                        <div class="row" style="padding-left:8px;padding-right:15px">
+                            <div class="col-xs-12 col-sm-4 form-group">
+                                <label id="statelicenceLbl" class="label-tmpl">{{Labels.statelicenceLbl}}</label>
+                                <div class="borderclass">
+                                    <div ng-repeat="state in states">
+                                        <label class="label-tmpl-val" style="width:100%">{{state.State}}</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-4 form-group">
+                                <label id="educations" class="label-tmpl">{{Labels.educations}}</label>
+                                <div class="borderclass">
+
+                                    <div ng-repeat="school in SchoolDegreeDetails">
+                                        <label class="label-tmpl-val" style="width:100%">{{school.CollegeName}}</label>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 form-group">
+
+                                <label id="rates" class="label-tmpl">{{Labels.rates}}</label>
+                                <div class="borderclass">
+
+                                    <div ng-repeat="rateDetail in viewallRateTypeDetails">
+                                        <div class="col-sm-4"><label class="label-tmpl-val" style="width:100%">{{rateDetail.RateTypeDesc}}</label></div>
+                                        <div class="col-sm-4"><label class="label-tmpl-val" style="width:100%">{{rateDetail.HourlyRate}}</label></div>
+                                        <div class="col-sm-4"><label class="label-tmpl-val" style="width:100%">{{rateDetail.EffectiveDate}}</label></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul id="panelbarSearchCriteria" class="innerpanalbar" ng-show="isSearchvisible" kendo-panel-bar ng-escape="clearFilter()">
+                <li class="k-state-active">
+                    <span id="SearchTitleLbl" class="panalspn">{{Labels.SearchTitleLbl}}</span>
+                    <!--Search field here-->
+                    <div class="container-fluid" style="padding-top:10px;">
+
+                        <div class="col-sm-4">
+                            <fieldset>
+                                <legend id="DisplayIfLbl">{{Labels.DisplayIfLbl}}</legend>
+                                <!--<div class="form-group">
+                                    <label id="MatteridLbl" class="label-tmpl"></label>
+                                    <input id="SearchMatterId" class="SearchMatterId" name="displaygroup" type="radio" />
+                                    <label id="CalimNoLbl" class="label-tmpl"></label>
+                                    <input id="SearchClaimNo" class="SearchClaimNo" name="displaygroup" type="radio" />
+                                    <label id="authorLbl" class="label-tmpl"></label>
+                                    <input id="SearchAuthor" class="SearchAuthor" name="displaygroup" type="radio" />
+                                    <label id="textLbl" class="label-tmpl"></label>
+                                    <input id="SearchText" class="SearchText" name="displaygroup" type="radio" checked="checked" />
+                                </div>-->
+
+                                <div style="padding:10px" class="form-group" ng-init="rdoSearchOption = 'Text'">
+                                    <label style="padding:2px"><input name="rdoSearchOption" id="MatteridLbl" type="radio" value="MatterId" ng-model="rdoSearchOption" ng-cloak tabindex="5">&nbsp;&nbsp;<span class="label-span" id="MatteridLbl">{{Labels.MatteridLbl}}</span></label>
+                                    <label style="padding:2px"><input name="rdoSearchOption" id="CalimNoLbl" type="radio" value="ClaimNo" ng-model="rdoSearchOption" ng-cloak tabindex="6">&nbsp;&nbsp;<span class="label-span" id="CalimNoLbl">{{Labels.CalimNoLbl}}</span></label>
+                                    <label style="padding:2px"><input name="rdoSearchOption" id="authorLbl" type="radio" value="Author" ng-model="rdoSearchOption" ng-cloak tabindex="7">&nbsp;&nbsp;<span class="label-span" id="Author">{{Labels.authorLbl}}</span></label>
+                                    <label style="padding:2px"><input name="rdoSearchOption" id="textLbl" type="radio" value="Text" ng-model="rdoSearchOption" ng-cloak tabindex="7">&nbsp;&nbsp;<span class="label-span" id="textLbl">{{Labels.textLbl}}</span></label>
+
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <fieldset>
+                                <legend id="searchbyLbl">{{Labels.searchbyLbl}}</legend>
+                                <div style="padding:10px" class="form-group" ng-init="rdoSelectOptions = 'Contains'">
+
+                                    <!--<label class="label-span" id="DisplayIfLbl">{{Labels.DisplayIfLbl}}</label>-->
+                                    <!--<div class="form-group">
+                                        <label class="label-span" id="BeginWith">{{Labels.BeginWith}}</label>
+                                        <input id="Searchbeginwith" class="Searchbeginwith" name="displaygroup1" type="radio" />
+                                        <label class="label-span" id="Exactmatch">{{Labels.Exactmatch}}</label>
+                                        <input id="SearchExactmatch" class="SearchExactmatch" name="displaygroup1" type="radio" />
+                                        <label class="label-span" id="Contains">{{Labels.Contains}}</label>
+                                        <input id="Searchcontains" class="Searchcontains" name="displaygroup1" type="radio" checked="checked" />
+                                    </div>-->
+
+                                    <label style="padding:2px"><input name="rdoSelectOptions" id="BeginWith" type="radio" value="BeginsWith" ng-model="rdoSelectOptions" ng-disabled="isdisabled" ng-cloak tabindex="1">&nbsp;&nbsp;<span class="label-span" id="BeginWith">{{Labels.BeginWith}}</span></label>
+                                    <label style="padding:2px"><input name="rdoSelectOptions" id="Contains" type="radio" value="Contains" ng-model="rdoSelectOptions" ng-disabled="isdisabled" ng-cloak tabindex="2">&nbsp;&nbsp;<span class="label-span" id="Contains">{{Labels.Contains}}</span></label>
+                                    <label style="padding:2px"><input name="rdoSelectOptions" id="ExactMatch" type="radio" value="ExactMatch" ng-model="rdoSelectOptions" ng-cloak tabindex="3">&nbsp;&nbsp;<span class="label-span" id="ExactMatch">{{Labels.ExactMatch}}</span></label>
+                                </div>
+                            </fieldset>
+
+
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6">
+                                <label id="fromlbl" class="label-tmpl"></label>
+                                <input id="FromDate" name="FromDate" ng-model="fromdate" data-fromdatevalidation-msg="{{Labels.fromdatevalidation}}" data-fromdatevalidation1-msg="{{Labels.fromdatevalidation1}}" tabindex="6" />
+                                <span class="k-invalid-msg" data-for="FromDate"></span>
+                            </div>
+                            <div class="col-sm-6">
+                                <label id="tolbl" class="label-tmpl"></label>
+                                <input id="ToDate" name="ToDate" ng-model="todate" data-todatevalidation-msg="{{Labels.todatevalidation}}" tabindex="6" />
+                                <span class="k-invalid-msg" data-for="ToDate"></span>
+                            </div>
+                            <div class="col-sm-6">
+                                <label id="textLbl" class="label-tmpl">{{Labels.textLbl}}</label>
+                                <input id="matterSearch" ng-model="searchvalue" class="k-textbox" tabindex="6" />
+
+                            </div>
+                            <div class="col-sm-6">
+
+                                <button kendo-button="" type="submit" id="submitButton" ng-click="serachLoadnoteGrid()" style="float: left;     margin: 12px 52px 9px 28px;width:50px;" title="Search" data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="7"><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button="" type="reset" ng-click="ClearSearchMatter()" style="float: left;     margin: -36px -3px 10px 98px; width:50px" title="Clear" data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="8"><i class="fa fa-close fa-lg"></i></button>
+
+                                <!--<button id="BtnClear" kendo-button type="button" ng-click="ClearSearchMatter()" title="Clear" tabindex="11" style="float: right; margin:0px 84px 10px 0px;width:50px;"><img class="menuImg" src="Content/images/appicons/Clear.png" /></button>
+                                <button id="BtnNoteSearch" kendo-button type="button" ng-click="loadNoteGrid()" title="Search" tabindex="10" style="float: right; margin:0px 15px 0px 0px;width:50px;"><img class="menuImg" src="Content/images/appicons/OC_search.png" /></button>-->
+                            </div>
+
+
+
+
+                        </div>
+
+                    </div>
+
+                </li>
+            </ul>
+            <ul id="panelbarNotes" class="innerpanalbar" kendo-panel-bar ng-escape="clearFilter()">
+                <li class="k-state-active">
+                    <span id="SearchTitleLbl" class="panalspn">Notes</span>
+                    <!--Search field here-->
+                    <!--<div class="NoteGrid"></div>-->
+                    <div kendo-grid id="NoteGrid" class="NoteGrid" k-options="notesGridviewOptions">
+
+                    </div>
+
+                </li>
+            </ul>
+            <ul id="panelbarMatterActivity" class="innerpanalbar" style="padding-bottom:20px" kendo-panel-bar ng-escape="clearFilter()">
+                <li class="k-state-active">
+                    <span id="SearchTitleLbl" class="panalspn">Matter Activity</span>
+                    <div kendo-grid class="MatterGrid" id="MatterGrid" k-options="matterGridOptions"></div>
+                    <!--<div class="MatterGrid"></div>-->
+
+                </li>
+            </ul>
+        </div>
+        <div id="addressDialog" style="padding-top: 10px;">
+            <span style="font-weight: bold;">Given Address:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul>
+                            <li ng-click="SelectGivenAddress(GivenFormattedAddressModel,controlObj,ExistingAddressList)" id="liGivenFormattedAddress">{{GivenFormattedAddressModel.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <span id="spnTitle" style="font-weight: bold;">Address Suggestions:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul ng-repeat="addressLine in responseAddress.Records">
+                            <li title="{{addressLine.RecordStatusToolTip}}" ng-click="SelectMelissaAddress(addressLine,controlObj,ExistingAddressList)">{{addressLine.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="hdnAddressVerifiedByMelissa" />
+        <input type="hidden" id="hdnMelissaOriginalAddress" />
+    </div>
+</div>
+<script src="Scripts/Controllers/Tools/Expertwitness/AddExpertWitenssController.js"></script>
+<script src="Scripts/Controllers/Tools/Expertwitness/AddMatterNoteController.js"></script>
+<script src="Scripts/Controllers/Tools/Expertwitness/MatterLookupController.js"></script>

@@ -1,0 +1,319 @@
+﻿
+    <!--<h1>Intake Processing Options</h1>-->
+<style type="text/css">
+    .label-tmpl {
+        text-align: left !important;
+        width:67%;
+        display: inline-block;
+        font-weight: normal;
+        font-size: 13px;
+    }
+   
+    .label-tmpl-radio label {
+        font-weight: normal;
+    }
+
+    .intakelineitem {
+        padding: 1px 5px 1px 15px !important;
+    }
+
+    #menuBar {
+        position: fixed;
+        z-index: 600;
+        left: 0;
+        top: 21px;
+    }
+
+   
+</style>
+
+    <div class="container-fluid" ng-cloak lss-page pageName="SOITP"  ng-controller="IntakeProcessingOptCtrl"  >
+        <div ng-cloak class="row">
+            <div class="col-md-offset-12 col-md-offset-0" >
+                <div class="container-fluid" id="" style="position:relative;padding-left:10px;">
+                    <button id="btnSave" data-toggle="tooltip" title={{Save}} value="Save" ng-click="SaveOptions()" tabindex="65" class="menubar-btn">
+                        <i class="mdi mdicolor mdi-18px mdi-content-save"></i>
+                    </button>
+                </div>
+                
+                    <div class="panel panel-primary" style="margin-top:3px">
+                        <!-- Default panel contents -->
+                        <div class="panel-heading"></div>
+                        <div class="panel-body">
+                            <div class="row" style="margin-left:0px !important">
+                                <ul class="list-group col-md-6">
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblReqDivOfficeMatch">{{Label.ReqDivOfficeMatch}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt1" id="StatusY" type="radio" ng-model="Data.ReqDivOffMatchForAutoMatchWithMatterInd" value="Y" tabindex="1" /> {{Yes}}</label>
+                                            <label><input name="rbt1" id="StatusN" type="radio" ng-model="Data.ReqDivOffMatchForAutoMatchWithMatterInd" value="N" tabindex="2" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblValInvseq"> {{Label.ValInvseq}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt2" id="StatusA" type="radio" ng-model="Data.ValInvoiceSeqInd" value="Y" tabindex="3" /> {{Yes}}</label>
+                                            <label><input name="rbt2" id="StatusI" type="radio" ng-model="Data.ValInvoiceSeqInd" value="N" tabindex="4" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblMatterAutoMatch">{{Label.MatterAutoMatch}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt3" id="StatusA" type="radio" ng-model="Data.AllowCloseMatterMatchForAutoMatchWithMatterInd" value="Y" tabindex="5" /> {{Yes}}</label>
+                                            <label><input name="rbt3" id="StatusI" type="radio" ng-model="Data.AllowCloseMatterMatchForAutoMatchWithMatterInd" value="N" tabindex="6" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblClaimNumberMatch"> {{Label.ClaimNumberMatch}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt4" id="StatusA" type="radio" ng-model="Data.AllowCloseClaimNumMatchForAutoMatchWithMatterInd" value="Y" tabindex="7" /> {{Yes}}</label>
+                                            <label><input name="rbt4" id="StatusI" type="radio" ng-model="Data.AllowCloseClaimNumMatchForAutoMatchWithMatterInd" value="N" tabindex="8" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPosAcrossDivOfficeEmp">{{Label.PossiblesAcrossDivisionOfficeEmp}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt5" id="StatusA" type="radio" ng-model="Data.ReturnPossiblesAcrossFirmsForFirmEmployeeInd" value="Y" tabindex="9" /> {{Yes}}</label>
+                                            <label><input name="rbt5" id="StatusI" type="radio" ng-model="Data.ReturnPossiblesAcrossFirmsForFirmEmployeeInd" value="N" tabindex="10" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPossiblesAcrossDivisionOffic">{{Label.PossiblesAcrossDivisionOffic}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt6" id="StatusA" type="radio" ng-model="Data.ReturnPossiblesAcrossDivOfficesForFirmEmployeeInd" value="Y" tabindex="11" /> {{Yes}}</label>
+                                            <label><input name="rbt6" id="StatusI" type="radio" ng-model="Data.ReturnPossiblesAcrossDivOfficesForFirmEmployeeInd" value="N" tabindex="12" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPossiblesAcrossDivisionEmp"> {{Label.PossiblesAcrossDivisionEmp}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt7" id="StatusA" type="radio" ng-model="Data.ReturnPossiblesAcrossDivsForFirmEmployeeInd" value="Y" tabindex="13" /> {{Yes}}</label>
+                                            <label><input name="rbt7" id="StatusI" type="radio" ng-model="Data.ReturnPossiblesAcrossDivsForFirmEmployeeInd" value="N" tabindex="14" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPossiblesAcrossDivisionOffForDivEmp">{{Label.PossiblesAcrossDivisionOffForDivEmp}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt8" id="StatusA" type="radio" ng-model="Data.ReturnPossiblesAcrossFirmsForDivEmployeeInd" value="Y" tabindex="15" /> {{Yes}}</label>
+                                            <label><input name="rbt8" id="StatusI" type="radio" ng-model="Data.ReturnPossiblesAcrossFirmsForDivEmployeeInd" value="N" tabindex="16" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPosAcrossDivForDivEmp"> {{Label.PossiblesAcrossDivisionForDivEmp}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt9" id="StatusA" type="radio" ng-model="Data.ReturnPossiblesAcrossDivOfficesForDivEmployeeInd" value="Y" tabindex="17" /> {{Yes}}</label>
+                                            <label><input name="rbt9" id="StatusI" type="radio" ng-model="Data.ReturnPossiblesAcrossDivOfficesForDivEmployeeInd" value="N" tabindex="18" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblNewMatterCreation"> {{Label.NewMatterCreattionInt}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt10" id="StatusA" type="radio" ng-model="Data.AllowNewMatterCreationThroughIntakeInd" value="Y" tabindex="19" /> {{Yes}}</label>
+                                            <label><input name="rbt10" id="StatusI" type="radio" ng-model="Data.AllowNewMatterCreationThroughIntakeInd" value="N" tabindex="20" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblInCloseMatterOnNewMe"> {{Label.IncCloseMatterOnNewNaMe}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt11" id="StatusA" type="radio" ng-model="Data.IncCloseMatchesOnMatterNamePossiblesInd" value="Y" tabindex="21" /> {{Yes}}</label>
+                                            <label><input name="rbt11" id="StatusI" type="radio" ng-model="Data.IncCloseMatchesOnMatterNamePossiblesInd" value="N" tabindex="22" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblIncMatchClaim"> {{Label.IncMatchClaim}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt12" id="StatusA" type="radio" ng-model="Data.IncCloseMatchesOnClaimNumberPossiblesInd" value="Y" tabindex="23" /> {{Yes}}</label>
+                                            <label><input name="rbt12" id="StatusI" type="radio" ng-model="Data.IncCloseMatchesOnClaimNumberPossiblesInd" value="N" tabindex="24" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblIncSharedWordMatch">{{Label.IncSharedWordMatch}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt13" id="StatusA" type="radio" ng-model="Data.IncSharedWordMatchesOnMatterNamePossiblesInd" value="Y" tabindex="25" /> {{Yes}}</label>
+                                            <label><input name="rbt13" id="StatusI" type="radio" ng-model="Data.IncSharedWordMatchesOnMatterNamePossiblesInd" value="N" tabindex="26" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblIncSimilarWordMatch"> {{Label.IncSimilarWordMatch}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt14" id="StatusA" type="radio" ng-model="Data.IncSimiliarWordMatchesOnMatterNamePossiblesInd" value="Y" tabindex="27" /> {{Yes}}</label>
+                                            <label><input name="rbt14" id="StatusI" type="radio" ng-model="Data.IncSimiliarWordMatchesOnMatterNamePossiblesInd" value="N" tabindex="28" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblIncAlikeWordMatch"> {{Label.IncAlikeWordMatch}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt15" id="StatusA" type="radio" ng-model="Data.IncSoundAlikeWordMatchesOnMatterNamePossiblesInd" value="Y" tabindex="29" /> {{Yes}}</label>
+                                            <label><input name="rbt15" id="StatusI" type="radio" ng-model="Data.IncSoundAlikeWordMatchesOnMatterNamePossiblesInd" value="N" tabindex="30" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblUseFirmOfficeDupCheck"> {{Label.UseFirmOfficeDupCheck}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt16" id="StatusA" type="radio" ng-model="Data.UseFirmFficeForDupDubCheckInd" value="Y" tabindex="31" /> {{Yes}}</label>
+                                            <label><input name="rbt16" id="StatusI" type="radio" ng-model="Data.UseFirmFficeForDupDubCheckInd" value="N" tabindex="32" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblUseInvoiceDateDuplicate">{{Label.UseInvoiceDateDuplicate}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt17" id="StatusA" type="radio" ng-model="Data.UseInvoiceDateForDupSubCheckInd" value="Y" tabindex="33" /> {{Yes}}</label>
+                                            <label><input name="rbt17" id="StatusI" type="radio" ng-model="Data.UseInvoiceDateForDupSubCheckInd" value="N" tabindex="34" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblUseFirmInvoiceNumDuplicate">{{Label.UseFirmInvoiceNumDuplicate}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt18" id="StatusA" type="radio" ng-model="Data.UseFirmInvoiceNumberForDupSubCheckInd" value="Y" tabindex="35" /> {{Yes}}</label>
+                                            <label><input name="rbt18" id="StatusI" type="radio" ng-model="Data.UseFirmInvoiceNumberForDupSubCheckInd" value="N" tabindex="36" /> {{No}}</label>
+                                        </label>
+                                    </li>
+
+                                </ul>
+
+                                <ul class="list-group col-md-6">
+                                    <!-- <li class="list-group-item intakelineitem" ng-if="$odd" ng-repeat="SysOptionName in SysData" ng-click="SystemOption(SysOptionName.Name)"><a ng-href="#">{{SysOptionName.Name}}</a><br /></li>
+                            -->
+
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblOnlyAllowInitFinalSub"> {{Label.OnlyAllowInitialFinalSubmission}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt19" id="StatusA" type="radio" ng-model="Data.AllowInitialAndFirstfinalSubsToGenerateNewMatterInd" value="Y" tabindex="37" /> {{Yes}}</label>
+                                            <label><input name="rbt19" id="StatusI" type="radio" ng-model="Data.AllowInitialAndFirstfinalSubsToGenerateNewMatterInd" value="N" tabindex="38" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblAllowIntakeUserToEmail"> {{Label.AllowIntakeUserToEmail}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt20" id="StatusA" type="radio" ng-model="Data.AllowIntakeUserToReqEmailNotification" value="Y" tabindex="39" /> {{Yes}}</label>
+                                            <label><input name="rbt20" id="StatusI" type="radio" ng-model="Data.AllowIntakeUserToReqEmailNotification" value="N" tabindex="40" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblValclaimRepNumAgainstTable">{{Label.ValclaimRepNumAgainstTable}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt21" id="StatusA" type="radio" ng-model="Data.ValidateClaimRepNumberAgainst" value="Y" tabindex="41" /> {{Yes}}</label>
+                                            <label><input name="rbt21" id="StatusI" type="radio" ng-model="Data.ValidateClaimRepNumberAgainst" value="N" tabindex="42" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblDisplayGlobalActionItem"> {{Label.DisplayGlobalActionItem}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt22" id="StatusA" type="radio" ng-model="Data.DisplayGlobalActionItemInd" value="Y" tabindex="43" /> {{Yes}}</label>
+                                            <label><input name="rbt22" id="StatusI" type="radio" ng-model="Data.DisplayGlobalActionItemInd" value="N" tabindex="44" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblUseClaimRepInAdditionalHeader"> {{Label.UseClaimRepInAdditionalHeader}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt23" id="StatusA" type="radio" ng-model="Data.UseClaimRepInAdditionalHeaderInd" value="Y" tabindex="45" /> {{Yes}}</label>
+                                            <label><input name="rbt23" id="StatusI" type="radio" ng-model="Data.UseClaimRepInAdditionalHeaderInd" value="N" tabindex="46" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblAutobotFromEmail">{{Label.AutobotFromEmail}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.AutobotEmailFromAddress" name="AutobotEmailFromAddress" required="required" tabindex="47"
+                                               validationmessage="Autobot From Email is required" style="width:30%" maxlength="40" />
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblOfflineThreshold"> {{Label.OfflineThreshold}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.ProcessOfflineThreshold" name="OfflineThreshold" required="required" tabindex="48"
+                                               validationmessage="Offline Threshold Amount" style="width:30%" maxlength="8" />
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblNumbOfMinToLackSub"> {{Label.NumberOfMinutesToLackSubmission}}</label>
+
+                                        <input type="text" class="k-textbox" ng-model="Data.NumOfMinutesToLockSubAfterUpdate" name="NumOfMinutesToLockSubAfterUpdate" required="required" tabindex="49"
+                                               validationmessage="Offline Threshold Amount" style="width:30%" maxlength="8" />
+
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblExpenseLimitAmt">{{Label.ExpenseLimitAmt}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.ExpenseLimitAmt" name="ExpenseLimitAmt" required="required" tabindex="50"
+                                               validationmessage="Offline Threshold Amount" style="width:30%" maxlength="8" />
+
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPreScreenExtName"> {{Label.PreScreenExtName}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.PreScreenExtName" name="PreScreenExtName" required="required" tabindex="51"
+                                               validationmessage="Offline Threshold Amount" style="width:30%" maxlength="40" />
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblIntakeLoadName">{{Label.IntakeLoadName}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.IntakeLoadName" name="IntakeLoadName" required="required" tabindex="52"
+                                               validationmessage="Offline Threshold Amount" style="width:30%" maxlength="40" />
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPreCodeExtName"> {{Label.PreCodeExtName}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.PreCodeExtName" name="PreCodeExtName" required="required" tabindex="53"
+                                               validationmessage="Offline Threshold Amount" style="width:30%" maxlength="40" />
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblPreCodeExtInd">{{Label.PreCodeExtInd}}</label>
+
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt34" id="StatusA" type="radio" ng-model="Data.PreCodeExtInd" value="Y" tabindex="54" /> {{Yes}}</label>
+                                            <label><input name="rbt34" id="StatusI" type="radio" ng-model="Data.PreCodeExtInd" value="N" tabindex="55" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblClaimNumbEntyReq">{{Label.ClaimNumbEntyReq}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt30" id="StatusA" type="radio" ng-model="Data.ClaimNumberEntryRequInd" value="Y" tabindex="56" /> {{Yes}}</label>
+                                            <label><input name="rbt30" id="StatusI" type="radio" ng-model="Data.ClaimNumberEntryRequInd" value="N" tabindex="57" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblFirmInvoiceNumDupInd"> {{Label.FirmInvoiceNumDupInd}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt31" id="StatusA" type="radio" ng-model="Data.FirmInvoiceNumberDupEditInd" value="Y" tabindex="58" /> {{Yes}}</label>
+                                            <label><input name="rbt31" id="StatusI" type="radio" ng-model="Data.FirmInvoiceNumberDupEditInd" value="N" tabindex="59" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblFirmInvoiceNumberDupAllFirmMattersEditInd"> {{Label.FirmInvoiceNumDupAllFirmMattersInd}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt35" id="StatusA" type="radio" ng-model="Data.FirmInvoiceNumberDupAllFirmMattersEditInd" value="Y" tabindex="60" /> {{Yes}}</label>
+                                            <label><input name="rbt35" id="StatusI" type="radio" ng-model="Data.FirmInvoiceNumberDupAllFirmMattersEditInd" value="N" tabindex="61" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblTkInitialLen">{{Label.TKInitialLen}}</label>
+                                        <input type="text" class="k-textbox" ng-model="Data.TKInitialsLength" name="TKInitialLen" required="required" tabindex="62"
+                                               validationmessage="TK Initials Length is required" style="width:30%" maxlength="8" />
+
+                                        <!--<label class="label-tmpl-radio">
+                                <label><input name="Status" id="StatusA" type="radio" ng-model="Status" value="Y" tabindex="10" /> Yes</label>
+                                <label><input name="Status" id="StatusI" type="radio" ng-model="Status" value="N" tabindex="11" /> NO</label>
+                                TKInitialsLength
+                            </label>-->
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblClaimNumClientMatterIDInd">{{Label.ClaimNumClientMatterIDInd}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt32" id="StatusA" type="radio" ng-model="Data.ClaimNOInClientMatterIdInd" value="Y" tabindex="63" /> {{Yes}}</label>
+                                            <label><input name="rbt32" id="StatusI" type="radio" ng-model="Data.ClaimNOInClientMatterIdInd" value="N" tabindex="64" /> {{No}}</label>
+                                        </label>
+                                    </li>
+                                    <li class="list-group-item intakelineitem">
+                                        <label class="label-tmpl" id="lblAllowNegatibAmt">{{Label.AllowNegatibAmt}}</label>
+                                        <label class="label-tmpl-radio">
+                                            <label><input name="rbt33" id="StatusA" type="radio" ng-model="Data.AllowNegativeAmountForLineitems" value="Y" tabindex="65" /> {{Yes}}</label>
+                                            <label><input name="rbt33" id="StatusI" type="radio" ng-model="Data.AllowNegativeAmountForLineitems" value="N" tabindex="66" /> {{No}}</label>
+                                        </label>
+                                    </li>
+
+
+                                </ul>
+
+                            </div>
+                        </div>
+
+                    </div>
+            </div>
+
+            
+
+        </div>
+    </div>
+    

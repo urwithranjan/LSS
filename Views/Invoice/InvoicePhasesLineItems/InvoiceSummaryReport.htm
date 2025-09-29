@@ -1,0 +1,960 @@
+﻿<div id="InvoiceSummaryReport" class="panel" style="height:auto;" lss-page pageName="INVSM">
+    <div ng-controller="InvoiceSummaryReportCtrl" class="rptPnl container-fluid">
+        <div class="popup-pageTitle" ng-cloak>{{Labels.Header}}</div>
+        
+        <email-template-directive email-object="emailObject" send-email="sendEmail()" print-report="print()"></email-template-directive>
+        <div id="PdfParentContainer">
+            <div id="pdfContainer" class="fullsize" style="height: inherit; overflow: hidden;">
+                <div id="RptParent">
+                    <div id="InvoiceSummaryReportBody" style="border: 1px solid #3b6186;padding: 1%; width:750px; margin: 0 auto; background-color: white; align-content: center; ">
+                        <style>
+                            .label-tmpl-vals {
+                                text-align: left !important;
+                                color: #337ab7;
+                                display: inline-block;
+                            }
+
+                            #InvoiceSummaryReportBody table, #InvoiceSummaryReportBody fieldset, #InvoiceSummaryReportBody label {
+                                font-size: 10pt;
+                                font-family: Arial;
+                            }
+                            table tr td {
+                               padding-left:2px;
+                            }
+                        </style>
+                        <div id="ReportList" ng-repeat="ReportData in ReportDataList">
+
+                            <div id="heading" style="DISPLAY: block; LEFT: 0px; WIDTH: 100%; float: left; position: relative;">
+                                <table style="width:100%">
+                                    <tr>
+                                        <td colspan="2"></td>
+                                        <td colspan="2" align="right" style="height: 65px;">
+                                            <h2 id="lblHeader" style="font-size: 20px; font-family: Arial; color: #315aad">{{Labels.Header}}</h2>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                <td colspan="4" width="100%"><span style="border-top: #3b6186 1px solid; width:100%; display:block;padding-bottom:5px;"></span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" align="left" width="100%"><label id="Label0"><u><span id="lblInvoiceData" lkey="invoicesummary:" Style="COLOR:#315aad;FONT-FAMILY:Arial">{{Labels.InvoiceData}}</span> </u></label></td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblMatterID" class="label-tmpl">{{Labels.MatterID}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.MatterId}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblMatterName" class="label-tmpl">{{Labels.MatterName}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.MatterName}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblLineOfBusiness" class="label-tmpl">{{Labels.LineOfBusiness}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.LineOfBusiness}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblSuitType" class="label-tmpl">{{Labels.SuitType}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.SuitTypeCd}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblDivision" class="label-tmpl">{{Labels.Division}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.Division}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblDivisionOffice" class="label-tmpl">{{Labels.DivisionOffice}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.DivisionOffice}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblLawFirm" class="label-tmpl">{{Labels.LawFirm}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.Firm}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblFirmOffice" class="label-tmpl">{{Labels.FirmOffice}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.FirmOfficeName}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblClaimNumber" class="label-tmpl">{{Labels.ClaimNumber}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.ClaimNum}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblClaimRep" class="label-tmpl">{{Labels.ClaimRep}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.ClaimRep}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblInvoiceID" class="label-tmpl">{{Labels.InvoiceID}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.InvoiceID}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblFirmInvoiceNo" class="label-tmpl">{{Labels.FirmInvoiceNo}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.FirmInvoiceNo}}</label>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblInvoiceDate" class="label-tmpl">{{Labels.InvoiceDate}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.InvoiceDt}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblReceiptDate" class="label-tmpl">{{Labels.ReceiptDate}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.ReceiptDt}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblTaskDates" class="label-tmpl">{{Labels.TaskDates}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.TaskDates}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblInvoiceSeq" class="label-tmpl">{{Labels.InvoiceSeq}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.InvoiceSeq}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblFees" class="label-tmpl">{{Labels.Fees}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.FeesAmount}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblExpenses" class="label-tmpl">{{Labels.Expenses}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ExpensesAmount}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblInvoiceTotal" class="label-tmpl">{{Labels.InvoiceTotal}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.invoiceTotal}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblTotalLineItems" class="label-tmpl">{{Labels.TotalLineItems}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.TotalLineItems}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblItemsCoded" class="label-tmpl">{{Labels.ItemsCoded}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.ItemsCoded}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblSubmitted" class="label-tmpl">{{Labels.Submitted}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.totalSubmitted}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblReduction" class="label-tmpl">{{Labels.Reduction}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.totalReduction}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblPayable" class="label-tmpl">{{Labels.Payable}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.totalPayable}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblAuditor" class="label-tmpl">{{Labels.Auditor}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.Author_Name}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label id="lblFinalizedDt" class="label-tmpl">{{Labels.lblFinalizedDt}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.FinalizedDt}}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="25%">
+                                    <label id="lblAnalyst_Name" class="label-tmpl">{{Labels.lblAnalyst_Name}}</label>
+                                </td>
+                                <td align="left" width="25%">
+                                    <label class="label-tmpl-vals">{{ReportData.ReportHeader.Analyst_Name}}</label>
+                                </td>
+                            </tr>
+
+                            <tr type="InvoiceData">
+                                <td colspan="4" style="height:10px;"></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div id="summaryReview" style="LEFT: 0px; WIDTH: 100%; BACKGROUND-COLOR: #f5f5f5">
+                        <div id="label_0" sortorder="{$sort-order}" style="COLOR:#315aad;FONT-FAMILY:Arial;font-size:10pt"><u><span id="lblInvoiceSummaryReview" lkey="detailreview:">{{Labels.InvoiceSummaryReview}}</span> </u></div>
+
+                        <table ng-s style="background-color :#FFFFFF;border-collapse:collapse;border-style:none;left:0px;top:20px;" id="summaryReviewFeesTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+                            <tr id="xFeeHeader" ng-show="showFeesSummary" style="FONT-SIZE:10pt;FONT-FAMILY:Arial;border-style:none">
+                                <td valign="bottom" style="height: 24px; width: 60%; text-align: left; border-style: none;">
+                                    <span>
+                                        <u id="lblSRFees" lkey="fees:">{{Labels.lblSRFees}}</u>
+                                    </span>
+                                </td>
+                                <td valign="bottom" style="height: 24px; width: 12%; text-align: right; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; padding-right: 10px;">
+                                    <span id="lblSRSubmitted" lkey="submitted">{{Labels.lblSRSubmitted}}</span>
+                                </td>
+                                <td valign="bottom" style="height: 24px; width: 1%; text-align: right; border-style: none; padding-right: 10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height: 24px; width: 12%; text-align: right; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none;">
+                                    <span id="lblSRReduction" lkey="reduction">{{Labels.lblSRReduction}}</span>
+                                </td>
+                                <td valign="bottom" style="height: 24px; width: 1%; text-align: right; border-style: none; padding-right: 10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height: 24px; width: 12%; text-align: right; border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; padding-right: 10px;">
+                                    <span id="lblSRPayable" lkey="payable">{{Labels.lblSRPayable}}</span>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%;">
+                            <tbody ng-repeat="redType in ReportData.ReportSummary.ReductionTypes" ng-if="redType.LineItemTypeCd =='F'" ng-switch on="redType.ReductionType">
+                                <tr style="border-style:none">
+                                    <td ng-switch-when="ZZZ" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblNotAnIssue" lkey="nai">{{Labels.lblNotAnIssue}}</span>
+                                    </td>
+                                    <td ng-switch-when="FR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblFurtherReview" lkey="nai">{{Labels.lblFurtherReview}}</span>
+                                    </td>
+                                    <td ng-switch-when="GNC" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblGNC" lkey="nai">{{Labels.lblGNC}}</span>
+                                    </td>
+                                    <td ng-switch-when="RR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRecRed" lkey="nai">{{Labels.lblRecRed}}</span>
+                                    </td>
+                                    <td ng-switch-when="SA" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblSAR" lkey="nai">{{Labels.lblSAR}}</span>
+                                    </td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                </tr>
+                                <tr ng-switch-when="ZZZ" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'NAI'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="FR" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'FR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="GNC" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'GNC'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="RR" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'RR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="SA" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'SA'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="feeType in ReportData.ReportSummary.Fees" ng-if="feeType.ChargeType =='F'">
+                                <tr id="xFeeTotal" style="border-style:none;FONT-SIZE:10pt;FONT-FAMILY:Arial;">
+                                    <td valign="top" style="height:24px;border-style:none;padding-right:1%;text-align:right;">
+                                        <span id="lblFeesTotal" lkey="feestotal">{{Labels.FeesTotal}}</span>
+                                    </td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.Subamt}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalRed}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalPay}}</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table ng-s style="background-color :#FFFFFF;border-collapse:collapse;border-style:none;left:0px;top:20px;" id="summaryReviewExpensesTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+                            <tr id="xExplensesHeader" ng-show="showExpensesSummary" style="FONT-SIZE:10pt;FONT-FAMILY:Arial;border-style:none">
+                                <td valign="bottom" style="height:24px;width:60%;text-align:left;border-style:none;">
+                                    <span>
+                                        <u id="lblESExpenses" lkey="fees:">{{Labels.lblESExpenses}}</u>
+                                    </span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;padding-right:10px;">
+                                    <span id="lblESSubmitted" lkey="submitted">{{Labels.lblESSubmitted}}</span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:1%;text-align:right;border-style:none;padding-right:10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;">
+                                    <span id="lblESReduction" lkey="reduction">{{Labels.lblESReduction}}</span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:1%;text-align:right;border-style:none;padding-right:10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;padding-right:10px;">
+                                    <span id="lblESPayable" lkey="payable">{{Labels.lblESPayable}}</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table style="width: 100%;">
+                            <tbody ng-repeat="redType in ReportData.ReportSummary.ReductionTypes" ng-if="redType.LineItemTypeCd =='E'" ng-switch on="redType.ReductionType">
+                                <tr style="border-style:none">
+                                    <td ng-switch-when="ZZZ" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRRNotAnIssue" lkey="nai">{{Labels.lblRRNotAnIssue}}</span>
+                                    </td>
+                                    <td ng-switch-when="FR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRRFurtherReview" lkey="nai">{{Labels.lblRRFurtherReview}}</span>
+                                    </td>
+                                    <td ng-switch-when="GNC" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRRGNC" lkey="nai">{{Labels.lblRRGNC}}</span>
+                                    </td>
+                                    <td ng-switch-when="RR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRRRecRed" lkey="nai">{{Labels.lblRRRecRed}}</span>
+                                    </td>
+                                    <td ng-switch-when="SA" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRRSAR" lkey="nai">{{Labels.lblRRSAR}}</span>
+                                    </td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                </tr>
+                                <tr ng-switch-when="ZZZ" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'NAI'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="FR" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'FR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="GNC" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'GNC'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="RR" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'RR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="SA" ng-repeat="lineItem in ReportData.ReportSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'SA'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="feeType in ReportData.ReportSummary.Fees" ng-if="feeType.ChargeType =='E'">
+                                <tr id="xFeeTotal" style="border-style:none;FONT-SIZE:10pt;FONT-FAMILY:Arial;">
+                                    <td valign="top" style="height:24px;border-style:none;padding-right:1%;text-align:right;">
+                                        <span id="lblExpensesTotal" lkey="feestotal">{{Labels.ExpensesTotal}}</span>
+                                    </td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.Subamt}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalRed}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalPay}}</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="width: 100%;">
+                            <tr style="border-style:none;">
+                                <td style="border-style:none;height:15px;"></td>
+                                <td style="border-style:none;height:15px;"></td>
+                                <td style="border-style:none;"></td>
+                                <td style="border-style:none;height:15px;"></td>
+                                <td style="border-style:none;"></td>
+                                <td style="border-style:none;height:15px;"></td>
+                            </tr>
+                            <tr style="border-style:none;COLOR:#B30909;FONT-FAMILY:Arial;">
+                                <td style="border-style:none;width:60%;text-align:right;padding-right:1%;">
+                                    <span id="lblGrandTotal" lkey="Grand Total">{{Labels.GrandTotal}}</span>
+                                </td>
+                                <td style="border-style:none;COLOR:#B30909;width:12%;text-align:right;padding-right:10px">
+                                    <span>{{ReportData.totalSubmitted}}</span>
+                                </td>
+                                <td style="border-style:none;width:6px"></td>
+                                <td style="border-style:none;COLOR:#B30909;width:12%;text-align:right;padding-right:10px">
+                                    <span>{{ReportData.totalReduction}}</span>
+                                </td>
+                                <td style="border-style:none;width:6px"></td>
+                                <td style="border-style:none;COLOR:#B30909;width:12%;text-align:right;padding-right:10px">
+                                    <span>{{ReportData.totalPayable}}</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                    <div id="matterSummaryReview" style="MARGIN-TOP:1%; LEFT:0px;WIDTH:100%;BACKGROUND-COLOR:#f5f5f5">
+                        <div id="label_0" sortorder="{$sort-order}" style="COLOR:#315aad;FONT-FAMILY:Arial;font-size:10pt"><u><span id="lblMatterSummaryReview" lkey="detailreview:">{{Labels.MatterSummaryReview}}</span> </u></div>
+
+                        <table ng-s style="background-color :#FFFFFF;border-collapse:collapse;border-style:none;left:0px;top:20px;" id="summaryReviewFeesTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+                            <tr id="xFeeHeader" ng-show="showFeesSummary" style="FONT-SIZE:10pt;FONT-FAMILY:Arial;border-style:none">
+                                <td valign="bottom" style="height:24px;width:60%;text-align:left;border-style:none;">
+                                    <span>
+                                        <u id="lblMSFees" lkey="fees:">{{Labels.lblMSFees}}</u>
+                                    </span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;padding-right:10px;">
+                                    <span id="lblMSSubmitted" lkey="submitted">{{Labels.lblMSSubmitted}}</span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:1%;text-align:right;border-style:none;padding-right:10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;">
+                                    <span id="lblMSReduction" lkey="reduction">{{Labels.lblMSReduction}}</span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:1%;text-align:right;border-style:none;padding-right:10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;padding-right:10px;">
+                                    <span id="lblMSPayable" lkey="payable">{{Labels.lblMSPayable}}</span>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%;">
+                            <tbody ng-repeat="redType in ReportData.ReportMatterSummary.ReductionTypes" ng-if="redType.LineItemTypeCd =='F'" ng-switch on="redType.ReductionType">
+                                <tr style="border-style:none">
+                                    <td ng-switch-when="ZZZ" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblMSNotAnIssue" lkey="nai">{{Labels.lblMSNotAnIssue}}</span>
+                                    </td>
+                                    <td ng-switch-when="FR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblMSFurtherReview" lkey="nai">{{Labels.lblMSFurtherReview}}</span>
+                                    </td>
+                                    <td ng-switch-when="GNC" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblMSGNC" lkey="nai">{{Labels.lblMSGNC}}</span>
+                                    </td>
+                                    <td ng-switch-when="RR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblMSRecRed" lkey="nai">{{Labels.lblMSRecRed}}</span>
+                                    </td>
+                                    <td ng-switch-when="SA" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblMSSAR" lkey="nai">{{Labels.lblMSSAR}}</span>
+                                    </td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                </tr>
+                                <tr ng-switch-when="ZZZ" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'NAI'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="FR" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'FR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="GNC" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'GNC'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="RR" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'RR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="SA" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F' && lineItem.ReductionType == 'SA'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="feeType in ReportData.ReportMatterSummary.Fees" ng-if="feeType.ChargeType =='F'">
+                                <tr id="xFeeTotal" style="border-style:none;FONT-SIZE:10pt;FONT-FAMILY:Arial;">
+                                    <td valign="top" style="height:24px;border-style:none;padding-right:1%;text-align:right;">
+                                        <span id="lblMSFeesTotal" lkey="feestotal">{{Labels.lblMSFeesTotal}}</span>
+                                    </td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.Subamt}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalRed}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalPay}}</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table ng-s style="background-color :#FFFFFF;border-collapse:collapse;border-style:none;left:0px;top:20px;" id="summaryReviewExpensesTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+                            <tr id="xExplensesHeader" ng-show="showExpensesSummary" style="FONT-SIZE:10pt;FONT-FAMILY:Arial;border-style:none">
+                                <td valign="bottom" style="height:24px;width:60%;text-align:left;border-style:none;">
+                                    <span>
+                                        <u id="lblREExpenses" lkey="fees:">{{Labels.lblREExpenses}}</u>
+                                    </span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;padding-right:10px;">
+                                    <span id="lblRESubmitted" lkey="submitted">{{Labels.lblRESubmitted}}</span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:1%;text-align:right;border-style:none;padding-right:10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;">
+                                    <span id="lblREReduction" lkey="reduction">{{Labels.lblREReduction}}</span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:1%;text-align:right;border-style:none;padding-right:10px;">
+                                    <span></span>
+                                </td>
+                                <td valign="bottom" style="height:24px;width:12%;text-align:right;border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;padding-right:10px;">
+                                    <span id="lblREPayable" lkey="payable">{{Labels.lblREPayable}}</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table style="width: 100%;">
+                            <tbody ng-repeat="redType in ReportData.ReportMatterSummary.ReductionTypes" ng-if="redType.LineItemTypeCd =='E'" ng-switch on="redType.ReductionType">
+                                <tr style="border-style:none">
+                                    <td ng-switch-when="ZZZ" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRENotAnIssue" lkey="nai">{{Labels.lblRENotAnIssue}}</span>
+                                    </td>
+                                    <td ng-switch-when="FR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblREFurtherReview" lkey="nai">{{Labels.lblREFurtherReview}}</span>
+                                    </td>
+                                    <td ng-switch-when="GNC" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblREGNC" lkey="nai">{{Labels.lblREGNC}}</span>
+                                    </td>
+                                    <td ng-switch-when="RR" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRERecRed" lkey="nai">{{Labels.lblRERecRed}}</span>
+                                    </td>
+                                    <td ng-switch-when="SA" valign="bottom" style="border-style:none;height:20px;" colspan="1">
+                                        <span id="lblRESAR" lkey="nai">{{Labels.lblRESAR}}</span>
+                                    </td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                    <td style="border-style:none"></td>
+                                    <td style="border-style:none;height:20px;"></td>
+                                </tr>
+                                <tr ng-switch-when="ZZZ" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'NAI'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="FR" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'FR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="GNC" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'GNC'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="RR" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'RR'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                                <tr ng-switch-when="SA" ng-repeat="lineItem in ReportData.ReportMatterSummary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E' && lineItem.ReductionType == 'SA'" style="border-style:none">
+                                    <td valign="top" style="width: 60%; text-align: left; border-style: none; padding-left: 15px; text-align: left;">
+                                        <label>{{lineItem.ComplianceDesc}}</label>
+                                    </td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.Submitted}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedReduction}}</label>
+                                    </td>
+                                    <td style="border-style:none;"></td>
+                                    <td style="border-style: none; width: 12%; text-align: right; padding-right: 10px; ">
+                                        <label>{{lineItem.AuditedPayable}}</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="feeType in ReportData.ReportMatterSummary.Fees" ng-if="feeType.ChargeType =='E'">
+                                <tr id="xFeeTotal" style="border-style:none;FONT-SIZE:10pt;FONT-FAMILY:Arial;">
+                                    <td valign="top" style="height:24px;border-style:none;padding-right:1%;text-align:right;">
+                                        <span id="lblREExpensesTotal" lkey="feestotal">{{Labels.lblREExpensesTotal}}</span>
+                                    </td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.Subamt}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalRed}}</span>
+                                    </td>
+                                    <td style="border-style:none"></td>
+                                    <td valign="top" style="height:24px;border-top-color:#000000;border-left-style:none;border-right-style:none;border-bottom-style:none;padding-right:10px;text-align:right;">
+                                        <span>{{feeType.FinalPay}}</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="width: 100%;">
+                            <tr style="border-style:none;">
+                                <td style="border-style:none;height:15px;"></td>
+                                <td style="border-style:none;height:15px;"></td>
+                                <td style="border-style:none;"></td>
+                                <td style="border-style:none;height:15px;"></td>
+                                <td style="border-style:none;"></td>
+                                <td style="border-style:none;height:15px;"></td>
+                            </tr>
+                            <tr style="border-style:none;COLOR:#B30909;FONT-FAMILY:Arial;">
+                                <td style="border-style:none;width:60%;text-align:right;padding-right:1%;">
+                                    <span id="lblMATGrandTotal" lkey="Grand Total">{{Labels.lblMATGrandTotal}}</span>
+                                </td>
+                                <td style="border-style:none;COLOR:#B30909;width:12%;text-align:right;padding-right:10px">
+                                    <span>{{ReportData.totalMatterSubmitted}}</span>
+                                </td>
+                                <td style="border-style:none;width:6px"></td>
+                                <td style="border-style:none;COLOR:#B30909;width:12%;text-align:right;padding-right:10px">
+                                    <span>{{ReportData.totalMatterReduction}}</span>
+                                </td>
+                                <td style="border-style:none;width:6px"></td>
+                                <td style="border-style:none;COLOR:#B30909;width:12%;text-align:right;padding-right:10px">
+                                    <span>{{ReportData.totalMatterPayable}}</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+
+<style>
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    label.label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .vwpanel {
+        height: auto;
+    }
+</style>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceSummaryReportController.js" />

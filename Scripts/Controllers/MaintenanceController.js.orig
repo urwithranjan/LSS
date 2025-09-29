@@ -1,0 +1,786 @@
+﻿var profileData = localStorageService.get("userProfileData");
+lssMvcApp.controller("MaintenanceCtrl", ['$scope', '$controller', 'commonLssService', function ($scope, $controller, commonLssService) {
+
+    var _envID = profileData.EnvId;
+    var _employeeId = profileData.EmployeeId;
+    var _companyId = profileData.CompanyId;
+    $scope.showInvoiceGrid = false;
+    $scope.showMatterGrid = false;
+    $scope.showMessage = true;
+    $scope.PopupIndicator = "POPUP";
+    $scope.matSearchCriteriaId = 0;
+    $scope.matSearchValue = '';
+    $scope.isNewSearch = false;
+<<<<<<< HEAD
+    var matterIds = [];
+
+    var matterTransferScope = $scope.$new();
+    var matterTransferController = $controller('MatterTransferCtrl', {
+        $scope: matterTransferScope
+    });
+
+=======
+    var sInvoiceIds = "";
+>>>>>>> 0525618c1ebe7bb4d84676e4e1621ea0f799c9f4
+    $scope.rTree = {
+        dataType: '',
+        matters: {
+            actionType: '',
+            transfer: {
+                actionType: ''
+            }
+        },
+        invoices: {
+            actionType: '',
+            cancel: {
+                actionType: ''
+            }
+        }
+    };
+
+    $scope.Labels = GetScreenLocalizationLabels("Maintenance");
+    var panelBar = $("#panelbar").kendoPanelBar().data("kendoPanelBar");
+
+    $scope.filterTypeChange = function () {
+
+        $scope.searchByComboBox = $('#searchByComboBox').data("kendoComboBox");
+        if (($scope.searchByComboBox !== undefined) && ($scope.searchByComboBox !== null)) {
+            if ($scope.rTree.dataType == 'mat') {
+                $scope.searchByComboBox.setDataSource($scope.SearchCriteriaDataSourceMatter);
+            } else {
+                $scope.searchByComboBox.setDataSource($scope.SearchCriteriaDataSource);
+            }
+        }
+
+        $scope.clearFilter();
+
+        $scope.filtersChange();
+    }
+
+    $scope.filtersChange = function () {
+        $scope.EnableSearch = ((($scope.rTree.dataType == 'mat') && (($scope.rTree.matters.actionType == 'del') || ($scope.rTree.matters.transfer.actionType != '')))
+            || (($scope.rTree.dataType == 'inv') && ($scope.rTree.invoices.actionType != '') && !(($scope.rTree.invoices.actionType == 'cnl') && ($scope.rTree.invoices.cancel.actionType == ''))));
+    }
+
+    $scope.loadGridData = function () {
+        $scope.isNewSearch = true;
+
+        if ($scope.rTree.dataType == 'mat') {
+            $scope.showInvoiceGrid = false;
+
+            if (!mValidator.validate())
+                return false;
+            else {
+                $scope.showMatterGrid = true;
+                $scope.showMessage = false;
+                $scope.matterGrid.dataSource.read();
+            }
+        } else if ($scope.rTree.dataType == 'inv') {
+            $scope.showMatterGrid = false;
+
+            if (!mValidator.validate())
+                return false;
+            else {
+                $scope.showInvoiceGrid = true;
+                $scope.showMessage = false;
+                $scope.mInvoiceGrid.dataSource.read();
+            }
+        } else {
+            $scope.showMessage = true;
+        }
+
+        var panelbar = $("#panelbar").data("kendoPanelBar");
+        panelbar.collapse($("li", panelbar.element));
+    }
+
+    var mValidator = $("#mCustomFilters").kendoValidator({
+        rules: {
+            customRule1: function (input) {
+                var isValid = true;
+                var searchByType = $('#searchByComboBox').data("kendoComboBox").value();
+                var searchText = $("#searchText").val();
+                if (input.is("[name=searchText]")) {
+                    if (searchByType == "1" || ((searchByType == "2") && $scope.showInvoiceGrid)) {
+                        if (typeof searchText == null || searchText == "")
+                            isValid = false;
+                        else
+                            if (isNaN(searchText) && angular.isNumber(+searchText)) isValid = false;
+                    }
+                }
+                return isValid;
+            }
+        },
+        messages: {
+            customRule1: $scope.Labels.customRule1
+        }
+    }).data("kendoValidator");
+<<<<<<< HEAD
+    
+    $scope.MatterSelect = function (matterId) {
+        console.log("MatterSelect : " + matterId);
+    }
+=======
+
+>>>>>>> 0525618c1ebe7bb4d84676e4e1621ea0f799c9f4
+
+    $scope.MatterGridOptions = jQuery.extend({}, commonLssService.lssGridConfig('MaintenanceMatterGridExport', 'matterGrid'));
+    $scope.MatterGridOptions.dataSource = {
+        type: "json",
+        transport: {
+            read: {
+                url: getMaintanceMattersAPI,
+                dataType: "json",
+                cache: false
+            },
+            parameterMap: function (data, type) {
+                $scope.gridData = $scope.takeSearchData();
+
+                if (type === "read") {
+                    if ($scope.isNewSearch) {
+                        data.skip = 0;
+                        data.page = 1;
+                        $scope.isNewSearch = false;
+                    }
+                    $scope.gridData.iFirstRow = (data.page - 1) * data.pageSize + 1;
+                    $scope.gridData.iLastRow = (data.page - 1) * data.pageSize + data.pageSize;
+                    $scope.gridData.iStartRecord = $scope.gridData.iFirstRow - 1;
+                    $scope.gridData.iPageSize = data.pageSize;
+                    return $scope.gridData;
+                }
+            }
+        },
+        serverPaging: true,
+        pageSize: $scope.MatterGridOptions.pageable.pageSize,
+        schema: {
+            data: "MaintenanceList",
+            total: "TotalRows"
+        }
+    };
+    $scope.MatterGridOptions.autoBind = false;
+    $scope.MatterGridOptions.pageable.pageSize = 10;
+    $scope.MatterGridOptions.columns = [
+        { template: "<input type='checkbox' class='checkbox' ng-click=MatterSelect(#=MatterId#) value=#=MatterId# />", width: 40 },
+        {
+            field: "Division",
+            title: $scope.Labels.Division
+        }, {
+            field: "DivisionOffice",
+            title: $scope.Labels.DivisionOffice,
+        }, {
+            field: "FirmName",
+            title: $scope.Labels.FirmName
+        }, {
+            field: "EffectiveDt",
+            title: $scope.Labels.InvoiceDt,
+            template: "#= kendo.toString(kendo.parseDate(EffectiveDt, 'yyyy-MM-dd'), 'MM/dd/yyyy') #"
+        }, {
+            field: "Matter",
+            title: $scope.Labels.MatterName
+        }, {
+            field: "MatterId",
+            template: '<a href="##" ng-click="ShowMatterInfoPopup(#=MatterId#)">#=MatterId#</a>',
+            title: $scope.Labels.MatterId,
+			attributes: { "class": "textalignright" }, headerAttributes: { "class": "textalignright"}
+        }, {
+            field: "ClaimNumber",
+            title: $scope.Labels.ClaimNumber,
+			attributes: { "class": "textalignright" }, headerAttributes: { "class": "textalignright"}
+        }, {
+            field: "ClaimRepName",
+            title: $scope.Labels.ClaimRepName
+        }, {
+            field: "BudgetId",
+            title: $scope.Labels.FirmInvoiceNo,
+			attributes: { "class": "textalignright" }, headerAttributes: { "class": "textalignright"}
+        }];
+
+    $scope.InvoiceGridOptions = jQuery.extend({}, commonLssService.lssGridConfig('MaintenanceInvoiceGridExport', 'mInvoiceGrid'));
+    $scope.InvoiceGridOptions.dataSource = {
+        type: "json",
+        transport: {
+            read: {
+                url: getMaintanceInvoicesAPI,
+                dataType: "json",
+                cache: false
+            },
+            parameterMap: function (data, type) {
+                $scope.gridData = $scope.takeSearchData();
+                return $scope.gridData;
+            }
+        },
+        pageSize: $scope.InvoiceGridOptions.pageable.pageSize,
+        schema: {
+            model: {
+                fields: {
+                    Division: { type: "string" },
+                    DivisionId: { type: "number" },
+                    DivisionOffice: { type: "string" },
+                    DivisionOfficeId: { type: "number" },
+                    FirmName: { type: "string" },
+                    FirmId: { type: "number" },
+                    FirmOffice: { type: "string" },
+                    FirmOfficeId: { type: "number" },
+                    Matter: { type: "string" },
+                    MatterId: { type: "number" },
+                    ClaimNumber: { type: "string" },
+                    ClaimRepName: { type: "string" },
+                    FirmInvoiceNo: { type: "string" },
+                    InvoiceId: { type: "string" },
+                    InvoiceDt: { type: "date" },
+                    ReceiptDt: { type: "date" },
+                    CheckedOutByName: { type: "string" },
+                    CheckedOutByEmployeeUserId: { type: "string" },
+                    CheckedOutByEmployeeId: { type: "string" },
+                    CurrentMilestone: { type: "string" },
+                }
+            }
+        }
+    };
+
+    $scope.selectedIds = [];
+    $scope.selectRow = function selectRow(Id) {
+        var idx = $scope.selectedIds.indexOf(Id);
+        // is currently selected
+        if (idx > -1) {
+            $scope.selectedIds.splice(idx, 1);
+        }
+            // is newly selected
+        else {
+            $scope.selectedIds.push(Id);
+        }
+    };
+
+    $scope.InvoiceGridOptions.columns = [
+        { template: '<input type="checkbox" ng-click=selectRow(#=InvoiceId#) ng-checked="selectedIds.indexOf(#=InvoiceId#) > -1" class="checkbox"></input>', width: 30 },
+        {
+            field: "Division",
+            title: $scope.Labels.Division
+        }, {
+            field: "DivisionOffice",
+            title: $scope.Labels.DivisionOffice,
+        }, {
+            field: "FirmName",
+            title: $scope.Labels.FirmName
+        }, {
+            field: "FirmOffice",
+            title: $scope.Labels.FirmOffice,
+        }, {
+            field: "InvoiceDt",
+            title: $scope.Labels.InvoiceDt,
+            template: "#= kendo.toString(kendo.parseDate(InvoiceDt, 'yyyy-MM-dd'), 'MM/dd/yyyy') #"
+        }, {
+            field: "ReceiptDt",
+            title: $scope.Labels.ReceiptDt,
+            template: "#= kendo.toString(kendo.parseDate(ReceiptDt, 'yyyy-MM-dd'), 'MM/dd/yyyy') #"
+        }, {
+            field: "Matter",
+            title: $scope.Labels.MatterName
+        }, {
+            field: "MatterId",
+            template: '<a href="##" ng-click="ShowMatterInfoPopup(#=MatterId#)">#=MatterId#</a>',
+            title: $scope.Labels.MatterId
+        }, {
+            field: "InvoiceId",
+            template: '<a href="##" ng-click="ShowInvoiceInfoPopup(#=InvoiceId#)">#=InvoiceId#</a>',
+            title: $scope.Labels.InvoiceId
+        }, {
+            field: "ClaimNumber",
+            title: $scope.Labels.ClaimNumber
+        }, {
+            field: "ClaimRepName",
+            title: $scope.Labels.ClaimRepName
+        }, {
+            field: "FirmInvoiceNo",
+            title: $scope.Labels.FirmInvoiceNo
+        }, {
+            field: "CurrentMilestone",
+            title: $scope.Labels.Locked
+        }];
+
+    $scope.takeSearchData = function () {
+
+        if ($scope.rTree.dataType == 'mat') {
+            return {
+                iEnvId: profileData.EnvId,
+                sOfficeOnlyAccessInd: 'N',
+                iEmployeeId: profileData.EmployeeId,
+                searchCriteriaId: $scope.SearchCriteria,
+                searchValue: $scope.SearchValue
+            };
+
+        } else {
+            var strMileStone;
+            switch ($scope.rTree.invoices.actionType) {
+                case 'del':
+                    strMileStone = 'NOT';
+                    break;
+                case 'trsf':
+                    strMileStone = 'NOT';
+                    break;
+                case 'rls':
+                    strMileStone = 'REL';
+                    break;
+                case 'upd':
+                    strMileStone = 'FIN,IRE,RCO,APL,RAP';
+                    break;
+                case 'cnl':
+                    {
+                        switch ($scope.rTree.invoices.cancel.actionType) {
+                            case 'fin':
+                                strMileStone = 'FIN';
+                                break;
+                            case 'app':
+                                strMileStone = 'APL,RAP';
+                                break;
+                            case 'rec':
+                                strMileStone = 'RCO';
+                                break;
+                        }
+                    }
+            }
+
+
+            return {
+                iEnvId: _envID,
+                sOfficeOnlyAccessInd: 'N',
+                iEmployeeId: _employeeId,
+                sWhereClause: null,
+                sSortClause: null,
+                iStartRecord: 1,
+                iPageSize: 100,
+                sMilestone: strMileStone,
+                searchCriteriaId: $scope.SearchCriteria,
+                searchValue: $scope.SearchValue
+            };
+        }
+    }
+
+    $scope.clearFilter = function () {
+        $scope.showInvoiceGrid = false;
+        $scope.showMessage = true;
+        $('#searchByComboBox').data("kendoComboBox").value("1");
+        $("#searchText").val(null);
+    }
+
+    $scope.SearchCriteriaDataSource = new kendo.data.DataSource({
+        type: "json",
+        transport: {
+            read: function (options) {
+                $.ajax({
+                    url: getMaintenanceSearchCriteriaAPI,
+                    data: {
+                        envId: _envID,
+                        companyId: _companyId,
+                        matter: $scope.showMatterGrid
+                    },
+                    dataType: "json",
+                    success: function (result) {
+                        if (result !== null) {
+                            options.success(result);
+                            var searchCriteriaCtrl = $("#searchByComboBox").data("kendoComboBox");
+                            searchCriteriaCtrl.select(0);
+                            $scope.SearchCriteria = "1";
+                        }
+                    },
+                    error: function (result) {
+                        options.error(result);
+                    }
+                });
+            }
+        },
+        schema: {
+            model: {
+                id: "InvoiceSearchCriteriaID",
+                fields: {
+                    InvoiceSearchCriteriaID: { type: "string" },
+                    InvoiceSearchCriteriaDesc: { type: "string" }
+                }
+            }
+        }
+    });
+
+    $scope.SearchCriteriaDataSourceMatter = new kendo.data.DataSource({
+        type: "json",
+        transport: {
+            read: function (options) {
+                $.ajax({
+                    url: getMatterMaintenanceSearchCriteriaAPI,
+                    data: {},
+                    dataType: "json",
+                    success: function (result) {
+                        if (result !== null) {
+                            options.success(result);
+                            var searchCriteriaCtrl = $("#searchByComboBox").data("kendoComboBox");
+                            searchCriteriaCtrl.select(0);
+                            $scope.SearchCriteria = "1";
+                        }
+                    },
+                    error: function (result) {
+                        options.error(result);
+                    }
+                });
+            }
+        },
+        schema: {
+            model: {
+                id: "InvoiceSearchCriteriaID",
+                fields: {
+                    InvoiceSearchCriteriaID: { type: "string" },
+                    InvoiceSearchCriteriaDesc: { type: "string" }
+                }
+            }
+        }
+    });
+
+<<<<<<< HEAD
+    $scope.OpenMatterTransfer = function () {
+        matterTransferScope.Open(65);
+    }
+
+    $("#btnContinue").on("click", function () {
+        switch ($scope.rTree.dataType) {
+            case 'mat':
+                switch ($scope.rTree.matters.actionType) {
+                    case 'del':
+                        bootbox.dialog({
+                            message: $scope.Labels.DeleteMsg,
+                            title: $scope.Labels.LegalSolutionsSuite,
+                            buttons: {
+                                Yes: {
+                                    label: "Yes",
+                                    callback: function () {
+                                        $.ajax({
+                                            url: deleteMaintMatterAPI,
+                                            data: {
+                                                iEnvId: _envID,
+                                                matterId: dataItem.matterId,
+                                                budgetId: dataItem.budgetId,
+                                                iEmpId: _employeeId
+                                            },
+                                            dataType: "json",
+                                            success: function (result) {
+                                                $scope.matterGrid.dataSource.read();
+                                            },
+                                            error: function (result) {
+                                                options.error(result);
+                                            }
+                                        });
+=======
+    function getIds() {
+        for (var i = 0; i < $scope.selectedIds.length; i++) {
+            if (i == 0)
+                sInvoiceIds = $scope.selectedIds[i];
+            else
+                sInvoiceIds = $scope.selectedIds + "~" + $scope.selectedIds[i];
+        }
+    }
+
+    $("#btnContinue").on("click", function () {
+        getIds();
+        switch ($scope.rTree.invoices.actionType) {
+            case 'del':
+                bootbox.dialog({
+                    message: $scope.Labels.DeleteMsg,
+                    title: $scope.Labels.LegalSolutionsSuite,
+                    buttons: {
+                        Yes: {
+                            label: "Yes",
+                            callback: function () {
+                                $.ajax({
+                                    url: deleteMaintInvoiceAPI,
+                                    data: {
+                                        iEnvId: _envID,
+                                        iInvoiceId: sInvoiceIds,
+                                        iEmpId: _employeeId
+                                    },
+                                    dataType: "json",
+                                    success: function (result) {
+                                        $scope.mInvoiceGrid.dataSource.read();
+                                    },
+                                    error: function (result) {
+>>>>>>> 0525618c1ebe7bb4d84676e4e1621ea0f799c9f4
+                                    }
+                                },
+                                NO: {
+                                    label: "No"
+                                }
+                            }
+                        });
+                        break;
+                    case 'trsf':
+                        switch ($scope.rTree.matters.transfer.actionType) {
+                            case 'div':
+                                $scope.matterTransferWindow.title("Transfer Matter");
+                                $scope.matterTransferWindow.bind("activate", $scope.OpenMatterTransfer);
+                                $scope.matterTransferWindow.open().center();
+                                break;
+                            case 'cRep':
+
+<<<<<<< HEAD
+                                break;
+                            case 'cMan':
+=======
+                break;
+            case 'rls':
+                bootbox.dialog({
+                    message: $scope.Labels.ReleaseMsg,
+                    title: $scope.Labels.LegalSolutionsSuite,
+                    buttons: {
+                        Yes: {
+                            label: "Yes",
+                            callback: function () {
+                                $.ajax({
+                                    url: releaseMaintInvoiceAPI,
+                                    data: {
+                                        iEnvId: _envID,
+                                        iInvoiceId: sInvoiceIds
+                                    },
+                                    dataType: "json",
+                                    success: function (result) {
+                                        $scope.mInvoiceGrid.dataSource.read();
+                                    },
+                                    error: function (result) {
+                                    }
+                                });
+                            }
+                        },
+                        NO: {
+                            label: "No"
+                        }
+                    }
+                });
+>>>>>>> 0525618c1ebe7bb4d84676e4e1621ea0f799c9f4
+
+                                break;
+                            case 'cSup':
+
+                                break;
+                        }
+                        break;
+                }
+                break;
+<<<<<<< HEAD
+            case 'inv':
+                switch ($scope.rTree.invoices.actionType) {
+                    case 'del':
+                        bootbox.dialog({
+                            message: $scope.Labels.DeleteMsg,
+                            title: $scope.Labels.LegalSolutionsSuite,
+                            buttons: {
+                                Yes: {
+                                    label: "Yes",
+                                    callback: function () {
+                                        $.ajax({
+                                            url: deleteMaintInvoiceAPI,
+                                            data: {
+                                                iEnvId: _envID,
+                                                iInvoiceId: dataItem.ExpenseId,
+                                                iEmpId: _employeeId
+                                            },
+                                            dataType: "json",
+                                            success: function (result) {
+                                                $scope.mInvoiceGrid.dataSource.read();
+                                            },
+                                            error: function (result) {
+                                                options.error(result);
+                                            }
+                                        });
+=======
+            case 'cnl':
+                {
+                    switch ($scope.rTree.invoices.cancel.actionType) {
+                        case 'fin':
+
+                            break;
+                        case 'app':
+                            bootbox.dialog({
+                                message: $scope.Labels.CancelAppealMsg,
+                                title: $scope.Labels.LegalSolutionsSuite,
+                                buttons: {
+                                    Yes: {
+                                        label: "Yes",
+                                        callback: function () {
+                                            $.ajax({
+                                                url: cancelAppealAPI,
+                                                data: {
+                                                    iEnvId: _envID,
+                                                    iInvoiceId: sInvoiceIds,
+                                                    iEmpId: _employeeId
+                                                },
+                                                dataType: "json",
+                                                success: function (result) {
+                                                    $scope.mInvoiceGrid.dataSource.read();
+                                                },
+                                                error: function (result) {
+                                                }
+                                            });
+                                        }
+                                    },
+                                    NO: {
+                                        label: "No"
+>>>>>>> 0525618c1ebe7bb4d84676e4e1621ea0f799c9f4
+                                    }
+                                },
+                                NO: {
+                                    label: "No"
+                                }
+<<<<<<< HEAD
+                            }
+                        });
+                        break;
+                    case 'trsf':
+
+                        break;
+                    case 'rls':
+                        bootbox.dialog({
+                            message: $scope.Labels.ReleaseMsg,
+                            title: $scope.Labels.LegalSolutionsSuite,
+                            buttons: {
+                                Yes: {
+                                    label: "Yes",
+                                    callback: function () {
+                                        $.ajax({
+                                            url: releaseMaintInvoiceAPI,
+                                            data: {
+                                                iEnvId: _envID,
+                                                iInvoiceId: dataItem.ExpenseId
+                                            },
+                                            dataType: "json",
+                                            success: function (result) {
+                                                $scope.mInvoiceGrid.dataSource.read();
+                                            },
+                                            error: function (result) {
+                                                options.error(result);
+                                            }
+                                        });
+=======
+                            });
+                            break;
+                        case 'rec':
+                            bootbox.dialog({
+                                message: $scope.Labels.CancelReconsiderMsg,
+                                title: $scope.Labels.LegalSolutionsSuite,
+                                buttons: {
+                                    Yes: {
+                                        label: "Yes",
+                                        callback: function () {
+                                            $.ajax({
+                                                url: cancelReconsiderationAPI,
+                                                data: {
+                                                    iEnvId: _envID,
+                                                    iInvoiceId: sInvoiceIds,
+                                                    iEmpId: _employeeId
+                                                },
+                                                dataType: "json",
+                                                success: function (result) {
+                                                    $scope.mInvoiceGrid.dataSource.read();
+                                                },
+                                                error: function (result) {
+                                                }
+                                            });
+                                        }
+                                    },
+                                    NO: {
+                                        label: "No"
+>>>>>>> 0525618c1ebe7bb4d84676e4e1621ea0f799c9f4
+                                    }
+                                },
+                                NO: {
+                                    label: "No"
+                                }
+                            }
+                        });
+
+                        break;
+                    case 'upd':
+
+                        break;
+                    case 'cnl':
+                        {
+                            switch ($scope.rTree.invoices.cancel.actionType) {
+                                case 'fin':
+
+                                    break;
+                                case 'app':
+                                    bootbox.dialog({
+                                        message: $scope.Labels.CancelAppealMsg,
+                                        title: $scope.Labels.LegalSolutionsSuite,
+                                        buttons: {
+                                            Yes: {
+                                                label: "Yes",
+                                                callback: function () {
+                                                    $.ajax({
+                                                        url: cancelAppealAPI,
+                                                        data: {
+                                                            iEnvId: _envID,
+                                                            iInvoiceId: dataItem.ExpenseId,
+                                                            iEmpId: _employeeId
+                                                        },
+                                                        dataType: "json",
+                                                        success: function (result) {
+                                                            $scope.mInvoiceGrid.dataSource.read();
+                                                        },
+                                                        error: function (result) {
+                                                            options.error(result);
+                                                        }
+                                                    });
+                                                }
+                                            },
+                                            NO: {
+                                                label: "No"
+                                            }
+                                        }
+                                    });
+                                    break;
+                                case 'rec':
+                                    bootbox.dialog({
+                                        message: $scope.Labels.CancelReconsiderMsg,
+                                        title: $scope.Labels.LegalSolutionsSuite,
+                                        buttons: {
+                                            Yes: {
+                                                label: "Yes",
+                                                callback: function () {
+                                                    $.ajax({
+                                                        url: cancelReconsiderationAPI,
+                                                        data: {
+                                                            iEnvId: _envID,
+                                                            iInvoiceId: dataItem.ExpenseId,
+                                                            iEmpId: _employeeId
+                                                        },
+                                                        dataType: "json",
+                                                        success: function (result) {
+                                                            $scope.mInvoiceGrid.dataSource.read();
+                                                        },
+                                                        error: function (result) {
+                                                            options.error(result);
+                                                        }
+                                                    });
+                                                }
+                                            },
+                                            NO: {
+                                                label: "No"
+                                            }
+                                        }
+                                    });
+                                    break;
+                            }
+                        }
+
+                }
+                break;
+        }
+        
+    });
+
+    $scope.ShowMatterInfoPopup = function (matterId) {
+        var _url = returnFullUrl("/Matter/Matter/MatterInfo/" + matterId + "," + 0 + "," + $scope.PopupIndicator);
+        showInModalWindow($("#dialogMatter"), "Matter Information", _url, $(window).width() - 100 + "px", $(window).height() - 100 + "px", null, null);
+    }
+
+    $scope.ShowInvoiceInfoPopup = function (invoiceId) {
+        var _url = returnFullUrl("/Admin/Maintenance/InvoiceInfo/" + invoiceId + "," + _envID + "," + $scope.PopupIndicator);
+        showInModalWindow($("#dialogInvoice"), "Invoice Information", _url, $(window).width() - 410 + "px", $(window).height() - 300 + "px", null, null);
+    }
+
+
+}]);

@@ -1,0 +1,16 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="DPDOC">
+    <div class="panel k-widget" ng-controller="DepositionDocsCtrl" ng-cloak>
+        <div class="page-title h3" ng-cloak>{{Labels.DepositionDocTitle}} </div>
+            <form name="DepositionDocs" novalidate ng-key-pressed style="margin-top: 0px;">
+                <div class="d-flex" id="wrapper">
+                    <div id="page-content-wrapper">
+                        <div kendo-grid="grdDepositionDocs" id="grdDepositionDocs" k-options="grdDepositionDocsOptions" ng-show="ShowGrid"></div>
+                    </div>
+                </div>
+            </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/MatterInfo/DepositionDocument.js"></script>
+
+

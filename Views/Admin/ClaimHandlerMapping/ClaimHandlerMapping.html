@@ -1,0 +1,16 @@
+﻿<div lss-page pageName="CHMI">
+    <div class="panel k-widget" ng-controller="ClaimHandlerMappingtCtrl" style="padding-top:1px;" ng-cloak>
+        <div class="page-title h3" ng-cloak>{{Labels.LabelScreenTitle}} </div>
+        <div class="container-admin">
+            <div kendo-grid="ClaimHandlrGrid" id="ClaimHandlrGrid" k-options="ClaimHandlrGridOptions"></div>
+        </div>
+
+    </div>
+</div>
+<script src="Scripts/Controllers/Admin/Claim Handler Mapping/ClaimHandlerMappingController.js"></script>
+<style>
+    input[type=text]:disabled {
+        color: black;
+        background-color: lightgrey;
+    }
+</style>

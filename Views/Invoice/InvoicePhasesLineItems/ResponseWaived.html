@@ -1,0 +1,44 @@
+﻿<div style="height:450px" lss-page pageName="PLIRW">
+    <div ng-controller="ResponseWaivedCtrl">
+        <form name="frmResponseWaived" novalidate on-keypressed>
+            <div class="container-fluid k-widget" style="padding-top:10px;border-width:1px;height:95%;">
+                <div class="form-group">
+                    <label id="lblHeaderContent">
+                        {{Labels.PLIRW_Header}}
+                    </label>
+                    <br />
+                    <br />
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl" id="lblFirmNotifydate" style="white-space:nowrap">{{Labels.PLIRW_Notify}} {{FirmNotificationDate}}</label>
+                </div>
+                <div class="form-group">
+                    <div class="form-group" ng-init="chkResponseWaived = 'R'">
+                        <input type="radio" value="R" name="chkResponseWaived" id="chkResponse" ng-model="chkResponseWaived" class="k-radio" />
+                        <label id="lblRWResponse" class="k-radio-label" for="chkResponse" style="padding-top:3px">{{Labels.PLIRW_Response}}</label>
+                        <br />
+                        <input type="radio" value="W" name="chkResponseWaived" id="chkWaived" ng-model="chkResponseWaived" class="k-radio" />
+                        <label id="lblRWWaived" class="k-radio-label" for="chkWaived" style="padding-top:3px">{{Labels.PLIRW_Waived}}</label>
+                    </div>
+                </div>
+                <div class="form-group" id="DivNotifyDate">
+                    <label id="lblRWDate" class="label-tmpl">{{Labels.PLIRW_Date}}</label>
+                    <input kendo-date-picker id="notifyDate" required validationmessage="Date is required." ng-model="notifyDate" name="notifyDate" />
+                    <span data-for="notifyDate" class="k-invalid-msg"></span>
+                    <br />
+                    <br />
+                </div>
+            </div>
+            <div class="container-fluid k-widget" style="padding-top:10px;padding-bottom:10px;border:none;">
+                <div>
+                    <button id="btnOK" class="k-button" data-toggle="tooltip" title="OK" kendo-button style="float: right; margin:0px 15px 0px 0px;">
+                        <span id="lblRWOK">{{Labels.PLIRW_OK}}</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>    
+</div>
+
+    <script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ResponseWaivedController.js"></script>
+

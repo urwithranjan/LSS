@@ -1,0 +1,64 @@
+﻿<div class="claimmoadal"  ng-cloak ng-controller="matterclaimlookupCtrl">
+    <div modal="showModal" close="cancel()">
+        <div class="modal-header">
+            <button type="button" class="close"  ng-click="cancel()"><i class="fa fa-close fa-1x"></i></button>
+            <span class="modal-title"  ng-click="cancel()" >{{Labels.matterlookuphdr}}</span>
+        </div>
+        <div class="modal-body container-fluid">
+                <div id="claimListDiv" class="container-fluid k-widget" ng-controller="matterclaimlookupCtrl" style="padding-top:1px;" ng-cloak>
+                    <form name="frmClaim" novalidate ng-key-pressed>
+                        <div style="padding-top:2px">
+                            <i class="mdi mdi-36px mdicolor2 mdi-account-search"></i>
+                            <div class="h3" style="font-size:19px !important;  margin-top:6px !important; margin-bottom:3px !important;">{{Labels.matterlookuphdr}}</div>
+                            <p id="accountlbl">{{Labels.matterlookcupdesc}}</p>
+                        </div>
+                            <ul id="panelbar"  kendo-panel-bar ng-enter="LoadCLGrid()" ng-escape="ClearSearch()">
+                            <li class="k-state-active" ng-cloak>
+                                <span id="SearchTitleLbl">{{Labels.SearchTitleLbl}}</span>
+                                <div class="container-fluid" style="padding-top:10px;">
+
+                                    <div class="col-xs-12 col-sm-4 col-lg-3">
+                                        <div class="form-group" ng-init="rdoSearchOption = 'N'">
+                                            <label><input name="rdoSearchOption" id="MatteridLbl" type="radio" value="I" ng-model="rdoSearchOption" ng-cloak tabindex="5">&nbsp;&nbsp;<span class="label-span" id="MatteridLbl">{{Labels.MatteridLbl}}</span></label>
+                                            <label><input name="rdoSearchOption" id="CalimNoLbl" type="radio" value="N" ng-model="rdoSearchOption" ng-cloak tabindex="6">&nbsp;&nbsp;<span class="label-span" id="CalimNoLbl">{{Labels.CalimNoLbl}}</span></label>
+                                            <label><input name="rdoSearchOption" id="mattername" type="radio" value="M" ng-model="rdoSearchOption" ng-cloak tabindex="7">&nbsp;&nbsp;<span class="label-span" id="mattername">{{Labels.mattername}}</span></label>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12  col-sm-4 col-lg-3">
+                                        <div class="form-group" ng-init="rdoSelectOptions = 'B'">
+                                            <label><input name="rdoSelectOptions" id="BeginWith" type="radio" value="B" ng-model="rdoSelectOptions" ng-disabled="isdisabled" ng-cloak tabindex="1">&nbsp;&nbsp;<span class="label-span" id="BeginWith">{{Labels.BeginWith}}</span></label>
+                                            <label><input name="rdoSelectOptions" id="Contains" type="radio" value="C" ng-model="rdoSelectOptions" ng-disabled="isdisabled" ng-cloak tabindex="2">&nbsp;&nbsp;<span class="label-span" id="Contains">{{Labels.Contains}}</span></label>
+                                            <label><input name="rdoSelectOptions" id="ExactMatch" type="radio" value="E" ng-model="rdoSelectOptions" ng-cloak tabindex="3">&nbsp;&nbsp;<span class="label-span" id="label-span">{{Labels.ExactMatch}}</span></label>
+                                        </div>
+                                    </div>
+                                
+                                    <div class="col-xs-12 col-sm-4 col-lg-4">
+                                      
+                                            <label class="label-tmpl" style="width:100px" ng-cloak><span class="span-weight" id="ClaimNumberLabel">Search</span>&nbsp;</label><input id="ClaimNumber" type="text" width="62%" class="k-textbox" ng-model="searchvalue" tabindex="4" />
+                                        
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 col-lg-2">
+                                        <div class="form-group" ng-cloak>
+                                            <button kendo-button type="submit" id="submitButton" ng-click="LoadCLGrid()" style="float: left;width:50px; height:27px" tabindex="7" title="Search"><i class="fa fa-search fa-lg"></i></button>
+                                            <button kendo-button type="reset" ng-click="ClearSearch()" style="float: left; width:50px; height:27px" title="Clear" tabindex="8"><i class="mdi mdi-filter-remove  mdi-18px"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <br />
+                        <!--<span class="k-widget k-tooltip k-tooltip-validation k-invalid-msg" ng-show="isvalid">rahul</span>-->
+                        <div kendo-grid="ClaimListGrid" id="ClaimListGrid" k-options="ClaimListGridOptions"></div>
+                    </form>
+                </div>
+            
+       </div>
+        <div class="modal-footer">
+            <button class="k-button" ng-click="cancel()">Cancel</button>
+        </div>
+        </div>
+     
+    </div>
+
+

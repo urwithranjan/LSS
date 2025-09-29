@@ -1,0 +1,122 @@
+﻿<div class="panel k-widget m-matter-side-margins" ng-controller="LitigationScanSummaryCtrl" id="LSR" lss-page pageName="LSR">
+    <div id="lblScreenTitle" class="page-title h3 ng-binding">
+        <span>{{Labels.lblTitleLitigationScanSummary}}</span>
+    </div>
+    <form name="frmLitigationScanSummary" novalidate ng-key-pressed style="margin-top:1px;">
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <div class="container-fluid" style="padding-top:10px;font-size:12px;">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-sm-1">
+                                <label for="EndPoint" id="lblEndPoint" class="label-tmpl" ng-cloak>{{Labels.lblEndPoint}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <div id="endpointContainerDiv"><div id="endpointitems" tabindex="5" class="input-select-box"></div></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="DateRange" id="lblDateRange" class="label-tmpl" ng-cloak>{{Labels.lblDateRange}}</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="dateFrom" name="dateFrom" k-options="fromDateOptions" placeholder="Select From Date" tabindex="12" />
+                            </div>
+                            <div class="col-md-2">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="dateTo" name="dateTo" k-options="todateOptions" placeholder="Select To Date" tabindex="12" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="MatterId" id="lblMatterId" class="label-tmpl" ng-cloak>{{Labels.lblMatterId}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input name="MatterId"
+                                       id="MatterId"
+                                       type="text"
+                                       class="form-control k-textbox input-select-box"
+                                       placeholder="Search Matter Id"
+                                       ng-model="MatterId"
+                                       tabindex="7" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <button kendo-button
+                                        ng-click="loadLitigationScanSummaryGrid()" tabindex="4"
+                                        style="width:50px; margin:0px 10px 10px 0px;height:27px" title={{Labels.btnSearch}}>
+                                    <i class="fa fa-search fa-lg"></i>
+                                </button>
+                                <button kendo-button type="reset"
+                                        ng-click="clearFilter()"
+                                        tabindex="5"
+                                        style="width:50px; margin:0px 10px 10px 0px;height:27px"
+                                        title={{Labels.btnClear}}>
+                                    <i class="mdi mdi-18px saveclass mdi-filter-remove" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </li>
+        </ul>
+    </form>
+    <div class="col-xs-12 col-sm-12" style="margin-bottom: 50px;padding-left: 0;padding-right: 0;">
+        <div id="LitigationScanSummaryGrid"></div>
+    </div>
+    <!--<div class="row vwpanel animated hidden">
+        <div>
+            <ng-include src="navigateToContentTemplate()"></ng-include>
+        </div>
+    </div>-->
+</div>
+
+<style>
+    .label-tmpl {
+        font-weight: 500 !important;
+        padding: 5px 0px 10px;
+        text-align: left;
+        min-width: 93px;
+    }
+
+    @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .label-tmpl {
+            font-weight: 500 !important;
+            padding: 5px 5px 10px;
+            text-align: left;
+            min-width: 93px;
+        }
+
+        fieldset {
+            padding-left: 0em;
+            padding-right: 0em;
+            width: 100%;
+        }
+    }
+
+    .outlook-circle {
+        height: 25px;
+        width: 25px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .input-select-box {
+        width: 100% !important;
+    }
+
+    .k-grid-content {
+        min-height: 200px;
+    }
+
+</style>
+
+<script id="selecttemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="LitigationScanSummaryCtrl"]')).scope();
+</script>
+
+<script src="/UX/Scripts/Controllers/Tools/LitigationScanSummaryController.js"></script>

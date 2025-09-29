@@ -1,0 +1,161 @@
+﻿<div class="panel" lss-page pageName="SUP">
+    <div ng-controller="SupportDataCtrl">
+        <div class="page-title h3 fixed" ng-cloak>{{Labels.lblHeader}}</div><br /><br />
+        <form name="frmSupportData" novalidate ng-key-pressed>
+            <div ng-cloak>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label id="lblSelectTable" style="font-weight:500 !important;" class="label-tmpl">{{Labels.lblSelectTable}}</label>
+                        <select name="cmbSupportDataTables" id="cmbSupportDataTables" kendo-combo-box
+                                k-placeholder="'{{Labels.cmbDefaultVal}}'"
+                                k-data-source="SupportTablesDataSource"
+                                k-data-text-field="'TableName'" k-data-value-field="'TableName'"
+                                k-min-length="3" tabindex="1"
+                                ng-change="SupportTablesOnChange()" ng-model="SupportTable" style="width: 250px;">
+                        </select>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <div id="gridArea" ng-show="showGridArea">
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_ABRValuesCtrl">
+                        <div kendo-grid id="gridABR_VALUES" k-options="gridABR_VALUES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_ABRVariableCtrl">
+                        <div kendo-grid id="gridABR_VARIABLES" k-options="gridABR_VARIABLES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_AppealAutoReviewCtrl">
+                        <div kendo-grid id="gridAPPEAL_PHRASES" k-options="gridAppealAutoReview_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_GridOneColumnCtrl">
+                        <div kendo-grid id="gridOneColumn" k-options="gridOneColumn_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_GridTwoColumnsCtrl">
+                        <div kendo-grid id="gridTwoColumns" k-options="gridTwoColumns_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_GridThreeColumnsCtrl">
+                        <div kendo-grid id="gridThreeColumns" k-options="gridThreeColumns_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_GridFourColumnsCtrl">
+                        <div kendo-grid id="gridFourColumns" k-options="gridFourColumns_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_GridFiveColumnsCtrl">
+                        <div kendo-grid id="gridFiveColumns" k-options="gridFiveColumns_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_GridDDLTemplateCtrl">
+                        <div kendo-grid id="gridDDLTemplate" k-options="gridDDLTemplate_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_NSWValuesCtrl">
+                        <div kendo-grid id="gridNSW_VALUES" k-options="gridNSW_VALUES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_CatCodesCtrl">
+                        <div kendo-grid id="gridCATEGORY_CODES" k-options="gridCATEGORY_CODES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_JurisdictionTypeCtrl">
+                        <div kendo-grid id="gridJURISDICTION_TYPE_CODES" k-options="gridJURISDICTION_TYPE_CODES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_OfficeCodesCtrl">
+                        <div kendo-grid id="gridOFFICE_CODES" k-options="gridOFFICE_CODES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_SubSpecialtyCodesCtrl">
+                        <div kendo-grid id="gridSUB_SPECIALTY_CODES" k-options="gridSUB_SPECIALTY_CODES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_LOBToAliasCtrl">
+                        <div kendo-grid id="gridLOB_TO_ALIAS_MAPPING" k-options="gridLOB_TO_ALIAS_MAPPING_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_NotesRefCodesCtrl">
+                        <div kendo-grid id="gridNOTES_REFERENCE_TYPE_CODES" k-options="gridNotesRefcodes_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_SubCategoryCodesCtrl">
+                        <div kendo-grid id="gridSUB_CATEGORY_CODES" k-options="gridSubCategoryCodes_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_FlatFeeCtrl">
+                        <div kendo-grid id="gridFLAT_FEE" k-options="gridFLAT_FEE_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_CollegeCtrl">
+                        <div kendo-grid id="gridCOLLEGE" k-options="gridCOLLEGE_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_ComplianceCommentsCtrl">
+                        <div kendo-grid id="gridCOMPLIANCE_COMMENTS" k-options="gridCOMPLIANCE_COMMENTS_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_CurrencyRatesCtrl">
+                        <div kendo-grid id="gridCURRENCY_RATES" k-options="gridCURRENCY_RATES_Options"></div>
+                    </div>
+
+                    <div class="gridDiv col-md-12" ng-controller="SupportDataController_DispositionTypeCodes">
+                        <div kendo-grid id="gridDISPOSITION_TYPE_CODES" k-options="gridDISPOSITION_TYPE_CODES_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_AccessNamesCtrl">
+                        <div kendo-grid id="gridTO_DO_LIST_ACCESS_NAMES" k-options="gridAccessNames_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_ECFDivMapCtrl">
+                        <div kendo-grid id="gridGAIC_ECF_DIVISION_MAP" k-options="gridECFDivMap_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_ECFDocMapCtrl">
+                        <div kendo-grid id="gridGAIC_ECF_DOCUMENT_MAP" k-options="gridECFDocMap_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_ProgramNamesCtrl">
+                        <div kendo-grid id="gridPROGRAM_NAMES" k-options="gridProgramNames_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_PremLitScanCaseTypeCtrl">
+                        <div kendo-grid id="gridPremLitScanCaseType" k-options="gridPremLitScanCaseType_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_X_CaseTypeCtrl">
+                        <div kendo-grid id="gridXCaseType" k-options="gridXCaseType_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_X_CountyCtrl">
+                        <div kendo-grid id="gridXCounty" k-options="gridXCounty_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_PremLitScanCountyCtrl">
+                        <div kendo-grid id="gridPremLitScanCounty" k-options="gridPremLitScanCounty_Options"></div>
+                    </div>
+                    <!-- LSS-8304 Begin -->
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_AutoCloneEnableFirmCtrl">
+                        <div kendo-grid id="gridMATTER_AUTO_CLONING_FOR_FIRM" k-options="gridAutoCloneEnableFirm_Options"></div>
+                    </div>
+                    <!-- LSS-8304 End -->
+                    <div class="gridDiv col-md-12" ng-controller="SupportData_StrategyCtrl">
+                        <div kendo-grid id="gridStrategy" k-options="gridStrategy_Options"></div>
+                    </div>
+                    <div class="gridDiv col-md-12" ng-controller="SupportDataController_NoticeLetterCommentsCtrl">
+                        <div kendo-grid id="gridNOTICE_LETTER_COMMENTS" k-options="gridNOTICE_LETTER_COMMENTS_Options"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_Type1Grid.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_Type2Grid.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_Type3Grid.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_Type4Grid.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_Type5Grid.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ABRVariableValues.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ABRVariables.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_AppealTextAutoReview.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_DDLTemplate.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_NSWValues.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_CategoryCodes.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_JurisdictionType.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_OfficeCodes.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_SubSpecialtyCodes.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_LOBToAliasMapping.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_NotesReferenceCodes.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_SubCategoryCodes.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_FlatFee.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_College.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ComplianceComments.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_CurrencyRates.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ToDoListAccessNames.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ECFDivisionMap.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_AutoCloneEnableFirm.js"></script><!-- LSS-8304 -->
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ECFDocumentMap.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_DispositionTypeCodes.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_ProgramNames.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_PremLitScanCaseType.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_XCaseType.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_PremLitScanCounty.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_XCounty.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_Strategy.js"></script>
+<script src="Scripts/Controllers/Admin/SupportData/SupportDataController_NoticeLetterComments.js"></script>

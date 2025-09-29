@@ -1,0 +1,55 @@
+﻿<div lss-page pageName="BAM" class="panel">
+    <div class="panel" ng-controller="BudgetApprovalMaintenanceCtrl" id="budgetApprovalScreen">
+
+        <div id="lblScreenTitle" class="page-title h3 fixed" ng-cloak>{{Labels.ScreenTitle}}</div>
+        <br />
+        <br />
+        <div>
+            <div class="col-sm-12 k-block">
+                <!--<div kendo-grid="BudgetApprovalAmountsGrid" id="BudgetApprovalAmountsGrid" k-options="BudgetApprovalAmountsGridOptions"></div>-->
+                <div class="border-solid-1" kendo-grid="BudgetApprovalsGrid" id="BudgetApprovalsGrid" k-selectable="true" k-options="BudgetApprovalsOptions()"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Admin/BudgetApprovalMaintenanceController.js"></script>
+
+<style>
+    .requiredFieldLabel::before {
+        color: red;
+        content: '*';
+    }
+
+    .k-button.k-button-icontext .k-icon, .k-button.k-button-icontext .k-image {
+        vertical-align: inherit;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        margin-left: 10px;
+        width: 160px;
+        display: inline-block !important;
+        font-weight: 500 !important;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+        width: 320px;
+    }
+
+    .BgColor {
+        background-color: lightsalmon !important;
+    }
+
+    .titlefixed {
+        width: 100%;
+        margin: 0px;
+        left: 0px;
+        position: fixed;
+        z-index: 99;
+        top: 44px;
+        padding: 0.4% 0% 1% 0%;
+        border-bottom: 4px solid;
+    }
+</style>

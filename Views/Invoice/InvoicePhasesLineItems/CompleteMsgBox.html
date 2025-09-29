@@ -1,0 +1,53 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="ICMB" ng-controller="CompleteMsgboxCtrl">
+    <div  class="container-fluid k-widget" style="padding-top:10px;height:100%">
+        <form name="frmCompleteMsgBox" novalidate ng-key-pressed>
+            <div id="NOTDIV" ng-show="ShowNOTDiv">
+                <div>
+                        <img src="Content/images/appicons/InvoiceSelection.png" />
+                        <label id="lblMsgContent">
+                            {{NOTMsgContent}}
+                        </label>
+                </div>
+                <div class="col-xs-12 col-sm-12" style="padding-top:20px">
+                    <div class="form-group">
+                        <ul style="list-style-type: none;">
+                            <li ng-repeat="inv in lstNotInvoices">
+                                <label>
+                                    {{inv}}
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="form-group" style="padding-top:20px;">
+                        <button kendo-button id="btnNOTNo" style="float: right;width:50px; margin:0px 10px 10px 0px;">{{Labels.NoBtn}}</button>
+                        <button kendo-button id="btnNOTYes" style="float: right;width:50px; margin:0px 10px 10px 0px;">{{Labels.YesBtn}}</button>
+                    </div>
+                </div>
+            </div>
+            <div id="FINDIV" ng-show="ShowFINDiv">
+                <div>
+                    <label>
+                        <img src="Content/images/appicons/InvoiceSelection.png" />
+                        {{FINMsgContent}}
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-12" style="padding-top:20px">
+                    <div class="form-group">
+                        <ul style="list-style-type: none;">
+                            <li ng-repeat="inv in lstFINInvoices">
+                                <label>
+                                    {{inv}}
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="form-group" style="padding-top:20px;">
+                        <button kendo-button id="btnFINNo" style="float: right;width:50px; margin:0px 10px 10px 0px;">{{Labels.NoBtn}}</button>
+                        <button kendo-button id="btnFINYes" style="float: right;width:50px; margin:0px 10px 10px 0px;">{{Labels.YesBtn}}</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    </div>
+    <script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/CompleteMsgboxController.js"></script>

@@ -1,0 +1,232 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="XPY">
+    <div class="panel" ng-controller="PaymentInformationCtrl">       
+        <div class="page-title h3" ng-cloak style="padding-bottom: 2px;padding-top: 4px;">
+            <span style="margin-right:25px;">{{Labels.PaymentInformation}}</span>
+            <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                <i class="mdi mdicolor1 mdi-filter"><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="position:absolute;margin-left: -11px;"></i></i><br />
+            </button>        
+        </div>
+        <div>
+            <form name="frmDivision" novalidate ng-key-pressed>
+                <div class="d-flex" id="wrapper">
+                    <!--<ul id="panelbar" kendo-panel-bar ng-enter="loadGrid()" ng-escape="clearFilter($event)" style="margin-top:1px;">
+            <li class="k-state-active">
+                <span id="lblSearchCriteria">{{Labels.SearchCriteria}}</span>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="lblFirstName" class="label-tmpl">{{Labels.FirstName}}&nbsp;</label><input id="firstName" type="text" class="k-textbox" tabindex="1" />
+                        </div>
+                        <div class="form-group">
+                            <label id="lblInvoiceId" class="label-tmpl">{{Labels.InvoiceId}}&nbsp;</label><input id="invoiceId" type="text" class="k-textbox" maxlength="10" tabindex="2" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="lblMatterName" class="label-tmpl1">{{Labels.MatterName}}&nbsp;</label><input id="matterName" type="text" class="k-textbox" tabindex="3" />
+                        </div>
+                        <div class="form-group">
+                            <label id="lblPaymentExtractDates" class="label-tmpl1">{{Labels.PaymentExtractDates}}&nbsp;</label><input id="extractedDates" tabindex="4" style="white-space:nowrap;" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="lblMatterId" class="label-tmpl">{{Labels.MatterId}}&nbsp;</label><input id="matterId" type="text" class="k-textbox" maxlength="10" tabindex="5" />
+                        </div>
+                        <div class="form-group" ng-init="callType='CURRENT'">
+                            <input type="radio" name="callType" ng-model="callType" value="CURRENT" tabindex="6" /><label class="label-tmpl" id="lblExtractedPayments">&nbsp;{{Labels.ExtractedPayments}}</label><br />
+                            <input type="radio" name="callType" ng-model="callType" value="PENDING" tabindex="7" /><label class="label-tmpl" id="lblPendingPayments">&nbsp;{{Labels.PendingPayments}}</label><br />
+                            <input type="radio" name="callType" ng-model="callType" value="ERROR" tabindex="8" /><label class="label-tmpl" id="lblPaymentErrors">&nbsp;{{Labels.PaymentErrors}}</label><br />
+                        </div>
+                        <button kendo-button type="reset" ng-click="clearFilter($event)" title="{{Labels.Cancel}}" tabindex="10" style="float: right;width:50px; margin:0px 36px 10px 0px;"><i class="fa fa-close fa-lg"></i></button>
+                        <button kendo-button type="button" id="submitButton" title="{{Labels.Search}}" ng-click="loadGrid()" tabindex="9" style="float: right;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                    </div>
+                </div>
+            </li>
+        </ul>-->
+                    <div class="border-right" id="sidebar-wrapper">
+                        <div class="sidebar-heading k-link k-header k-state-selected">
+                            <span id="FilterCriteriaLbl">{{Labels.SearchCriteria}}</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                        </div>
+                        <div id="style-11" class="list-group" ng-enter="loadGrid()">
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <button kendo-button type="button" ng-click="loadGrid()" tabindex="18" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                                    <button kendo-button type="button" ng-click="clearFilter($event)()" tabindex="19" style="width:50px;height:27px" title={{Labels.Cancel}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblFirstName">{{Labels.FirstName}}&nbsp;</label>
+                                    <input id="firstName" type="text" class="k-textbox" tabindex="1" />
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblMatterName">{{Labels.MatterName}}&nbsp;</label>
+                                    <input id="matterName" type="text" class="k-textbox" tabindex="2" />
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblInvoiceId">{{Labels.InvoiceId}}&nbsp;</label>
+                                    <input id="invoiceId" type="text" class="k-textbox" maxlength="10" tabindex="3" />
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblMatterId" class="col-sm-3">{{Labels.MatterId}}&nbsp;</label>
+                                    <input id="matterId" type="text" class="k-textbox" maxlength="10" tabindex="4" />
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblPaymentExtractDates">{{Labels.PaymentExtractDates}}&nbsp;</label>
+                                    <input id="extractedDates" tabindex="5" style="white-space:nowrap;width:100%" />
+                                </div>
+                                <div class="row no-gutters" ng-init="rdoSelectOptions = 'B'">
+                                    <input type="radio" name="callType" ng-model="callType" value="CURRENT" tabindex="6" /><label class="label-tmpl" id="lblExtractedPayments">&nbsp;{{Labels.ExtractedPayments}}</label><br />
+                                    <input type="radio" name="callType" ng-model="callType" value="PENDING" tabindex="7" /><label class="label-tmpl" id="lblPendingPayments">&nbsp;{{Labels.PendingPayments}}</label><br />
+                                    <input type="radio" name="callType" ng-model="callType" value="ERROR" tabindex="8" /><label class="label-tmpl" id="lblPaymentErrors">&nbsp;{{Labels.PaymentErrors}}</label><br />
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    <div id="page-content-wrapper">
+                        <ul id="panelbarPending" kendo-panel-bar ng-hide="hidePendingPayments">
+                            <li class="k-state-active">
+                                <span id="lblPendingPayments1">{{Labels.PendingPayments1}}</span>
+                                <div class="container-fluid">
+                                    <div kendo-grid="PendingPaymentsGrid" id="PendingPaymentsGrid" k-options="PendingPaymentsGridOptions"></div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <ul id="panelbarExtracted" kendo-panel-bar ng-hide="hideExtractedPayments">
+                            <li class="k-state-active">
+                                <span id="lblExtractedPayments1">{{Labels.ExtractedPayments1}}</span>
+                                <div class="container-fluid">
+                                    <div kendo-grid="ExtractedPaymentsGrid" id="ExtractedPaymentsGrid" k-options="ExtractedPaymentsGridOptions"> </div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <ul id="panelbarErrors" kendo-panel-bar ng-hide="hidePaymentErrors" style="margin-bottom:100px">
+                            <li class="k-state-active">
+                                <span id="lblPaymentErrors1">{{Labels.PaymentErrors1}}</span>
+                                <div class="container-fluid">
+                                    <div kendo-grid="PaymentErrorsGrid" id="PaymentErrorsGrid" k-options="PaymentErrorsGridOptions"></div>
+                                </div>
+                            </li>
+                        </ul>
+                        </div>
+                        <br />
+                    </div>
+</form>
+        </div>
+    </div>
+</div>
+    <style>
+        .requiredFieldLabel::before {
+            content: '*';
+            color: red;
+        }
+
+        .label-tmpl {
+            text-align: left !important;
+            width: 219px !important;
+            display: inline-block !important;
+            font-weight: 500 !important;
+        }
+
+        .label-tmpl1 {
+            text-align: left !important;
+            width: 140px;
+            display: inline-block !important;
+            font-weight: 500 !important;
+        }
+
+        .checkboxLabel-tmpl {
+            text-align: left !important;
+            width: 250px;
+            display: inline-block !important;
+        }
+
+        /*.lawfirmImg {
+                 cursor: pointer;
+                 border: outset;
+                 padding: 5px;
+                 opacity: 0.7;
+                 filter: alpha(opacity=70);
+                 max-width: 24%;
+                 border-radius: 10%;
+             }*/
+
+
+        .initMessage {
+            text-align: center;
+            text-decoration: underline;
+            opacity: 0.7;
+        }
+
+        .label-tmpl-val {
+            text-align: left !important;
+            /*width: 160px;*/
+            color: #337ab7;
+            display: inline-block !important;
+        }
+
+        .label-tmpl-radio {
+            text-align: left !important;
+            width: 174px;
+            display: inline-block !important;
+        }
+
+        /*.select-tmpl {
+            margin-left: -4px;
+        }*/
+
+        .edit-btns-margin {
+            margin-top: 40px;
+        }
+
+        .edit-buttons {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-height: 80px;
+            padding: 2px 2px 0 3px;
+            z-index: 1;
+        }
+
+            .edit-buttons .k-button {
+                display: block;
+                clear: both;
+                margin-bottom: 2px;
+            }
+
+        /*.row {
+            padding-left: 15px;
+            padding-right: 25px;
+        }*/
+
+        .footerbuttons {
+            float: right;
+        }
+
+        .custpos label {
+            text-align: right;
+            font-weight: normal;
+            /*background-color: yellow !important;*/
+        }
+
+        .val {
+            text-align: left !important;
+        }
+
+        .lawfirm-details {
+            width: 100%;
+            overflow: auto;
+        }
+
+        .details_header {
+            /*background-color: grey;*/
+        }
+    </style>
+
+    <script src="Scripts/Controllers/Admin/PaymentInformationController.js"></script>

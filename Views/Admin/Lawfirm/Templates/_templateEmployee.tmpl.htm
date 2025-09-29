@@ -1,0 +1,76 @@
+﻿<script type="text/x-kendo-tmpl" id="templateEmployee">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-edit-button" tabindex="28" href=""><span title="Edit" class="k-icon k-edit"></span></a>
+            <a class="k-button k-button-icontext k-delete-button" tabindex="29" href=""><span title="Delete" class="k-icon k-delete"></span></a>
+        </div>
+        <div class="col-xs-12 col-sm-12">
+            <div class="row">
+                <label class="label-tmpl">Name:</label>
+                <label class="label-tmpl-val">#:FirstName# #:MidInitial# #:LastName#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">User Group Code:</label>
+                <label class="label-tmpl-val">#:UserGroupCode#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Timekeeper Initials:</label>
+                <label class="label-tmpl-val">#:TimekeeperInit#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Employee Status:</label>
+                <label class="label-tmpl-val">#:EmpStatus#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Cell Phone:</label>
+                <label class="label-tmpl-val">#:CellPhone#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Primary Contact:</label>
+                <label class="label-tmpl-val">#:PrimaryContact#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">Logon Status:</label>
+                <label class="label-tmpl-val">#:LoginStatusCode == 'A' ? 'Active' : LoginStatusCode == 'I' ? 'Inactive' : LoginStatusCode == 'L' ? 'Locked' : 'None'#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Culture Name:</label>
+                <label class="label-tmpl-val">#:Culture#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Email Address:</label>
+                <label class="label-tmpl-val">#:Email#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Fax:</label>
+                <label class="label-tmpl-val">#:Fax#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Billing Contact:</label>
+                <label class="label-tmpl-val">#:BillingContact#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">User ID:</label>
+                <label class="label-tmpl-val">#:UserID#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Position/Title:</label>
+                <label class="label-tmpl-val">#:Title#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Phone:</label>
+                <label class="label-tmpl-val">#:Phone#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Category Code:</label>
+                <label class="label-tmpl-val">#:CatgCode#</label>
+            </div>
+        </div>
+    </div>
+</script>

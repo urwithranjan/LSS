@@ -1,0 +1,30 @@
+﻿<div lss-page pageName="CMDDC">
+    <div ng-controller="DataDictColumnDetailCtrl" style="overflow-x:hidden">
+        <div>
+
+            <div class="row">
+                <div class="col-md-12 col-md-offset-0   menubar-panel" style="padding:5px;margin-left:15px">
+
+                    <button class="menubar-btn" title="Return to Data Dictionary Page Maintenance" ng-click="DataDictionaryHeaderpage()"  id="btnReturnDataDictMaint1">
+                        <i class="mdicolor mdi mdi-undo-variant"></i>
+                    </button>
+                    &nbsp;
+                </div>
+
+            </div>
+            <fieldset style="margin-left:6px;padding: 10px;">
+                <legend id="lgnPageTitle" style="font-weight:bold;font-size:14px!important">{{Labels.pagetitle}}</legend>
+                <label id="lblTableName" class="label-tmpl">{{Labels.lblTblName}}</label> &nbsp;<span>{{TableName}}</span><br />
+                <label id="lblTableCat" class="label-tmpl">{{Labels.lblTblcategory}}</label> &nbsp;<span>{{TableCategory}}</span>
+            </fieldset>
+            <br />
+
+            <div kendo-grid="DataDictColumnGrid" id="DataDictColumnGrid" k-options="DataDictColumnGridOptions"></div>
+        </div>
+    </div>
+    </div>
+<style>
+    .label-tmpl{
+        font-weight: 500 !important;
+    }
+</style>

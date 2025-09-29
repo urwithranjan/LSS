@@ -1,0 +1,471 @@
+<div id="QuickHelp" class="panel" ng-controller="LineItemsQuickHelpCtrl" style="height:auto;" lss-page>
+    <button id="Print" title="Print" ng-click="PrintQuickHelp()" class="menubar-btn-small">
+        <i class="mdi mdi-printer mdicolor1"></i>
+    </button>
+    <div class="popup-pageTitle" ng-cloak>Quick Help</div>
+    <div class="rptPnl container-fluid">
+        <div class="row" style="margin:0;">
+
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-primary reduce-margin">
+                    <div class="panel-heading reduce-panel-heading" style="cursor:pointer !important">Process Menu Icons</div>
+                    <div class="panel-body pad-panel-body">
+
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-clipboard-check fade1"> </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Complete</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+O</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Complete process dialog box</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-file-document-box fade1">
+                                    <i class="mdicolor mdi mdi-magnify mdi-rotate-45 adjusticon fade1"></i>
+                                </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">QA Review</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+Q</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Move invoice(s) into QA Review</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2 adjustRelease">
+                                <i class="mdicolor fa fa fa-unlock-alt fa-2x fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Release</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+E</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Release the invoice and remove the lock</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-alert-decagram fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Exception Notes</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+X</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Exception Notes dialog box</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-file-send fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">View Invoice</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+V</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the original invoice</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-cash-multiple fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Expense Reserve</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+R</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Expense Reserve dialog</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-book fa-3x fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Invoice Doc</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+W</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Invoice Documents dialog</span>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-book fa-3x fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Appeal Doc</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+U</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Invoice Documents dialog</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-undo-variant fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Back</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+B</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Return to previous screen - invoice remains locked to users ID</span>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdi mdi-file-document mdi-24px fade1 reporticoncolor1"><i class="mdi mdi-arrow-left-bold fade1 returninvoiceQH"></i></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Return Invoice</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+Z</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Displays the Return invoice to law firm dialog box</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor mdi mdi-web fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Global Update</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+G</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Global Update dialog box</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="panel panel-primary reduce-margin">
+                    <div class="panel-heading reduce-panel-heading" style="cursor:pointer !important">Customize Menu Icons</div>
+                    <div class="panel-body pad-panel-body">
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdi mdicolor mdi-filter fade1"><i class="mdi mdi-18px mdicolor mdi-sort-alphabetical fade1" style="position:absolute;margin-left: -11px;"></i></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Filter Sort</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+F</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Filter Sort dialog box</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="panel panel-primary reduce-margin">
+                    <div class="panel-heading reduce-panel-heading" style="cursor:pointer !important">Page Level Accelerator Keys</div>
+                    <div class="panel-body pad-panel-body">
+
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1 bold">Alt+N</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Display the Intake and Coding Notes</span>
+                        </div>
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1 bold">Alt+S</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Save the Intake and Coding Notes (when notes window is open)</span>
+                        </div>
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1 bold">Alt+H</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Display the Quick Help window</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Page Up</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Display the previous page of line items</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Page Down</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Display the next page of line items</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Down Arrow</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Move focus to next line item</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Up Arrow</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Move focus to previous line item</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Left Arrow</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Move focus to the preceding column within a line item</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Right Arrow</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Move focus to the next column within a line item</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Tab</span>
+                            <span id="lblInvSummary" class="col-md-9 col-form-span fade1">Move focus to the next column within a line item</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-primary reduce-margin">
+                    <div class="panel-heading reduce-panel-heading" style="cursor:pointer !important">Page Icons</div>
+                    <div class="panel-body pad-panel-body">
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/lineItemViewOnlyIcon.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Line Item has been finalized (solid red)</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/lineItemViewOnlyRCOIcon.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Line Item has been reconsidered (yellow)</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/lineItemViewOnlyPendingIcon.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Line Item is pending (yellow + red)</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/lineItemViewed.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Line Item has been reviewed in detail and no changes were made (yellow + green)</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/lineItemSmallNoteCol.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">There is a coding note attached to the Line Item</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/NotificationLetterReportQH.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">A notification letter comment is required and has not been entered</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/LaXNLCommentNotNeeded.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1 fade1">A notification letter comment is required and has been entered</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/lineItemsOrangeCheck.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Line Item has been audited</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/LineItemsPreIcon.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Compliance code was added to the line item during Automated Bill Review</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <img src="Content/images/appicons/LineItemReductionIcon.gif" />
+                            </div>
+                            <span id="lblInvSummary" class="col-md-11 col-form-span fade1">Indicates an amount reduction has been applied to the line item</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-primary reduce-margin">
+                    <div class="panel-heading reduce-panel-heading" style="cursor:pointer !important">Report Menu Icons</div>
+                    <div class="panel-body pad-panel-body">
+
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-file-o reporticoncolor">
+                                    <span class="reportinlinetext">P</span>
+                                </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Preliminary</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+L</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Preliminary report</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-file-o reporticoncolor">
+                                    <span class="reportinlinetext">IS</span>
+                                </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Invoice Summary</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+I</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Invoice Summary report</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-file-o reporticoncolor">
+                                    <span class="reportinlinetext">TS</span>
+                                </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Track Summary</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+T</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Track Summary report</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-file-o reporticoncolor">
+                                    <span class="reportinlinetext2">TK</span>
+                                </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">TimeKeeper Summary</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+K</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Timekeeper Summary report</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <i class="mdicolor fa fa-file-o reporticoncolor">
+                                    <span class="reportinlinetext2">NL</span>
+                                </i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Notification Letter</span>
+                            <span id="lblInvSummary" class="col-md-1 col-form-span fade1 bold">Alt+C</span>
+                            <span id="lblInvSummary" class="col-md-6 col-form-span fade1">Display the Notification Letter</span>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-primary reduce-margin">
+                    <div class="panel-heading reduce-panel-heading" style="cursor:pointer !important">Tool Bar Icons</div>
+                    <div class="panel-body pad-panel-body">
+
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <i class="fa fa-cogs fade1 fa-2x" aria-hidden="true"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Configure</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Display the Configuration dialog box</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <i class="mdicolor fa fa-pie-chart reporticoncolor"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Share Percentage</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Display the Update Share Percentage dialog box</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <i class="mdicolor fa fa-user reporticoncolor"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Timekeeper Rates</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Display the Timekeeper Rates dialog box</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <!--<img src="Content/images/appicons/refresh_b24.png" />-->
+                                <i class="mdicolor mdi mdi-refresh fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Refresh</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Refresh the current page from the database</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <i class="mdicolor mdi mdi-format-font-size-increase fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Size Page</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Increase font size</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <i class="mdicolor mdi mdi-format-font-size-decrease fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Size Page</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Decrease font size</span>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-1">
+                                <i class="mdicolor mdi mdi-lifebuoy fade1"></i>
+                            </div>
+                            <span id="lblInvSummary" class="col-md-3 col-form-span fade1">Quick Help</span>
+                            <span id="lblInvSummary" class="col-md-7 col-form-span fade1">Display the Quick Help window</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .reportinlinetext {
+        margin-left: -18px;
+        color: #606060;
+        font-size: 10px;
+        font-family: serif;
+    }
+
+    .reportinlinetext2 {
+        margin-left: -19px;
+        color: #606060;
+        font-size: 10px;
+        font-family: serif;
+    }
+
+    .adjusticon {
+        position: absolute;
+        margin-left: -14px;
+    }
+
+    .col-form-span {
+        padding-right: 0px;
+        font-size: 12px;
+    }
+
+    .returninvoiceQH {
+        font-size: 12px !important;
+        position: relative;
+        color: #606060;
+        float: right;
+        right: 40px;
+        margin-left: -15px;
+    }
+
+    .bold {
+        font-weight: 600;
+    }
+
+    .adjustRelease {
+        margin-left: 4px;
+        margin-right: -4px;
+    }
+
+    .reduce-margin {
+        margin-bottom: 5px;
+    }
+
+    .reduce-panel-heading {
+        padding-bottom: 4px;
+        padding-top: 4px;
+    }
+
+    .pad-panel-body {
+        padding: 5px 15px;
+    }
+
+    .fade1 {
+        color: #606060;
+    }
+
+    .reporticoncolor {
+        color: #606060;
+    }
+</style>
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/LineItemsQuickHelpController.js"></script>

@@ -1,0 +1,42 @@
+﻿<div ng-cloak lss-page pageName="ILFC" ng-controller="InvoiceLetterForCompletionCtrl">
+    <div id="InvoiceLetterForCompletionDiv" k-width="'100%'" k-height="'100%'">
+        <form name="frmInvoiceLetterForCompletion" novalidate ng-key-pressed>
+            
+            <div id="DivReport" ng-model="DivReport" ng-show="ShowReportDiv">
+                <email-template-directive ng-hide="showReadOnly" email-object="emailObject" send-email="SendEmailMatterSummaryReport()" print-report="PrintReport()"></email-template-directive>               
+
+                <div id="ReportBody" ng-model="ReportBody" class="container-fluid k-widget">
+                    <div id="ReportContentDiv" ng-model="ReportContent" style="height:65vh;overflow-y:auto;overflow-x:hidden">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!--<div kendo-window="directoryWindow" id="directoryWindow" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true"></div>-->
+</div>
+<script src="Scripts/Controllers/Invoice/InvoiceLetterForCompletionController.js"></script>
+<!--<script src="Scripts/Controllers/SearchDirectoryController.js"></script>-->
+
+<style>
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }
+    /*.reportBody {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        height: auto;
+        top: 190px !important;
+        bottom: 7px;
+        width: 97% !important;
+        left:22px !important;
+    }*/
+    .reportHeader {
+        width: 95% !important;
+        left: 22px !important;
+        top: 34px !important;
+    }
+</style>

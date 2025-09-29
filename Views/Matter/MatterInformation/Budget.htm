@@ -1,0 +1,450 @@
+﻿<script src="Scripts/Controllers/MatterInfo/BudgetController.js"></script>
+<script src="Scripts/Controllers/NotesController.js"></script>
+<div id="Budget" class="panel" lss-page pageName="PLNBG">
+    <div ng-controller="BudgetCtrl" class="m-matter-side-margins">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.BudgetHeader}}</div>
+        <form name="frmBudget" novalidate ng-key-pressed>
+            <div class="col-md-12 form-group  m-matter-side-margins" style="padding-top:3px;">
+                <div ng-hide="BudgetHide || BudgetStaffStatus ||BudgetIcarStatus|| MatterHasCompanyBudget || HideIfNotSubmitted" class="menubar-panel" style="height:15px">
+                    <span>{{Labels.lblSubmittedDate}}: {{SubmittedDate}} </span>
+                </div>
+                <div style="font-size:12px;" class="row">
+                    <div id="divShield" ng-cloak ng-show="hideLoading">
+                        <div class="loaderImg">
+                            <div class="k-loading-mast k-loading-image k-loading-color Processing" style="margin: -700px 0px 0px -25px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div ng-show="BudgetHide" class="badge alert-info" style="width:100%">
+                            <span id="BudgetNotRequired" class="h4">
+                                <span class="glyphicon glyphicon-hand-right"></span>
+                                {{Labels.BudgetNotRequired}}
+                            </span>
+                        </div>
+
+                        <div ng-show="BudgetStaffStatus" class="badge alert-info" style="width:100%">
+                            <span id="StaffingNotYetApprovedMsg" class="h4">
+                                <span class="glyphicon glyphicon-hand-right"></span>
+                                {{Labels.StaffingNotYetApprovedMsg}}
+                            </span>
+                        </div>
+                        <div ng-show="BudgetIcarStatus" class="badge alert-info" style="width:100%">
+                            <span id="ICARNotYetApprovedMsg" class="h4">
+                                <span class="glyphicon glyphicon-hand-right"></span>
+                                ICAR plan is not yet reviewed
+                            </span>
+                        </div>
+                        <div ng-show="MatterHasCompanyBudget" class="badge alert-info" style="width:100%">
+                            <span id="HasCompanyBudgetMsg" class="h4">
+                                <span class="glyphicon glyphicon-hand-right"></span>
+                                {{Labels.HasCompanyBudgetMsg}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-show="BudgetShow" class="col-md-12" ng-cloak>
+
+                <div class="col-lg-8 col-xs-12" style="padding-right: 0;padding-left: 0;">
+                    <div style="border:1px ;padding-bottom:5px;">
+                        <button id="Export" type="button" title="Export" ng-click="Export()" class="menubar-btn-small">
+                            <i class="mdi mdi-file-excel mdicolor1"></i>
+                        </button>
+                        <button id="Notification" type="button" title="{{Labels.BudgetBtnNotification}}" ng-show="Shownotificationbutton" ng-click="Notification()" class="menubar-btn-small">
+                            <i class="mdi mdi-filter mdicolor1"></i>
+                        </button>
+                        <button id="Version" type="button" title="{{Labels.BudgetBtnNewVersion}}" ng-show="Showversionbutton" ng-click="Version()" class="menubar-btn-small">
+                            <i class="mdi mdi-currency-usd mdicolor1"></i>
+                        </button>
+                        <button id="consult" type="button" title="{{Labels.BudgetBtnConsult}}" ng-show="Showconsultbutton" ng-click="Version()" class="menubar-btn-small">
+                            <i class="mdi mdi-account-multiple-outline mdicolor1"></i>
+                        </button>
+                        <button id="Save" type="button" title="{{Labels.BudgetBtnSave}}" ng-show="Showbutton" ng-click="Save('Save')" class="menubar-btn-small">
+                            <i class="mdi mdi-content-save mdicolor1"></i>
+                        </button>
+                        <button id="Submit" type="button" title="Submit" ng-show="Showbutton" ng-click="Save('Submit')" class="menubar-btn-small">
+                            <i class="mdi mdi-arrow-up mdicolor1"></i>
+                        </button>
+                        <button id="Print" type="button" title="{{Labels.BudgetBtnPrint}}" ng-click="Print()" class="menubar-btn-small">
+                            <i class="mdi mdi-printer mdicolor1"></i>
+                        </button>
+                        <button id="UploadDocument" type="button" title="Add Budget Documents" ng-click="AddDocument()" class="menubar-btn-small">
+                            <i class="mdi mdi-upload mdicolor1"></i>
+                        </button>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<label id="BudgetTypeLabel" ng-show="ShowBudgetTypeInd" style="width:100px;">&nbsp;Budget Type</label>
+                        <select name="cmbBudgetType" tabindex="3" id="cmbBudgetType" ng-show="ShowBudgetTypeInd" style="width: 20%; max-width: none;"></select>
+                    </div>
+                    <div style="border:1px;padding-top:5px;padding-bottom:5px" class="lightborder" id="DocumentTree">
+                        <div id="treelist"></div>
+                        <div ng-show="ShowUploadDocument" style="font-size:.9em; padding-top: 10px; padding-bottom: 10px;">
+                            <input type="file" name="files" id="files" onchange="angular.element(this).scope().setFiles(this)" /><br />
+                            <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+                            <button id="btnSaveDocMgmt" type="button" ng-disabled="IsSaveDocMgmtEnable" data-toggle="tooltip" title="{{Labels.lblUpload}}" ng-click="InvDocSave()" kendo-button style="width:100px">{{Labels.lblUpload}}</button>&nbsp;
+                        </div>
+                    </div>
+
+                    <div kendo-window="NotesWindow" id="NotesWindow" k-on-close="refreshNotes()" k-width="'80%'" k-height="'90%'" k-visible="false"
+                         k-resizable="true" k-content="openNotes()" modal="true">
+                    </div>
+
+                    <div class="col-md-12 bordertree" id="Fees">
+
+                        <div class="col-md-12 lightborder" style="border:1px;">
+                            <h4 id="BudgetDetail"></h4>
+                            <br />
+                            <br />
+                            <div style="border:1px" class="col-md-12 lightborder">
+                                <div class="form-group body col-md-6" style="padding:10px">
+                                    <label id="lblDescription" class="label-tmpl">&nbsp;</label><input id="txtDescription" type="text" class="k-textbox" />
+                                </div>
+                                <div class="form-group body col-md-6" style="padding:10px">
+                                    <label id="lblDate" class="label-tmpl">Estimated Date&nbsp;</label><input id="txtDate" type="text" class="k-textbox" />
+                                </div>
+
+                                <br />
+                                <br />
+
+                                <div class="col-md-6" style="padding:10px">
+                                    <label class="label-tmpl" id="lblDescActivity">Describe Activity&nbsp;</label>
+                                    <textarea class="k-textbox" name="textarea" id="textarea" rows="5"></textarea>
+                                </div>
+                                <div class="col-md-6" style="padding:10px">
+                                    <span id="lblWarning" style="color:red;display:none">This budget detail item has changed due to staffing changes which have affected the blended rate(s).  Click Cancel if you do not wish to save the changes.</span>
+                                </div>
+
+                            </div>
+
+                            <br />
+                            <br />
+
+                            <div class="col-md-12" id="grid"></div>
+
+                            <br />
+                            <br />
+
+                            <div style="border:1px;text-align:right" class="col-md-12 lightborder">
+                                <div style="padding:10px">
+                                    <button id="savetask" class="menubar-btn">
+                                        <i class="fa fa-check-circle fa-2x"></i><br /> Save
+                                    </button>
+                                    <button id="closetask" class="menubar-btn">
+                                        <i class="fa fa-ban fa-2x"></i><br /> Close
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col-md-12 bordertree" id="Expense">
+
+                        <div class="col-md-12 lightborder" style="border:1px ;">
+                            <h4 class="col-md-4"><lable id="BudgetTaskDetail"></lable></h4>
+
+                            <br />
+                            <br />
+                            <div style="border:1px " class="col-md-12 lightborder">
+                                <div class="form-group body col-md-6" style="padding:10px">
+                                    <label id="lblDescription" class="label-tmpl">&nbsp;</label>
+                                    <input id="txtExpDescription" type="text" class="k-textbox" />
+                                </div>
+
+                                <div class="form-group body col-md-6" style="padding:10px">
+                                    <label id="lblTotal" class="label-tmpl">Item Total&nbsp;</label>
+                                    <input id="txtExpAmt" type="text" class="k-textbox" style="padding-top:10px" />
+                                </div>
+                                <br />
+                                <br />
+
+
+                            </div>
+                            <div style="border:1px " class="col-md-12 lightborder">
+                                <div class="col-md-6" style="padding:10px">
+                                    <label class="label-tmpl table" id="lblDescActivity">Describe Activity&nbsp;</label>
+                                    <textarea class="k-textbox" name="textarea" id="textExparea" rows="5"></textarea>
+                                </div>
+                                <div class="form-group body col-md-6" style="padding:10px">
+                                    <label id="lblDate" class="label-tmpl">Estimated Date&nbsp;</label>
+                                    <input id="txtExpDate" type="text" class="k-textbox" />
+                                </div>
+                            </div>
+
+                            <br />
+                            <br />
+
+                            <div style="border:1px;text-align:right" class="col-md-12 lightborder">
+                                <div style="padding:10px">
+                                    <button id="saveExptask" class="menubar-btn" title="Save">
+                                        <i class="fa fa-check-circle fa-2x"></i><br />
+                                    </button>
+                                    <button id="closeExptask" class="menubar-btn" title="Close">
+                                        <i class="fa fa-ban fa-2x"></i><br />
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col-md-12" id="BudgetNotification">
+                        <div class="col-md-12 lightborder" style="border:1px ;">
+                            <label class="h5 col-md-12" id="lblBudgetNotificationTitle">Budget level, threshold percent and budget email notification options are available on this page.</label>
+                            <hr class="col-md-12" />
+
+                            <div class="form-group">
+                                <label id="lblBudgetLevel" class="label-tmpl">Budget Level:</label>
+                                <input id="BudgetLevel" />
+
+                            </div>
+
+                            <div class="form-group">
+                                <label id="lblThresholdLevel" class="label-tmpl">Threshold Percent:</label>
+                                <input id="ThresholdLevel" />
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <input name="EmailInd" id="EmailInd" type="checkbox" value="false" /><label id="MsgNotEmailText"></label>
+                            </div>
+
+                            <hr class="col-md-12" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-xs-12">
+                    <div class="row"><label id="lblSubmissionStatus" class="LabelNormal" style="border:1px solid;padding:4px;    font-size: 12px !important; width:150px; float: right;">{{SubmissionStatusMsg}}</label></div>
+
+                    <div class="row lightborder" style="border:1px">
+                        <div id="BudgetChart" style="max-height:250px;"></div>
+                    </div>
+                    <div class="row lightborder" id="Budgetdocuments" style="border:5px" ng-show="ShowBudgetDocList">
+                        <span id="lblBudgetDoc" class="h4">{{Labels.lblBudgetDoc}}</span>
+                        <div kendo-grid="BudgetDocsGrid" id="BudgetDocsGrid" k-options="BudgetDocsGridOptions">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <script id="CdDesctemplate" type="text/x-kendo-template">
+                <div style="width: 78%; word-break: break-all; float: right;display: contents;">
+
+
+                    # if (data.Cd !== "EXP") { #
+                    <div style="display: inline">#: Cd #</div>
+                    # } #
+                    <div style="display: inline"></div>
+                    <div style="display: inline"></div>
+                    <div id="#: id #ph" style="display:none">#: LevelId #</div>
+                    # if (data.LevelId !== "Detail") { #
+                    <div style="display: inline">#: Descrip #</div>
+                    # } #
+
+                    # if (data.LevelId === "Detail" && data.Cd === "") { #
+                    <a class="taskdetaildesc amount" id="#: id #task" style="display: inline-block">#: Descrip #</a>
+                    # } #
+
+                    # if (data.LevelId === "Detail" && data.Cd === "EXP") { #
+                    <a class="taskdetaildescExp amount" id="#: id #task" style="display: inline-block">#: Descrip #</a>
+                    # } #
+
+                </div>
+
+
+            </script>
+
+            <script id="Amounttemplate" type="text/x-kendo-template">
+                <div id="Amount" style="display: inline-block">
+
+                    <span class="currencyinput">#:Currencysymbol # <span id="#: id #l" class="amount" name="#: parentId #">#:Amount #</span></span>
+                    <input id="#: id #t" type="text" class="k-textbox textbox" value="#= Amount #" style="display:none" />
+
+                </div>
+
+
+            </script>
+
+            <script id="AmountSpendtemplate" type="text/x-kendo-template">
+                <div id="AmountSpend" style="display: inline-block">
+
+                    <span class="currencyinput">#:Currencysymbol # <span id="#: id #z" class="amount">#:ActualAmount #</span></span>
+                </div>
+
+
+            </script>
+
+            <script id="PaidAmountTemplate" type="text/x-kendo-template">
+                <div id="PaidAmount" style="display: inline-block">
+                    <span class="currencyinput">#:Currencysymbol # <span id="#: id #z" class="amount">#:PaidAmount #</span></span>
+                </div>
+            </script>
+
+            <script id="Datetemplate" type="text/x-kendo-template">
+                <div id="Date" style="display: inline-block">
+                    <div id="#: id #d" class="amount" name="#: parentId #">#: ProjectedCompletionDt #</div>
+                    <input id="#: id #nd" type="text" class="k-textbox textbox" value="#= ProjectedCompletionDt #" style="display:none" />
+
+                </div>
+
+
+            </script>
+
+            <script id="Statustemplate" type="text/x-kendo-template">
+                    <div id="Status" style="display: inline-block">
+                        <button kendo-button class="k-button status buttonstatus" id="#: id #a" name="#: parentId #">#: Status #</button>
+                        <button kendo-button class="k-button status buttonstatus" id="#: id #p" name="DivStatus" style="display:none">Pending</button>
+                        <!--<div class="status" id="#: id #a" name="#: parentId #">#: Status #</div>
+                <div class="status" id="#: id #p" name="DivStatus" style="display:none">Pending</div>-->
+                    </div>
+
+
+            </script>
+
+            <script id="Stafftemplate" type="text/x-kendo-template">
+                <div style="display: inline-block">
+                    # if (data.LevelId === "Task") { #
+                    <button kendo-button class="k-button addbutton" id="#: id #">Add Detail</button>
+                    # } #
+
+                    # if (data.LevelId === "Detail") { #
+                    <a class="deletebutton amount" id="#: id #Remove">Remove</a>
+                    # } #
+                </div>
+
+
+            </script>
+
+            <script id="Notestemplate" type="text/x-kendo-template">
+                <div style="display: inline-block">
+                    # if (data.NotesInd === "N") { #
+                    <div id="#: id #div" class="notes" name="#: LevelId #_#: NotesInd #" style='background-image: url(Content/images/appicons/BlankNote_24.png);'>
+
+                    </div>
+                    # } #
+
+                    # if (data.NotesInd === "Y") { #
+                    <div id="#: id #div" class="notes" name="#: LevelId #_#: NotesInd #" style='background-image: url(Content/images/appicons/Notes_24.png);margin-left:10px !important'>
+
+                    </div>
+                    # } #
+
+
+
+                </div>
+
+
+            </script>
+
+        </form>
+    </div>
+</div>
+
+<style>
+    html {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .notes {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        border-radius: 0%;
+        background-size: 24px 24px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 0px;
+        margin-left: 5px;
+    }
+
+    /*For loading image*/
+    .Processing {
+        opacity: 0.9;
+        background-color: white;
+    }
+
+    #fees .k-window {
+        z-index: 3 !important;
+    }
+
+    div.bootbox.modal.fade.in {
+        z-index: 99999 !important;
+    }
+
+    .textbox {
+        width: 7.4em;
+    }
+
+    .buttonstatus {
+        width: 6.4em;
+    }
+
+    .LabelNormal {
+        height: 16px !important;
+        font-family: Arial,Helvetica, sans-serif !important;
+        font-size: 10pt !important;
+    }
+
+    /*class form hand symbol*/
+    .Select {
+        cursor: pointer !important;
+    }
+
+    .k-grid tr {
+        border-width: 1px;
+    }
+
+    /*Class for page border*/
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    /*class for label font and weight*/
+    .labelAmount {
+        font-weight: 100;
+        line-height: .1;
+        display: inline-block;
+    }
+
+    .k-grid-header {
+        padding-right: 0px !important;
+    }
+
+    /*class for horizontal line in grid after every row*/
+    .k-grid tr td {
+        border-bottom: 1px dotted black;
+        border-left: 1px dotted black;
+    }
+
+    /*Class for showing scrollbar and to change background colour of grid body*/
+    .k-grid-content {
+        overflow-y: auto;
+        overflow-x: auto;
+        background-color: #eaf4f9;
+    }
+
+    .BudgetNotification {
+        z-index: 99999 !important;
+    }
+
+    .Export {
+        color: #606060;
+        font-size: 24px !important;
+        line-height: 1 !important;
+    }
+
+    .currencyinput input {
+        border: 0;
+    }
+
+    #Budgetdocuments {
+        margin-left: 5px;
+    }
+</style>

@@ -1,0 +1,542 @@
+﻿[
+  {
+    "URI": "/",
+    "Page": "Views/Home/Landing.html",
+    "Key": ""
+  },
+  {
+    "URI": "https://www.google.com/",
+    "Page": "/Assure",
+    "Key": "ALI"
+  },
+  {
+    "URI": "/Error",
+    "Page": "Views/Home/Error.html",
+    "Key": "ERR"
+  },
+  {
+    "URI": "/Admin/Claimlist",
+    "Page": "Views/Admin/Claimlist/Claimlist.html",
+    "Key": "CLLST"
+  },
+  {
+    "URI": "/Admin/CompCodeDetails",
+    "Page": "Views/Admin/CompCodeDetails/ComplianceDetails.html",
+    "Key": "COMPL"
+  },
+  {
+    "URI": "/Admin/CompCodeDetails/CompCodeSort",
+    "Page": "Views/Admin/CompCodeDetails/CompCodeSort.html",
+    "Key": "COMPL"
+  },
+  {
+    "URI": "/Admin/DataExchangeLogging",
+    "Page": "Views/Admin/DataExchange/DataExchangeLogging.html",
+    "Key": "DEXL"
+  },
+  {
+    "URI": "/Admin/ApprovalMaintenance",
+    "Page": "Views/Admin/Approval Maintenance/ApprovalMaintenance.html",
+    "Key": "APV"
+  },
+  {
+    "URI": "/Admin/SupportDataTranslation",
+    "Page": "Views/Admin/SupportDataTranslation/SupportDataTranslation.html",
+    "Key": "TRSD"
+  },
+  {
+    "URI": "/Admin/Division",
+    "Page": "Views/Admin/Division/Division.html",
+    "Key": "ADMNT"
+  },
+  {
+    "URI": "/Admin/Lawfirm",
+    "Page": "Views/Admin/Lawfirm/Lawfirm.html",
+    "Key": "ADMNL"
+  },
+  {
+    "URI": "/Admin/EmailsAudit",
+    "Page": "Views/Admin/Matter/EmailsAudit.html",
+    "Key": "ADMEA"
+  },
+  {
+    "URI": "/Admin/CloneLawfirm",
+    "Page": "Views/Admin/CloneLawfirm/CloneLawfirm.html",
+    "Key": "LFOC"
+  },
+  {
+    "URI": "/Admin/LetterFormat/ApprovalPhrase",
+    "Page": "Views/Admin/LetterFormat/ApprovalPhrase.html",
+    "Key": "LET"
+  },
+  {
+    "URI": "/Admin/LetterFormat/ExternalAddressess",
+    "Page": "Views/Admin/LetterFormat/ExternalAddresses.html",
+    "Key": "LET"
+  },
+  {
+    "URI": "/Admin/LetterFormat/MatterManagerAssignmentLetter",
+    "Page": "Views/Admin/LetterFormat/MatterManagerAssignmentLetter.html",
+    "Key": "LET"
+  },
+  {
+    "URI": "/Admin/LetterFormat",
+    "Page": "Views/Admin/LetterFormat/LetterFormat.html",
+    "Key": "LET"
+  },
+  {
+    "URI": "/Admin/CaseManagement",
+    "Page": "Views/Admin/Case Management/CaseManagementHome.html",
+    "Key": "ADMMM"
+  },
+  {
+    "URI": "/Admin/NoFaultOfficeState",
+    "Page": "Views/Admin/NoFaultOfficeState/NoFaultOffStateMaint.html",
+    "Key": "ANFOS"
+  },
+  {
+    "URI": "/Admin/ControlLogMaintenanace",
+    "Page": "Views/Admin/ControlLogMaintenanace/ControlLogMaintenanace.html",
+    "Key": "CTRLG"
+  },
+  {
+    "URI": "/Admin/SystemOptions/DivisionLOBMaintenance",
+    "Page": "Views/Admin/SystemOptions/DivisionLOBMaintenance.html",
+    "Key": "ALOB"
+  },
+  {
+    "URI": "/Admin/SystemOptions",
+    "Page": "Views/Admin/SystemOptions/SystemOptions.html",
+    "Key": "ADMSM"
+  },
+  {
+    "URI": "/Admin/Maintenance",
+    "Page": "Views/Admin/Maintenance/Maintenance.html",
+    "Key": "MNTN"
+  },
+  {
+    "URI": "/Admin/SessionSettings",
+    "Page": "Views/Admin/SessionSettings/SessionSettings.html",
+    "Key": "SESS"
+  },
+  {
+    "URI": "/Admin/SupportData",
+    "Page": "Views/Admin/SupportData/SupportData.html",
+    "Key": "SUP"
+  },
+  {
+    "URI": "/Admin/Timekeeper",
+    "Page": "Views/Admin/Timekeeper/Timekeeper.html",
+    "Key": "TKR"
+  },
+  {
+    "URI": "/Admin/ClaimHandlerMapping",
+    "Page": "Views/Admin/ClaimHandlerMapping/ClaimHandlerMapping.html",
+    "Key": "CHMI"
+  },
+  {
+    "URI": "/Admin/PaymentInformation",
+    "Page": "Views/Admin/PaymentInformation/PaymentInformation.html",
+    "Key": "XPY"
+  },
+  {
+    "URI": "/Admin/TrackCodeMaintenance",
+    "Page": "Views/Admin/TrackCodeMaintenance/TrackCodeMaintenanceHome.html",
+    "Key": "TRKCD"
+  },
+  {
+    "URI": "/Admin/ToDoListAccess",
+    "Page": "Views/Admin/ToDoListAccess/ToDoListAccess.html",
+    "Key": "ATDLA"
+  },
+  {
+    "URI": "/Admin/RelatedOffice",
+    "Page": "Views/Admin/RelatedOffices/RelatedOffices.html",
+    "Key": "ADMRO"
+  },
+  {
+    "URI": "/Admin/VendorHandler",
+    "Page": "Views/VendorHandler/VendorHandlerMapping.html",
+    "Key": "AVHMI"
+  },
+  {
+    "URI": "/Admin/AuditorAssignment",
+    "Page": "Views/Admin/AuditorAssignment/AuditorAssignment.html",
+    "Key": "ADASM"
+  },
+  {
+    "URI": "/Admin/LawFirmContract",
+    "Page": "Views/Admin/LawFirmContract/LawFirmContract.html",
+    "Key": "LFC"
+  },
+  {
+    "URI": "/Admin/LawFirmGuidelineAudit",
+    "Page": "Views/Admin/LawFirmContract/LawFirmGuidelineAudit.html",
+    "Key": "LFGA"
+  },
+  {
+    "URI": "/Common/GlobalSearch",
+    "Page": "Views/Common/GlobalSearch/GlobalSearch.html",
+    "Key": "GSRCH"
+  },
+  {
+    "URI": "/Common/LssEmail",
+    "Page": "Views/Common/LssEmail/LssEmail.html",
+    "Key": "EMTMP"
+  },
+  {
+    "URI": "/Common/SearchDirectory",
+    "Page": "Views/Common/SearchDirectory/SearchDirectory.html",
+    "Key": "DIR"
+  },
+  {
+    "URI": "/Common/SearchMatter",
+    "Page": "Views/Common/SearchMatter/SearchMatter.html",
+    "Key": "TPEML"
+  },
+  {
+    "URI": "/Invoice/AddExpense",
+    "Page": "Views/Invoice/AddExpense/AddExpense.html",
+    "Key": "ATPE"
+  },
+  {
+    "URI": "/Invoice/AppealHome",
+    "Page": "Views/Invoice/AppealHome/AppealHome.html",
+    "Key": "INAPL"
+  },
+  {
+    "URI": "/Invoice/AppealLineItems",
+    "Page": "Views/Invoice/AppealLineItems/AppealLineItems.html",
+    "Key": "PLIAP"
+  },
+  {
+    "URI": "/Invoice/InvoiceHome",
+    "Page": "Views/Invoice/InvoiceHome/InvoiceHome.html",
+    "Key": "INVHM"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesHome/ResetInvoiceToPrevPhase",
+    "Page": "Views/Invoice/InvoicePhasesHome/ResetInvToPrevPhase.html",
+    "Key": "INRES"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesHome/InvoiceRecap",
+    "Page": "Views/Invoice/InvoicePhasesHome/InvoiceRecap.html",
+    "Key": "INREC"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesHome/InvoiceSort",
+    "Page": "Views/Invoice/InvoicePhasesHome/InvoiceSort.html",
+    "Key": "IFSO"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesHome/InvoiceLetterForCompletion",
+    "Page": "Views/Invoice/InvoicePhasesHome/InvoiceLetterForCompletion.html",
+    "Key": "ILFC"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesHome",
+    "Page": "Views/Invoice/InvoicePhasesHome/InvoicePhasesHome.html",
+    "Key": "INPHM"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/ComplianceCodePopup",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/ComplianceCode.html",
+    "Key": "ICCS"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/PanelLineItemsHistory",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/PanelLineItemsHistory.html",
+    "Key": "PLIH"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/PanelLineItemsNotes",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/PanelLineItemsNotes.html",
+    "Key": "PLIN"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/NoticeLetter",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/NoticeLetter.html",
+    "Key": "NOTP"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/LoadFlatAmntreductionScreen",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/FlatAmountReduction.html",
+    "Key": "FARD"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/LoadTrackCodeScreen",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/TrackCode.html",
+    "Key": "TRKCS"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/CreateNewTrackCode",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/NewTrackCode.html",
+    "Key": "NTRCD"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/AddCompCode",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/AddCompCodeInvoice.htm",
+    "Key": "ICCS"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/AddTrackCode",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/AddTrackCodeInvoice.htm",
+    "Key": "TRKCS"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/ExpenseReserve",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/ExpenseReserve.htm",
+    "Key": "PLNI"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/TimeKeeperHistory",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/TimeKeeperHistory.html",
+    "Key": "PLITH"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/InvoicePhasesLineItems.html",
+    "Key": "PLNI"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/InvoiceLineItemsSort",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/InvoiceLineItemsSort.html",
+    "Key": "LIFS"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/InvoiceSummaryReport",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/InvoiceSummaryReport.html",
+    "Key": "INVSM"
+  },
+  {
+    "URI": "/Invoice/InvoiceSubmissionStatus",
+    "Page": "Views/Invoice/InvoiceSubmissionStatus/InvoiceSubmissionStatus.html",
+    "Key": "INTN"
+  },
+  {
+    "URI": "/Invoice/ResponseHome",
+    "Page": "Views/Invoice/ResponseHome/ResponseHome.html",
+    "Key": "HOM"
+  },
+  {
+    "URI": "/Invoice/ResponseLineItems/ResponseNotificationLetter",
+    "Page": "Views/Invoice/ResponoseLineItems/ResponseNotificaitonLetter.html",
+    "Key": "LFNot"
+  },
+  {
+    "URI": "/Invoice/ResponseLineItems",
+    "Page": "Views/Invoice/ResponseLineItems/ResponseLineItems.html",
+    "Key": "RESLI"
+  },
+  {
+    "URI": "/Invoice/ThirdPartyExpense",
+    "Page": "Views/Invoice/ThirdPartyExpense/ThirdPartyExpense.html",
+    "Key": "TPE"
+  },
+  {
+    "URI": "/Matter/Matter/MatterInfo",
+    "Page": "Views/Matter/Matter/MatterInformationPage.html",
+    "Key": "MATN"
+  },
+  {
+    "URI": "/Matter/Matter/sfad",
+    "Page": "Views/Matter/Matter/sfad.html",
+    "Key": "SFAD"
+  },
+  {
+    "URI": "/Matter/Matter/LeadAttorneySelection",
+    "Page": "Views/Matter/Matter/LeadAttorneySelection.html",
+    "Key": "LDATN"
+  },
+  {
+    "URI": "/Matter/Matter/Notes",
+    "Page": "Views/Matter/Matter/Notes.html",
+    "Key": "NOTE"
+  },
+  {
+    "URI": "/Matter/MatterInformation/LitigationScan",
+    "Page": "Views/Matter/MatterInformation/LitigationScan.htm",
+    "Key": "LTS"
+  },
+  {
+    "URI": "/Matter/Matter/TimekeeperSummary",
+    "Page": "Views/Matter/Matter/TimekeeperSummary.htm",
+    "Key": "TKS"
+  },
+  {
+    "URI": "/Matter/Matter/NewMatter",
+    "Page": "Views/Matter/Matter/NewMatter.html",
+    "Key": "NMT"
+  },
+  {
+    "URI": "/Matter/Matter",
+    "Page": "Views/Matter/Matter/MatterSearchLists.html",
+    "Key": "SMT"
+  },
+  {
+    "URI": "/Matter/MatterInformation",
+    "Page": "Views/Matter/MatterInformation/",
+    "Key": "MATN"
+  },
+  {
+    "URI": "/Matter/MatterInformation/MatterDirectory",
+    "Page": "Views/Matter/MatterInformation/MatterDirectory.htm",
+    "Key": "MDPO"
+  },
+  {
+    "URI": "/Matter/Matter/MatterFirms",
+    "Page": "Views/Matter/Matter/MatterLawFirmList.html",
+    "Key": "MATFM"
+  },
+  {
+    "URI": "/Tools/Calendar",
+    "Page": "Views/Tools/Calendar/Calendar.html",
+    "Key": "CLFC"
+  },
+  {
+    "URI": "/Tools/GlobalCalendar",
+    "Page": "Views/Tools/Calendar/GlobalCalendar.html",
+    "Key": "GCA2L"
+  },
+  {
+    "URI": "/Tools/LawFirmLookup/ShowLawFirmLookUp",
+    "Page": "Views/Tools/LawFirmLookup/LawFirmLookup.html",
+    "Key": "LFL"
+  },
+  {
+    "URI": "/Tools/LawFirmLookup",
+    "Page": "Views/Tools/LawFirmLookup/LawFirmLookup.html",
+    "Key": "LFL"
+  },
+  {
+    "URI": "/Tools/LawfirmProfile",
+    "Page": "Views/Tools/LawfirmProfile/LawfirmProfile.html",
+    "Key": "LFP"
+  },
+  {
+    "URI": "/Tools/Todo",
+    "Page": "Views/Tools/TODO/TODOList.html",
+    "Key": "TDO"
+  },
+  {
+    "URI": "/Tools/DashBoard",
+    "Page": "Views/Tools/Dashboard/DashBoard.html",
+    "Key": "DASH"
+  },
+  {
+    "URI": "/Tools/InvoiceSearch",
+    "Page": "Views/Tools/InvoiceSearch/InvoiceSearch.html",
+    "Key": "INSE"
+  },
+  {
+    "URI": "/Tools/InvoiceSearchSort",
+    "Page": "Views/Tools/InvoiceSearch/InvoiceSearchSort.html",
+    "Key": "IFSO"
+  },
+  {
+    "URI": "/Tools/ExpertWitness",
+    "Page": "Views/Tools/ExpertWitness/ExpertWitness.html",
+    "Key": "EPTWS"
+  },
+  {
+    "URI": "/Tools/AddExpertWitness",
+    "Page": "Views/Tools/ExpertWitness/_AddWitness.html",
+    "Key": "EPTWS"
+  },
+  {
+    "URI": "/Tools/AddMatterNotesWitness",
+    "Page": "Views/Tools/ExpertWitness/_AddMatterNote.html",
+    "Key": "EPTWS"
+  },
+  {
+    "URI": "/Tools/LegalDataAnalytics",
+    "Page": "Views/Tools/LegalDataAnalytics/LegalDataAnalytics.html",
+    "Key": "LDA"
+  },
+  {
+    "URI": "/Tools/LitigationScanSummary",
+    "Page": "Views/Tools/LitigationScan/LitigationScanSummary.html",
+    "Key": "LSR"
+  },
+  {
+    "URI": "/Tools/LitigationScan",
+    "Page": "Views/Matter/MatterInformation/LitigationScan.htm",
+    "Key": "LTS"
+  },
+  {
+    "URI": "/Matter/MatterInformation/StaffTimeKeeper",
+    "Page": "Views/Matter/MatterInformation/StaffTimeKeeper.html",
+    "Key": "LWPRO"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/ShowCompleteApprovalScreen",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/CompleteApproval.html",
+    "Key": "ICOMA"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/ShowCompleteMsgBox",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/CompleteMsgBox.html",
+    "Key": "ICMB"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/ShowResponseWaivedScreen",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/ResponseWaived.html",
+    "Key": "PLIRW"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/ShowInvoiceDiscountPrompt",
+    "Page": "Views/Invoice/InvoicePhasesLineItems/InvoiceDiscountPrompt.html",
+    "Key": "INDIS"
+  },
+  {
+    "URI": "/Tools/LawFirmLookup/CollegeLookup",
+    "Page": "Views/Tools/LawFirmLookup/CollegeLookup.html",
+    "Key": "PROFI"
+  },
+  {
+    "URI": "/Admin/CompCodeDetails/CompcodeDetail",
+    "Page": "Views/Admin/CompCodeDetails/CompcodeDetail.html",
+    "Key": "COMCD"
+  },
+  {
+    "URI": "/Admin/CompCodeDetails/CompCodeGuidelines",
+    "Page": "Views/Admin/CompCodeDetails/CompCodeGuidelines.html",
+    "Key": "ACCO"
+  },
+  {
+    "URI": "/Admin/PromptPayMaint",
+    "Page": "Views/Admin/PromptPayMaintenance/PromptPayMaint.html",
+    "Key": "PMPAY"
+  },
+  {
+    "URI": "/UserProfile/Profile",
+    "Page": "Views/Common/Profile/UserProfile.html",
+    "Key": "UPRO"
+  },
+  {
+    "URI": "/Invoice/InvoicePhasesLineItems/LoadSingleInvoiceSelectionScreen",
+    "Page": "Views/invoice/invoicephaseslineitems/singleinvoiceselection.html",
+    "Key": "SINV"
+  },
+  {
+    "URI": "/Admin/ControlLogMaintenanace/ControlLogViewInvoice",
+    "Page": "Views/Admin/ControlLogMaintenanace/ControlLogViewInvoice.html",
+    "Key": "CLVI"
+  },
+  {
+    "URI": "/Admin/CaseManagement/Partials/_AdminPage",
+    "Page": "Views/Admin/Case Management/Partials/_AdminPage.html",
+    "Key": "ADMMM"
+  },
+  {
+    "URI": "/Home/DiversityPopUp",
+    "Page": "/UX/Views/Home/DiversityPopUp.html",
+    "Key": "ADLS"
+  },
+  {
+    "URI": "/Tools/LegalDhashboeard",
+    "Page": "Views/Tools/Dashboard/SisenseDashBoard.html",
+    "Key": "SISD"
+  }
+]

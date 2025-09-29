@@ -1,0 +1,1468 @@
+﻿<script src="Scripts/Controllers/LitigationScanController.js"></script>
+
+
+<div class="container-fluid" id="banner">
+    <div class="row landing-page-bgimg">
+        <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5 pr-0 ">
+            <div class="center-bg-matter  bg-padding">
+                <p class="landing-page-title">DXC Assure Legal insights..</p>
+                <p class="landing-page-heading">Data that <br />Delivers</p>
+                <p class="landing-page-title">Leveraging data and technology to mitigate litigation and claims risk and reduce legal spend</p>
+                <p>
+                    <button class="btn btn-primary landing-page-button" name="bannerBtn"> GET STARTED <i class="fa fa-chevron-circle-right"></i></button>
+                </p>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-7 col-xl-7 pr-0">
+            <img src="Content/images/bgimg/banner.jpg" alt="Litigation Scan" title="Litigation Scan" class="img-responsive" />
+        </div>
+        <div class="col-sm-12 landing-page-bottom">
+            &nbsp;
+        </div>
+    </div>
+</div>
+
+<div ng-cloak lss-page pageName="LTS" id="LTS" style="display:none">
+    <div ng-controller="LitigationScanCtrl">
+        <!-- <div class="popup-mpageTitle ng-binding standardFont8Bold" style="font-weight:800;" ng-cloak>{{Labels.lblLitigationScanHeader}}</div>-->
+        <!--<div id="lblScreenTitle" class="page-title h3 fixed ng-binding">
+            <span>
+                {{Labels.lblLitigationScanHeader}}
+            </span>-->
+
+
+        <form name="frmLegalDataAnalytics" novalidate ng-key-pressed id="frmLegalDataAnalytics">
+            <ul id="panelbar" kendo-panel-bar style="border:none">
+                <li class="k-state-active">
+                    <div class="container-fluid" style="padding-top:10px;font-size:12px;border:none; height:100%">
+                        <div class="row m-0" style="padding-top:50px">
+                            <div class="col-sm-12 col-md-12 col-lg-1 col-xl-1">
+
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group custom-select">
+                                        <input id="State" kendo-combo-box class="input-select-box" tabindex="1" style="width:100%"
+                                               k-placeholder="'Select State'"
+                                               k-data-source="sourceState"
+                                               k-data-text-field="'State'"
+                                               k-data-value-field="'StateId'"
+                                               k-min-length="3"
+                                               ng-model="StateLS"
+                                               k-on-change="OnStateChangeEvent()" />
+                                        <span data-for="State" class="k-mailTo-msg k-invalid-msg"></span>
+
+                                        <!--<label for="State" id="lblState" ng-cloak class="requiredFieldLabel form-label">{{Labels.lblState}}</label>-->
+                                        <label for="State" id="lblState" ng-cloak class="form-label">{{"State Lawsuit Filed *"}} </label>
+
+
+
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group">
+                                        <!--<select id="LitCounty" name="LitCounty" kendo-combo-box class="input-select-box" tabindex="3" style="width:100%"-->
+                                        <input id="LitCounty" kendo-combo-box class="input-select-box" tabindex="2" style="width:100%"
+                                               k-placeholder="'Select County'"
+                                               k-data-source="CountyDataSource"
+                                               k-data-text-field="'county'"
+                                               k-data-value-field="'prem_court_id'"
+                                               k-min-length="3"
+                                               ng-model="litcount"
+                                               k-on-change="OnCountyChangeEvent()" />
+                                        <!--</select>-->
+                                        <span data-for="LitCounty" class="k-mailTo-msg k-invalid-msg"></span>
+                                        <label for="LitCounty" id="lblCounty1" ng-cloak class="form-label">County *</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div style="padding-top:8px; position:relative; float:left; width:162px">
+                                        <label id="lblPreSuite" class="form-label" style="width:210px">{{"I have case details:"}}</label>
+                                    </div>
+                                    <div style="position:relative; float:left; width:52px">
+                                        <div class="form-group float-left">
+
+                                            <input id="rdPreSuite" ng-model="LitiScanType" name="LitiScanType" type="radio" value="PRE" tabindex="3" />
+                                            <label id="lblPreSuite" class="form-label" style="width:auto"> {{"No"}} </label>
+                                            <!--<label id="lblPreSuite" class="form-label" style="width:65%">{{Labels.lblPreSuite}}</label>-->
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="form-group float-left">
+                                            <!--<label id="lblInSuite" class="form-label">{{Labels.lblInSuite}}  </label>-->
+
+                                            <input id="rdInSuite" ng-model="LitiScanType" name="LitiScanType" type="radio" value="IN" tabindex="4" ng-checked="true" />
+                                            <label id="lblInSuite" class="form-label" style="width:auto"> {{"Yes"}} </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divPreSuite">
+
+                                        <select name="cmbCategory" id="cmbCategory" kendo-combo-box style="width:100%"
+                                                k-data-source="CategoryDataSource"
+                                                k-placeholder="'Select Case Type'"
+                                                k-data-text-field="'CaseType'" k-data-value-field="'LSSCaseTypeId'"
+                                                k-min-length="3" tabindex="5" class="input-select-box"></select>
+                                        <input name="OtherCaseType"
+                                               id="OtherCaseType"
+                                               type="text"
+                                               class="form-control k-textbox input-select-box"
+                                               ng-model="OtherCaseType"
+                                               tabindex="7" style="margin-top:5px; display:none;margin-left: 168px;" />
+                                        <span data-for="cmbCategory" class="k-mailTo-msg k-invalid-msg"></span>
+                                        <!--<label for="Category" id="lblCategory" ng-cloak class="form-label">{{Labels.lblCategory}}</label>-->
+                                        <label for="Category" id="lblCategory" ng-cloak class="form-label">{{"Case Type/LOB*"}}</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divPreSuite">
+
+                                        <input name="ClaimNumber"
+                                               id="ClaimNumber" style="width:100%"
+                                               type="text"
+                                               class="form-control k-textbox"
+                                               placeholder="Enter Claim Number"
+                                               ng-model="ClaimNumber"
+                                               tabindex="6" />
+
+                                        <label for="ClaimNumber" id="lblClaimNumber" ng-cloak class="form-label">{{Labels.lblClaimNumber}}</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divPreSuite">
+
+                                        <input id="PlaintiffAttorneyTxt" style="width: 100%; display: block; " tabindex="7" class="form-control k-textbox"
+                                               placeholder="Search Plaintiff Councel"
+                                               ng-model="PlaintiffAttorney" ng-change="AttorneySetup()" />
+
+                                        <input id="PlaintiffAttorney" style="width:100%; display:none; "
+                                               ng-model="PlaintiffAttorney"
+                                               ng-change="AttorneySetup()" />
+
+
+
+                                        <label for="PlaintiffAttorney" id="lblPlaintiffAttorney" ng-cloak class="form-label">{{"Plaintiff Counsel"}}</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divInSuite">
+                                        <input name="DefendantAttorney"
+                                               id="DefendantAttorney"
+                                               type="text" style="width:100%"
+                                               class="form-control k-textbox input-select-box"
+                                               placeholder="Enter Defendant Counsel"
+                                               ng-model="DefendantAttorney"
+                                               tabindex="8" />
+                                        <!--<label for="DefendantAttorney" id="lblDefendantAttorney" ng-cloak class="form-label">{{Labels.lblDefendantAttorney}}</label>-->
+                                        <label for="DefendantAttorney" id="lblDefendantAttorney" ng-cloak class="form-label" style="width:auto!important">{{"Defense Counsel (if known)"}}</label>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divInSuite">
+                                        <input name="CaseNumber"
+                                               id="CaseNumber" style="width:100%"
+                                               type="text"
+                                               class="form-control k-textbox input-select-box"
+                                               placeholder="Enter Case Number"
+                                               ng-model="CaseNumber"
+                                               tabindex="9" />
+                                        <span data-for="CaseNumber" class="k-mailTo-msg k-invalid-msg"></span>
+                                        <label for="CaseNumber" id="lblCaseNumber" ng-cloak class="form-label">{{Labels.lblCaseNumber}}</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divInSuite">
+                                        <input name="CaseName"
+                                               id="CaseName"
+                                               type="text" style="width:100%"
+                                               class="form-control k-textbox input-select-box"
+                                               placeholder="Enter Case Name"
+                                               ng-model="CaseName"
+                                               tabindex="10" />
+                                        <span data-for="CaseName" class="k-mailTo-msg k-invalid-msg"></span>
+                                        <label for="CaseName" id="lblCaseName" ng-cloak class="form-label">{{Labels.lblCaseName}}</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divInSuite">
+                                        <input name="JudgeName"
+                                               id="JudgeName"
+                                               type="text" style="width:100%"
+                                               class="form-control k-textbox input-select-box"
+                                               placeholder="Enter Judge Name"
+                                               ng-model="JudgeName"
+                                               tabindex="11" />
+                                        <span data-for="JudgeName" class="k-mailTo-msg k-invalid-msg"></span>
+                                        <!--<label for="CaseName" id="lblJudgeName" ng-cloak class="form-label">{{Labels.lblJudgeName}}</label>-->
+                                        <label for="CaseName" id="lblJudgeName" ng-cloak class="form-label" style="width:auto!important">{{"Judge Assigned to case"}}</label>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-12 pb-12">
+                                    <div class="form-group divInSuite">
+                                        <input name="CourtName"
+                                               id="CourtName"
+                                               type="text" style="width:100%"
+                                               class="form-control k-textbox input-select-box"
+                                               placeholder="Enter Court Name"
+                                               ng-model="CourtName"
+                                               tabindex="12" />
+                                        <label for="CourtName" id="lblCourtName" ng-cloak class="form-label">{{Labels.lblCourtName}}</label>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-1 col-xl-1">
+
+                            </div>
+                        </div>
+                        <div class="row m-0" style="padding-bottom:50px">
+                            <div class="col-sm-12 text-center pb-12">
+                                <div class="form-group">
+                                    <!--<button class="btn btn-primary landing-page-button" name="bannerBtn"> GET STARTED <i class="fa fa-chevron-circle-right"></i></button>-->
+                                    <button kendo-button
+                                            ng-disabled="(!EnableSearch )"
+                                            ng-click="loadLigitigationScanData('')" tabindex="13"
+                                            class="btn landing-page-button"
+                                            style="background-color: #00a3e2; border-radius: 0px; height: 40px; width: 150px; color: white !important"
+                                            title="EVALUATE">
+                                        EVALUATE
+                                        <i class="fa fa-chevron-circle-right fa-lg"></i>
+                                    </button>
+                                    &nbsp;
+                                    <button kendo-button ng-disabled="(!EnableSearch )" class="btn landing-page-button"
+                                            ng-click="clearLigitigationScanData()"
+                                            style="background-color: #00a3e2; border-radius: 0px; height: 40px; width: 150px; color: white !important"
+                                            title="Clear">
+                                        CLEAR
+                                    </button>
+                                    <!--&nbsp;
+                                    <button kendo-button ng-disabled="(!EnableSavedSearch )" class="btn landing-page-button"
+                                            ng-click="callSaveSearch()"
+                                            style="background-color: #00a3e2; border-radius: 0px; height: 40px; width: 150px; color: white !important"
+                                            title="More Information">
+                                        More Information
+                                    </button>-->
+                                    <!--<button kendo-button
+                                            ng-click="clearLitiScanFilter()"
+                                            tabindex="5"
+                                            style="width:50px; margin:0px 10px 10px 0px;height:27px"
+                                            title="Clear">
+                                        <i class="mdi mdi-18px saveclass mdi-filter-remove" aria-hidden="true"></i>
+                                    </button>-->
+                                    <!--<button kendo-button ng-click="loadPreviousHistory()"
+                                            tabindex="5"
+                                            style="width:50px;margin:0px 10px 10px 0px;height:27px"
+                                            title="View Previous Result Sets">
+                                        <i class="mdi mdi-18px saveclass mdi-undo-variant" aria-hidden="true"></i>
+                                    </button>-->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4" hidden></div>
+                        <div class="col-xs-4 col-sm-4 col-md-4" hidden>
+                            <!--<div class="col-sm-4">-->
+                            <div class="form-group" hidden>
+                                <h4>Evaluate your case</h4>
+                            </div>
+
+                            <div class="form-group" hidden>
+
+                                <label for="County" id="lblCounty" ng-cloak style="width:165px">County</label>
+
+                                <input id="County" kendo-combo-box class="input-select-box" tabindex="75"
+                                       k-placeholder="''"
+                                       k-data-text-field="'Name'"
+                                       k-data-value-field="'Id'"
+                                       k-min-length="3" k-data-source="sourceCounty"
+                                       k-on-change="OnCountyChangeEvent()" />
+
+
+                            </div>
+
+
+                            <!--</div>
+                            <div class="col-sm-4">-->
+                            <!--</div>
+                            <div class="col-sm-4">-->
+                            <div class="form-group" hidden>
+
+                                <label for="LSSCaseType" id="lblLSSCaseType" ng-cloak style="width:165px">{{Labels.LSSCaseType}}</label>
+
+                                <input name="LSSCasetype"
+                                       id="LSSCasetype"
+                                       type="text"
+                                       class="form-control k-textbox input-select-box"
+                                       ng-model="LSSCasetype"
+                                       tabindex="7" readonly />
+
+                            </div>
+
+
+
+
+                            <!--</div>-->
+                        </div>
+                        <div class="col-lg-4" hidden></div>
+                    </div>
+
+                </li>
+            </ul>
+
+            <ul id="templatePreviousPreSuiteInfo" kendo-panel-bar style="font-size:12px;" aria-hidden="true">
+                <li class="">
+                    <span class="smallerText ">Pre-Suit Legal Insights Search History</span>
+                    <div kendo-grid="PreviousPreSuiteInfoGrid" id="PreviousPreSuiteInfoGrid" k-options="PreviousPreSuiteInfoGridOptions"></div>
+                </li>
+            </ul>
+            <ul id="templatePreviousInSuiteInfo" kendo-panel-bar style="font-size:12px;" aria-hidden="true">
+                <li class="">
+                    <span class="smallerText ">In-Suit Legal Insights Search History</span>
+                    <div kendo-grid="PreviousInSuiteInfoGrid" id="PreviousInSuiteInfoGrid" k-options="PreviousInSuiteInfoGridOptions"></div>
+                </li>
+            </ul>
+
+            <span class="k-link k-header litigation-result-header">
+                {{searchCriteria}}
+                <div style="float:right;font-size:20px;">
+                    <i class="fa fa-print" title="Print" ng-click="PrintLitigationScanSection()"></i>
+                    <i class="fa fa-file-pdf-o" title="Download as PDF" ng-click="DownloadAsPDFLitigationScanSection()"></i>
+                </div>
+            </span>
+            <div id="LitigationScanSection" class="col-xs-12 col-sm-12" style="padding: 0px !important">
+
+                <style type="text/css" media="print">
+                    @media print {
+                        body {
+                            -webkit-print-color-adjust: exact;
+                        }
+
+                        .fa-briefcase:before {
+                            content: "\f0b1";
+                        }
+
+                        .fa-university:before {
+                            content: "\f19c";
+                        }
+
+                        .font-awesome-style {
+                            font-size: 40px !important;
+                            line-height: 1.156 !important;
+                            color: #004691;
+                        }
+
+                        .fa {
+                            display: inline-block;
+                            font: normal normal normal 14px/1 FontAwesome;
+                            font-size: inherit;
+                            text-rendering: auto;
+                            -webkit-font-smoothing: antialiased;
+                            -moz-osx-font-smoothing: grayscale;
+                        }
+
+                        @font-face {
+                            font-family: 'FontAwesome';
+                            src: url('Content/fonts/fontawesome-webfont.eot?v=4.7.0');
+                            src: url('Content/fonts/fontawesome-webfont.eot?#iefix&v=4.7.0') format('embedded-opentype'), url('Content/fonts/fontawesome-webfont.woff2?v=4.7.0') format('woff2'), url('Content/fonts/fontawesome-webfont.woff?v=4.7.0') format('woff'), url('Content/fonts/fontawesome-webfont.ttf?v=4.7.0') format('truetype'), url('Content/fonts/fontawesome-webfont.svg?v=4.7.0#fontawesomeregular') format('svg');
+                            font-weight: normal;
+                            font-style: normal;
+                        }
+
+                        .litigation-saturate {
+                            -webkit-filter: saturate(3);
+                            filter: saturate(3);
+                        }
+
+                        .print-label {
+                            font-weight: bold !important;
+                        }
+
+                        .litigation-table {
+                            width: 100% !important;
+                        }
+
+
+
+                            .litigation-table > tbody > tr > td {
+                                border-top: 1px solid #a5adb8 !important;
+                                border-left: 1px solid #a5adb8 !important;
+                                border-bottom: 1px solid #a5adb8 !important;
+                                border-right: 1px solid #a5adb8 !important;
+                                padding: 8px;
+                                line-height: 1.42857143;
+                                vertical-align: top;
+                            }
+
+                        table {
+                            border-spacing: 0;
+                            border-collapse: collapse;
+                        }
+
+                        .dxc-logo {
+                            background-image: url(Content/images/csc_logo/csc-logo-small.png);
+                            background-repeat: no-repeat;
+                            background-position: center center;
+                            background-size: 223px auto;
+                            background-color: #fff;
+                            width: 22.3%;
+                            height: 50px;
+                            padding: 0% 0% 0% 0%;
+                            display: block;
+                            float: left;
+                            margin-top: -15px;
+                            margin-left: 15px;
+                        }
+
+
+
+                        /* stick the contents of .page-break to the bottom of the 10 inch block */
+                        .copyright {
+                            position: absolute;
+                            bottom: 0px;
+                            text-align: center;
+                            width: 100%;
+                        }
+                    }
+                </style>
+                <div class="col-md-8" id="LitigationScanSection-criteria" style="margin-top: 10px;margin-bottom:10px;" hidden>
+                    <div class="col-md-12 LitigationScanSection-criteria">
+                        <table width="80%">
+                            <tr>
+                                <td width="50%">
+                                    <label for="MatterId" id="lblMatterId" ng-cloak class="print-label">Matter Id</label>
+                                </td>
+                                <td>
+                                    {{MatterId}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="50%">
+                                    <label for="MatterName" id="lblMatterName" ng-cloak class="print-label">Matter Name</label>
+                                </td>
+                                <td>
+                                    {{MatterName}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="50%">
+                                    <label for="ClaimNumber" id="lblClaimNumber" ng-cloak class="print-label">Claim Number</label>
+                                </td>
+                                <td>
+                                    {{MatterClaimNumber}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="50%">
+                                    <label for="State" id="lblState" ng-cloak class="print-label">{{Labels.lblState}}</label>
+                                </td>
+                                <td>
+                                    {{state}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="50%">
+                                    <label for="County" id="lblCounty" ng-cloak class="print-label">{{Labels.lblCounty}}</label>
+                                </td>
+                                <td>
+                                    {{county}}
+                                </td>
+                            </tr>
+                            <tr class="divPreSuite">
+                                <td width="50%">
+                                    <label for="Category" id="lblCategory" ng-cloak class="print-label">{{Labels.lblCategory}}</label>
+                                </td>
+                                <td>
+                                    {{category}}
+                                </td>
+                            </tr>
+                            <tr class="divInSuite">
+                                <td width="50%">
+                                    <label for="CaseNumber" id="lblCaseNumber" ng-cloak class="print-label">{{Labels.lblCaseNumber}}</label>
+                                </td>
+                                <td>
+                                    {{case_number}}
+                                </td>
+                            </tr>
+                            <tr class="divInSuite">
+                                <td width="50%">
+                                    <label for="CourtName" id="lblCourtName" ng-cloak class="print-label">{{Labels.lblCourtName}}</label>
+                                </td>
+                                <td>
+                                    {{court_name}}
+                                </td>
+                            </tr>
+                            <tr class="divPreSuite">
+                                <td width="50%">
+                                    <label for="PlaintiffAttorney" id="lblPlaintiffAttorney" ng-cloak class="print-label">{{Labels.lblPlaintiffAttorney}}</label>
+                                </td>
+                                <td>
+                                    {{plaintiff_attorney}}
+                                </td>
+                            </tr>
+                            <tr class="divInSuite">
+                                <td width="50%">
+                                    <label for="CaseName" id="lblCaseName" ng-cloak class="print-label">{{Labels.lblCaseName}}</label>
+                                </td>
+                                <td>{{case_name}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="col-md-8" ng-show="LitiScanType=='IN'" id="divCaseName" hidden>
+                    <h4><b> {{case_name}} </b></h4>
+                    <hr />
+                </div>
+
+                <div class="col-xs-12 col-sm-12" style="background-color:#ebebeb;border:solid" hidden>
+                    <div class="col-sm-12 alert alert-info">
+                        <h1>CASE STATS</h1>
+
+                    </div>
+                    <div class="col-md-8">
+                        <table class="litigation-table table">
+                            <tr id="trPreSuite" ng-show="LitiScanType=='PRE'">
+                                <td align="center" style="border-top: transparent 1px solid !important;border-bottom: transparent 1px solid !important; border-left: transparent 1px solid !important; width: 40%;"></td>
+                                <td colspan="3" style="font-size: 14px;font-weight: bold;">
+                                    {{case_type}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center" style="border-top: transparent 1px solid !important; border-left: transparent 1px solid !important; width: 40%;">
+                                    <img id="imgLitigationScan" src="Content/images/appicons/litigation_scan.png" alt="Litigation Scan" title="Litigation Scan" class="litigation-saturate" />
+                                </td>
+                                <td align="center">
+                                    <i class="font-awesome-style fa fa-university"></i>
+                                    <div class="litigation-font">
+                                        Court
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <i class="font-awesome-style fa fa-briefcase"></i>
+                                    <div class="litigation-font">
+                                        Plaintiff Lawyer
+                                    </div>
+                                </td>
+                                <td class="tdInSuite" align="center" ng-show="LitiScanType=='IN'">
+                                    <i class="font-awesome-style fa fa-briefcase"></i>
+                                    <div class="litigation-font">
+                                        Defense Lawyer
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" class="litigation-font">
+                                    Outcome
+                                </td>
+                                <td align="center" ng-style="{'background-color': court_outcome>= 50?'red': court_outcome>= 25 && court_outcome< 50?'yellow':court_outcome< 25?'mediumseagreen':'white','font-weight':800 }">
+                                    {{court_outcome}}
+                                </td>
+                                <td align="center" ng-style="{'background-color': opp_outcome>= 50?'red': opp_outcome>= 25 && opp_outcome< 50?'yellow':opp_outcome< 25?'mediumseagreen':opp_outcome=='NA'?'yellow':'white','font-weight':800}">
+                                    {{opp_outcome}}
+                                </td>
+                                <td class="tdInSuite" align="center" ng-show="LitiScanType=='IN'" ng-style="{'background-color': def_outcome>= 75?'mediumseagreen': def_outcome>= 25 && def_outcome< 75?'yellow':def_outcome< 25?'red':def_outcome=='NA'?'yellow':'white','font-weight':800}">
+                                    {{def_outcome}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="left" class="litigation-font">
+                                    Cases
+                                </td>
+                                <td align="center">{{court_counts | number}}</td>
+                                <td align="center">{{opp_counts |number}}</td>
+                                <td class="tdInSuite" align="center" ng-show="LitiScanType=='IN'">{{def_counts | number}}</td>
+                            </tr>
+                            <tr>
+                                <td align="left" class="litigation-font">
+                                    Avg. Duration
+                                </td>
+                                <td align="center">{{court_cd}}</td>
+                                <td align="center">{{opp_cd}}</td>
+                                <td class="tdInSuite" align="center" ng-show="LitiScanType=='IN'">{{def_cd}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-8">
+                        <h4>
+                            <b> Optimal Lawyers - Defendant </b>
+                        </h4>
+                        <table class="litigation-table table">
+                            <tr ng-repeat="lawyer in lstOptimalLawyerVM |limitTo:Math.ceil(lstOptimalLawyerVM.length/2)">
+                                <td ng-if="$index*2 < lstOptimalLawyerVM.length">
+                                    {{ lstOptimalLawyerVM[$index*2].attorney+ ", "+ lstOptimalLawyerVM[$index*2].count + " @ "+ lstOptimalLawyerVM[$index*2].outcome +"%" }}
+                                </td>
+                                <td ng-if="$index*2+1 < lstOptimalLawyerVM.length">
+                                    {{ lstOptimalLawyerVM[$index*2+1].attorney + ", "+ lstOptimalLawyerVM[$index*2+1].count + " @ "+ lstOptimalLawyerVM[$index*2+1].outcome +"%"  }}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+
+
+                <!--CASE INSIGHTS-->
+
+                <div class="col-md-12 col-lg-12 " style="background-color:#E7E9EB; padding:0px !important">
+                    <!--<h1>CASE STATS</h1>-->
+                    <div class="caseinsightsheading">
+                        <div class="container">
+                            <h1>CASE INSIGHTS</h1>
+                        </div>
+                    </div>
+                    <div class="caseinsights">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="row">
+
+                                        <div class="col-md-4">
+                                            <div class="flex-container">
+                                                <div class="parent">
+                                                    <div class="child" style="height:106px">
+                                                        <div class="progress-icon arrow-top">
+                                                            <div class="staticcontent">
+                                                                <!--<br />
+                                                                <H7 style="text-align:center;color:#fff;">Verdicts for plaintiff based on judge</H7>
+                                                                <br />-->
+                                                                <img class="lockImage" src="Content/images/appicons/04.jpg" style="height:45px" />
+                                                                <br />
+                                                                <H4 style="text-align:center;color:#fff;">{{court_counts | number}} Cases</H4>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="child" ng-style="{ 'background-color': '#00a3e2','color':'white','max-height':'290px',
+                                             height:  ((court_outc)) + '%','font-weight':400};">
+                                                    </div>
+
+                                                    <div class="child" style="text-align:center;background-color:transparent; height:44px; position:relative; top:-25px">
+                                                        <span class="case-insight-percent-value">
+                                                            {{(court_outcome == 'null%' || court_outcome == 'N/A' || court_outcome == '%')? '0%' : court_outcome}}
+                                                        </span>
+                                                        <br />
+                                                        <H4 style="text-align:center;color:#fff;">Verdicts for plaintiff based on judge</H4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="flex-container">
+                                                <div class="parent">
+                                                    <div class="child" style="height:106px">
+                                                        <div class="progress-icon arrow-top">
+                                                            <div class="staticcontent">
+                                                                <!--<br />
+                                                                <H7 style="text-align:center;color:#fff;">Plaintiff counsel verdicts</H7>
+                                                                <br />-->
+                                                                <img class="lockImage" src="Content/images/appicons/05.jpg" style="height:45px" />
+                                                                <br />
+                                                                <H4 style="text-align:center;color:#fff;">{{opp_counts |number}} Cases</H4>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="child" ng-style="{ 'background-color': '#00a3e2','color':'white','max-height':'290px',
+                                             height:  ((opp_outc)) + '%','font-weight':400}">
+
+                                                    </div>
+
+
+                                                    <div class="child" style="text-align: center; background-color: transparent; height:44px; position: relative; top: -25px">
+                                                        <span class="case-insight-percent-value">
+                                                            {{(opp_outcome == 'null%' || opp_outcome == 'N/A' || opp_outcome=='%')? '0%' : opp_outcome}}
+                                                        </span>
+                                                        <br />
+                                                        <H4 style="text-align:center;color:#fff;">Plaintiff counsel verdicts</H4>
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="flex-container">
+                                                <div class="parent">
+                                                    <div class="child" style="height:106px">
+                                                        <div class="progress-icon arrow-top">
+                                                            <div class="staticcontent">
+                                                                <!--<br />
+                                                                <H7 style="text-align:center;color:#fff;">Verdicts and dismissals for defense counsel</H7>
+                                                                <br />-->
+                                                                <img class="lockImage" src="Content/images/appicons/06.jpg" style="height:45px" />
+                                                                <br />
+                                                                <H4 style="text-align:center;color:#fff;">{{def_counts | number}} Cases</H4>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="child" ng-style="{ 'background-color': '#00a3e2','color':'white','max-height':'290px',
+                                             height:  ((def_outc)) + '%','font-weight':400}">
+
+                                                    </div>
+
+
+                                                    <div class="child" style="text-align: center; background-color: transparent; height: 44px; position: relative; top: -25px">
+                                                        <span class="case-insight-percent-value">
+                                                            {{(def_outcome == 'null%' || def_outcome == 'N/A' || def_outcome == '%')? '0%' : def_outcome}}
+                                                        </span>
+                                                        <br />
+                                                        <H4 style="text-align:center;color:#fff;">Verdicts and dismissals for defense counsel</H4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+
+                                            <button kendo-button ng-disabled="(!EnableSavedSearch )" class="btn landing-page-button"
+                                                    ng-click="callSaveSearch()"
+                                                    style="background-color: #00a3e2; border-radius: 0px; height: 40px; width: 150px; color: white !important"
+                                                    title="More Information">
+                                                More Information
+                                            </button>
+                                        </div>
+                                    </div>
+
+
+
+                                    <!---old code is here--->
+                                </div>
+                                <div class="col-sm-12 col-md-6 caseinsightsecondcol">
+                                    <div class="row pb10 flexrow">
+                                        <div class="col-sm-3 iconsec d-flex align-items-center justify-content-center arrow-right">
+                                            <img src="Content/images/appicons/01.jpg" />
+                                        </div>
+                                        <div class="col-sm-9 textsec text-center">
+                                            <h1>{{court_cd}}</h1>
+                                            <h3>
+                                                Days to Litigate
+                                            </h3>
+                                        </div>
+                                    </div>
+                                    <div class="row pb10 flexrow">
+                                        <div class="col-sm-3 iconsec d-flex align-items-stretch justify-content-center arrow-right">
+                                            <img src="Content/images/appicons/02.jpg" />
+                                        </div>
+                                        <div class="col-sm-9 textsec d-flex flex-column align-items-center justify-content-center">
+                                            <h1>{{costToLitigate}}</h1>
+                                            <h3>Cost to Litigate </h3>
+                                        </div>
+                                    </div>
+                                    <div class="row pb10 flexrow">
+                                        <div class="col-sm-3 iconsec d-flex align-items-center justify-content-center arrow-right">
+                                            <img src="Content/images/appicons/03.jpg" />
+                                        </div>
+                                        <div class="col-sm-9 textsec text-center">
+                                            <h1>{{panelCounselRate}}</h1>
+                                            <h3>Panel Counsel Rate</h3>
+                                        </div>
+                                    </div>
+                                    <!---old code is here--->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!--DEFENSE COUNSEL-->
+                    <div class="col-md-12" style="padding:0">
+                        <div class="defensecounselheading">
+                            <div class="container">
+                                <h1>Defense Counsel</h1>
+                            </div>
+                        </div>
+                        <div class="defensecounsel" style="background-color:#fff">
+                            <div class="container">
+                                <div class="row ptb30">
+                                    <p class="textp">Win Rates/Number of cases Before This Judge/Court</p>
+                                    <div class="row" ng-repeat="lawyer in lstOptimalLawyerVM |limitTo:Math.ceil(lstOptimalLawyerVM.length/2)">
+                                        <div class="col-sm-6 col-xs-12" ng-if="$index*2 < lstOptimalLawyerVM.length">
+                                            <div class="row pb10">
+                                                <div class="col-sm-12 col-md-3 d-flex align-items-center justify-content-center">
+                                                    <div class="number">
+                                                        {{lstOptimalLawyerVM[$index*2].outcome +"%"}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-9">
+                                                    <div class="Text">
+                                                        <h2>{{lstOptimalLawyerVM[$index*2].attorney}}</h2>
+                                                        <label class="form-label">{{lstOptimalLawyerVM[$index*2].count}} Cases</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr *ngIf="i === 5" style="border-color:#eee !important;display:block !important; margin:20px 0px !important" />
+                                        </div>
+                                        <div class="col-sm-6 col-xs-12" ng-if="$index*2+1 < lstOptimalLawyerVM.length">
+                                            <div class="row pb10">
+                                                <div class="col-sm-12 col-md-3 d-flex align-items-center justify-content-center">
+                                                    <div class="number">
+                                                        {{lstOptimalLawyerVM[$index*2+1].outcome +"%"}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-9">
+                                                    <div class="Text">
+                                                        <h2>{{lstOptimalLawyerVM[$index*2+1].attorney}}</h2>
+                                                        <label class="form-label">{{lstOptimalLawyerVM[$index*2 + 1].count}} Cases</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr *ngIf="i === 5" style="border-color:#eee !important;display:block !important;margin:20px 0px !important" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </form>
+        <!--</div>-->
+    </div>
+</div>
+
+<script async type="text/x-kendo-tmpl" id="templatePreviousPreSuiteInfo">
+
+</script>
+<script async type="text/x-kendo-tmpl" id="templatePreviousInSuiteInfo">
+
+</script>
+
+<style>
+    .litigation-result-header {
+        display: block;
+        position: relative;
+        border-bottom-style: solid;
+        border-bottom-width: 1px;
+        padding: 0 1em;
+        line-height: 2.34em;
+        text-decoration: none;
+        zoom: 1;
+    }
+
+    .litigation-scan-input {
+        width: 20.4em;
+    }
+
+    .font-awesome-style {
+        font-size: 40px !important;
+        line-height: 1.156 !important;
+        color: #004691;
+    }
+
+    .litigation-saturate {
+        -webkit-filter: saturate(3);
+        filter: saturate(3);
+    }
+
+    .litigation-font {
+        color: black;
+        /*font-weight: bold;*/
+    }
+
+    #LitigationScanSection {
+        color: black !important;
+    }
+
+    .font-awesome-style {
+        font-size: 31px !important;
+    }
+
+    .k-grid-content {
+        max-height: 170px;
+    }
+
+    label {
+        font-weight: normal !important;
+    }
+
+    .litigation-table1 {
+        width: 100% !important;
+    }
+
+        .litigation-table1 > tbody > tr > td {
+            border-top: 1px solid white !important;
+            border-left: 1px solid white !important;
+            border-bottom: 1px solid white !important;
+            border-right: 1px solid white !important;
+            padding: 0px !important;
+            line-height: 1.42857143;
+            vertical-align: top;
+        }
+    .landing-page-heading {
+        font-size: 75px !important;
+        font-weight: 300;
+        color: white;
+    }
+    .landing-page-title{
+        color: white;
+        font-size: 17px !important;
+    }
+        .landing-page-bgimg {
+            background-image: url("Content/images/bgimg/bg.png");
+            background-repeat: repeat;
+        }
+    .pr-0{
+        padding-right:0px !important;
+    }
+    .bg-padding {
+        padding-left: 75px;
+        padding-top: 75px;
+    }
+    .center-bg-matter {
+        margin: auto;
+        width: auto;
+    }
+    .landing-page-button {
+        border-radius: 0 !important;
+        background-color: #00a3e2 !important;
+        text-transform: uppercase !important;
+        padding: 10px 15px;
+        width: 160px;
+        text-align: center;
+        margin: 15px auto;
+        border: 0px !important;
+        color: #fff !important;
+        font-weight: bold;
+        /*color: white;
+        font-size: 17px !important;
+        background-color: #3498db;*/
+    }
+    .landing-page-bottom {
+        background-color: #512d80;
+        height:40px;
+    }
+    .form-label {
+        font-size: 16px;
+        width: 165px;
+        color: #6024a0;
+        font-weight: bold !important;
+        padding-top:7px;
+    }
+    .form-group{
+        padding-top:10px;
+    }
+    .evaluate-btn {
+        /*background-color: #00a3e2;
+        border-radius: 0px;
+         border-color: #00a3e2 !important;
+        height: 33px;
+        width: 142px;*/
+        border-radius: 0 !important;
+        background-color: #00a3e2 !important;
+        text-transform: uppercase !important;
+        padding: 10px 15px;
+        width: 160px;
+        text-align: center;
+        margin: 15px auto;
+        border: 0px !important;
+        color: #fff !important;
+        font-weight: bold;
+    }
+    .m-0{
+        margin:0px !important;
+    }
+    .custombutton {
+        border-radius: 0 !important;
+        background-color: #00a3e2 !important;
+        text-transform: uppercase !important;
+        padding: 10px 15px;
+        width: 160px;
+        text-align: center;
+        margin: 15px auto;
+        border: 0px !important;
+        color: #fff !important;
+        font-weight: bold;
+    }
+
+
+    .pb-12 {
+        padding-bottom: 12px !important;
+    }
+    #frmLegalDataAnalytics span.k-dropdown-wrap.k-state-default {
+        border-top: 0 !important;
+        border-left: 0px !IMPORTANT;
+        border-right: 0px !important;
+        border-color: #eee !important;
+        border-radius: 0px !important;
+    }
+
+    #frmLegalDataAnalytics span.k-select {
+        background-color: #fff !important;
+        border: 0px !important;
+    }
+
+    #frmLegalDataAnalytics span.k-dropdown-wrap.k-state-default:hover {
+        border-color: #d9d9d9 !important;
+    }
+    #frmLegalDataAnalytics input#ClaimNumber, input#PlaintiffAttorneyTxt, input#PlaintiffAttorney, input#DefendantAttorney, input#CaseNumber, input#CaseName, input#JudgeName, input#CourtName {
+        border-top: 0px !important;
+        border-left: 0px !IMPORTANT;
+        border-right: 0px !important;
+        border-color: #eee !important;
+        box-shadow: none !important;
+    }
+
+    /*Jt*/
+        input#ClaimNumber::placeholder, input#PlaintiffAttorneyTxt::placeholder, input#PlaintiffAttorney::placeholder, input#DefendantAttorney::placeholder, input#CaseNumber::placeholder, input#CaseName::placeholder, input#JudgeName::placeholder, input#CourtName::placeholder {
+            color: #1b1a1a !important;
+            padding-left: 0px !important;
+            font-size: 1.2rem !important;
+        }
+
+    .form-group.divInSuite {
+        padding-bottom: 15px !important;
+    }
+    /*Case Insights custome css*/
+    .parent {
+        height: 440px;
+        width: 100%;
+        text-align: center;
+        /*position: relative;*/
+        display: flex;
+        flex-direction: column-reverse;
+    }
+    .child {
+        width: 100%;
+        background-color: #017dc5;
+    }
+    .child1 {
+        height: 300px;
+    }
+
+    .child2 {
+        height: 159.2px;
+        background-color: #017dc5;
+        position: relative;
+        top: -20px;
+    }
+
+    .caseinsightsheading {
+        background-color: #6024a0;
+        padding: 1rem 0;
+    }
+
+        .caseinsightsheading h1 {
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+    .caseinsights {
+        background-image: url("Content/images/bgimg/bg.png");
+        background-size: cover;
+        padding: 8rem 0 3rem 0;
+    }
+
+    .progress-bar {
+        width: 100%;
+    }
+
+    .caseinsightsecondcol {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+        .caseinsightsecondcol .iconsec {
+            background-color: #00a3e2;
+        }
+
+        .caseinsightsecondcol .textsec {
+            background-color: #fff;
+            text-align: center;
+        }
+
+    .textsec h1 {
+        font-size: 60px;
+        font-weight: 100;
+        color: #00a3e2;
+    }
+
+    .textsec p {
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .arrow {
+        width: 20px;
+        height: 20px;
+        background-color: #000;
+        transform: rotate(45deg);
+    }
+
+    .arrow-right {
+        position: relative;
+    }
+
+        .arrow-right:after {
+            content: " ";
+            position: absolute;
+            right: -14px;
+            top: 65px;
+            border-top: 15px solid transparent;
+            border-right: none;
+            border-left: 15px solid #00a3e2;
+            border-bottom: 15px solid transparent;
+            z-index: 9999 !important;
+        }
+
+    .pb10 {
+        padding-bottom: 10px;
+    }
+
+    .progressbar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .flex-container {
+
+        position: relative;
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px;
+    }
+
+    .bar {
+        flex-grow: 1;
+        margin: 0 10px;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .progress {
+        width: 100%;
+        background-color: #00a3e2;
+        transform-origin: bottom;
+        border-radius: 0px;
+        transition: transform 0.3s ease-in-out;
+        display: block;
+        position: relative;
+    }
+
+    .progress-height {
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: #000;
+    }
+
+    .progress-content {
+        background-color: #017dc5;
+        width: 100%;
+        padding: 15px 0 0 0;
+        position: absolute;
+        bottom: 0;
+    }
+
+        .progress-content p {
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            padding-top: 10px;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .progress-content img {
+            display: block;
+            margin: auto;
+        }
+
+    .topvalue {
+        color: #fff;
+        text-align: center;
+        font-size: 18px;
+    }
+
+    .progress {
+        position: relative;
+    }
+
+    .bar {
+        position: relative;
+        width: 20%;
+    }
+
+    .topvalue {
+        position: absolute;
+        top: -80px; /* Adjust the value to position it correctly */
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: white; /* Set a contrasting color for the text */
+        font-weight: 300;
+        font-size: 55px;
+    }
+
+    .bar-1 .topvalue {
+        top: -70px;
+    }
+
+    .bar-2 .topvalue {
+        top: 10px;
+    }
+
+    .bar-3 .topvalue {
+        top: -40px;
+    }
+
+    .arrow-top {
+        position: relative;
+    }
+
+        .arrow-top:after {
+            content: " ";
+            position: absolute;
+            right: 69px;
+            top: -13px;
+            border-top: none;
+            border-right: 15px solid transparent;
+            border-left: 15px solid transparent;
+            border-bottom: 15px solid #017dc5;
+        }
+
+    @media (max-width: 991px) {
+        .textsec h1, .topvalue {
+            font-size: 56px;
+        }
+
+        .progressbar {
+            padding-top: 50px;
+            padding-bottom: 30px;
+        }
+
+        .caseinsightsecondcol {
+            padding-bottom: 30px;
+        }
+
+        .textsec p {
+            font-size: 16px;
+        }
+
+        .flexrow {
+            padding-left: 25px;
+        }
+
+        .Text {
+            text-align: center;
+        }
+
+        .arrow-top:after {
+            right: 353px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .textsec h1, .topvalue {
+            font-size: 36px;
+        }
+
+        .caseinsightsheading h1 {
+            text-align: center;
+        }
+    }
+
+    .custmbtn {
+        border-radius: 0 !important;
+        background-color: #00a3e2 !important;
+        text-transform: uppercase !important;
+        padding: 10px 15px;
+        width: 160px;
+        text-align: center;
+        margin: 25px auto 0 auto;
+        font-weight: bold;
+    }
+
+        .custmbtn img {
+            position: relative;
+            top: -2px;
+            left: 5px;
+        }
+
+    .flexrow {
+        display: flex;
+    }
+
+    .iconsec img {
+        position: relative !important;
+        top: 32px !important;
+        left: 14px !important;
+    }
+
+    .progress-icon.arrow-top h4 {
+        text-align: center !important;
+        color: #fff !important;
+    }
+
+    .flexbottom {
+        display: flex !important;
+        align-items: end !important;
+        justify-items: end !important;
+    }
+    /*defense-counsel custome css*/
+    .defensecounselheading {
+        background-color: #d9d9d7;
+        padding: 1rem 0;
+    }
+
+        .defensecounselheading h1 {
+            color: #6024a0;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+    .ptb30 {
+        padding-bottom: 30px;
+        padding-top: 30px;
+    }
+    /*
+   <div class="Text">
+      <h2>{{data.name}}</h2>
+      <p><b><i>{{data.company}}</i></b></p>
+      <span>{{data.barNumber}}</span>
+      <h4>{{data.case}}</h4>
+      <p><b><i>{{data.emailid}}</i></b></p>
+   </div>
+   */
+    .Text h2, .Text p, .Text span, .Text h4, .Text p {
+        padding: 0 !important;
+        margin: 0px !important;
+    }
+
+    .Text h2 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #2a2728;
+    }
+
+    .Text h4 {
+        color: #6024a0;
+        font-weight: bold;
+        font-size: 22px;
+    }
+
+    .Text span, .Text .email {
+        font-size: 14px;
+        font-weight: 300;
+        color: #444243;
+    }
+
+    .hide-hr {
+        display: none;
+    }
+
+    .textp {
+        font-size: 18px;
+        margin-top: 15px;
+        margin-bottom: 35px;
+    }
+
+    .number {
+        background-color: #6024a0;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        text-align: center;
+        color: #fff;
+        text-align: center;
+        font-size: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .textsec h1, .topvalue {
+            font-size: 36px;
+        }
+
+        .defensecounselheading h1, .textp, .Text {
+            text-align: center;
+        }
+    }
+
+    .Text {
+        padding-top: 15px !important;
+    }
+
+    .staticcontent {
+        position: relative;
+        top: 15px;
+    }
+    .case-insight-percent-value {
+        color:#fff;padding:0;margin:0; font-size:50px; font-weight:normal!important
+    }
+
+
+    /* Custom styles for list items */
+    .k-item {
+        color: black;
+        background-color: #f2f2f2;
+        padding: 5px 10px;
+        cursor: pointer;
+        border: none; /* Remove the default border */
+        transition: background-color 0.3s; /* Add smooth transition on hover */
+    }
+    .k-popup .k-list .k-item {
+        border-color: #fff !important;
+        padding: 6px 4px !important;
+    }
+        /* Highlight the focused item */
+        .k-item.k-state-focused {
+            background-color: #d9d9d7;
+            color: #3c3b39 !important;
+        }
+
+        /* Change color on hover */
+        .k-item:hover {
+            background-color: #d9d9d7; /* Change the background color on hover */
+            color: #3c3b39 !important; /* Change text color on hover */
+        }
+        .k-item:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    .k-list-scroller:focus-within {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    .k-list > .k-state-focused {
+        box-shadow: none !important;
+    }
+    .k-list-container {
+        border-color: #f2f2f2 !important;
+        background-color: #f2f2f2 !important;
+    }
+</style>

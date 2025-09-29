@@ -1,0 +1,19 @@
+﻿<div class="k-widget"  style="padding-top: 3px; height: inherit;" lss-page pageName="ATKR">
+    <div ng-controller="ActiveTKRateCtrl">
+        <div id="lblActiveTKRatesHeader" class="popup-pageTitle" ng-cloak></div>
+        <!--<div id="SharePercent">
+            <h3 style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;" id="lblISTitle"></h3>
+        </div>-->
+        <div class="menubar-panel"></div>
+        <div><label id="lblISHeader"></label></div>
+        <div>
+            <div kendo-grid="gridActiveTKRate" k-options="gridActiveTKRateOptions" id="gridActiveTKRate"></div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ActiveTKRatesController.js"></script>
+<style>
+    .expEffClass{
+        font-size:11px;
+    }
+</style>

@@ -1,0 +1,115 @@
+﻿<div class="container-fluid backgroundfade">
+    <div class="row" id="divmailinfoDir" style="padding-top:5px;padding-bottom:10px;">
+        <div style="float:left;">
+            <div class="row no-gutters">
+                <button class="menubar-btn-small" title="{{emailObject.Labels.SendButton}}" tabindex="6" ng-disabled="!emailObject.Flags.MailSend" ng-click="sendEmailFromDirective()">
+                    <i class="mdi mdi-send mdicolor1"></i>
+                </button>
+            </div>
+            <div class="row no-gutters">
+                <button class="menubar-btn-small" title={{emailObject.Labels.PrintButton}} ng-show="emailObject.Flags.ShowPrintButton" ng-click="printReport()" tabindex="7">
+                    <i class="mdi mdi-printer mdicolor1"></i>
+                </button>
+            </div>
+            <div class="row no-gutters" ng-show="emailObject.Flags.ShowCloseButton">
+                <button class="menubar-btn-small" id="Close" tabindex="10" ng-click="closeReport()">
+                    <i class="mdi mdi-close mdicolor1"></i><br />
+                </button>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <div class="row no-gutters">
+                <input class="k-textbox" tabindex="1" type="text" id="fromMailDir" name="fromMail" style="display:none !important;" />
+                <span data-for="fromMail" class="k-mailTo-msg k-invalid-msg"></span>
+            </div>
+            <div class="row no-gutters">
+                <div class="col-md-2">
+                    <a href="#" id="lblToAddrs" title="Click to display the address book" class="requiredFieldLabel" ng-show="emailObject.Flags.DirAddrs"
+                       ng-click="SearchDirectory($event, 'toMailDir');">{{emailObject.Labels.To}}</a>
+                    <label class="requiredFieldLabel" ng-show="!emailObject.Flags.DirAddrs">{{emailObject.Labels.To}}</label>
+                </div>
+
+                <div class="col-md-10">
+                    <input id="toMailDir" class="k-textbox email-textbox clearable" tabindex="1" type="text" ng-model="emailObject.MailTo" name="mailTo" />
+                    <span data-for="mailTo" class="k-mailTo-msg k-invalid-msg"></span>
+                </div>
+            </div>
+            <div class="row no-gutters">
+                <div style="float:right;">
+                    <span role="link" style="margin-right:.33333333em;padding: 0;font-size:.8em;" ng-click="showCC()">{{showCCBox === true? 'Hide':'Show'}} Cc</span>
+                    <span role="link" style="font-size:.8em;" ng-click="showBCC()">{{showBCCBox === true? 'Hide':'Show'}} Bcc</span>
+                </div>
+            </div>
+            <div class="row no-gutters" ng-show="showCCBox">
+                <div class="col-md-2">
+                    <a href="#" id="lblCCAddrs" title="Click to display the address book" ng-show="emailObject.Flags.DirAddrs"
+                       ng-click="SearchDirectory($event, 'ccMailDir');">{{emailObject.Labels.CC}}</a>
+                    <label ng-show="!emailObject.Flags.DirAddrs">{{emailObject.Labels.CC}}</label>
+                </div>
+
+                <div class="col-md-10">
+                    <input id="ccMailDir" type="text" class="k-textbox email-textbox clearable" tabindex="2" ng-model="emailObject.MailCC" name="mailCC" />
+                    <span data-for="mailCC" class="k-mailCC-msg k-invalid-msg"></span>
+                </div>
+            </div>
+            <div class="row no-gutters" ng-show="showBCCBox">
+                <div class="col-md-2">
+                    <a href="#" id="bccMail" title="Click to display the address book" ng-show="emailObject.Flags.DirAddrs"
+                       ng-click="SearchDirectory($event, 'bccMailDir');">{{emailObject.Labels.BCC}}</a>
+                    <label ng-show="!emailObject.Flags.DirAddrs">{{emailObject.Labels.BCC}}</label>
+                </div>
+
+                <div class="col-md-10">
+                    <input id="bccMailDir" type="text" class="k-textbox email-textbox clearable" tabindex="3" ng-model="emailObject.MailBCC" name="mailBCC" />
+                    <span data-for="mailBCC" class="k-mailBCC-msg k-invalid-msg"></span>
+                </div>
+            </div>
+            <div class="row no-gutters">
+                <div class="col-md-2"><label class="requiredFieldLabel">{{emailObject.Labels.Subject}}</label></div>
+                <div class="col-md-10">
+                    <input id="subjectMailDir" type="text" class="k-textbox email-textbox clearable" ng-model="emailObject.Subject" tabindex="4" name="subject" />
+                    <span data-for="subject" class="k-subject-msg k-invalid-msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-5">
+            <div class="row no-gutters">
+                <div class="col-md-2"><label>{{emailObject.Labels.TextEntryArea}}</label></div>
+                <div class="col-md-10">
+                    <textarea id="mailNotesDir" ng-model="emailObject.MailNotes" maxlength="2000" tabindex="5" rows="3" spellcheck="true" class="k-textbox email-textbox" style="width:100%;"></textarea>
+                </div>
+            </div>
+            <div class="row no-gutters" ng-show="emailObject.Flags.ShowIncludeReceipts">
+                <label>{{emailObject.Labels.IncludeReceipts}}</label>
+                <input id="IncludeReceipts" type="checkbox" ng-model="IncludeReceipts" ng-checked="emailObject.Flags.IsReceiptsExists" />
+            </div>
+        </div>
+    </div>
+    <div kendo-window="directoryWindow" id="directoryWindow" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true"></div>
+</div>
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<style>
+    .no-gutters {
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: 2px;
+    }
+
+        .no-gutters > [class*="col-"] {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+    .email-textbox {
+        border-top: none;
+        border-left: none;
+        border-right: none;
+    }
+
+    input.email-textbox {
+        height: 1.6em;
+        line-height: 1.4em;
+        width: 100%;
+    }
+</style>

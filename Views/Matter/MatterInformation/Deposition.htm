@@ -1,0 +1,30 @@
+﻿<div lss-page pageName="DEPOS">
+    <div class="panel k-widget" ng-controller="DepositionCtrl" ng-cloak>
+        <div class="page-title h3" ng-cloak>{{Labels.DepositionTitle}} </div>
+        <div class="container-admin">
+            <div kendo-grid="DepositionSummaryGrid" id="DepositionSummaryGrid" k-options="DepositionSummaryGridOptions"></div>
+        </div>
+
+        <script id="Detailstemplate" type="text/x-kendo-template">
+            <div style="display: inline-block">
+                <button id="DDoc" name="btndetails" kendo-button class="k-button" ng-click="AddDocument(#=PartyId#)">
+                    <i class="kendobuttonfade mdi mdi-folder-open mdi-18px"></i>
+                </button>
+            </div>
+
+        </script>
+        <div ng-show="ShowUploadDocument" style="font-size:.9em; padding-top: 10px; padding-bottom: 10px;">
+            <input type="file" name="files" id="files" onchange="angular.element(this).scope().setFiles(this)" />
+            <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+            <button id="btnSaveDocMgmt" ng-disabled="IsSaveDocMgmtEnable" data-toggle="tooltip" title="Upload" ng-click="DDocSave()" kendo-button style="width:100px">Upload</button>&nbsp;
+        </div>
+
+        <div kendo-window="dialogAddDocs" id="dialogAddDocs" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+
+    </div>
+</div>
+<style>
+</style>
+<script src="Scripts\Controllers\MatterInfo\Deposition.js"></script>

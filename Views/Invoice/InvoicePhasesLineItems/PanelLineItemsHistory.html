@@ -1,0 +1,19 @@
+﻿
+<div class="col-xs-12" ng-cloak lss-page pageName="PLIH">
+    <div id="PaneLineItemHistoryDiv" ng-controller="PaneLineItemHistoryCtrl" style="padding-top:2px;">       
+            <div class="popup-pageTitle" ng-cloak>{{Labels.lblLineitemhistory}}
+               
+            </div>
+        <form name="frmPaneLineItemHistory" novalidate ng-key-pressed>
+            <div>
+                <h4 style="color:#003f59;font-size: 12px;">{{TitleInformation}}</h4>
+            </div>
+            <div kendo-grid="PanelLineItemHistoryGrid" id="PanelLineItemHistoryGrid" k-options="PanelLineItemHistoryGridOptions" style="font-size: 11px;">
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/PanelLineItemHistory.js"></script>
+
+
+

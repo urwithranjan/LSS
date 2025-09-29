@@ -1,0 +1,156 @@
+﻿<script src="Scripts/Controllers/AppealLineItemsUploadDocumentController.js"></script>
+<div lss-page pageName="PLIAP">
+    <div class="panel" ng-app="" ng-controller="AppealLineItemsUploadDocumentCtrl">
+        <form name="frmAppealLineItems1" novalidate ng-key-pressed>
+            <div>
+                        <div id="AddAppealDocuments1" class="container-fluid k-widget" style="padding-top:5px;">
+                            <div class="form-group col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <div class="form-group col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                                    <label><span class="lbl-wt" id="AppealDocumentNameLbl">{{Labels.AppealDocumentName}}</span></label><span class="requiredSpan">*</span>
+                                    <input id="documentName1" type="text" style="width: 173px; max-width: none; padding-left:10px;" class="k-textbox" ng-model="DocumentName" data-bind="value:DocumentName" name="DocumentName" required="required" validationmessage="Document Name is required" ng-change="docNameChange();" />
+                                </div>
+                                <div class="form-group col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                                    <label class="lbl-wt" id="AppealAuthorLbl">{{Labels.AppealAuthor}}</label>
+                                    <input id="author1" type="text" class="k-textbox" ng-model="Author" data-bind="value:author" name="author1" />
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <div class="form-group col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                                    <label class="lbl-wt" id="AppealDescriptionLbl">{{Labels.AppealDescription}}</label>
+                                    <textarea id="description1" type="text" multiple="true" style="width: 173px; margin-left:-23px;" class="k-textbox" ng-model="Description" data-bind="value:DocumentName" name="Description" spellcheck="true"></textarea>
+                                </div>
+
+                                <div class="form-group col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                                    <label class="lbl-wt" id="AppealAuthorDateLbl">{{Labels.AppealAuthorDate}}</label>
+                                    <input type="text" class="k-textbox" id="authordate1" name="authordate1" disabled ng-model="date" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-xs-12 col-m-2">
+                                    <label ng-bind="Labels.File"></label>
+                                </div>
+                                <div class="col-xs-12 col-m-2">
+                                    <input type="file" name="files1" id="files1" />
+                                </div>
+                            </div>
+                            <div>
+                                <div id="GridOptions1"></div>
+                            </div>
+                        </div>
+
+            </div>
+          
+        </form>
+    </div>
+</div>
+
+<style>
+    .labelHead {
+        font-weight: 100;
+        line-height: .1;
+    }
+
+    /*class for label font and weight*/
+    .labelAmount {
+        font-weight: 100;
+        line-height: .1;
+        display: inline-block;
+    }
+
+    .classselect {
+        width: 100%;
+        min-height: 55px;
+    }
+
+    .classtext {
+        width: 100%;
+        height: 250px;
+        min-height: 55px;
+    }
+
+    .AppealNotification {
+        z-index: 99999 !important;
+    }
+
+
+    .document {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        border-radius: 0%;
+        background-size: 15px 15px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 0px;
+        margin-left: 5px;
+    }
+    /*.Export {
+    color: black;
+    font-size: 21px !important;
+    line-height: 1.156 !important;
+    }*/
+    .color {
+        background-color: #daecf4;
+    }
+
+    .bordertree {
+        border: 1px solid #94c0d2;
+    }
+
+    .download {
+        cursor: pointer !important;
+    }
+
+    .k-upload .k-upload-status.k-upload-status-total {
+        display: none;
+    }
+
+    .bordertreechild {
+        border: 2px solid #94c0d2;
+        border-top-style: none;
+        border-left-style: none;
+        border-right-style: none;
+    }
+
+    .bordertreecol2 {
+        border: 2px solid #94c0d2;
+        border-top-style: none;
+        border-bottom-style: none;
+    }
+
+    #AppealNotification {
+        display: none;
+    }
+
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }
+
+    .menubar-panel {
+        padding-top: 0px !important;
+        top: 0px !important;
+    }
+
+    .lbl-wt {
+        font-weight: 500 !important;
+        width: 121px;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl1 {
+        text-align: left !important;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+</style>

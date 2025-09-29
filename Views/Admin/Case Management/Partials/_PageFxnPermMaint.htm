@@ -1,0 +1,55 @@
+﻿<div lss-page pageName="PFAPM">
+<div class="container-fluid" ng-controller="PageFxnPermMaintCtrl" style="margin-top: 10px;" ng-cloak>
+        
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+               <label id="lblPageFuncntionTitle" class="label-tmpl white">{{Labels.lblPageFuncntionTitle}}</label> 
+                <div kendo-grid="PageFunctionGrid" id="PageFunctionGrid" class="gridMargin" k-options="PageFunctionGridOptions"></div>
+            </li>
+        </ul>
+    
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <label id="lblPagePermissionTitle" class="label-tmpl white">{{Labels.lblPagePermissionTitle}}</label> 
+              
+                <div class="row">
+                    <div class="container-fluid" style="padding:10px 0px 0px 0px">
+                    <div class="col-lg-4 col-md-5 col-xs-12 col-sm-12">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="lblPg" style="width:90px !important;">{{Labels.LabelPg}}</label>
+                                <input id="pageDropDown" style="white-space:nowrap;width:50%" />
+                            </div>
+
+                        </div>
+                    <div class="col-lg-4 col-md-5 col-xs-12 col-sm-12">
+                            <div class="form-group">
+                                <label class="label-tmpl" id="lblFxn" style="width:90px !important;">{{Labels.LabelFxn}}</label>
+                                <input id="functionsDropDown" style="white-space:nowrap; width:50%" />
+                            </div>
+
+                        </div>
+                    <div class="col-lg-4 col-md-2 col-xs-12 col-sm-12">
+                            <button kendo-button type="button" id="btnSubmit" ng-click="loadGridData()" tabindex="8" style="float: left;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div kendo-grid="pageFxnPermissionsGrid" id="pageFxnPermissionsGrid"  class="gridMargin" k-options="pageFxnPermissionsGridOptions"></div>
+            </li>
+        </ul>
+    </div>
+    </div>
+    <style>
+         .k-button.k-button-icontext .k-icon, .k-button.k-button-icontext .k-image
+    {
+        vertical-align: inherit;
+    }
+        .k-grid-content {
+            position: static !important;
+        height: 50% !important;
+        }
+
+        .label-tmpl{
+            font-weight: 500 !important;
+           }
+
+    </style>

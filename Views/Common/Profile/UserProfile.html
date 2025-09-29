@@ -1,0 +1,180 @@
+﻿<div class="container-fluid" lss-page pageName="UPRO">
+    <div ng-controller="userProfileCtrl" class="col-xs-12">
+        <div class="h3" id="lblProHead">{{LabelsUserProfile.lblProHead}}</div>
+        <form novalidate id="UserProfileEdit">
+            <div>
+                <div style="padding-top:2px">
+                    <div class="h3" id="userprofileid" style="font-size:14px !important; margin-top:6px !important; margin-bottom:3px !important;">{{Labels.Header}}</div>
+                    <div class="menubar-panel"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div style="width: 100px;background-color: gray;  height: 100px;margin: 5px;">
+                            <div style="padding-left:25px;width:100%;cursor:pointer;font-weight:300;color:#333;position:absolute;    padding-top: 16%;padding-left: 16%">
+                                <!--<span data-toggle="modal" data-target="#uploadsection">Change</span>-->
+                                <a class="k-button k-edit-button" data-toggle="modal" data-target="#uploadsection"><span class="k-icon k-edit"></span></a>
+                            </div>
+                            <img class="ProfileImage" src="content/images/appicons/OC_employee.png" style="width: 100%;height: 100%;border-radius: 50%;" />
+
+                        </div>
+                        <div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-4 form-group">
+                    </div>
+                    <div class="col-xs-12 col-sm-4 form-group">
+                        <a class="k-button k-edit-button" ng-click="Editprofile()" ng-show="isEditprofile" style="float: right; width: 50px; margin: 0px 10px 10px 0px;"><span title="Edit" class="k-icon k-edit"></span></a>
+                        <button type="submit" class="k-button k-button-icontext k-update-button" ng-click="UpdateProfile()"  ng-show="!isEditprofile" style="float: right; width: 50px; margin: 0px 10px 10px 0px;"><span title="Update" class="k-icon k-update"></span></button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--<div id="addDirListView" kendo-list-view k-data-source="ProfileDetailSource"
+         k-template="listViewTemplateprofile"></div>-->
+
+            <div>
+                <div class="row">
+
+                    <div class="col-xs-12 col-sm-4 form-group">
+
+                        <label id="lblProFirstName" class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplFirstName]">{{LabelsUserProfile.lblProFirstName}}</label>
+                        <input type="text" class="k-textbox" style="width:100%" ng-model="basicProfileData.FirstName" name="FirstName" id="firstname" required="required" validationmessage="First Name is required" tabindex="1" ng-disabled="isEditprofile" />
+
+                        <!--<label class="label-tmpl">First Name *</label>
+                    <input type="text" class="k-textbox input-width" value="{{basicProfileData.FirstName}}"
+                           style="width:100%"  ng-disabled="isEditprofile" />-->
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-4 form-group">
+                        <label id="lblProMiddleName" class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplMiddleName]">{{LabelsUserProfile.lblProMiddleName}}</label>
+                        <input type="text" class="k-textbox" style="width:100%" ng-model="basicProfileData.MiddleName" name="MiddleName" tabindex="2" ng-disabled="isEditprofile" />
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-4 form-group">
+                        <label id="lblProLastName" class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplLastName]">{{LabelsUserProfile.lblProLastName}}</label>
+                        <input type="text" class="k-textbox" style="width:100%" ng-model="basicProfileData.LastName" name="LastName" required="required" validationmessage="Last Name is required" tabindex="3" ng-disabled="isEditprofile" />
+
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <label id="lblProEmail" class="label-tmpl">{{LabelsUserProfile.lblProEmail}}</label>
+                        <input type="email" class="k-textbox input-width" ng-model="basicProfileData.Email"
+                               style="width:100%" ng-disabled="isEditprofile" name="Email" data-email-msg="Email format is not valid" />
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <label id="lblProPhone" class="label-tmpl">{{LabelsUserProfile.lblProPhone}}</label>
+                        <input type="text" class="k-textbox input-width" id="userphone" name="Phone" data-phonevalidation-msg="{{Labels.ValidationMsg1}}" ng-model="basicProfileData.Phone"
+                               style="width:100%" ng-disabled="isEditprofile" />
+                    </div>
+               
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <label id="lblProCell" class="label-tmpl">{{LabelsUserProfile.lblProCell}}</label>
+                        <input type="text" class="k-textbox input-width" id="usercellphone" name="CellPhone" data-cellphonevalidation-msg="{{Labels.ValidationMsg2}}" ng-model="basicProfileData.CellPhone"
+                               style="width:100%" ng-disabled="isEditprofile" />
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group">
+                        <label id="lblProFax" class="label-tmpl">{{LabelsUserProfile.lblProFax}}</label>
+                        <input type="text" class="k-textbox input-width" id="userFax" name="Fax" ng-model="basicProfileData.Fax" data-faxvalidation-msg="{{Labels.ValidationMsg3}}"
+                               style="width:100%" ng-disabled="isEditprofile" />
+                    </div>
+                </div>
+
+                <div class="row" style="border:solid 1px #a3d0e4; margin: 0px; margin-top: 10px;">
+                    <div class="col-xs-12 col-sm-4 form-group">
+                        <h4>Secret Questions</h4>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 form-group">
+                    </div>
+                    <div class="col-xs-12 col-sm-4 form-group">
+                        <a class="k-button k-edit-button" ng-click="EditQuestions()" ng-show="!isEditQuestions" style="float: right; width: 50px; margin: 10px 10px 10px 0px;"><span title="Edit" class="k-icon k-edit"></span></a>
+                        <button type="submit" class="k-button k-button-icontext k-update-button" ng-click="UpdateQuestions()" ng-show="isEditQuestions" style="float: right; width: 50px; margin: 0px 10px 10px 0px;"><span title="Update" class="k-icon k-update"></span></button>
+                    </div>
+                    <div class="col-md-12" ng-repeat="question in secretquestions" ng-show="isEditQuestions && isQuestionDataLoaded && isAnswerDataLoaded" style="margin-left: 4px; margin-right: 4px">
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <label class="label-tmpl">Question {{$index + 1}}</label>
+                            <select kendo-drop-down-list k-data-text-field="'Question'" k-data-value-field="'QuestionId'" k-data-source="questionsList" type="text" k-ng-model="question.QuestionId" k-value-primitive="true" k-option-label="'Please select a question'"
+                                    style="width:100%" />
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <label class="label-tmpl">Answer {{$index + 1}}</label>
+                            <input type="text" class="k-textbox input-width" ng-model="question.Answer"
+                                   style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+
+                <div disabled class="sectionDisabled">
+                    <h4>{{LabelsUserProfile.lblProCompDet}}</h4>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 form-group">
+                            <label id="lblProComp" class="label-tmpl">{{LabelsUserProfile.lblProComp}}</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.CompanyName}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <label id="lblProCity" class="label-tmpl">{{LabelsUserProfile.lblProCity}}</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.City}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <label id="lblProState" class="label-tmpl">{{LabelsUserProfile.lblProState}}</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.StateCd}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-4 form-group">
+                            <label id="lblProAdd" class="label-tmpl">{{LabelsUserProfile.lblProAdd}}</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.Address1}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-group">
+                            <label class="label-tmpl">{{LabelsUserProfile.lblProAdd}} 1</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.Address2}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-group">
+                            <label class="label-tmpl">{{LabelsUserProfile.lblProAdd}} 2</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.Address3}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <label id="lblProCountry" class="label-tmpl">{{LabelsUserProfile.lblProCountry}}</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.CountryCd}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <label id="lblProPost" class="label-tmpl">{{LabelsUserProfile.lblProPost}}</label>
+                            <input type="text" class="k-textbox input-width" value="{{basicProfileData.PostalCode}}"
+                                   style="width:100%" readonly disabled />
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </form>
+
+</div>
+</div>

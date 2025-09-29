@@ -1,0 +1,190 @@
+﻿<script src="Scripts/Controllers/ResponseLineItemDocumentUploadController.js"></script>
+
+<div lss-page pageName="RESLI">
+    <div class="container-fluid" ng-app="" ng-controller="ResponseLineItemDocumentUploadCtrl">
+        <form name="frmResponseLineItemsDocument" novalidate ng-key-pressed>
+            <div id="pageDiv">
+                            <div class="container-fluid k-widget docuploadform1" style="padding-top:10px;">
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <span id="ResponseDocumentNameLbl" class="lblWeight requiredFieldLabel" style="padding-left:30px;">{{Labels.ResponseDocumentName}}</span>
+                                        <input id="documentName1" type="text" style="max-width: none;" class="k-textbox" ng-model="DocumentName" data-bind="value:DocumentName" name="DocumentName" required="required" validationmessage="Document Name is required" />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <span id="ResponseAuthorLbl">{{Labels.ResponseAuthor}}</span>
+                                        <input id="author1" type="text" class="k-textbox" disabled="disabled" ng-model="Author" style="margin-left:38px" data-bind="value:author" name="author" required="required" validationmessage="author is required" />
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <span id="ResponseDescriptionLbl" style="padding-left:30px;">{{Labels.ResponseDescription}}</span>&nbsp;&nbsp;&nbsp;
+                                        <textarea id="description1" type="text" multiple="true" style="margin-left:22px" class="k-textbox" ng-model="Description" data-bind="value:DocumentName" name="Description" spellcheck="true"></textarea>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <span id="ResponseAuthorDateLbl">{{Labels.ResponseAuthorDate}}</span>
+                                        <input type="text" class="k-textbox" id="authordate1" name="authordate" disabled ng-model="date" style="margin-left:9px" />
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <div class="col-xs-12 col-m-2">
+                                        <label ng-bind="Labels.File" style=" padding-left:20px;"></label>
+                                    </div>
+                                    <div class="col-xs-12 col-m-2" style="padding-left:30px;">
+                                        <input type="file" name="files1" id="files1" />
+                                    </div>
+                                </div>
+                                <hr />
+                                <div>
+                                    <div id="GridOptions1"></div>
+                                </div>
+                            </div>
+                
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script id="Datetemplate" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <div style="display: inline-block">#: Date #</div><br />
+        <div style="display: inline-block">MI-#: MatterId #</div>   <br />
+        <div style="display: inline-block">#: TypeCD #-#: InvoiceId #.#: liseq #.#: blockseq #</div>
+    </div>
+</script>
+
+<script id="DeleteDocument" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <button kendo-button class="k-button deletedocument" title="Delete" id="#:DocmanFileDetailId #">X</button>
+    </div>
+
+</script>
+
+
+<script id="DownloadDocument" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        <a class="downloaddocument download" id="#:DocmanFileDetailId #">#: DocmanName #</a>
+    </div>
+
+</script>
+
+
+<style>
+    .label-letter {
+        text-align: left !important;
+        width: 89%;
+        display: inline-block !important;
+    }
+    /*.requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }*/
+    .label-tmpl {
+        text-align: left !important;
+        width: 87px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .Export {
+        color: #606060;
+        font-size: 23px !important;
+        line-height: 1 !important;
+    }
+
+    .labelHead {
+        font-weight: 100;
+        line-height: .1;
+        /*display: inline-block;*/
+    }
+
+    .labelAmount {
+        font-weight: 100;
+        line-height: 0.1;
+        display: initial;
+    }
+
+    .menubar-panel {
+        padding-top: 0px !important;
+        z-index: 10000;
+    }
+
+    .modal {
+        z-index: 11111;
+    }
+
+    .label-letter-value {
+        font-weight: 500;
+        width: 74%;
+    }
+
+    .label-letter-title {
+        width: 25%;
+        font-weight: 500;
+    }
+
+    .table-label {
+        background-color: transparent;
+        border: none;
+        font-weight: 500;
+    }
+
+    .document {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        border-radius: 0%;
+        background-size: 15px 15px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 0px;
+        margin-left: 5px;
+    }
+
+    .color {
+        background-color: #daecf4;
+    }
+
+    .bordertree {
+        border: 1px solid #94c0d2;
+    }
+
+    .download {
+        cursor: pointer !important;
+    }
+
+    .k-upload .k-upload-status.k-upload-status-total {
+        display: none;
+    }
+
+    .bordertreechild {
+        border: 2px solid #94c0d2;
+        border-top-style: none;
+        border-left-style: none;
+        border-right-style: none;
+    }
+
+    .bordertreecol2 {
+        border: 2px solid #94c0d2;
+        border-top-style: none;
+        border-bottom-style: none;
+    }
+    /*.requiredSpan {
+            color: red;
+            font-size: 23px;
+            vertical-align: -webkit-baseline-middle;
+            width: 100px;
+        }*/
+</style>

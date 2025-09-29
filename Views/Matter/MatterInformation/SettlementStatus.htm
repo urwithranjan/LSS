@@ -1,0 +1,55 @@
+﻿<script src="Scripts/Controllers/SettlementStatus.js"></script>
+<div lss-page pageName="EVLSS">
+    <div ng-controller="SettlementStatusCtrl" class="panel" style="padding-top:10px;">
+           <div class="popup-mpageTitle" ng-cloak>{{Labels.HeaderText}}</div>
+        <div id="divShield" class="divShield modal-backdrop" style="z-index:99999; background-color:transparent;" ng-hide="!hideLoading">
+            <div class="loaderImg">
+                <div class="k-loading-mast k-loading-image k-loading-color" style="opacity:.7;height:50%;top:50px !important">
+                </div>
+            </div>
+        </div>
+        <form name="frmSettlement" novalidate ng-key-pressed>
+            <div class="menubar-panel"></div>
+            <div class="center-block">
+                <span id="lblSettlementSubHeader" style="font-weight: 500!important;">Details of the settlement method are entered on the page.</span>
+            </div>
+            <div style="padding-top:10px; margin-bottom:11px;font-size:12px;">
+                <ul id="settlementsearchpanelbar" kendo-panel-bar>
+                    <li class="k-state-active ">
+                        <label id="ClaimantTitle"class="white black" style="font-weight:500 !important">Claimant Information</label>
+                        <div class="container-fluid " style="padding-top:10px;">
+                            <div class="col-xs-12 col-sm-4 m-matter-side-margins">
+                                <div class="form-group">
+                                    <label id="ClaimantComboBoxLbl" class="label-tmpl" ng-cloak>{{Labels.Claimant}}</label>
+                                    <select id="ClaimantComboBox" kendo-combo-box class="select-tmpl" tabindex="1"
+                                            k-data-text-field="'ClaimantsName'"
+                                            k-data-value-field="'ClaimantsId'"
+                                            k-min-length="3"
+                                            k-data-source="ClaimantsDataSource"
+                                            k-on-change="ClmntComboBoxOnChange()"
+                                            ng-disabled=""></select>
+                                </div>
+                            </div>
+                            <div class="form-group m-matter-side-margins">
+                                <label id="authorLbl" class="label-tmpl">Author&nbsp;</label><input id="author" type="text" class="k-textbox" disabled tabindex="3" />
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div kendo-grid="settlementStatusGrid" id="settlementStatusGrid" k-options="settlementStatusGridOptions"></div>
+            </div>
+        </form>
+        <div id="dialogDummyDiv"></div>
+
+        <div kendo-window="addNotesDialog" id="addNotesDialog" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+
+    </div>
+</div>
+<style>  
+    label {
+        font-weight: 500 !important;
+    }
+</style>
+

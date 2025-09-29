@@ -1,0 +1,83 @@
+﻿<div lss-page pageName="SOETD">
+    <div ng-controller="EventTypeDependencyCtrl" style="border:2px solid #94c0d2;">
+
+        <h5 ng-show="Header" style="text-align:left; margin-left:10px;" id="lblEventTypeHeader1">{{Labels.EventTypeHeader1}}</h5>
+        <h5 ng-hide="Header" style="text-align:left; margin-left:10px;" id="lblEventTypeHeader2">{{Labels.EventTypeHeader2}}</h5>
+        <div ng-hide="Header" style="padding:10px;">
+            <input type="button" class="k-button" ng-click="decreaseEvent()" ng-disabled="decrease" value="<<" />
+            <input type="button" class="k-button" ng-click="increaseEvent()" ng-disabled="increase" value=">>" />
+        </div>
+        <div ng-hide="Header">
+            <h5 style="text-align:left; margin-left:10px;" id="lblRecordCount">{{RecordCount}}</h5>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+
+                <div class="form-group">
+                    <label class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblDivision">{{Labels.lblDivision}}</label>
+                    <input id="ddlDivision" />
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblEventType">{{Labels.lblEventType}}</label>
+                    <input id="ddlEventType" />
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblDueDays">{{Labels.lblDueDays}}</label>
+                    <input class="form-control k-textbox" type="text" ng-model="DueDays" />
+                </div>
+               
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+
+                <div class="form-group">
+                    <label class="label-tmpl  col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblDivisionOffice">{{Labels.lblDivisionOffice}}</label>
+                    <input id="ddlDivisionOffice" />
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblNextEventType">{{Labels.lblNextEventType}}</label>
+                    <input id="ddlNextEventType" />
+                </div>
+               
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                <div class="form-group">
+                    <label class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblTodoListDesc">{{Labels.lblTodoListDesc}}</label>
+                    <input class="form-control k-textbox" type="text" ng-model="todoListDesc" />
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12" id="lblAllReqInd">{{Labels.lblAllReqInd}}</label>
+                    <input id="ddlAllReqInd" />
+                </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div style="padding:10px">
+                        <button id="saveExptask" ng-click="Save()" class="k-button k-button-icontext k-update-button" title="OK">
+                            <span class="k-icon k-update"></span>
+                        </button>
+                        <button id="saveExptask" class="k-button k-button-icontext k-delete-button" title="Delete" ng-show="Delete" ng-click="DeleteEvent()">
+                            <span class="k-icon k-delete"></span>
+                        </button>
+                        <button id="closeExptask" title="Cancel" ng-click="EventHome()" class="k-button k-button-icontext k-cancel-button">
+                            <span class="k-icon k-cancel"></span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+    </div>
+    </div>
+    <style>
+        .k-list-container ul li.k-item {
+            white-space: nowrap;
+            overflow: hidden !important;
+            text-overflow: ellipsis;
+        }
+
+        .label-tmpl{
+            font-weight: 500 !important;
+        }
+    </style>

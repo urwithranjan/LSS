@@ -1,0 +1,90 @@
+﻿<div lss-page pageName="APV" class="panel">
+    <div class="panel" ng-controller="ApprovalMaintenanceCtrl" id="approvalScreen" >        
+      <div id="lblScreenTitle"  ng-show="displayBasicApproval"  class="page-title h3 fixed"  ng-cloak>{{Labels.ScreenTitle}}</div>       
+      <div id="lblMultiScreenTitle" ng-show="displayMultilevelApproval"  class="page-title h3 fixed" ng-cloak>{{Labels.MultiScreenTitle}}</div>          
+        <div class="container-admin">
+            <div ng-show="displayBasicApproval" class="col-sm-12 k-block">
+                <div kendo-grid="ApprovalAmountsGrid" id="ApprovalAmountsGrid" k-options="ApprovalAmountsGridOptions"></div>
+            </div>
+            <!--<div ng-hide="displayBasicApproval" class="col-sm-12">-->
+            <div ng-show="displayMultilevelApproval" class="col-sm-12 k-block">
+                    <div>
+                        <ul kendo-panel-bar k-options="panelBarOptions" ng-repeat="x in ApprovalRuleStructures | orderBy: 'ApprovalStructureDescription'" id="ulPnl{{x.ApprovalRuleId}}">
+                            <li id="Pnl{{x.ApprovalRuleId}}">
+                                <span ng-bind="x.ApprovalStructureDescription"> </span>
+                                <div class="panelItems" id="outerDiv_{{x.ApprovalRuleId}}">
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6" ng-show="x.FirstKeyCode">
+                                            <div class="form-group">
+                                                <label class="label-tmpl">{{x.FirstKeyCode.ApprovalKeyDescription}}</label>
+                                                <select id="firstFor_{{x.ApprovalRuleId}}" class="select-tmpl"
+                                                        kendo-combo-box
+                                                        k-data-text-field="'DisplayName'"
+                                                        k-data-value-field="'ItemId'"
+                                                        k-data-source="x.FirstKeyCode.KeyItems"></select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6" ng-show="x.SecondKeyCode">
+                                            <div class="form-group">
+                                                <label class="label-tmpl">{{x.SecondKeyCode.ApprovalKeyDescription}}</label>
+                                                <select id="secondFor_{{x.ApprovalRuleId}}" class="select-tmpl"
+                                                        kendo-combo-box
+                                                        k-data-text-field="'DisplayName'"
+                                                        k-data-value-field="'ItemId'"
+                                                        k-data-source="x.SecondKeyCode.KeyItems"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="border-solid-1" id={{x.ApprovalRuleId}} kendo-grid k-selectable="true"
+                                         k-options="ApprovalsOptions('{{x.ApprovalRuleId}}', '{{x.FirstKeyCode.ApprovalRuleKeyId}}', '{{x.SecondKeyCode.ApprovalRuleKeyId}}')"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Admin/ApprovalMaintenanceController.js"></script>
+
+<style>
+    .requiredFieldLabel::before {
+        color:red;
+        content: '*';
+    }
+.k-button.k-button-icontext .k-icon, .k-button.k-button-icontext .k-image
+    {
+        vertical-align: inherit;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        margin-left: 10px;
+        width: 160px;
+        display: inline-block !important;
+        font-weight: 500 !important;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+        width: 320px;
+    }
+
+    .BgColor {
+        background-color: lightsalmon !important;
+    }
+     .titlefixed{
+    width: 100%;
+ 
+    margin: 0px;
+    left: 0px;
+    position: fixed;
+    z-index: 99;
+    top: 44px;
+    padding: 0.4% 0% 1% 0%;
+    border-bottom: 4px solid 
+     }
+        
+</style>

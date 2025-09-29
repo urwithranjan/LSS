@@ -1,0 +1,67 @@
+﻿<div lss-page pageName="MNTNT">
+
+    <div ng-controller="InvoiceTransferCtrl">
+        <div id="InvoiceTransferDiv">
+            <div id="divShield" style="display:none">
+                <div class="loaderImg">
+                    <div class="k-loading-mast k-loading-image k-loading-color Processing">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group"><label id="lblTransferInfo">{{LabelsInv.TransferInfo}}:</label></div>
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabMatterId]" id="lblMatterId">{{LabelsInv.MatterId}}:</label>
+                    <input id="MatterId" name="MatterId" type="text" class="k-textbox" ng-model="InvoiceMatterId" tabindex="1" style="width:200px"  validationmessage="{{LabelsInv.MatterIdMsg}}" />
+                    <span data-for="MatterId" class="k-MatterId-msg k-invalid-msg"></span>
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabLawFirm]" id="lblLawFirm">{{LabelsInv.LawFirm}}:</label>
+                    <select name="LawFirmComboBox" id="LawFirmComboBox" kendo-combo-box class="select-tmpl" tabindex="2" disabled
+                            k-placeholder="'All'"
+                            k-data-text-field="'LawFirm'"
+                            k-data-value-field="'LawFirmID'"
+                            k-min-length="3"
+                            k-data-source="sourceLawFirms" validationmessage={{LabelsInv.LawFirmMsg}}></select>
+                    <span data-for="LawFirmComboBox" class="k-LawFirmComboBox-msg k-invalid-msg"></span>
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabLawFirmOffice]" id="lblLawFirmOffice">{{LabelsInv.LawFirmOffice}}:</label>
+                <select name="LFOfficeComboBox" id="LFOfficeComboBox" kendo-combo-box class="select-tmpl" tabindex="3" disabled
+                            k-placeholder="'Must Select Law Firm First'"
+                            k-data-text-field="'Office'"
+                            k-data-value-field="'OfficeID'"
+                            k-min-length="1"
+                            k-filter="'startswith'"
+                            k-auto-bind="false" validationmessage={{LabelsInv.LawFirmOfficeMsg}}></select>
+                    <span data-for="LFOfficeComboBox" class="k-LFOfficeComboBox-msg k-invalid-msg"></span>
+                </div>
+                <div class="form-group">
+                    <button id="btnTCancel" data-toggle="tooltip" title="{{LabelsInv.btnTCancel}}" tabindex="5" kendo-button style="float: right; margin:0px 5px 0px 0px;">{{LabelsInv.btnTCancel}}</button>
+                    <button id="btnInvTransfer" data-toggle="tooltip" title="{{LabelsInv.bTransfer}}" tabindex="4" kendo-button style="float: right; margin:0px 5px 0px 0px;">{{LabelsInv.bTransfer}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <style>
+        /*.requiredFieldLabel::before {
+            content: '*';
+        color:red;
+        }*/
+
+        .label-tmpl {
+            text-align: left !important;
+            width: 180px;
+            display: inline-block;
+        }
+
+        .k-loading-color {
+            opacity: .8;
+        }
+
+        .select-tmpl {
+            margin-left: -4px;
+            width: 220px;
+        }
+    </style>

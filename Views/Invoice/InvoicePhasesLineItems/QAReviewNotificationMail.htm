@@ -1,0 +1,80 @@
+﻿<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/QAReviewNotificationMailController.js"></script>
+<div ng-controller="QANotifMail" class="container-fluid k-widget" style="padding-top:10px;" lss-page pageName="ASNLT">
+    <div class="popup-mpageTitle" ng-cloak ng-bind="MAMailHeader"></div>
+    <div id="qareview">
+        <div class="menubar-panel"></div>
+        <br />
+        <div class="form-group" style="font-size:12px;">
+            <div id="MAForm">
+                <input type="text" class="k-textbox" name="MailFrom" id="MailFrom" style="width:50%;margin-left:3px; display:none !important;" />
+                <span data-for="MailFrom" class="k-mailTo-msg k-invalid-msg"></span>
+                <br />
+                <br />
+                <label id="lblAMTo" class="label-tmpl requiredFieldLabel">To</label>
+                <input type="text" class="k-textbox" ng-model="ToMail" ng-disabled="true" name="ToMail" id="ToMail" style="width:50%;margin-left:3px;" />
+                <span data-for="ToMail" class="k-ToMail-msg k-invalid-msg"></span>
+                <button id="btnEmailTo" kendo-button class="directoryBtn" tabindex="3" ng-click="SearchDirectory('', 'ToMail')"><span class="glyphicon glyphicon-user"></span></button>
+                <br />
+                <br />
+                <label id="lblAMCC" class="label-tmpl">Cc</label>
+                <input type="text" class="k-textbox" ng-model="CCMail" name="MailCC" id="MailCC" style="width:50%;margin-left:3px;" />
+                <span data-for="MailCC" class="k-mailCC-msg k-invalid-msg"></span>
+                <br />
+                <br />
+                <label id="MAMailBCC" class="label-tmpl">Bcc</label>
+                <input type="text" class="k-textbox" ng-model="BCCMail" name="MailBCC" id="MailBCC" style="width:50%;margin-left:3px;" />
+                <span data-for="MailBCC" class="k-mailBCC-msg k-invalid-msg"></span>
+                <br />
+                <br />
+                <label id="lblAMSubject" class="label-tmpl requiredFieldLabel" >Subject</label>
+                <input type="text" class="k-textbox" ng-model="msgSubject" name="Subject" id="Subject" style="width:50%;margin-left:3px;" />
+                <span data-for="Subject" class="k-subject-msg k-invalid-msg"></span>
+                <div id="bodyMsg">
+                    <br />
+                    <br />
+                    {{msgInvoiceId}}
+                    <br />
+                    {{msgMatterId}}
+                    <br />
+                    <br />
+                    {{msgString}}
+                    <br />
+                    <br />
+                    If you are Division user and are currently logged into LSS then click provided URL
+                    if you are not currently logged into LSS then please log in using {{appUrl}} then click the provided URL
+                    <br />
+                    If you are a Law firm user then just click url.
+                    <br />
+                    <br />
+                    URL<br />
+                    <a href="">{{appUrl}}</a>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <label id="lblmailNotes" class="label-letter-title label-tmpl1">Enter any additional information below:</label>
+                        <textarea id="mailNotes" ng-model="EmailNotes" maxlength="2000" tabindex="5" style="height:99px; width:91.3%;" class="k-textbox label-letter" spellcheck="true"></textarea>
+                    </div>
+                </div>                
+                <div>
+                    <button id="btnSendQAReview" kendo-button style="float:right; margin:20px 10px 10px 20px;" title="Send Email" ng-click="sendEmail()"><i class="mdicolor mdi-30px mdi mdicolor mdi-email"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div kendo-window="directoryWindow" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false"
+         k-content="{ url: 'Views/Common/SearchDirectory/SearchDirectoryTemplate.htm' }">
+
+    </div>
+
+    <style>
+        .directoryBtn {
+            width: 26px;
+            height: 26px;
+            border-radius: 0px;
+            vertical-align: bottom;
+        }
+    </style>
+
+    <script src="Scripts/Controllers/SearchDirectoryController.js"></script>

@@ -1,0 +1,36 @@
+﻿<div class="modal-body" lss-page pageName="HLPM" ng-controller="HelpManualCtrl">
+    <div id="divMenuButton" class="menubar-panel"> </div>
+    <h5>
+        <label id="titleHelpMn" />
+    </h5>
+    <div id="containerHelp" style="width:auto;height:500px;border:1px solid black;"> </div>
+    <div>
+        <h6 id ="lblConfiMAnual"style="padding-left:5px">
+            <!--<b>CSC - Legal Solutions Suite Release 17.1 </b><br />-->
+            
+        </h6>
+    </div>
+</div>
+<script language="Javascript">
+    lssMvcApp.controllerProvider.register("HelpManualCtrl", ['$scope', 'commonLssService', '$http', '$state', '$sce', function ($scope, commonLssService, $http, $state, $sce) {
+        updateTokens();        
+        $scope.Labels = commonLssService.getCurrentLabels();
+        //var helpFiles;
+        //helpFiles = localStorageService.get("HelpFiles");
+        if (helpFiles.length > 0)
+            assignHelp(helpFiles[0].DocPath + '#navpanes=1&scrollbar=1&toolbar=1', helpFiles[0].Title);
+        helpFiles.forEach(assignBtn);
+
+        function assignBtn(item) {
+            $('#divMenuButton').append('<button class="help menubar-btn" onclick=" return assignHelp(' + '\'' + item.DocPath + '#navpanes=1&scrollbar=1&toolbar=1' + ' \',\'' + item.Title + '\'' + ');">' + item.Title + '</button>');
+        }
+    }]);
+
+    function assignHelp(helpPath, title) {
+
+        document.getElementById("titleHelpMn").innerHTML = title;
+        document.getElementById("containerHelp").innerHTML = '<object data=' + helpPath + ' width="100%" height="500"/>';
+
+    }
+
+</script>

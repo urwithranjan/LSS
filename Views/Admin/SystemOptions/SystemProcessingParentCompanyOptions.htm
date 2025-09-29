@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+    <style type="text/css">
+        .label-tmpl {
+            text-align: left !important;
+            width: 350px;
+            display: inline-block;
+            font-weight: normal;
+            font-size: 13px;
+        }
+
+        .label-tmpl-radio label {
+            font-weight: normal;
+        }
+
+        .lg {
+            padding: 1px 15px !important;
+        }
+
+        .k-widget.k-tooltip-validation {
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <div lss-page pageName="ADMPO">
+        <form name="validateSysProcComOpt" novalidate ng-key-pressed>
+            <div id="validateSysProcessingComOpt" style="overflow:hidden; color: #003f59; padding-top:3px;" class="k-content">
+                <div ng-controller="SysParentCompOptCtrl" ng-cloak class="row">
+                    <div class="col-md-offset-12 col-md-offset-0">
+                        <div class="col-md-12 menubar-panel" style="padding:0px 0px 3px 9px; margin-left:10px;">
+                            <button id="Default1" class="menubar-btn" ng-click="DefaultOptions()" tabindex="53" title="Default">
+                                <i class="mdi mdicolor mdi-backup-restore"></i>
+                            </button>
+
+                            <button id="btnsave1" class="menubar-btn" ng-click="SaveOptions()" tabindex="54" title="Save">
+                                <i class="mdi mdicolor mdi-content-save"></i>
+                            </button>
+                            &nbsp;
+                        </div>
+                        <div class="panel ">
+                            <!-- Default panel contents -->
+                            <div class="panel-heading"></div>
+                            <div class="panel-body">
+                                <div class="row" style="margin-left:0px !important">
+                                    <ul class="list-group col-md-6">
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblClaimRepsByParentCompany">{{Label.ClaimRepsByParentCompany}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label>
+                                                    <input name="rbt1" id="StatusY" type="radio" ng-model="Data.CLAIMREPSBYPARENTCOMPANYIND" value="Y" tabindex="1" /> {{Yes}}
+                                                </label>
+                                                <label><input name="rbt1" id="StatusN" type="radio" ng-model="Data.CLAIMREPSBYPARENTCOMPANYIND" value="N" tabindex="2" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblCommentEdit">{{Label.CommentEdit}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt2" id="StatusA" type="radio" ng-model="Data.COMMENTEDITIND" value="Y" tabindex="3" /> {{Yes}}</label>
+                                                <label><input name="rbt2" id="StatusI" type="radio" ng-model="Data.COMMENTEDITIND" value="N" tabindex="4" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblApprWorkflowCode">{{Label.ApprWorkflowCode}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.APPROVALWORKFLOWCD" name="txtApprovalWorkFlowcd" id="txtApprovalWorkFlowcd"
+                                                   style="width:30%" maxlength="1" tabindex="5" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblBudgetNotify">{{Label.BudgetNotify}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt3" id="StatusA" type="radio" ng-model="Data.BGTNOTIFYIND" value="Y" tabindex="6" /> {{Yes}}</label>
+                                                <label><input name="rbt3" id="StatusI" type="radio" ng-model="Data.BGTNOTIFYIND" value="N" tabindex="7" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblBudgetManLevel">{{Label.BudgetManLevel}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt4" id="StatusA" type="radio" ng-model="Data.BGTMANDATORYLEVELIND" value="Y" tabindex="8" /> {{Yes}}</label>
+                                                <label><input name="rbt4" id="StatusI" type="radio" ng-model="Data.BGTMANDATORYLEVELIND" value="N" tabindex="9" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblQAReview">{{Label.QAReview}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt5" id="StatusA" type="radio" ng-model="Data.QAREVIEWIND" value="Y" tabindex="10" /> {{Yes}}</label>
+                                                <label><input name="rbt5" id="StatusI" type="radio" ng-model="Data.QAREVIEWIND" value="N" tabindex="11" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblInvSubNotify">{{Label.InvSubNotify}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt6" id="StatusA" type="radio" ng-model="Data.INVOICESUBMISSIONNOTIFYIND" value="Y" tabindex="12" /> {{Yes}}</label>
+                                                <label><input name="rbt6" id="StatusI" type="radio" ng-model="Data.INVOICESUBMISSIONNOTIFYIND" value="N" tabindex="13" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPWDNonAlphInd">{{Label.PWDNonAlphInd}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt7" id="StatusA" type="radio" ng-model="Data.PWDNONALPHAIND" value="1" tabindex="14" /> {{Yes}}</label>
+                                                <label><input name="rbt7" id="StatusI" type="radio" ng-model="Data.PWDNONALPHAIND" value="0" tabindex="15" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPWDMaxChnages">Max Pwd changes per day</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.PwdMaxSingleDayChanges" name="txtPWDMaxChnages" id="txtPWDMaxChnages"
+                                                   style="width:30%" maxlength="8" tabindex="16" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPWDMaxResetattempts">Max Pwd reset attempts</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.PwdResetMaxAttempts" name="txtPWDMaxResetattempts" id="txtPWDMaxResetattempts"
+                                                   style="width:30%" maxlength="8" tabindex="16" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPWDMinLen">{{Label.PWDMinLen}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.PWDMINLEN" name="txtPWDMinLen" id="txtPWDMinLen"
+                                                   style="width:30%" maxlength="8" tabindex="16" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPWDAgeMAX">{{Label.PWDAgeMAX}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.PWDAGEMAX" name="txtPWDAgeMAX" id="txtPWDAgeMAX" style="width:30%" maxlength="5" tabindex="17" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblLoginMaxAttempts">{{Label.LoginMaxAttempts}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.LOGINMAXATTEMPTS" name="txtLoginMaxAttempts" id="txtLoginMaxAttempts" style="width:30%" tabindex="18" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblSessionTimeOut">{{Label.SessionTimeOut}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.SESSIONTIMOUT" name="txtSessionTimeOut" id="txtSessionTimeOut" style="width:30%" maxlength="8" tabindex="19" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblDefaultLineItemTab">{{Label.DefaultLineItemTab}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.DEFAULTLINEITEMTAB" name="txtDEFAULTLINEITEMTAB" id="txtDEFAULTLINEITEMTAB" style="width:30%" tabindex="20" maxlength="1" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTollFreeforTitle"> {{Label.TollFreeforTitle}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt8" id="StatusA" type="radio" ng-model="Data.TOLLFREETITLEIND" value="Y" tabindex="21" /> {{Yes}}</label>
+                                                <label><input name="rbt8" id="StatusI" type="radio" ng-model="Data.TOLLFREETITLEIND" value="N" tabindex="22" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblDataExchangeConfig"> {{Label.DataExchangeConfig}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt9" id="StatusA" type="radio" ng-model="Data.DATAEXCHANGECONFIG" value="ON" tabindex="23" /> {{Yes}}</label>
+                                                <label><input name="rbt9" id="StatusI" type="radio" ng-model="Data.DATAEXCHANGECONFIG" value="OFF" tabindex="24" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblCarrierCustomer">{{Label.CarrierCustomer}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt10" id="StatusA" type="radio" ng-model="Data.IsCarrierCustrbt" value="Y" tabindex="25" /> {{Yes}}</label>
+                                                <label><input name="rbt10" id="StatusI" type="radio" ng-model="Data.IsCarrierCustrbt" value="N" tabindex="26" /> {{No}}</label>
+                                                <label id="lblReserveBatchMail"><input name="chkt10" id="chkReserveBatchMail" type="checkbox" tabindex="26" ng-model="Data.ReserveBatchMail" /> {{BatchMailLabel}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblFromEmailAddress">{{Label.FromEmailAddress}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.FromEmailAddress" name="txtFromEmailAddress" id="txtFromEmailAddress" style="width:30%" tabindex="27" maxlength="50" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblNonReusableRecentPWD">{{Label.NonReusableRecentPWD}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.NOOFNONREUSABLERECENTPWD" name="txtNOOFNONREUSABLERECENTPWD" tabindex="28"
+                                                   id="txtNOOFNONREUSABLERECENTPWD" style="width:30%" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblHMURL">{{Label.HMURL}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.MHURL" name="txtMHURL" id="txtMHURL" style="width:30%" maxlength="100" tabindex="29" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTrialDateNotificationDays">{{Label.lblTrialDateNotificationDays}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.TrialDateNotificationDays" name="txtTrialDateNotificationDays" id="txtTrialDateNotificationDays" style="width:30%" tabindex="30" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTrialDateMailRecipient" style="width:275px">{{Label.lblTrialDateMailRecipient}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input type="checkbox" class="checkbox-inline" id="chkClaimHandler" tabindex="31" ng-model="Data.ClaimHandlerInd" ng-true-value="'Y'" ng-false-value="'N'" />{{Label.chkLblClaimHandler}}</label>&nbsp;
+                                                <label><input type="checkbox" class="checkbox-inline" id="chkLeadAttorney" tabindex="32" ng-model="Data.LeadAttorneyInd" ng-true-value="'Y'" ng-false-value="'N'" />{{Label.chkLblLeadAttorney}}</label>&nbsp;
+                                                <label><input type="checkbox" class="checkbox-inline" id="chkFirmOfficeContact" tabindex="33" ng-model="Data.FirmOfficeContactInd" ng-true-value="'Y'" ng-false-value="'N'" />{{Label.chkLblFirmOfficeContact}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowDiversityFieldsInd">{{Label.lblDisplayDiversityFields}}</label>
+
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt27" id="StatusA" type="radio" ng-model="Data.DISPLAYDIVERSITYFIELDIND" value="Y" tabindex="51" /> {{Yes}}</label>
+                                                <label><input name="rbt27" id="StatusI" type="radio" ng-model="Data.DISPLAYDIVERSITYFIELDIND" value="N" tabindex="52" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblDocMaxSize">Document Upload Max Size(In MB)</label>
+                                            <input type="number" class="k-textbox" ng-model="Data.DocMaxSizeUpload" name="txtDocMaxSize" id="txtDocMaxSize"
+                                                   style="width:30%" tabindex="16" max="100" min="1" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblSetJurisdlocasLossloc">Set Jurisd location as Loss loc </label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtSETJURISDLOCASLOSSLOC" id="StatusActive" type="radio" ng-model="Data.SETJURISDLOCASLOSSLOC" value="Y" tabindex="75" /> {{Yes}}</label>
+                                                <label><input name="rbtSETJURISDLOCASLOSSLOC" id="StatusInactive" type="radio" ng-model="Data.SETJURISDLOCASLOSSLOC" value="N" tabindex="76" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblMatterAcceptanceRequiredforBudgetStsff">{{Label.lblMatterAcceptanceRequiredforBudgetStsff}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtMatterAcceptanceRequiredforBudgetStsff" id="StatusActive" type="radio" ng-model="Data.MatterAcceptanceRequiredforBudgetStsff" value="Y" tabindex="75" /> {{Yes}}</label>
+                                                <label><input name="rbtMatterAcceptanceRequiredforBudgetStsff" id="StatusInactive" type="radio" ng-model="Data.MatterAcceptanceRequiredforBudgetStsff" value="N" tabindex="76" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblMatterIdAsLink">Matter ID clickable In Invoice Search</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtMatterIdAsLink" id="StatusActive" type="radio" ng-model="Data.ShowMatterIdAsLink" value="Y" tabindex="75" /> {{Yes}}</label>
+                                                <label><input name="rbtMatterIdAsLink" id="StatusInactive" type="radio" ng-model="Data.ShowMatterIdAsLink" value="N" tabindex="76" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowTCReconPhase">Allow Track Code in Recon Phase</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAllowTCReconPhase" id="StatusActive" type="radio" ng-model="Data.AllowTCReconPhase" value="Y" tabindex="77" /> {{Yes}}</label>
+                                                <label><input name="rbtAllowTCReconPhase" id="StatusInactive" type="radio" ng-model="Data.AllowTCReconPhase" value="N" tabindex="78" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblCopyToClone">Allow copy document to cloned matter</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbCopyToClone" id="CopyCloneYES" type="radio" ng-model="Data.CopyDocToClonedMatter" value="Y" tabindex="79" /> {{Yes}}</label>
+                                                <label><input name="rbCopyToClone" id="CopyCloneNOX" type="radio" ng-model="Data.CopyDocToClonedMatter" value="N" tabindex="80" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowCloneMatter">Allow clone matters while cloning law firm</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbCloneMatter" id="CloneMatterYES" type="radio" ng-model="Data.ALLOW_CLONE_MATTER" value="Y" tabindex="79" /> {{Yes}}</label>
+                                                <label><input name="rbCloneMatter" id="CloneMatterNOX" type="radio" ng-model="Data.ALLOW_CLONE_MATTER" value="N" tabindex="80" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTodoNRR">Allow clear Notes Requiring Review individually</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbTodoNRR" id="TodoNRRYES" type="radio" ng-model="Data.TODO_NRR_NEW" value="Y" tabindex="79" /> {{Yes}}</label>
+                                                <label><input name="rbTodoNRR" id="TodoNRRNOX" type="radio" ng-model="Data.TODO_NRR_NEW" value="N" tabindex="80" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAutoBudgetApprovalIND">Auto Budget Approval IND</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAutoBudgetApprovalIND" id="StatusActive" type="radio" ng-model="Data.AutoBudgetApprovalIND" value="Y" tabindex="83" /> {{Yes}}</label>
+                                                <label><input name="rbtAutoBudgetApprovalIND" id="StatusInactive" type="radio" ng-model="Data.AutoBudgetApprovalIND" value="N" tabindex="84" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAutoBudgetApprovalAmount">Auto Budget Approval Amount</label>
+                                            <input type="text" class="k-textbox" tabindex="85" ng-model="Data.AutoBudgetApprovalAmount" name="txtAutoBudgetApprovalAmount" id="txtAutoBudgetApprovalAmount" style="width:30%" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowDMDocsViewFromInvoices">{{Label.lblAllowDMDocsViewFromInvoices}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAllowDMDocsViewFromInvoices" id="StatusActive" type="radio" ng-model="Data.AllowDMDocsViewFromInvoices" value="Y" tabindex="85" /> {{Yes}}</label>
+                                                <label><input name="rbtAllowDMDocsViewFromInvoices" id="StatusInactive" type="radio" ng-model="Data.AllowDMDocsViewFromInvoices" value="N" tabindex="86" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowBudgetViewFromInvoices">{{Label.lblAllowBudgetViewFromInvoices}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAllowBudgetViewFromInvoices" id="StatusActive" type="radio" ng-model="Data.AllowBudgetViewFromInvoices" value="Y" tabindex="85" /> {{Yes}}</label>
+                                                <label><input name="rbtAllowBudgetViewFromInvoices" id="StatusInactive" type="radio" ng-model="Data.AllowBudgetViewFromInvoices" value="N" tabindex="86" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblApplyAIOnCCInd">{{Label.lblApplyAIOnCCInd}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtApplyAIOnCCInd" id="StatusActive" type="radio" ng-model="Data.ApplyAIOnCCInd" value="Y" tabindex="85" /> {{Yes}}</label>
+                                                <label><input name="rbtApplyAIOnCCInd" id="StatusInactive" type="radio" ng-model="Data.ApplyAIOnCCInd" value="N" tabindex="86" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowCustomComments">Allow Custom Comments</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAllowCustomComments" id="StatusActive" type="radio" ng-model="Data.AllowCustomComments" value="Y" tabindex="89" /> {{Yes}}</label>
+                                                <label><input name="rbtAllowCustomComments" id="StatusInactive" type="radio" ng-model="Data.AllowCustomComments" value="N" tabindex="90" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAutoCloseNonBilledMatters">Auto Close Non-Billed Matters</label>
+                                            <input type="text" class="k-textbox" tabindex="85" ng-model="Data.AutoCloseNonBilledMatters" name="txtAutoCloseNonBilledMatters" id="txtAutoCloseNonBilledMatters" style="width:30%" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblInterimRepByICARReminder">Interim Report Reminder Days Based on ICAR</label>
+                                            <input type="text" class="k-textbox" tabindex="85" ng-model="Data.InterimRepByICARReminder" name="txtInterimRepByICARReminder" id="txtInterimreportReminder" style="width:30%" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblEnableAutomaticBCCMatterNotes">{{Label.lblEnableAutomaticBCCMatterNotes}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbEnableAutomaticBCCMatterNotes" id="StatusActive" type="radio" ng-model="Data.EnableAutomaticBCCMatterNotes" value="Y" tabindex="95" /> {{Yes}}</label>
+                                                <label><input name="rbEnableAutomaticBCCMatterNotes" id="StatusInactive" type="radio" ng-model="Data.EnableAutomaticBCCMatterNotes" value="N" tabindex="96" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAppealRulesModify">Allow modify default appeal rules</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbAppealRulesModify" id="AppealRulesModifyYES" type="radio" ng-model="Data.APPEAL_RULES_IND" value="Y" tabindex="93" /> {{Yes}}</label>
+                                                <label><input name="rbAppealRulesModify" id="AppealRulesModifyNOX" type="radio" ng-model="Data.APPEAL_RULES_IND" value="N" tabindex="94" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowBracketInfoInSettlement">{{Label.lblShowBracketInfoInSettlement}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbShowBracketInfoInSettlement" id="StatusActive" type="radio" ng-model="Data.ShowBracketInfoInSettlement" value="Y" tabindex="97" /> {{Yes}}</label>
+                                                <label><input name="rbShowBracketInfoInSettlement" id="StatusInactive" type="radio" ng-model="Data.ShowBracketInfoInSettlement" value="N" tabindex="98" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblRequireGuidelineAcceptance">{{Label.lblRequireGuidelineAcceptance}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbRequireGuidelineAcceptance" id="RequireGuidelineAcceptancYES" ng-change="ReqGuidelineAcceptancChange()" type="radio" ng-model="Data.RequireGuidelineAcceptancInd" value="Y" tabindex="93" /> {{Yes}}</label>
+                                                <label><input name="rbRequireGuidelineAcceptance" id="RequireGuidelineAcceptancNOX" ng-change="ReqGuidelineAcceptancChange()" type="radio" ng-model="Data.RequireGuidelineAcceptancInd" value="N" tabindex="94" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg" ng-show="isReqGuidelineAcceptance">
+                                        <!--<li class="list-group-item lg" ng-hide="true">-->
+                                            <label class="label-tmpl" id="lblRequireAdditionalDocsFirm">{{Label.lblRequireAdditionalDocsFirm}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbRequireAdditionalDocsFirm" id="RequireAdditionalDocsFirmYES" ng-change="ReqAdditionalDocsFirmChange()" type="radio" ng-model="Data.RequireAdditionalDocsFirmInd" value="Y" tabindex="93" /> {{Yes}}</label>
+                                                <label><input name="rbRequireAdditionalDocsFirm" id="RequireAdditionalDocsFirmNOX" ng-change="ReqAdditionalDocsFirmChange()" type="radio" ng-model="Data.RequireAdditionalDocsFirmInd" value="N" tabindex="94" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg" ng-show="isReqAdditionalDocsFirm && isReqGuidelineAcceptance">
+                                        <!--<li class="list-group-item lg" ng-hide="true">-->
+                                            <div class="form-group row">
+                                                <label class="label-tmpl col-sm-1" id="lblRequireAdditionalDocsSelected">{{Label.lblRequireAdditionalDocsSelected}}</label>
+                                                <div class="col-sm-5">
+                                                    <input id="lstRequireAdditionalDocsSelected" style="width:80%" tabindex="34" />
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowLineItemMaintain">{{Label.lblAllowLineItemMaintain}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbAllowLineItemMaintain" id="AllowLIMaintainActive" type="radio" ng-model="Data.AllowLineItemMaintain" value="Y" tabindex="97" /> {{Yes}}</label>
+                                                <label><input name="rbAllowLineItemMaintain" id="AllowLIMaintainInactive" type="radio" ng-model="Data.AllowLineItemMaintain" value="N" tabindex="98" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group col-md-6">
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblDisplayPwdResetLink">{{Label.DisplayPwdResetLink}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt11" id="StatusA" type="radio" ng-model="Data.Displaypwdreset" value="1" tabindex="34" /> {{Yes}}</label>
+                                                <label><input name="rbt11" id="StatusI" type="radio" ng-model="Data.Displaypwdreset" value="0" tabindex="35" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTKApprovalEmailAddress">{{Label.TKApprovalEmailAddress}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.TKAPPROVALEMAILADDRESS" name="txtTKAPPROVALEMAILADDRESS" id="txtTKAPPROVALEMAILADDRESS"
+                                                   style="width:30%" maxlength="255" tabindex="36" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTKApprovalEmailAddressFromDT">{{Label.TKApprovalEmailAddressFromDT}}</label>
+                                            <input type="text" ng-model="Data.TKAPPROVALEMAILADDRESSFROMDT" name="txtTKAPPROVALEMAILADDRESSFROMDT" id="txtTKAPPROVALEMAILADDRESSFROMDT"
+                                                   style="width:30%; min-width:100px;" maxlength="10" tabindex="37" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblINVLimitforAssignAuditor">{{Label.INVLimitforAssignAuditor}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.ASSIGNAUDITORINVOICECOUNT" tabindex="38" name="txtASSIGNAUDITORINVOICECOUNT" id="txtASSIGNAUDITORINVOICECOUNT" style="width:30%" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblCurrencyCode">{{Label.CurrencyCode}}</label>
+                                            <input id="DpCurrency" style="width:30%" class="select-tmpl" tabindex="39" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblRMXFirmProcessInd">{{Label.RMXFirmProcessInd}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt17" id="StatusA" type="radio" ng-model="Data.LSSRMXFIRMPROCESSINGIND" value="Y" tabindex="40" /> {{Yes}}</label>
+                                                <label><input name="rbt17" id="StatusI" type="radio" ng-model="Data.LSSRMXFIRMPROCESSINGIND" value="N" tabindex="41" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPayDTCheckNumColumnInd">{{Label.PayDTCheckNumColumnInd}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt16" id="StatusA" type="radio" ng-model="Data.PayDTCheckNumberColumnInd" value="Y" tabindex="42" /> {{Yes}}</label>
+                                                <label><input name="rbt16" id="StatusI" type="radio" ng-model="Data.PayDTCheckNumberColumnInd" value="N" tabindex="43" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblIndClaimNumAutobotEmail"> {{Label.IndClaimNumAutobotEmail}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt12" id="StatusA" type="radio" ng-model="Data.INCLUDECLAIMNUMBERINEMAILNOTIFICATION" value="Y" tabindex="44" /> {{Yes}}</label>
+                                                <label><input name="rbt12" id="StatusI" type="radio" ng-model="Data.INCLUDECLAIMNUMBERINEMAILNOTIFICATION" value="N" tabindex="45" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblUseApprovalProcess">{{Label.UseApprovalProcess}}</label>
+                                            <input id="DpApprovalProcess" style="width:210px" class="select-tmpl" tabindex="46" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTaxIDREQ">{{Label.TaxIDREQ}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt13" id="StatusA" type="radio" ng-model="Data.TAXIDREQIND" value="Y" tabindex="47" /> {{Yes}}</label>
+                                                <label><input name="rbt13" id="StatusI" type="radio" ng-model="Data.TAXIDREQIND" value="N" tabindex="48" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblEmailAddressQAReview"> {{Label.EmailAddressQAReview}}</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.EMAILADDRESSFORANALYSISBYPASS" name="txtEMAILADDRESSFORANALYSISBYPASS" id="txtEMAILADDRESSFORANALYSISBYPASS" style="width:30%" maxlength="40" tabindex="49" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblACHProcessingInd">{{Label.ACHProcessingInd}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt14" id="StatusA" type="radio" ng-model="Data.ACHPROCESSINGIND" value="Y" tabindex="50" /> {{Yes}}</label>
+                                                <label><input name="rbt14" id="StatusI" type="radio" ng-model="Data.ACHPROCESSINGIND" value="N" tabindex="51" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblCultureName"> {{Label.CultureName}}</label>
+                                            <input id="DpCultureName" style="width:30%" class="select-tmpl" tabindex="52" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblSaveLOBMatterInd">{{Label.SaveLOBMatterInd}}</label>
+
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt15" id="StatusA" type="radio" ng-model="Data.SAVELOBONMATTERIND" value="Y" tabindex="53" /> {{Yes}}</label>
+                                                <label><input name="rbt15" id="StatusI" type="radio" ng-model="Data.SAVELOBONMATTERIND" value="N" tabindex="54" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowEmailHeaderInfoInd">{{Label.ShowEmailHeaderInfoInd}}</label>
+
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt18" id="StatusA" type="radio" ng-model="Data.ShowEmailHeaderInfoInd" value="Y" tabindex="55" /> {{Yes}}</label>
+                                                <label><input name="rbt18" id="StatusI" type="radio" ng-model="Data.ShowEmailHeaderInfoInd" value="N" tabindex="56" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTotalInvoiceReductionThreshold">Total Invoice Reduction Threshold(%)</label>
+                                            <input name="txtInvReductionThreshold" id="txtInvReductionThreshold" style="width:30%" tabindex="57" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblSendNotEmailForPastMM">{{Label.lblSendNotEmailForPastMM}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt19" id="StatusA" type="radio" ng-model="Data.SendEmailNotifForMMInd" value="Y" tabindex="58" /> {{Yes}}</label>
+                                                <label><input name="rbt19" id="StatusI" type="radio" ng-model="Data.SendEmailNotifForMMInd" value="N" tabindex="59" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblBarAdmittanceDate">{{Label.lblBarAdmittanceDate}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt20" id="StatusA" type="radio" ng-model="Data.BarAdmittanceDateInd" value="Y" tabindex="60" /> {{Yes}}</label>
+                                                <label><input name="rbt20" id="StatusI" type="radio" ng-model="Data.BarAdmittanceDateInd" value="N" tabindex="61" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblYearsOfExperience">Years Of Experience</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt21" id="StatusA" type="radio" ng-model="Data.YearsOfExperienceInd" value="Y" tabindex="62" /> {{Yes}}</label>
+                                                <label><input name="rbt21" id="StatusI" type="radio" ng-model="Data.YearsOfExperienceInd" value="N" tabindex="63" /> {{No}}</label>
+                                            </label>
+                                        </li>
+
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblPrevRecapReportInTab">Display Previous Recap Report In Tab</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt22" id="StatusA" type="radio" ng-model="Data.DisplayPrevRecapRptInTab" value="Y" tabindex="62" /> {{Yes}}</label>
+                                                <label><input name="rbt22" id="StatusI" type="radio" ng-model="Data.DisplayPrevRecapRptInTab" value="N" tabindex="63" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblexpandfiltersearch">Expand Invoice Filter Search</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt23" id="StatusA" type="radio" ng-model="Data.ExpandFilterSearchInd" value="Y" tabindex="66" /> {{Yes}}</label>
+                                                <label><input name="rbt23" id="StatusI" type="radio" ng-model="Data.ExpandFilterSearchInd" value="N" tabindex="67" /> {{No}}</label>
+                                            </label>
+                                        </li>
+
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblUseParentdeductible">Use Parent Matter's Deductible</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt24" id="DedStatusA" type="radio" ng-model="Data.UseParentMatterDeductible" value="Y" tabindex="69" /> {{Yes}}</label>
+                                                <label><input name="rbt24" id="DedStatusI" type="radio" ng-model="Data.UseParentMatterDeductible" value="N" tabindex="70" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblexpandfiltersearch">ICAR Approval For Budget Submission</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt25" id="StatusA" type="radio" ng-model="Data.ICARAPPROVALFORBUDGETIND" value="Y" tabindex="71" /> {{Yes}}</label>
+                                                <label><input name="rbt25" id="StatusI" type="radio" ng-model="Data.ICARAPPROVALFORBUDGETIND" value="N" tabindex="72" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <div class="form-group row">
+                                                <label class="label-tmpl col-sm-1" style="padding-left:15px;width:55%" id="lblBudgetThreshold">{{Label.lblBudgetThreshold}}</label>
+                                                <div class="col-sm-5" style="padding-left:25px;">
+                                                    <input id="lstBudgetThresholdPercentage" style="width:80%" tabindex="34" />
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblglobalCCApplyToAll">GLOBAL CC Apply On All Invoices When Matter Level Is On</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbt26" id="StatusA" type="radio" ng-model="Data.GLBCCAPPLYTOALLINVWHENMATTERLEVELON" value="Y" tabindex="73" /> {{Yes}}</label>
+                                                <label><input name="rbt26" id="StatusI" type="radio" ng-model="Data.GLBCCAPPLYTOALLINVWHENMATTERLEVELON" value="N" tabindex="74" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblSendEmailToSecondaryClaimRepInd">Send Email To Secondary Claim Rep</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtSendEmailToSecondaryClaimRepInd" id="StatusActive" type="radio" ng-model="Data.SendEmailToSecondaryClaimRepInd" value="Y" tabindex="75" /> {{Yes}}</label>
+                                                <label><input name="rbtSendEmailToSecondaryClaimRepInd" id="StatusInactive" type="radio" ng-model="Data.SendEmailToSecondaryClaimRepInd" value="N" tabindex="76" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowOnlyFRlineitemsinFirmResponse">Show Only FR line items in Firm Response </label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtShowOnlyFRlineitemsinFirmResponse" id="StatusActive" type="radio" ng-model="Data.ShowOnlyFRlineitemsinFirmResponse" value="Y" tabindex="77" /> {{Yes}}</label>
+                                                <label><input name="rbtShowOnlyFRlineitemsinFirmResponse" id="StatusInactive" type="radio" ng-model="Data.ShowOnlyFRlineitemsinFirmResponse" value="N" tabindex="78" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowMatterRateEditableInStaffingFirmSide">Allow Matter Rate editable in Staffing FirmSide</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAllowMatterRateEditableInStaffingFirmSide" id="StatusActive" type="radio" ng-model="Data.AllowMatterRateEditableInStaffingFirmSide" value="Y" tabindex="79" /> {{Yes}}</label>
+                                                <label><input name="rbtAllowMatterRateEditableInStaffingFirmSide" id="StatusInactive" type="radio" ng-model="Data.AllowMatterRateEditableInStaffingFirmSide" value="N" tabindex="80" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblManagerThresholdAmountForNotification">Manager Threshold Amount For Notification</label>
+                                            <input type="text" class="k-textbox" ng-model="Data.SetManagerThreholdAmount" tabindex="37" name="txtSetManagerThreholdAmount" id="txtSetManagerThreholdAmount" style="width:30%" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblOnlyQAreviewinvoicesforClaimRepintodo">Only QA review invoices in Todo should be visible to Claim Rep(BPO)</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtOnlyQAreviewinvoicesforClaimRepintodo" id="StatusActive" type="radio" ng-model="Data.OnlyQAreviewinvoicesforClaimRepintodo" value="Y" tabindex="79" /> {{Yes}}</label>
+                                                <label><input name="rbtOnlyQAreviewinvoicesforClaimRepintodo" id="StatusInactive" type="radio" ng-model="Data.OnlyQAreviewinvoicesforClaimRepintodo" value="N" tabindex="80" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowMatterorExceptionnotestoLawFirm">Show Matter/Exception notes to Law Firm</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtShowMatterorExceptionnotestoLawFirm" id="StatusActive" type="radio" ng-model="Data.ShowMatterorExceptionnotestoLawFirm" value="Y" tabindex="81" /> {{Yes}}</label>
+                                                <label><input name="rbtShowMatterorExceptionnotestoLawFirm" id="StatusInactive" type="radio" ng-model="Data.ShowMatterorExceptionnotestoLawFirm" value="N" tabindex="82" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblInterimreportReminder">Interim Report Reminder Days</label>
+                                            <input type="text" class="k-textbox" tabindex="85" ng-model="Data.InterimreportReminder" name="txtInterimreportReminder" id="txtInterimreportReminder" style="width:30%" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblDisplayStaffBudgetNotes">{{Label.lblDisplayStaffBudgetNotes}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtDisplayStaffBudgetNotes" id="StatusActive" type="radio" ng-model="Data.DisplayBudgetStaffingNotesonLineItems" value="Y" tabindex="83" /> {{Yes}}</label>
+                                                <label><input name="rbtDisplayStaffBudgetNotes" id="StatusInactive" type="radio" ng-model="Data.DisplayBudgetStaffingNotesonLineItems" value="N" tabindex="84" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblCcBoldFont">Flag Duplicate Compliance Code</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbCcBoldFont" id="CcBoldFontYES" type="radio" ng-model="Data.BoldFontCC" value="Y" tabindex="87" /> {{Yes}}</label>
+                                                <label><input name="rbCcBoldFont" id="CcBoldFontNOX" type="radio" ng-model="Data.BoldFontCC" value="N" tabindex="88" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblRetentionNrr">Notes Requiring Review Retention Period in Days</label>
+                                            <input type="text" class="k-textbox" tabindex="85" ng-model="Data.RetentionNrr" name="txtRetentionNrr" id="txtRetentionNrr" style="width:30%" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblRetentionEmail">Email Retention Period in Days</label>
+                                            <input type="text" class="k-textbox" tabindex="85" ng-model="Data.RetentionEmail" name="txtRetentionEmail" id="txtRetentionEmail" style="width:30%" maxlength="8" />
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblEnableLegalFeatures">{{Label.lblEnableLegalFeatures}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtEnableLegalFeatures" id="StatusActive" type="radio" ng-model="Data.EnableLegalFeatures" value="Y" tabindex="85" /> {{Yes}}</label>
+                                                <label><input name="rbtEnableLegalFeatures" id="StatusInactive" type="radio" ng-model="Data.EnableLegalFeatures" value="N" tabindex="86" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblTurnOffHoverHelpInInvoicePhases">{{Label.lblTurnOffHoverHelpInInvoicePhases}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtTurnOffHoverHelpInInvoicePhases" id="StatusActive" type="radio" ng-model="Data.TurnOffHoverHelpInInvoicePhases" value="Y" tabindex="89" /> {{Yes}}</label>
+                                                <label><input name="rbtTurnOffHoverHelpInInvoicePhases" id="StatusInactive" type="radio" ng-model="Data.TurnOffHoverHelpInInvoicePhases" value="N" tabindex="90" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblAllowTrailDateReminderForLawfirm">{{Label.lblAllowTrailDateReminderForLawfirm}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtAllowTrailDateReminderForLawfirm" id="StatusActive" type="radio" ng-model="Data.AllowTrailDateReminderForLawfirm" value="Y" tabindex="91" /> {{Yes}}</label>
+                                                <label><input name="rbtAllowTrailDateReminderForLawfirm" id="StatusInactive" type="radio" ng-model="Data.AllowTrailDateReminderForLawfirm" value="N" tabindex="92" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowBudgetDocOnBudgetScreen">{{Label.lblShowBudgetDocOnBudgetScreen}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtShowBudgetDocOnBudgetScreen" id="StatusActive" type="radio" ng-model="Data.ShowBudgetDocOnBudgetScreen" value="Y" tabindex="85" /> {{Yes}}</label>
+                                                <label><input name="rbShowBudgetDocOnBudgetScreen" id="StatusInactive" type="radio" ng-model="Data.ShowBudgetDocOnBudgetScreen" value="N" tabindex="86" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblShowBudgetType">{{Label.lblShowBudgetType}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtShowBudgetTypeInd" id="StatusActive" type="radio" ng-model="Data.ShowBudgetTypeInd" value="Y" tabindex="87" /> {{Yes}}</label>
+                                                <label><input name="rbtShowBudgetTypeInd" id="StatusInactive" type="radio" ng-model="Data.ShowBudgetTypeInd" value="N" tabindex="88" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg hidden">
+                                            <label class="label-tmpl" id="lblShowDepositionOnMIP">{{Label.lblShowDepositionOnMIP}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label>
+                                                    <input name="rbtShowDepositionOnMIP" id="StatusActive" type="radio" ng-model="Data.ShowDepositionOnMIP" value="Y" tabindex="99" /> {{
+Yes
+                                                    }}
+                                                </label>
+                                                <label><input name="rbtShowDepositionOnMIP" id="StatusInactive" type="radio" ng-model="Data.ShowDepositionOnMIP" value="N" tabindex="100" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg" ng-hide="true">
+                                            <label class="label-tmpl" id="lblEditDeclinedRatesInd">Allow law firm admin to edit declined timekeeper rates</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbEditDeclinedRatesInd" id="EditDeclinedRatesIndYES" type="radio" ng-model="Data.EDIT_DECLINED_RATES_IND" value="Y" tabindex="101" /> {{Yes}}</label>
+                                                <label><input name="rbEditDeclinedRatesInd" id="EditDeclinedRatesIndNOX" type="radio" ng-model="Data.EDIT_DECLINED_RATES_IND" value="N" tabindex="102" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg" ng-hide="true">
+                                            <label class="label-tmpl" id="lblEnableMannualsubmissionForUnapprovedMat">{{Label.lblEnableMannualsubmissionForUnapprovedMat}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rEnableMannualsubmissionForUnapprovedMat" id="EnableMannualsubmissionForUnapprovedMatYES" type="radio" ng-model="Data.EnableMannualsubmissionForUnapprovedMat" value="Y" tabindex="101" /> {{Yes}}</label>
+                                                <label><input name="rEnableMannualsubmissionForUnapprovedMat" id="EnableMannualsubmissionForUnapprovedMatNO" type="radio" ng-model="Data.EnableMannualsubmissionForUnapprovedMat" value="N" tabindex="102" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblToDoEventsForSecondClaimRep">{{Label.lblToDoEventsForSecondClaimRep}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rToDoEventsForSecondClaimRep" id="rToDoEventsForSecondClaimRepYES" type="radio" ng-model="Data.AllowSecondaryClaimRepInd" value="Y" tabindex="103" /> {{Yes}}</label>
+                                                <label><input name="rToDoEventsForSecondClaimRep" id="rToDoEventsForSecondClaimRepNO" type="radio" ng-model="Data.AllowSecondaryClaimRepInd" value="N" tabindex="104" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblToDoEventsForSecondClaimRep">Link Law Firm with Division</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rLinkLawFirmwithDivision" id="rLinkLawFirmwithDivisionYES" type="radio" ng-model="Data.LinkLawFirmwithDivisionInd" value="Y" tabindex="103" /> {{Yes}}</label>
+                                                <label><input name="rLinkLawFirmwithDivision" id="rLinkLawFirmwithDivisionNO" type="radio" ng-model="Data.LinkLawFirmwithDivisionInd" value="N" tabindex="104" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item lg">
+                                            <label class="label-tmpl" id="lblEnableFirmNotificationInDocumentManagement">{{Label.lblEnableFirmNotificationInDocumentManagement}}</label>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="rbtEnableFirmNotificationInDocumentManagement" id="StatusActive" type="radio" ng-model="Data.EnableFirmNotificationInDocumentManagement" value="Y" tabindex="105" /> {{Yes}}</label>
+                                                <label><input name="rbtEnableFirmNotificationInDocumentManagement" id="StatusInactive" type="radio" ng-model="Data.EnableFirmNotificationInDocumentManagement" value="N" tabindex="106" /> {{No}}</label>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

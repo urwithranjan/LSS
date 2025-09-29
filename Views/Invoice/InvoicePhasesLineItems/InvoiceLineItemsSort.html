@@ -1,0 +1,41 @@
+﻿<div lss-page pageName="LIFS">
+    <div ng-controller="InvoiceLineItemsSortCtrl" ng-cloak>
+        <div>
+            <kendo-grid options="InvLISortGridOptions" id="InvLISortGrid"></kendo-grid>           
+            <div class="col-md-12" style="padding-top:5px;">
+                <div>
+                    <input id="chkDefaultSaveSorting" ng-model="defaultSaveSorting" ng-true-value="true" ng-false-value="false" ng-init="checked=false" type="checkbox" tabindex="4" />&nbsp;<label id="lblDefaultSaveSorting">Save as default</label>
+                    <a style="float:right;" href="" ng-click='ResetSorting($event)'>Reset to default sort</a>
+                </div>                
+                <button id="btnCCCancel" data-toggle="tooltip" title="Cancel" kendo-button ng-click="Cancel()" style="float: right; margin:0px 5px 0px 0px; width:100px">{{Labels.Cancel}}</button>
+                <button id="btnCCApply" data-toggle="tooltip" title="Apply" kendo-button ng-click="Apply()" style="float: right; margin:0px 5px 0px 0px; width:100px">{{Labels.Apply}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoiceLineItemsSortController.js"></script>
+
+<style>
+    /*Class for page border*/
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    div.bootbox.modal.fade.in {
+        z-index: 99999 !important;
+    }
+
+    .moveOrder {
+        cursor: move;
+    }
+        
+   .placeholder {
+    outline-style: dashed;
+    outline-width: 1px;
+    outline-color: red;
+    }
+    .k-grid td  {
+        padding: .05em .2em !important;
+    }
+ 
+</style>

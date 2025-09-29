@@ -1,0 +1,1720 @@
+<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div class="panel" id="PanelLineItemsWindow" ng-cloak lss-page pageName="PLNI">
+    <div ng-controller="PanelLineItemsCtrl" class="main-cntlr" ng-cloak>
+        <!--F
+        or Desktop-->
+        <!--<div class="menubar-panel hidden-xs fixed" id="menuBarPanelDesktop1">-->
+        <div class="container-fluid" style="padding-left:0%; padding-right:0%;" id="menuBarPanelDesktop1">
+            <div class="header menubar-panel" style="padding-top:5px;padding-bottom: 0px;padding-left: 10px;margin: 0px 0px!important;">
+                <nav class="clearfix menu-scroll-wrapper">
+                    <label class="h4 float-left" style="float:left;margin-right:10px;font-size:14px !important;" id="pageTitle">{{Labels.TitleLbl}}<span class="h4" style="font-size:13px !important;">({{PhaseName}})</span></label>
+                    <ul class="nav menu-scroll" style="margin-bottom:3px">
+                        <li class="group-border">
+                            <button class="menubar-btn-small" id="filterSortFin" data-toggle="tooltip" title='Filter/Sort' ng-click="toggleFilterSort()" prevent-enter-fireing>
+                                <i class="mdi mdicolor mdi-filter"><i class="mdi mdi-18px mdicolor mdi-sort-alphabetical" style="margin-left: -11px;"></i></i><br />
+                            </button>
+                        </li>
+                        <li ng-repeat="mnugrp in InvoiceMenuGroups" class="group-border">
+                            <span>&nbsp;</span>
+                            <button id="{{menu.HtmlName}}" title={{menu.ToolTip}} data-toggle="tooltip" ng-click="getCurrentPanelId(menu.HtmlName, menu.ToolTip)"
+                                    ng-repeat="menu in mnugrp.MenuItems"
+                                    class={{menu.className}} style="height:27px">
+                                <img ng-if="!menu.flag" src="#" ng-src="{{menu.imgurl}}" class="menuImg" />
+                                <i id="{{menu.HtmlName}}{{1}}" class="mdicolor {{menu.imgurl}}" ng-if="menu.flag && menu.HtmlName != 'ExceptionNotes' ">
+                                    <span ng-if="menu.flagtext" class="reporttext">{{menu.linkTitle}}</span>
+                                    <i class="mdicolor {{menu.imgurl2}}" ng-if="menu.flagimage2"></i>
+                                </i>
+                                <img ng-if="ShowExceptionNotesCatcher && menu.HtmlName == 'ExceptionNotes' " src="#" data-toggle="tooltip" data-placement="bottom" data-container="body" ng-src="{{menu.expImg}}" title="{{menu.TooltipEx}}" />
+                                <i class="mdicolor {{menu.imgurl}}" ng-if="!ShowExceptionNotesCatcher && menu.HtmlName == 'ExceptionNotes'  ">
+                                    <span ng-if="menu.flagtext" class="reporttext">{{menu.linkTitle}}</span>
+                                    <i class="mdicolor {{menu.imgurl2}}" ng-if="menu.flagimage2"></i>
+                                </i>
+                            </button>
+                            <button id="Notification" ng-show="Shownotificationbutton" ng-click="Notification()" class="menubar-btn">
+                                {{Labels.BudgetBtnNotification}}<br /><img src="Content/images/appicons/budget_notification.png" class="menuImg" />
+                            </button>
+                            <span>&nbsp;</span>
+                        </li>
+                        <li class="group-border">
+                            <span>&nbsp;</span>
+                            <!-- <button class="menubar-btn-small" id="filterSortFin" data-toggle="tooltip" title='Filter/Sort' ng-click="toggleFilterSort()" prevent-enter-fireing>
+                 <i class="mdi mdicolor mdi-filter"><i class="mdi mdi-18px mdicolor mdi-sort-alphabetical" style="margin-left: -11px;"></i></i><br />
+             </button>-->
+                            <!--LSS-5612: Start: Added code to increase font size.-->
+                            <button class="menubar-btn-small" name="btnincreasefontsize" data-toggle="tooltip" title="Increase font size" ng-hide="increaseFontSize" ng-click="increaseDecreaseFontSize(true)">
+                                <i class="mdi mdicolor mdi-format-font-size-increase" aria-hidden="true"></i>
+                            </button>
+                            <button class="menubar-btn-small" name="btndecreasefontsize" data-toggle="tooltip" title="Decrease font size" ng-show="increaseFontSize" ng-click="increaseDecreaseFontSize(false)">
+                                <i class="mdi mdicolor mdi-format-font-size-decrease" aria-hidden="true"></i>
+                            </button>
+                            <!--LSS-5612: End-->
+                            <button class="menubar-btn-small" id="resetPrev" data-toggle="tooltip" title="Reset to a Previous Phase" ng-click="resetInvoicePhase()" ng-show="showReset" ng-disabled="disableReset">
+                                <i class="mdi mdicolor mdi-backup-restore" aria-hidden="true"></i>
+                            </button>
+                            <span>&nbsp;</span>
+                        </li>
+                    </ul>
+
+                    <label class="h5" style="color:red;float: right;margin-top: 0px; " id="ComplianceErrorMessage" ng-show="ShowComplianceErrorMsg">Error - Invalid Code : {{ComplianceCodeValue}}</label>
+                    <label class="h5" style="color:red;float: right;margin-top: 0px;" id="DuplicateErrorMessage" ng-show="ShowDuplicateErrorMsg && (DuplicateCodeValue > 0)">Error - Duplicate Entry : {{DuplicateCodeValue}}</label>
+                    <label class="h5" style="color:red;float: right;margin-top: 0px;" id="DuplicateErrorMessage" ng-show="ShowDuplicateErrorMsg && (DuplicateCodeValue < 0)">Error - The following Code is not on the Line Item:  {{DuplicateCodeValue.replace('-', '')}}</label>
+                    <label class="h5" style="color:red;float: right;margin-top: 0px;" id="InvalidReconAmountMsg" ng-show="InvalidReconAmount">{{Labels.ReconRateLessThanFinalValidationMsg}}</label>
+                </nav>
+            </div>
+        </div>
+        <form name="frmPanelLineItems" novalidate ng-key-pressed style="overflow:hidden">
+            <!--Add Decline Notes-->
+            <div class="modal fade" id="optionspopup" tabindex="-1" role="dialog" aria-labelledby="Decline Notes" aria-hidden="true" ng-cloak>
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                            <h4 class="modal-title" id="myModalLabel" ng-bind="selectedcomptypecodes"></h4>
+                        </div>
+                        <div class="container-fluid">
+                            <div class="row" style="padding:10px">
+                                <div class="col-lg-12"><button id="btnDeleteComplianceCode" type="button" class="btn btn-primary" data-dismiss="modal" ng-click="deletecompCode();">{{Labels.lblInvHomDelComp}}</button></div>
+                            </div>
+                            <div class="row" style="padding:10px">
+                                <div class="col-lg-12"><button id="btnCopyComplianceCode" type="button" class="btn btn-primary" data-dismiss="modal" ng-click="copycompcode();">{{Labels.lblInvHomCpyComp}}</button></div>
+                            </div>
+                            <div class="row" style="padding:10px">
+                                <div class="col-lg-12"><button id="btnMakePrimary" type="button" class="btn btn-primary" data-dismiss="modal" ng-click="makeprimary();">{{Labels.lblInvHomMakePrmComp}}</button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!--For Mobile/tables-->
+            <div class="menubar-panel visible-xs" id="menuBarPanelMob" style="top: 0px;">
+                <nav class="clearfix">
+                    <ul class="nav menubar-nav">
+                        <li ng-repeat="mnugrp in InvoiceMenuGroups" class="{{mnugrp.className}}">
+                            <button id="{{mnugrp.groupId}}" title={{mnugrp.groupText}} class="menubar-btn" data-toggle="dropdown">
+                                {{mnugrp.groupText}} <br /><i class="mdicolor {{mnugrp.groupImage}}" ng-if="mnugrp.flag"></i><br /><span class="caret caret-sign" ng-show="mnugrp.MenuItems"></span>
+                            </button>
+                            <ul class="dropdown-menu" ng-show="mnugrp.MenuItems">
+                                <li ng-repeat="menu in mnugrp.MenuItems">
+                                    <button id="{{menu.HtmlName}}" title={{menu.ToolTip}} class="menubar-btn" data-toggle="dropdown" ng-click="getCurrentPanelId(menu.HtmlName, menu.ToolTip)">
+                                        {{menu.ToolTip}}
+                                        <img ng-if="!menu.flag" src="#" ng-src="{{menu.imgurl}}" class="menuImg" />
+                                        <img ng-if="ShowExceptionNotesCatcher && menu.HtmlName == 'ExceptionNotes' " src="#" ng-src="{{menu.expImg}}" title="{{menu.TooltipEx}}" />
+                                        <i class="mdicolor {{menu.imgurl}}" ng-if="menu.flag && menu.HtmlName != 'ExceptionNotes' ">
+                                            <span ng-if="menu.flagtext" class="reporttext">{{menu.linkTitle}}</span>
+                                            <i class="mdicolor {{menu.imgurl2}}" ng-if="menu.flagimage2"></i>
+                                        </i>
+                                        <i class="mdicolor {{menu.imgurl}}" ng-if="!ShowExceptionNotesCatcher && menu.HtmlName == 'ExceptionNotes'  ">
+                                            <span ng-if="menu.flagtext" class="reporttext">{{menu.linkTitle}}</span>
+                                            <i class="mdicolor {{menu.imgurl2}}" ng-if="menu.flagimage2"></i>
+                                        </i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <!--
+            Templates to be shown
+            -->
+            <!--Add Decline Notes-->
+
+            <div class="row vwpanel animated hidden">
+                <div class="vwpanel-header inner-vwpanel" ng-cloak>
+                    <div style="float:right">
+                        <span class="colorwhite smallerText">
+                            {{Labels.lblInvHomeSelInv}}
+                        </span> <span class="textheaderFormat">{{invoiceIdHeader}}</span>
+                        <span ng-show="showTitleMatterInfo" class="textheaderFormat">{{MatterInfoHeader}} </span> <span class="textheaderFormat">&nbsp;&nbsp;&nbsp;</span>
+                        <i class="fa fa-close fa-1x  vwpanel-close"></i>
+                    </div>
+                    <!--<button aria-hidden="true" class="vwpanel-close" type="button" title={{Labels.Close}}>x</button>-->
+                </div>
+                <div style="height: inherit;">
+                    <ng-include src="navigateToContentTemplate()" onload="onContentTemplateLoaded()" style="height: inherit;"></ng-include>
+                </div>
+            </div>
+            <!--<div class="invinfo" style="margin-top:50px;">
+                <div ng-if="selectedinvoiceswithMatter.length>0" class="vwpanel-header" ng-cloak>
+                    <span ng-if="arrmatterid.length>0" class="colorwhite smallerText">{{Labels.lblPaneMatId}}</span><span ng-if="arrmatterid.length>0" class="textheaderFormat">{{arrmatterid.join(',')}}</span>&nbsp;|&nbsp;
+                    <span ng-if="arrmatterName.length>0" class="colorwhite smallerText">{{Labels.lblPaneMatName}}</span><span ng-if="arrmatterName.length>0" class="textheaderFormat">{{arrmatterName.join(',')}}</span>&nbsp;|&nbsp;
+                    <span ng-if="arrclaimID.length>0" class="colorwhite smallerText">{{Labels.lblPaneClmNo}}</span><span ng-if="arrclaimID.length>0" class="textheaderFormat">{{arrclaimID.join(',')}}</span>&nbsp;|&nbsp;
+                    <span ng-if="arrclaimRep.length>0" class="colorwhite smallerText">{{Labels.lblPaneClmRep}}</span><span ng-if="arrclaimRep.length>0" class="textheaderFormat">{{arrclaimRep.join(',')}}</span>&nbsp;|&nbsp;
+                    <span ng-if="arrinvoiceid.length>0" class="colorwhite smallerText">{{Labels.lblPaneInvId}}</span><span ng-if="arrinvoiceid.length>0" class="textheaderFormat">{{arrinvoiceid.join(',')}}</span>&nbsp;|&nbsp;
+                    <span ng-if="arrlawfirm.length>0" class="colorwhite smallerText">Law Firm :</span><span ng-if="arrlawfirm.length>0" class="textheaderFormat">{{arrlawfirm.join(',')}}</span>
+                </div>
+            </div>-->
+            <!--<ul id="panelbar" ng-enter="loadPanelLineItemsGrid()" style="font-size:12px;" class="k-widget k-reset k-header k-panelbar">
+                <li class="k-item k-first k-last k-state-highlight k-state-active">
+                    <span class="k-link k-header k-state-selected">
+                        <b><lable id="lblFilterCriteria">{{Labels.FilterCriteria}}</lable></b>
+                        <span class="k-icon k-i-arrow-n k-panelbar-collapse"></span>
+                    </span>
+                    <div class="container-fluid" style="padding-top:5px;">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group row">
+                                    <label id="lblfltLineItemTypes" ng-bind="Labels.fltLineItemTypes" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listLineItemTypes" kendo-multi-select k-options="listLineItemTypesOptions"
+                                                k-ng-model="searchLISelectedValues.LineItemTypes" tabindex="1"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label id="lblfltTimekeepers" ng-bind="Labels.fltTimekeepers" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listTimekeepers" kendo-multi-select k-options="listTimekeepersOptions"
+                                                k-ng-model="searchLISelectedValues.Timekeepers" tabindex="2"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label id="lblfltComplianceCodes" ng-bind="Labels.fltComplianceCodes" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listComplianceCodes" kendo-multi-select
+                                                k-options="listComplianceCodesOptions" k-ng-model="searchLISelectedValues.ComplianceCodes" tabindex="3"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label id="lblfltReductionTypes" ng-bind="Labels.fltReductionTypes" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listReductionTypes" kendo-multi-select k-options="listReductionTypesOptions"
+                                                k-ng-model="searchLISelectedValues.ReductionTypes" tabindex="4"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label id="lblfltTrackCodes" ng-bind="Labels.fltTrackCodes" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listTrackCodes" kendo-multi-select
+                                                k-options="listTrackCodesOptions" k-ng-model="searchLISelectedValues.TrackCodes" tabindex="5"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label ng-bind="Labels.fltUTBMSTask" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listUTBMSTask" kendo-multi-select k-options="listUTBMSTaskOptions"
+                                                k-ng-model="searchLISelectedValues.UtbmsTasks" tabindex="6"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label id="lblfltUTBMSActivities" ng-bind="Labels.fltUTBMSActivities" class="col-md-4 form-label"></label>
+                                    <div class="col-md-8">
+                                        <select id="listUTBMSActivities" kendo-multi-select k-options="listUTBMSActivitiesOptions"
+                                                k-ng-model="searchLISelectedValues.UtbmsActivities" tabindex="7"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group">
+                                    <div ng-show="MatCase">
+                                        <input id="chkMatterLevel" ng-model="MatterLevel" type="checkbox" ng-change="ToggleMatterLevel()" tabindex="8" />&nbsp;<label id="lblfltMatterLevel">{{Labels.fltMatterLevel}}</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <input id="chkCaseLevel" ng-model="CaseLevel" type="checkbox" ng-change="ToggleCaseLevel()" tabindex="9" />&nbsp;<label id="lblfltCaseLevel">{{Labels.fltCaseLevel}}</label>
+                                    </div>
+                                </div>
+                                <fieldset style="width:100%;">
+                                    <legend id="lblDateRange" class="labellegend100">{{Labels.DateRange}}</legend>
+                                    <div class="form-group row">
+                                        <div class="col-md-6">
+                                            <label id="lblfltForm" ng-bind="Labels.fltForm"></label>
+                                            <input style="width:100px;" kendo-date-picker id="invoiceFrom" name="invoiceFrom" k-options="invoiceFromOptions" tabindex="10" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label id="lblfltTo" ng-bind="Labels.fltTo"></label>
+                                            <input style="width:100px;" kendo-date-picker id="invoiceTo" name="invoiceTo" k-options="invoiceToOptions" tabindex="11" />
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <div class="form-group row">
+                                    <label class="col-md-3 form-label">{{Labels.SortCriteria}}</label>
+                                    <div class="col-md-9">
+                                        <textarea id="txtSortitem" disabled class="col-form-control k-textbox" ng-model="txtSortitem" rows="4" style="width:85%"></textarea>
+                                        <button kendo-button type="submit" id="btnSort" ng-click="sortCriteria()" tabindex="13">
+                                            <span class="glyphicon glyphicon-sort"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4">
+                                <fieldset style="width:100%;">
+                                    <legend id="lblFilterNarrative" class="labellegend100">{{Labels.FilterNarrative}}</legend>
+                                    <div class="form-group">
+                                        <input id="rdNarrative3" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'ALL'" type="radio" value="ALL" tabindex="14" />&nbsp;<label id="lblNarrative3">{{Labels.Narrative01}}</label><br />
+                                        <input id="rdNarrative2" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'ANY'" type="radio" value="ANY" tabindex="15" />&nbsp;<label id="lblNarrative2">{{Labels.Narrative2}}</label><br />
+                                        <input id="rdNarrative1" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'EXACT'" type="radio" value="EXACT" tabindex="16" />&nbsp;<label id="lblNarrative01">{{Labels.Narrative3}}</label><br />
+                                        <input id="rdNarrative4" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'NONE'" type="radio" value="NONE" tabindex="17" />&nbsp;<label id="lblNarrative4">{{Labels.Narrative4}}</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input id="txtDataitem" type="text" class="k-textbox" ng-disabled="dataItemValue" style="width:100%" tabindex="8">
+                                        <span id="errmsg"></span>
+                                    </div>
+                                </fieldset>
+                                <div class="form-group">
+                                    <button kendo-button type="submit" ng-click="loadPanelLineItemsGrid()" style="width:50px;height:27px;"
+                                            tabindex="18">
+                                        <i class="fa fa-search fa-lg"></i>
+                                    </button>
+                                    <button kendo-button type="button" ng-click="clearFilter()" style="width:50px;height:27px;"
+                                            tabindex="19">
+                                        <i class="fa fa-close fa-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>-->
+
+            <div class="d-flex" id="wrapper">
+                <div class="border-right" id="sidebar-wrapper">
+                    <div class="sidebar-heading k-link k-header k-state-selected">
+                        <span>{{Labels.FilterCriteria}} <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a></span>
+                    </div>
+                    <div class="list-group" id="style-11" ng-enter="loadPanelLineItemsGrid()">
+                        <div class="list-group-item">
+                            <button kendo-button type="submit" ng-click="loadPanelLineItemsGrid()" style="width:50px;height:27px;" tabindex="18">
+                                <i class="fa fa-search fa-lg"></i>
+                            </button>
+                            <button kendo-button type="button" ng-click="clearFilter()" style="width:50px;height:27px;" tabindex="19">
+                                <i class="fa fa-close fa-lg"></i>
+                            </button>
+                        </div>
+                        <div class="list-group-item">
+
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltLineItemTypes"></label></div>
+                                <div class="col-sm-9"><select id="listLineItemTypes" kendo-multi-select k-options="listLineItemTypesOptions" k-ng-model="searchLISelectedValues.LineItemTypes" tabindex="1"></select></div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltTimekeepers"></label></div>
+                                <div class="col-sm-9"><select id="listTimekeepers" kendo-multi-select k-options="listTimekeepersOptions" k-ng-model="searchLISelectedValues.Timekeepers" tabindex="2"></select></div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltComplianceCodes"></label></div>
+                                <div class="col-sm-9"><select id="listComplianceCodes" kendo-multi-select k-options="listComplianceCodesOptions" k-ng-model="searchLISelectedValues.ComplianceCodes" tabindex="3"></select></div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltReductionTypes"></label></div>
+                                <div class="col-sm-9"><select id="listReductionTypes" kendo-multi-select k-options="listReductionTypesOptions" k-ng-model="searchLISelectedValues.ReductionTypes" tabindex="4"></select></div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltTrackCodes"></label></div>
+                                <div class="col-sm-9"><select id="listTrackCodes" kendo-multi-select k-options="listTrackCodesOptions" k-ng-model="searchLISelectedValues.TrackCodes" tabindex="5"></select></div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltUTBMSTask"></label></div>
+                                <div class="col-sm-9"><select id="listUTBMSTask" kendo-multi-select k-options="listUTBMSTaskOptions" k-ng-model="searchLISelectedValues.UtbmsTasks" tabindex="6"></select></div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-sm-3"><label ng-bind="Labels.fltUTBMSActivities"></label></div>
+                                <div class="col-sm-9"><select id="listUTBMSActivities" kendo-multi-select k-options="listUTBMSActivitiesOptions" k-ng-model="searchLISelectedValues.UtbmsActivities" tabindex="7"></select></div>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div>
+                                <div ng-show="MatCase">
+                                    <div class="row no-gutters">
+                                        <div class="col-md-6">
+                                            <input id="chkMatterLevel" ng-model="MatterLevel" type="checkbox" ng-change="ToggleMatterLevel()" tabindex="8" /><label id="lblfltMatterLevel">{{Labels.fltMatterLevel}}</label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input id="chkCaseLevel" ng-model="CaseLevel" type="checkbox" ng-change="ToggleCaseLevel()" tabindex="9" /><label id="lblfltCaseLevel">{{Labels.fltCaseLevel}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <div class="col-md-6">
+                                    <label id="lblfltForm" ng-bind="Labels.fltForm"></label>
+                                    <input kendo-date-picker id="invoiceFrom" name="invoiceFrom" k-options="invoiceFromOptions" tabindex="10" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label id="lblfltTo" ng-bind="Labels.fltTo"></label>
+                                    <input kendo-date-picker id="invoiceTo" name="invoiceTo" k-options="invoiceToOptions" tabindex="11" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div>
+                                <label>{{Labels.SortCriteria}}</label>
+                                <textarea id="txtSortitem" disabled class="col-form-control k-textbox" ng-model="txtSortitem" rows="2" style="width:85%"></textarea>
+                                <button kendo-button type="submit" id="btnSort" ng-click="sortCriteria()" tabindex="13">
+                                    <span class="glyphicon glyphicon-sort"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <div class="col-md-5">
+                                    <input id="rdNarrative3" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'ALL' || filterNarrType == 'ALL'" type="radio" value="ALL" tabindex="14" />
+                                    <label id="lblNarrative3">{{Labels.Narrative01}}</label>
+                                </div>
+
+                                <div class="col-md-7">
+                                    <input id="rdNarrative2" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'ANY'" type="radio" value="ANY" tabindex="15" />
+                                    <label id="lblNarrative2">{{Labels.Narrative2}}</label>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters">
+                                <div class="col-md-5">
+                                    <input id="rdNarrative4" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'NONE'" type="radio" value="NONE" tabindex="16" />
+                                    <label id="lblNarrative4">{{Labels.Narrative4}}</label>
+                                </div>
+                                <div class="col-md-7">
+                                    <input id="rdNarrative1" ng-model="filterNarrType" ng-checked="searchLISelectedValues.Narrative.Type == 'EXACT'" type="radio" value="EXACT" tabindex="17" />
+                                    <label id="lblNarrative01">{{Labels.Narrative3}}</label>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters">
+                                <input id="txtDataitem" type="text" class="k-textbox" ng-disabled="dataItemValue" style="width:100%" tabindex="8">
+                                <span id="errmsg"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-content-wrapper" style="margin-left:auto;">
+
+                    <div id="headerSection" ng-if="selectedinvoiceswithMatter.length>0" class="vwpanel-header" style="margin-top:1px;height:30px;" ng-cloak>
+                        <button id="headerExpandButton" ng-if="selectedinvoiceswithMatter.length>2" kendo-button type="button" ng-click="expandMatterInfo()" style="height:27px; float:right;" tabindex="20">Show More</button>
+                        <span ng-if="arrmatterid.length>0" class="colorwhite smallerText">{{Labels.lblPaneMatId}}</span><span ng-if="arrmatterid.length>0" class="textheaderFormat">{{arrmatterid.join(',')}}</span>&nbsp;|&nbsp;
+                        <span ng-if="arrmatterName.length>0" class="colorwhite smallerText">{{Labels.lblPaneMatName}}</span><span ng-if="arrmatterName.length>0" class="textheaderFormat">{{arrmatterName.join(',')}}</span>&nbsp;|&nbsp;
+                        <span ng-if="arrclaimID.length>0" class="colorwhite smallerText">{{Labels.lblPaneClmNo}}</span><span ng-if="arrclaimID.length>0" class="textheaderFormat">{{arrclaimID.join(',')}}</span>&nbsp;|&nbsp;
+                        <span ng-if="arrclaimRep.length>0" class="colorwhite smallerText">{{Labels.lblPaneClmRep}}</span><span ng-if="arrclaimRep.length>0" class="textheaderFormat">{{arrclaimRep.join(',')}}</span>&nbsp;|&nbsp;
+                        <span ng-if="arrinvoiceid.length>0" class="colorwhite smallerText">{{Labels.lblPaneInvId}}</span><span ng-if="arrinvoiceid.length>0" class="textheaderFormat">{{arrinvoiceid.join(',')}}</span>&nbsp;|&nbsp;
+                        <span ng-if="arrlawfirm.length>0" class="colorwhite smallerText">Law Firm :</span><span ng-if="arrlawfirm.length>0" class="textheaderFormat">{{arrlawfirm.join(',')}}</span>
+                    </div>
+
+                    <div kendo-grid="PanelLineItemGrid" id="PanelLineItemGrid" k-options="PanelLineItemGridOptions" style="table-layout:auto;font-size:11px">
+                        <div k-detail-template>
+                            <div kendo-tabstrip class="tab-details">
+                                <ul style="height:0px">
+                                    <li class="k-state-active"></li>
+                                </ul>
+                                <div>
+                                    <div kendo-listview class="lineItem-details" k-template="listViewTemplateLI"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="summary-footer" class="form-group row margin-zero">
+                        <div class="col-md-9" id="sortOrder" style="font-size:10px;">Sort Order: <input readonly="readonly" style="color:red; border: none; outline:none; width:700px;" ng-model="txtSortitem" /></div>
+                        <div class="col-md-3" style="text-align:right; font-size:10px;"><img src="Content/images/appicons/LineItemsPreIcon.gif">{{Labels.InvPanelFlaggedABR}}</div>
+                    </div>
+                    <div class="form-group row margin-zero">
+                        <div id="selFilter" class="col-md-9" style="font-size:10px;">Filter: <input readonly="readonly" style="color:red; border: none; outline:none; width:500px;" ng-model="txtFilter" /></div>
+                        <div id="subTotals" class="col-md-3" style="text-align:right; font-size:10px;">
+                            <input id="hideSubTotals" ng-model="HideSubTotals" style="margin:0px;" ng-change="ToggleHideSubTotals()" type="checkbox" tabindex="20" />&nbsp;
+                            <label id="lblHideSubTotals" style="font-size:10px;">Hide Sub-Total Rows</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <!--<div id="dialogReset"></div>-->
+    <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogHelp" id="dialogHelp" k-width="'50%'" k-height="'90%'"
+         k-visible="false" k-resizable="true" k-modal="true">
+    </div>
+    <!--<div id="dialogHistory"></div>-->
+    <div kendo-window="dialogHistory" id="dialogHistory" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <!--<div id="dialogNoticeLetter"></div>-->
+    <div kendo-window="dialogNoticeLetter" id="dialogNoticeLetter" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <!--<div id="dialogInvoiceNotes"></div>-->
+
+    <div kendo-window="dialogInvoiceNotes" id="dialogInvoiceNotes" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogExcHoursInvoices" id="dialogExcHoursInvoices" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogCompCode" id="dialogCompCode" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true"></div>
+    <!--<div id="dialogTrackCode"></div>-->
+    <div kendo-window="dialogTrackCode" id="dialogTrackCode" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <!--<div id="dialogNewTrackCode"></div>-->
+    <div kendo-window="dialogNewTrackCode" id="dialogNewTrackCode" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <!--<div id="dialogTKHistory"></div>-->
+
+    <div kendo-window="dialogTKHistory" id="dialogTKHistory" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <!--<div id="dialogTKHistory"></div>-->
+
+    <div kendo-window="dialogTKHistory" id="dialogTKHistory" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <!--<div id="dialogResponse"></div>-->
+
+    <div kendo-window="dialogResponse" id="dialogResponse" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <!--<div id="dialogInvLISort"></div>-->
+    <div kendo-window="dialogInvLISort" id="dialogInvLISort" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <!--<div id="dialogInvSummaryReport"></div>-->
+
+    <div kendo-window="dialogQAReviewNotification" id="dialogQAReviewNotification" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogInvSummaryReport" id="dialogInvSummaryReport" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogUnblockNarrative" id="dialogUnblockNarrative" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogDiscount" id="dialogDiscount" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogTrackNote" id="dialogTrackNote" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+    <div kendo-window="dialogNoModal" id="dialogNoModal" k-visible="false" k-resizable="true">
+    </div>
+
+    <ul kendo-context-menu k-filter="'.exportMenuTarget'" id="context-menu1">
+        <li>
+            <span class="k-i-excel k-icon">Export</span> to excel
+            <ul>
+                <li>
+                    <span class="lssExcelCurrent"></span>Current page
+                </li>
+                <li>
+                    <span class="lssExcelAll"></span>All pages
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <ul id="ccMenu" style="width:150px">
+        <li id="liDelete"><span class="k-i-delete k-icon" style="margin-right:5px;margin-left:-5px;"></span>Delete Compliance</li>
+        <li id="liCopy"><span class="k-i-copy k-icon" style="margin-right:5px;margin-left:-5px;"></span>Copy Compliance</li>
+        <li id="liMakePrimary"><span class="k-i-insert-up k-icon" style="margin-right:5px;margin-left:-5px;"></span>Make Primary</li>
+    </ul>
+    <ul id="tcMenu" style="width:140px">
+        <li id="litDelete"><span class="k-i-delete k-icon" style="margin-right:5px;margin-left:-5px;"></span>Delete TrackCd</li>
+        <li id="litCopy"><span class="k-i-copy k-icon" style="margin-right:5px;margin-left:-5px;"></span>Copy Track Code</li>
+    </ul>
+</div>
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/GlobalUpdateController.js"></script>-->
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItemsController.js"></script>
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ExceptionNotesController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/OriginalInvoiceController.js"></script>-->
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ReturnToLawfirmController.js"></script>
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/PreliminaryReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/TimekeeperReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/MatterDataSummaryReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceSelectionController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceDocumentsController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/AppealDocumentsController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceRecapReportController.js"></script>-->
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/PrevRecapMatterController.js"></script>
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceSummaryReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/TrackSummaryReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/NotificationLetterReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ReconsiderationLetterEmailController.js"></script>-->
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/CompleteController.js"></script>
+<script src="Scripts/Controllers/Invoice/InvoiceLineItemsSortController.js"></script>
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/DisplayConfigurationController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ExpenseReserveController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/NewTrackCodeController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ReconsiderationRecapLetterEmail.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/UpdateSharePercentageController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceHomeRecapReportController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ActiveTKRatesController.js"></script>-->
+<!--<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/LineItemTrackCodeController.js"></script>-->
+
+<script type="text/x-kendo-tmpl" id="LineItemDetails">
+    <label id="lblValMsg" style="float:right"></label>
+    <div class="k-header" style="width:100%;">
+        <span class="spanHeader">&nbsp;&nbsp;&nbsp;<label id="lblMatter">{{Labels.Matter}}:</label>&nbsp; {{getLIdetails.MatterName}} &nbsp;</span>
+    </div>
+    <div class="container-fluid">
+        <div id="lineItemsEdit" ng-show="lineItemEdit">
+            <div>&nbsp;</div>
+            <div style="background-color: white; padding:2px">
+                <div class="col-xs-7 col-sm-7" style="vertical-align: top;">
+                    <div class="row" style="font-size:.9em;">
+                        <div class="col-xs-12 col-sm-1">
+                            <div class="form-group">
+                                <label id="lblID" class="label-tmpl">{{Labels.ID}}:</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <input id="LineItemId" type="text" class="form-control k-textbox" ng-model="getLIdetails.Id" disabled="disabled" style="width:99%; float:right; width:100%" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-1">
+                            <div class="form-group">
+                                <label id="lblLIDate">{{Labels.Date}}:</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <input id="LineItemDate" type="text" class="form-control k-textbox" ng-model="getLIdetails.Date" disabled="disabled" style="width:100%" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-1">
+                            <div class="form-group">
+                                <label id="lblliTK" style="min-width: 25px;">{{Labels.liTK}}:</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <input id="LineItemTKeeper" type="text" class="form-control k-textbox" ng-model="getLIdetails.Timekeeper" disabled="disabled" style="width:100%" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="font-size:.9em">
+                        <div class="col-xs-12 col-sm-1">
+                            <label id="lblliTask" class="label-tmpl">{{Labels.liTask}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-11">
+                            <input id="LineItemId" type="text" class="form-control k-textbox" ng-model="TaskDesc" disabled="disabled" style="width:100%" />
+                        </div>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div class="row" style="font-size:.9em">
+                        <div class="col-xs-12 col-sm-1">
+                            <label id="lblAct" class="label-tmpl">{{Labels.Act}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-11">
+                            <input id="LineItemId" type="text" class="form-control k-textbox" ng-model="ActivityDesc" disabled="disabled" style="width:100%" />
+                        </div>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div class="row" style="font-size:.9em">
+                        <div class="col-xs-12 col-sm-1">
+                            <label id="lblNarrative" class="label-tmpl">{{Labels.Narrative}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-11">
+                            <textarea name="Nattative" id="Nattative" type="text" class="form-control large" ng-model="getLIdetails.Narrative" disabled="disabled" maxlength="2000" rows="4" tabindex="6" required placeholder="Text is required (max 2000 characters)" style="width:100%;height:138px"></textarea>
+                        </div>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div class="row" style="font-size:.9em; padding:3px">
+                        <div class="col-xs-12 col-sm-2">
+                            <label class="label-tmpl">&nbsp;</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" style="border-bottom-style: groove; border-bottom-color: beige;">
+                            <label id="lblOriginal" class="label-tmpl">{{Labels.Original}}</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="AuditedCol" style="border-bottom-style: groove; border-bottom-color: beige;">
+                            <label id="lblAudited" class="label-tmpl">{{Labels.Audited}}</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" style="border-bottom-style: groove; border-bottom-color: beige;">
+                            <label id="lblFinal" class="label-tmpl">{{Labels.Final}}</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="Recon" style="border-bottom-style: groove; border-bottom-color: beige;">
+                            <label id="lblReconsider" class="label-tmpl">{{Labels.Reconsider}}</label>
+                        </div>
+                    </div>
+                    <div class="row" style="font-size:.9em; padding:3px">
+                        <div class="col-xs-12 col-sm-2">
+                            <label id="lblUnits" class="label-tmpl">{{Labels.Units}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <label class="label-tmpl">#: Units#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="AuditedCol">
+                            <input id="txtAudUnits" type="number" class="form-control k-textbox" ng-model="AUnits" style="width:100px" ng-show="Audited" ng-disabled="DisableAuditedUnits">
+                            <label class="label-tmpl" ng-show="!Audited">#: AuditedUnits#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <input id="txtFinalUnits" type="number" class="k-textbox" ng-model="FUnits" style="width:100px" ng-show="Final" ng-disabled="DisableFinalUnit">
+                            <label class="label-tmpl" ng-show="!Final">#: FinalUnits#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="ReconCol">
+                            <input id="txtReconUnits" type="text" ng-focus="selectAllContent($event)" class="k-textbox" ng-model="RUnits" style="width:100px" ng-show="Recon">
+                            <label class="label-tmpl" ng-show="!Recon">#: ReconUnits#</label>
+                        </div>
+                    </div>
+                    <div class="row" style="font-size:.9em; padding:3px">
+                        <div class="col-xs-12 col-sm-2">
+                            <label id="lblRate" class="label-tmpl">{{Labels.Rate}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" style="border-bottom-style: groove; border-bottom-color: beige; height: 35px;">
+                            <label class="label-tmpl">#: Rate#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="AuditedCol" style="border-bottom-style: groove; border-bottom-color: beige; height: 35px;">
+                            <input id="txtAudRate" type="number" class="form-control k-textbox" ng-model="ARate" style="width:100px" ng-show="Audited" ng-disabled="DisableAuditedRate">
+                            <label class="label-tmpl" ng-show="!Audited">#:AuditedRate#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" style="border-bottom-style: groove; border-bottom-color: beige; height: 35px;">
+                            <input id="txtFinalRate" type="number" class="k-textbox" ng-model="FRate" style="width:100px" ng-show="Final" ng-disabled="DisableFinalRate">
+                            <label class="label-tmpl" ng-show="!Final">#:FinalRate#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="ReconCol" style="border-bottom-style: groove; border-bottom-color: beige; height: 35px;">
+                            <input id="txtReconRate" type="text" ng-focus="selectAllContent($event)" class="k-textbox" ng-model="RRate" style="width:100px" ng-show="Recon">
+                            <label class="label-tmpl" ng-show="!Recon">#:ReconRate#</label>
+                        </div>
+                    </div>
+                    <div class="row" style="font-size:.9em; padding:3px">
+                        <div class="col-xs-12 col-sm-2">
+                            <label id="lblAmount" class="label-tmpl">{{Labels.Amount}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <label class="label-tmpl">#: Amount#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="AuditedCol">
+                            <label class="label-tmpl">#: AuditedAmount#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <label class="label-tmpl">#: FinalAmount#</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-2" ng-show="ReconCol">
+                            <label class="label-tmpl">#: ReconAmount#</label>
+                        </div>
+                    </div>
+                    <div>&nbsp;</div>
+                </div>
+                <div class="col-xs-5 col-sm-5" style="vertical-align:top">
+                    <div class="row form-group" style="font-size:.9em">
+                        <div class="col-xs-12 col-sm-12">
+                            <label id="lblComplianceCode">{{Labels.ComplianceCode}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-10">
+                            <select id="lstCompCodes" multiple="multiple" data-placeholder="Compliance Codes"></select>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <button id="btnCCAdd" data-toggle="tooltip" title="{{Labels.Add}}" kendo-button ng-click="LineItemCCAdd()" ng-disabled="btnCCAddDisable" style="width:40px; visibility:hidden">{{Labels.Add}}</button>
+                        </div>
+                    </div>
+                    <div class="row" style="font-size:.9em;overflow:hidden;">
+                        <div class="col-xs-12 col-sm-12">
+                            <div kendo-grid="CompCodeGrid" id="CompCodeGrid" class="CompCodeGrid" k-options="CompCodeGridOptions" style="height:125px;font-size:11px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div class="row form-group" style="font-size:.9em">
+                        <div class="col-xs-12 col-sm-12">
+                            <label id="lblTrackCode">{{Labels.TrackCode}}:</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-10">
+                            <select id="lstTrackCodes" multiple="multiple" data-placeholder="Track Codes"></select>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <button id="btnTCAdd" data-toggle="tooltip" title="{{Labels.Add}}" kendo-button ng-click="LineItemTCAdd()" style="width: 40px; visibility: hidden">{{Labels.Add}}</button>
+                        </div>
+                    </div>
+                    <!--<div class="row" style="font-size:.9em">
+                        <div class="col-xs-12 col-sm-12">
+                            <div kendo-grid="TrackCodeGrid" id="TrackCodeGrid" class="TrackCodeGrid" k-options="TrackCodeGridOptions" style="height:125px">
+                            </div>
+                        </div>
+                    </div>-->
+                    <div>&nbsp;</div>
+                </div>
+                <div class="col-xs-12 col-sm-12">
+                    <div style="float:right;">
+                        <!--<button id="btnNotes" class="light" data-toggle="tooltip" title="{{Labels.LINotes}}" kendo-button ng-click="LineItemNotes()" style="width:80px">{{Labels.LINotes}} ({{notecount}})</button>-->
+                        <!--Notes button renamed to hold the custom notes count (LSS-4048)-->
+                        <button id="btnNotes9999" class="light" data-toggle="tooltip" title="{{Labels.LINotes}}" kendo-button ng-click="LineItemNotes('#=uid#')" style="width:80px;">{{Labels.LINotes}} ({{notecount}})</button>
+                        <button id="btnHistory" class="light" data-toggle="tooltip" title="{{Labels.LIHistory}}" kendo-button ng-click="LineItemHistory()" style="width:80px" ng-disabled="DisableHasHistoryBtn">{{Labels.LIHistory}}</button>
+                        <button id="btnUnblock" class="light" data-toggle="tooltip" title="{{Unblock}}" kendo-button ng-click="LineItemUnblock($event)" style="width:80px" ng-disabled="btnUnblockDisable">{{Unblock}}</button>
+                        <button id="btnSave" class="light" data-toggle="tooltip" title="{{Labels.LISave}}" kendo-button ng-click="LineItemSave()" style="width:80px" ng-disabled="btnSaveDisable">{{Labels.LISave}}</button>
+                        <button id="btnCancel" class="light" data-toggle="tooltip" title="{{Labels.LICancel}}" kendo-button ng-click="LineItemCancel()" style="width:80px">{{Labels.LICancel}}</button>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12">&nbsp;</div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div id="UnblockEdit" ng-show="UnblockShow">
+            <div>&nbsp;</div>
+            <div class="col-xs-12"><label id="lblUnblockTopMsg" class="label-tmpl" style="width:100%">{{Labels.UnblockTopMsg}}</label></div>
+            <div style="padding:4px">
+                <div class="container-fluid">
+                    <button id="btnUBSave" class="light" ng-disabled="btnUnblockSave" data-toggle="tooltip" title="{{Labels.Save}}" kendo-button ng-click="UnblockSaveChanges()" style="width:100px">{{Labels.Save}}</button>&nbsp;
+                    <button id="btnUBCancel" class="light" data-toggle="tooltip" title="{{Labels.Cancel}}" kendo-button ng-click="UnblockCancel()" style="width:100px">{{Labels.Cancel}}</button>
+                </div>
+                <div id="divError" class="col-xs-12" ng-show="showError"><div style="float:right;"><label id="UnblockErrlbl" class="label-tmpl" style="width:100%; color:red;">{{UnblockErrorMsg}}</label></div></div>
+                <br />
+                <ul id="originalPanel" kendo-panel-bar>
+                    <li class="k-state-active">
+                        <span><span class="spanHeader100"><img src="Content/images/appicons/ReblockNarrative.gif" /> <label id="lblOriginalLineItem">{{Labels.OriginalLineItem}}</label></span></span>
+                        <div class="container-fluid" style="padding-top:10px;">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <label class="label-tmpl125">&nbsp;&nbsp;&nbsp;{{Labels.ID}}</label>
+                                    <label id="lblUBDate" class="label-tmpl125">&nbsp;&nbsp;{{Labels.Date}}</label>
+                                    <label id="lblTKeeper" class="label-tmpl125">&nbsp;&nbsp;{{Labels.TKeeper}}</label>
+                                    <label id="lblOrigUnits" class="label-tmpl125">&nbsp;&nbsp;{{Labels.OrigUnits}}</label>
+                                    <label id="lblOrigRate" class="label-tmpl125">&nbsp;{{Labels.OrigRate}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <input id="LineItemId" type="text" class="form-control k-textbox" ng-model="getLIdetails.Id" disabled="disabled" style="width:125px" />
+                                    <input id="LineItemDate" type="text" class="form-control k-textbox" ng-model="getLIdetails.Date" disabled="disabled" style="width:125px" />
+                                    <input id="LineItemTKeeper" type="text" class="form-control k-textbox" ng-model="getLIdetails.Timekeeper" disabled="disabled" style="width:125px" />
+                                    <input id="OriginalUnit" type="text" class="form-control k-textbox" ng-model="getLIdetails.Units" disabled="disabled" style="width:125px" />
+                                    <input id="OriginalRate" type="text" class="form-control k-textbox" ng-model="getLIdetails.Rate" disabled="disabled" style="width:125px" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl">{{Labels.Narrative}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <textarea name="Nattative" id="Nattative" type="text" class="form-control large" ng-model="getLIdetails.Narrative" disabled="disabled" maxlength="2000" rows="4" tabindex="6" required placeholder="Text is required (max 2000 characters)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <br />
+                <ul id="unblockPanel" kendo-panel-bar>
+                    <li class="k-state-active">
+                        <span><span class="spanHeader100"><img src="Content/images/appicons/unblocknarrative.gif" /> <label id="lblUnblockedLineItems">{{Labels.UnblockedLineItems}}</label>&nbsp;<span style="margin:40px"> <label id="lblRemainingUnits">{{Labels.RemainingUnits}}:</label>&nbsp;<input id="RemainingUnits" type="text" ng-model="ReUnits" class="form-control k-textbox" disabled="disabled" style="width: 100px" /></span><label id="lblUnitsEntered">{{Labels.UnitsEntered}}:</label>&nbsp;<input id="UnitsEntered" type="text" class="form-control k-textbox" ng-model="EnUnits" disabled="disabled" style="width: 100px" />&nbsp;</span></span>
+                        <div class="container-fluid" style="padding-top:10px;">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <div id="UnblockLIgrid"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <br />
+                <div class="col-xs-12"><label id="lblUnblockBottomMsg" class="label-tmpl" style="width:100%">{{Labels.UnblockBottomMsg}}</label></div>
+            </div>
+        </div>
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="griddatetemplate">
+    <div>
+        <label class="margin-topbotom-zero"><span class='LabelText'>MI-#=MatterId#</span></label>
+        # if (BlockSeq <= 0) { #
+        <label class="margin-topbotom-zero"><span style="color:red;">#=TypeCode#</span><span class='LabelText'>-#=InvoiceId#,#=LiSeq#</span></label>
+        # } else {#
+        <label class="margin-topbotom-zero"><span style="color:red;">#=TypeCode#</span><span class='LabelText'>-#=InvoiceId#,#=LiSeq#.</span><span style="color:red;">#=BlockSeq#</span></label>
+        #}#
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="gridNarrativetemp">
+    <div>
+        #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+        <label style="width: 95%;"><span class='LabelText'>#=Narrative#</span></label>
+        # if (Timekeeper !== 'FLATRED') { #
+        # if (CurrentMileStone !== 'IRE') { #
+        # if (BlockSeq <= 0) { #
+        <img id="imgUnblock" src="Content/images/appicons/unblocknarrative.gif" data-toggle="tooltip" title="#= scope.Labels.LineItemsUnblock #" ng-click="UnblockNarrative('#=uid#', $event)" class="k-link" style="float:right;margin-top: 15px;" />
+        # } else if (BlockSeq >= 0) { #
+        <img id="imgReblock" src="Content/images/appicons/ReblockNarrative.gif" title="#= scope.Labels.LineItemsReblock #" ng-click="ReblockNarrative(this)" class="k-link" style="float:right;margin-top: 15px;" />
+        #} }#
+        #}#
+        # if ((Timekeeper== 'FLATRED') ) { #
+        <br />
+        <img id="imgdeleteFlatFeeReduction" src="Content/images/appicons/deleteFlatFeeReductionIcon.gif" ng-click="DeleteRow(#=InvoiceId#,#=LiSeq#,'#=Narrative.replace(/["']/g, "")#')" class="k-link" style="float:right" />
+        #}#
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="complianceHeadertemplate">
+    <div class="container-fluid k-grid-header">
+        <span class="col-sm-4"><b>Code</b></span>
+        <span class="col-sm-8">
+            <b>Description</b>
+            <span onclick="showAddNewTrackCode()" title="Open in New Window" class="btn-newwin glyphicon glyphicon-new-window"></span>
+        </span>
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="complianceItemtemplate">
+    #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+    #if(scope.PhaseCode === "RES" && data.ReductionType === "FR")
+    {#
+    <div class="container-fluid" style="color:rgba(0,0,0,0.19)">
+        <span class="col-sm-4"> #:ComplianceAndReTypeCd#</span>
+        <span class="col-sm-8"> #:Description#</span>
+    </div>
+    #}
+    else
+    {#
+    <div class="container-fluid">
+        <span class="col-sm-4"> #:ComplianceAndReTypeCd#</span>
+        <span class="col-sm-8"> #:Description#</span>
+    </div>
+    #}#
+</script>
+
+<script type="text/x-kendo-tmpl" id="trackCodeHeaderTemplate">
+    #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+    <div class="container-fluid k-grid-header">
+        <div class="row"><button class="k-button small" onclick="showAddNewTrackCode('','','')">#= scope.Labels.btnTrackCodeAddNew #</button></div>
+        <div class="row" style="border:solid 1px inherit;padding:5px;">
+            <span class="col-sm-4"><b>#= scope.Labels.lblTrackCodeCode #</b></span>
+            <span class="col-sm-8"> </span>
+            <b>#= scope.Labels.lblTrackCodeDescription #</b>
+        </div>
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="trackCodeItemTemplate">
+    <div class="container-fluid">
+        #if(data.TrackLevel == "M")
+        {#
+        <div class="trackCodeClass">
+            <a id="#= TrackId #" onclick="showAddNewTrackCode('#= TrackId #', '#= TrackCd #', '#= TrackCdDesc #')">#:TrackCdDesc#</a>
+        </div>
+        #}
+        else
+        {#
+        <!--<span class="col-sm-4"> #:TrackCd#</span>-->
+        <span> #:TrackCdDesc#</span>
+        #}#
+
+
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="LineItemIcons">
+    <div class="col-xs-12 col-sm-4" style="display: contents;">
+        #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+        # var NotifNotes = data.InvoiceNotes.split("&\#10;")[5].split("Notification Letter Comment :")[1];#
+        # var InvoiceNotesNW =data.InvoiceNotes.split("&\#10;").splice(0,5).join("&\#10;")+"&\#10;" + data.InvoiceNotes.split("&\#10;").splice(6,4).join("&\#10;");#
+        <label class="label-tmpl" style="margin-left:3px; margin-bottom: 0px;display:block">#=Index#</label>
+        #if(data.ReconsiderationAppeal!="None"){
+        var ReconAppealCount = data.InvoiceNotes.split("&\#10;")[6].split("Reconsideration Appeal Notes :")[1].split("\#$\#");
+        InvoiceNotesNW = InvoiceNotesNW.replace("\#$\#",",");
+        if (data.ReconNotes != "")
+        {#
+        <img class="action-icon" src="Content/images/appicons/ReconNoteRed.png" data-toggle="tooltip" title="#=InvoiceNotesNW#" ng-show="true" ng-click="showLineItemNotes('#=uid#')" />
+        #} else if(data.appealCount <=1 ){#
+        <img class="action-icon" src="Content/images/appicons/Appealnote.PNG" data-toggle="tooltip" title="#=InvoiceNotesNW#" ng-show="true" ng-click="showLineItemNotes('#=uid#')" />
+        #} else {#
+        <img class="action-icon" src="Content/images/appicons/Appealnote2Blue.png" data-toggle="tooltip" title="#=InvoiceNotesNW#" ng-show="true" ng-click="showLineItemNotes('#=uid#')" />
+        # }
+        } else if((data.ReconsiderationAppeal=="None") && (data.IntakeNotes == "") && (data.CodingNotes == "") && (data.ExternalNotes == "") && (data.InternalReconNotes == "") && (data.ReconNotes == ""))
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemSmallNoteGray.gif" data-toggle="tooltip" title="#=InvoiceNotesNW#" ng-show="true" ng-click="showLineItemNotes('#=uid#')" />
+
+        #} else if((data.ReconsiderationAppeal=="None") && ((data.IntakeNotes != "") || (data.CodingNotes != "") || (data.ExternalNotes != "") || (data.InternalReconNotes != "") || (data.ReconNotes != "")))
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemSmallNoteCol.gif" data-toggle="tooltip" title="#=InvoiceNotesNW#" ng-show="true" ng-click="showLineItemNotes('#=uid#')" />
+        #}#
+
+        #if ( (data.CurrentMileStone === "AFR" || data.CurrentMileStone === "ANF" || data.CurrentMileStone === "AWV")  && data.hasDocument == "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/doc_mgmt_green.png" data-toggle="tooltip" title="documents" ng-show="true" ng-click="getCurrentPanelId('InvoiceDocumentsLineItem','#=LiSeq#')" />
+        #}#
+
+        #if ( (data.CurrentMileStone === "AFR" || data.CurrentMileStone === "ANF" || data.CurrentMileStone === "AWV") && data.hasDocument !== "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/doc_mgmt.png" data-toggle="tooltip" title="documents" ng-show="true" ng-click="getCurrentPanelId('InvoiceDocumentsLineItem','#=LiSeq#')" />
+        #}#
+
+
+        #if (( data.CurrentMileStone === "IRE" || data.CurrentMileStone === "APL" ) && data.hasDocument == "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/doc_mgmt_green.png" data-toggle="tooltip" title="documents" ng-show="true" ng-click="getCurrentPanelId('AppealDocumentsLineItem','#=LiSeq#')" />
+        #}#
+
+        #if ( (data.CurrentMileStone === "IRE" || data.CurrentMileStone === "APL" ) && data.hasDocument !== "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/doc_mgmt.png" data-toggle="tooltip" title="documents" ng-show="true" ng-click="getCurrentPanelId('AppealDocumentsLineItem','#=LiSeq#')" />
+        #}#
+
+        #if(data.HasHistory == "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/LineItemHistoryIcon.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmLineItemHis #" ng-show="true" ng-click="showLineItemHistory()" />
+        #}#
+
+        #if(data.HasComments == "Y" &&   data.ReductionTypeCd.trim() == "FR")
+        {#
+        <img class="action-icon" src="Content/images/appicons/LaXNLCommentNotNeeded.gif" data-toggle="tooltip" title="#=NotifNotes#" ng-show="true" ng-click="showNotificationLetter('#=uid#')" />
+        #}#
+
+        #if(data.HasComments == "N" &&   data.ReductionTypeCd.trim() == "FR")
+        {#
+        <img class="action-icon" src="Content/images/appicons/NoticeLetterCommentHeaderIcon.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmNotLetterComments #" ng-show="true" ng-click="showNotificationLetter('#=uid#')" />
+        #}#
+
+        #if(data.ExpReceiptDocManId > 0)
+        {#
+        <img class="action-icon" src="Content/images/appicons/paperclip.png" data-toggle="tooltip" title="Download Expense Receipt" ng-show="true" ng-click="DownloadExpenseReceipt('#=uid#')" />
+        #}#
+
+        #if(data.HasRNLComments == "Y" &&   data.ReductionTypeCd.trim() == "FR")
+        {#
+        <img class="action-icon" src="Content/images/appicons/LaXNLCommentNotNeeded.gif" data-toggle="tooltip" title="#= scope.Labels.lblRespondComment #" ng-show="true" ng-click="showNotificationLetterResponse('#=uid#')" />
+        #}#
+
+        #if(data.ReviewedInd == "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemsOrangeCheck.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmRevInd #" ng-show="true" />
+        #}#
+
+        # if (scope.PanelLineItemConfigs.DisplayCircularArrow == "Y")
+        {#
+        #if (data.CurrentMileStone === 'FIN')
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemViewOnlyIcon.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmFinView #" ng-show="true" />
+        #}
+        else if ( data.CurrentMileStone === 'RCO')
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemViewOnlyRCOIcon.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmRCOView #" ng-show="true" />
+        #}
+        else if (scope.CheckForPendingLock(data))
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemViewOnlyPendingIcon.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmOpenEditViewOnly #" ng-show="true" />
+        #}
+        else
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemViewed.gif" data-toggle="tooltip" title="#= scope.Labels.lblLnItmOpenEdit #" ng-show="true" />
+        #}#
+        #}#
+
+        #if(scope.PanelLineItemConfigs.DisplayGlobalExcludeIcon == "Y")
+        {#
+        #if (data.ShowGlobalExcludeIcon)
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemsGlobalCodingExcludeIcon.gif" data-toggle="tooltip" ng-click="HandleGlobalExclusion('Delete',#=InvoiceId#,#=LiSeq#,#=BlockSeq#)" title="Click to include this line item in global coding" />
+        #}
+        else
+        {#
+        <img class="action-icon" src="Content/images/appicons/lineItemsGlobalCodingIncludeIcon.gif" data-toggle="tooltip" ng-click="HandleGlobalExclusion('Add',#=InvoiceId#,#=LiSeq#,#=BlockSeq#)" title="Click to exclude this line item from global coding" />
+        #}#
+        #}#
+
+
+        #if(data.HasExcessHoursCC == "Y")
+        {#
+        <img class="action-icon" src="Content/images/appicons/ExcessHours.png" data-toggle="tooltip" ng-click="ShowExcHrsInvDetails(this)" title="Show Excess hours Invoice Details" />
+        #}#
+
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="AuditedAmountTemplate">
+    <div class="textalignright label-margin">
+        #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+        # if (Timekeeper !== 'FLATRED') { #
+        #if(scope.PanelLineItemConfigs.DisplayDollarSigns == "Y")
+        {#
+        <label class="label-tmpl textalignright" style="margin-left:10px"><span class='LabelText'>#=kendo.toString(AuditedAmount,"c2")#</span></label>
+        #}
+        else
+        {#
+        <label class="label-tmpl textalignright" style="margin-left:10px"><span class='LabelText'>#=kendo.toString(AuditedAmount,"n2")#</span></label>
+        #}#
+
+        #if(scope.PanelLineItemConfigs.UseReductionIcon == "Y" && data.AuditedAmount< data.Amount)
+        {#
+        <img src="Content/images/appicons/LineItemReductionIcon.gif" style="margin-left:10px;height: 15px;width: 20px;" data-toggle="tooltip" title="Reduction" />
+        #}#
+        #}#
+        # if (Timekeeper == 'FLATRED') { #
+        #if(scope.PanelLineItemConfigs.DisplayDollarSigns == "Y")
+        {#
+        <label class="textalignright" style="margin-left:10px;color:red">#=kendo.toString(AuditedAmount,"c2")#</label><br />
+        #}
+        else
+        {#
+        <label class="textalignright" style="margin-left:10px;color:red">#=kendo.toString(scope.MakePositive(AuditedAmount),"(0.00)")#</label>
+        #}#
+
+        #if(scope.PanelLineItemConfigs.UseReductionIcon == "Y" && data.AuditedAmount< data.Amount)
+        {#
+        <img src="Content/images/appicons/LineItemReductionIcon.gif" style="margin-left:10px;height: 15px;width: 20px;" data-toggle="tooltip" title="Reduction" />
+        #}#
+        #}#
+
+        # if (parseFloat(scope.TotalInvReductionThreshold) != "0.00") {
+        if((data.Amount - data.AuditedAmount) > ((parseFloat(scope.TotalInvReductionThreshold).toFixed(2)*parseFloat(data.Amount).toFixed(2))/100)) { #
+        <img src="Content/images/appicons/TotalInvoiceReductionThreshold.png" style="margin-left:15px;width: 14px;" data-toggle="tooltip" title="Total Invoice Reduction Threshold" />
+        #}}#
+
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="FinalAmountTemplate">
+    <div class="col-xs-12 col-sm-4">
+        #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+        #if(scope.PanelLineItemConfigs.DisplayDollarSigns == "Y")
+        {#
+        <label class="label-tmpl" style="margin-left:10px"><span class='LabelText'>#=kendo.toString(FinalAmount,"c2")#</span></label>
+        #}
+        else{#
+        <label class="label-tmpl" style="margin-left:10px"><span class='LabelText'>#=kendo.toString(FinalAmount,"n2")#</span></label>
+        #}#
+
+        #if(scope.PanelLineItemConfigs.UseReductionIcon == "Y" && data.FinalAmount< data.Amount)
+        {#
+        <img src="Content/images/appicons/LineItemReductionIcon.gif" style="margin-left:10px;height: 15px;width: 20px;" data-toggle="tooltip" title="Reduction" />
+        #}#
+
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="ReconAmountTemplate">
+    <div class="col-xs-12 col-sm-4">
+        #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+        #if(scope.PanelLineItemConfigs.DisplayDollarSigns == "Y")
+        {#
+        <label class="label-tmpl" style="margin-left:10px"><span class='LabelText'>#=kendo.toString(ReconAmount,"c2")#</span></label>
+        #}
+        else{#
+        <label class="label-tmpl" style="margin-left:10px"><span class='LabelText'>#=kendo.toString(ReconAmount,"n2")#</span></label>
+        #}#
+
+        #if(scope.PanelLineItemConfigs.DisplayReconIcon == "Y" && data.FinalAmount < data.ReconAmount)
+        {#
+        <img src="Content/images/appicons/RRSymbol.png" style="margin-left:10px" data-toggle="tooltip" title="Recon" />
+        #}#
+
+    </div>
+</script>
+
+<script id="tagTemplate" type="text/x-kendo-tmpl">
+    #:ComplianceAndReTypeCd#
+    <img src="Content/images/appicons/View_Invoice_32px.png" onclick="OpenOptionPopup('#:ComplianceCd#','#:ComplianceAndReTypeCd#')" class="k-link" />
+
+</script>
+<script type="text/x-kendo-tmpl" id="AuditedRateTemplate">
+    <div style="padding-right:3px;">
+        #var scope = angular.element($('div[ng-controller="PanelLineItemsCtrl"]')).scope();#
+        # if (Timekeeper !== 'FLATRED') { #
+        #if(scope.PanelLineItemConfigs.DisplayDollarSigns == "Y")
+        {#
+        <label class="label-margin"><span class='LabelText'>#=kendo.toString(AuditedRate,"c4")#</span></label>
+        #}
+        else
+        {#
+        <label class="label-margin"><span class='LabelText'>#=kendo.toString(AuditedRate,"n4")#</span></label>
+        #}#
+        #}#
+
+        # if (Timekeeper == 'FLATRED') { #
+        #if(scope.PanelLineItemConfigs.DisplayDollarSigns == "Y")
+        {#
+        <label style="color:red" class="label-margin">#=kendo.toString(AuditedRate,"c4")#</label><br />
+        #}
+        else
+        {#
+        <label style="color:red" class="label-margin">#=kendo.toString(AuditedRate,"(0.0000)")#</label><br />
+        #}#
+        #}#
+    </div>
+</script>
+<script type="text/x-kendo-template" id="template">
+    <!--<div class="refreshBtnContainer">
+        <a class="k-pager-refresh k-link k-button k-button-icon" ng-click="RefreshGridPager()" title="Refresh"><span class="k-icon k-i-reload"></span></a>
+    </div>-->
+    <div class="toolbar">
+        <span>Page </span>
+        <!--<input id="PageVal" kendo-drop-down-list k-data-source = "pageValSource" k-data-value-field = "'ID'" k-data-text-field = "'Val'" k-change="changePager"/>-->
+        <input id="PageVal" style="width:50px;" kendo-drop-down-list />
+        <span> of {{maxPageNumber}}</span>
+        <button id="exportMenuTarget" class="k-button small" ng-click="excelCustom($event)" style="float:right;"><span class="k-icon k-i-excel"></span></button>
+        <a class="k-pager-refresh k-link k-button k-button-icon" style="float:right;" ng-click="RefreshGridPager()" title="Refresh"><span class="k-icon k-i-reload"></span></a>
+        <span ng-bind="lblPageRange" style="float:right;margin-top:6px; margin-right:2px;"></span>
+    </div>
+</script>
+<script>
+    //function OpenOptionPopup() {
+    //    var optionspopup = $('#optionspopup');
+    //    optionspopup.modal('show');
+
+    //}
+</script>
+
+<style>
+    /*#PanelLineItemGrid .k-grid-header {
+        padding-right: 0 !important;
+    }*/
+    #footer {
+        display: none;
+    }
+
+    .prevRecon {
+        font-weight: 700;
+        background: black;
+        color: yellow;
+        padding: 0px 3px 0px 3px;
+    }
+
+    .k-grouping-row {
+        display: none !important;
+    }
+
+    .k-group-cell {
+        display: none !important;
+    }
+
+    .k-group-col {
+        display: none !important;
+    }
+
+    .tooltip {
+        margin-top: 15px !important;
+        position: fixed;
+    }
+
+    .margin-zero {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+
+    .margin-topbotom-zero {
+        margin-bottom: 0px;
+        margin-top: 0px;
+    }
+
+    .tooltip-inner {
+        background-color: red !important;
+    }
+
+    .tooltip.bottom .tooltip-arrow {
+        border-bottom-color: red;
+    }
+
+    .inner-vwpanel {
+        margin-top: 43px;
+    }
+
+
+    @media only screen and (min-width: 1025px) {
+        div.k-window {
+            min-width: 1025px 
+        }
+    }
+
+    @media only screen and (max-width: 1025px) {
+        div.k-window {
+            width: 100% !important;
+        }
+    }
+
+    .TrackCodeGrid .k-grid-content, .CompCodeGrid .k-grid-content {
+        height: 96px !important;
+    }
+
+    .large-Modal {
+        height: 500px;
+    }
+
+    .k-multiselect-wrap {
+        min-height: 0em !important;
+    }
+
+    #SubTotalgrid .k-grid-header {
+        padding: 0 !important;
+    }
+
+    #SubTotalgrid .k-grid-content {
+        overflow-y: visible;
+    }
+
+    .LineItemSubTotal {
+        color: red;
+        float: right;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        height: auto;
+    }
+
+    .k-grid-header th.k-with-icon .k-link {
+        margin-right: 0px;
+    }
+
+    .k-grid .k-grid-header .k-header {
+        white-space: normal;
+    }
+
+    .k-grid-header th.k-header > .k-link {
+        padding: 0.5em 0.5em 0.5em 0.6em;
+        display: inherit;
+    }
+
+    .k-grid-header th.k-header {
+        padding: 0em 0em 0em 0em;
+    }
+
+    .k-list-container {
+        width: auto !important;
+    }
+
+    .templateFirst {
+        display: block;
+        font-size: 1.0em;
+        color: brown;
+    }
+
+    .templateSec {
+        display: block;
+        font-size: 0.9em;
+        color: indigo;
+    }
+
+    .details {
+        width: 400px;
+    }
+
+    .name {
+        display: block;
+        font-size: 1.6em;
+    }
+
+    .title {
+        display: block;
+        padding-top: 1.6em;
+    }
+
+    label {
+        font-weight: 500 !important;
+    }
+
+    .highlight {
+        background-color: lightgray;
+    }
+
+
+    .k-invgrid-header .k-invheader {
+        padding: 10px 20px;
+        font-size: 1.5em;
+    }
+
+    .spanHeader {
+        height: 30px;
+        width: 100%;
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+
+    .k-invgrid td {
+        /* background: -moz-linear-gradient(top, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 100%);
+              background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(0,0,0,0.05)), color-stop(100%,rgba(0,0,0,0.15)));
+            background: -webkit-linear-gradient(top, rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.15) 100%);
+             background: -o-linear-gradient(top, rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.15) 100%);
+             background: -ms-linear-gradient(top, rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.15) 100%);*/
+        background: linear-gradient(to bottom, rgba(0,0,0,0.02) 0%,rgba(0,0,0,0.05) 100%);
+        padding: 20px;
+    }
+
+    /*.k-grid .k-alt td {
+             background: -moz-linear-gradient(top, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.1) 100%);
+             background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(0,0,0,0.2)), color-stop(100%,rgba(0,0,0,0.1)));
+             background: -webkit-linear-gradient(top, rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.1) 100%);
+             background: -o-linear-gradient(top, rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.1) 100%);
+             background: -ms-linear-gradient(top, rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.1) 100%);
+             background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.1) 100%);
+         }*/
+    /*.requiredFieldLabel::before {
+        content: '*';
+        color:red;
+    }*/
+
+    .vwpanel-close {
+        margin-top: 0px;
+        margin-right: 15px;
+    }
+
+    .textheaderFormat {
+        font-size: 12px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: white;
+        font-weight: normal;
+        margin-right: 5px;
+    }
+
+    .directoryBtn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 60px;
+        display: inline-block;
+    }
+
+    .label-tmpl125 {
+        text-align: left !important;
+        width: 125px;
+        display: inline-block;
+    }
+
+    .label-opposingcouncel {
+        text-align: left !important;
+        width: 180px;
+        display: inline-block !important;
+    }
+
+    .label-tmpl-val {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .spanHeader25 {
+        width: 25%;
+        display: inline-block;
+    }
+
+    .spanHeader30 {
+        width: 30%;
+        display: inline-block;
+    }
+
+    .spanHeader50 {
+        width: 50%;
+        display: inline-block;
+    }
+
+    .spanHeaderMiddle50 {
+        width: 45%;
+        display: inline-block;
+        text-align: right;
+    }
+
+    .spanHeader100 {
+        width: 100%;
+        display: inline-block;
+    }
+
+    .input70 {
+        width: 70%;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+    }
+
+    .edit-btns-margin {
+        margin-top: 40px;
+    }
+
+    .edit-buttons {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-height: 80px;
+        padding: 2px 2px 0 3px;
+    }
+
+        .edit-buttons .k-button {
+            display: block;
+            clear: both;
+            margin-bottom: 2px;
+        }
+
+    .claimantsDetailsBorder {
+        border: 2px;
+        border-color: #7ec6e3;
+        border-style: solid;
+    }
+
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    .k-grid tr td {
+        border-bottom: 1px solid #94c0d2;
+    }
+
+    .btn-newwin {
+        float: right !important;
+        display: inline-block;
+        -ms-touch-action: manipulation;
+        touch-action: manipulation;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+
+        .btn-newwin:hover {
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+        }
+
+    #PanelLineItemGrid .k-state-selected label {
+        color: #fff !important;
+    }
+
+    #PanelLineItemGrid .k-tooltip-validation {
+        margin-top: 0 !important;
+        display: block;
+        position: absolute;
+        padding: 4px 3px;
+        text-align: left;
+    }
+
+    #PanelLineItemGrid .k-autocomplete, .k-numeric-wrap, #PanelLineItemGrid .k-picker-wrap, .k-numerictextbox {
+        position: initial !important;
+    }
+
+    #PanelLineItemGrid .k-tooltip-validation .k-callout-n {
+        left: 33px;
+    }
+
+    #PanelLineItemGrid td.editable-cell {
+        padding: 0% 0% 0% 5px;
+        text-align: center;
+    }
+
+    .textalignleft {
+        text-align: left !important;
+    }
+
+    .textalignright {
+        text-align: right !important;
+    }
+
+    #PanelLineItemGrid td.editable-cellNarrative {
+        padding: 0% 0% 0% 0.5%;
+        text-align: left;
+    }
+    /*LSS-5612: Start: Added code to increase font size.*/
+    #PanelLineItemGrid label {
+        font-size: inherit;
+        margin-bottom: 0px;
+    }
+
+    .LabelText {
+        font-size: 10px;
+    }
+
+    #PanelLineItemGrid.large-font-size, #PanelLineItemGrid.large-font-size .LabelText {
+        font-size: 14px !important;
+    }
+
+        #PanelLineItemGrid.large-font-size .action-icon {
+            width: 14px;
+        }
+    /*LSS-5612: End*/
+
+    .labellegend100 {
+        text-align: center !important;
+        font-weight: 500;
+        max-width: 150px;
+        color: #003f59;
+        font-size: 14px;
+        top: -4px;
+        position: relative;
+        margin-bottom: 0px;
+    }
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 2px;
+        margin-bottom: 5px;
+        padding-top: 0.35em;
+        padding-bottom: 0.325em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        /*border: 2px solid #7ec6e3;*/
+        border-radius: 10px 10px;
+    }
+
+    .compcodeclass a {
+        font-weight: normal;
+        font: bold;
+        color: black;
+        font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+        cursor: pointer;
+    }
+
+    dt:hover {
+        color: orangered;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    dl {
+        margin-top: 0;
+        margin-bottom: 0px;
+    }
+
+    dt {
+        font-weight: normal;
+        font-size: 12px;
+        font: bold;
+        color: black;
+        font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+    }
+
+    #PanelLineItemGrid .k-header-column-menu {
+        margin-right: 0.3em !important;
+    }
+
+    #PanelLineItemGrid td:first-child {
+        width: 5px;
+    }
+
+    .label-margin {
+        margin: 0px;
+    }
+
+    .compcodeclass {
+        font-size: 9px;
+        border-radius: 1px;
+        background-color: white !important;
+    }
+
+    #compcode, #Trackcode {
+        height: 25px;
+        font-size: 9px;
+    }
+
+    .input-group-addon {
+        padding: 2px 8px !important;
+    }
+
+    .notValidated, #UnblockLIgrid input.notValidated {
+        border: 1px solid red !important;
+    }
+
+    .adjusticon {
+        position: absolute;
+        margin-left: -14px;
+    }
+
+    .adjusticontop {
+        margin-top: -5px;
+    }
+
+    .reporttext {
+        margin-left: -22px;
+        font-size: 10px;
+        font-family: serif;
+    }
+
+    .reporttextbig {
+        margin-left: -33px;
+        color: #606060;
+        font-size: 20px;
+        font-family: serif;
+    }
+
+    .fade1 {
+        color: #606060;
+    }
+
+    .reporticoncolor {
+        color: #606060;
+    }
+
+    .redcolorappealdocs::before {
+        color: #FF0000 !important;
+    }
+
+    .reporticoncolor1 {
+        position: relative;
+        display: inline;
+    }
+
+    .reporticoncolor2 {
+        font-size: 7px !important;
+        position: absolute;
+        top: 2px;
+        left: 3px;
+    }
+
+    .appealdoc {
+        font-size: 10px !important;
+        position: absolute;
+        float: right;
+        right: 3px;
+    }
+
+    .returninvoice {
+        font-size: 12px !important;
+        position: relative;
+        float: right;
+        right: -4px;
+        margin-left: -15px;
+    }
+
+    .notValidated:hover {
+        border: 1px solid red;
+    }
+
+    #compcodegrid .k-header-column-menu {
+        margin-right: 0.3em !important;
+    }
+
+    #trackcodegrid .k-header-column-menu {
+        margin-right: 0.3em !important;
+    }
+
+    .sortcritriaclass {
+        width: 90% !important;
+    }
+
+    .collapsed .container-fluid {
+        display: none;
+    }
+
+    #panelbar > .k-item > .k-header > .k-icon:before {
+        content: "\e004";
+    }
+
+    #panelbar.collapsed > .k-item > .k-header > .k-icon:before {
+        content: "\e006";
+    }
+
+    /* Portrait and Landscape */
+    @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+
+        .sortcritriaclass {
+            width: 100% !important;
+        }
+
+        .floatleft {
+            float: left;
+        }
+
+        .paddingleft {
+            padding-left: 0px;
+        }
+
+        .tabpaddingleft {
+            padding-left: 9px;
+        }
+    }
+
+    .action-icon {
+        width: 12px;
+        margin-left: 1px;
+        margin-right: 1px;
+    }
+    /* Portrait */
+    @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (orientation: portrait) {
+    }
+
+    /* Landscape */
+    @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (orientation: landscape) {
+    }
+
+    /* ----------- iPhone 6+ ----------- */
+</style>

@@ -1,0 +1,21 @@
+﻿<div lss-page pageName="ADPUG">
+    <div class="container-fluid k-widget" ng-controller="PagePermissionUserGrpCodeCtrl" style="padding-left:0px; padding-right:0px;" ng-cloak>
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <span id="SearchLbl">{{Labels.LblSearch}}</span>
+                <div class="row">
+                    <div class="container-fluid" style="padding-top:10px; padding-bottom:10px;">
+                        <div class="col-xs-12 col-sm-8" style="padding:0px">
+                            <div class="form-group">
+                                <label id="UserGroupCodeDropDownLbl" style="font-weight: 500 !important;" class="label-tmpl">{{Labels.UserGroupCode}}:</label>
+                                <input id="UserGroupCodeDropDown" style="white-space:nowrap;width:43%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div kendo-grid="PagePermissionUGroupGrid" ng-model="showGrid" id="PagePermissionUGroupGrid"  style="margin: 10px;" k-options="PagePermissionUGroupGridOptions" ng-show="showGrid == true"></div>
+            </li>
+        </ul>
+    </div>
+</div>
+

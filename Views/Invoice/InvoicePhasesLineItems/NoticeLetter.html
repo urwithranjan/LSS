@@ -1,0 +1,71 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="LINLC" style="height:400px">
+    <div id="NoticeLetterDiv" ng-controller="NoticeLetterCtrl" class="container-fluid">
+        <form name="frmNoticeLetter" novalidate ng-key-pressed>
+            <div class="row">
+                <div class="col-sm-12">
+                    <i class="fa fa-hand-o-right fa-2x"></i><label class="h4" id="lblNoticeSubTitle"> {{Labels.NoticeSubTitle}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <button id="btnNotesSave" ng-disabled="ReadonlyComments || ReadonlyNoComments" title={{Labels.lblInvNotLettSave}} kendo-button ng-click="SaveNoticecomment($event)">
+                            <i class="fa fa-check-circle fa-lg"></i>
+                        </button>
+                        <button id="addNotesBtn" type="button" class="menubar-btn-small" title="Add custom comment in support data" ng-show="ShowaddNotesBtn" ng-click="addNotesBtn('$event')">
+                            <i class="k-icon fa fa-plus-circle fa-2x fade1"></i>
+                        </button>
+                        <div kendo-window="dialogNewNoticeLetter" id="dialogNewNoticeLetter" k-width="'90%'" k-height="'90%'"
+                             k-visible="false" k-resizable="false" k-modal="true">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label id="lblCommentSet" class="form-label">{{Labels.CommentSet}}</label>
+                        <div id="Noticelistview" class="form-control" style="font-size:12px;height:350px;overflow:auto;word-wrap: break-word;"></div>
+                    </div>
+                 </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label id="lblAddCommentLbl" class="form-label">{{Labels.AddCommentLbl}}</label>
+                        <textarea id="txtNoticeComments" ng-readonly="ReadonlyComments" ng-model="NoticeComments" ng-change="NoticeCommentsKeyPress($event)" maxlength="2000" ng-minlength="0" ng-trim="false" class="k-textbox" style="width: 98%;height:350px;"></textarea>
+                        <label class="label-tmpl" style="color:#a8a8a8;width:200px; float:left" id="lblMaxCharacters"></label>
+                        <div style="float:right;margin-right:18px;">
+                            <label id="lblTextLength" style="color:#a8a8a8;">{{Labels.TextLength}}</label><span>{{NoticeComments.length}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    textarea[readonly] {
+        background-color: #dddddd;
+    }
+
+    .label-tmpl{
+        font-weight: 500 !important;
+    }
+</style>
+
+<script type="text/x-kendo-tmpl" id="noticetemplate">
+    <div style="padding:3px;">
+        #var scope = angular.element($('div[ng-controller="NoticeLetterCtrl"]')).scope();#
+        #if(scope.CommentType === 'RC' || scope.ReadonlyComments === true)
+        {#
+        <span>#: Comment #</span>
+        #}
+        else
+        {#
+        <a href="\\#" onclick="AppendComment('#=CommentNew #'); return false;">#: Comment #</a>
+        #}#
+    </div>
+</script>
+
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/NoticeLetterController.js"></script>

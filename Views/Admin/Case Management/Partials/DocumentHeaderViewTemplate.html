@@ -1,0 +1,22 @@
+﻿<div lss-page pageName="CMDH">
+    <div ng-controller="DocumentHeaderViewTemplateCtrl">
+        <div class="row">
+            <div class="col-md-12 menubar-panel" title="Return to Document Headers Maintenance page"style="padding:5px;margin-left:15px">
+                <button class="menubar-btn" ng-click="DocumentHeaderpage()">
+                    <i class="mdicolor mdi mdi-undo-variant"></i>
+                </button>
+                &nbsp;
+            </div>
+
+        </div>
+        <fieldset style="margin-left:6px;padding: 10px;">
+            <legend><span id="lblTemplateDetails" style="font-weight:bold;font-size:14px">{{Labels.TemplateDetails}}</span></legend>
+            <span id="lblDocumentType">{{Labels.DocumentType}}</span><span> {{DocumentType}}</span><br>
+            <span id="lblDivision">{{Labels.Division}}</span><span> {{Division}}</span><br>
+            <span id="lblLineOfBusiness">{{Labels.LineOfBusiness}}</span><span> {{LineOfBusiness}}</span>
+        </fieldset>
+        <br/>
+        
+        <div kendo-grid="documentTemplateGrid" id="documentTemplateGrid" k-options="documentTemplateGridOptions"></div>
+    </div>
+</div>

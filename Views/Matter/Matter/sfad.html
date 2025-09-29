@@ -1,0 +1,110 @@
+﻿<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 180px;
+        display: inline-block;
+    }
+
+    .initMessage {
+        text-align: center;
+        text-decoration: underline;
+        opacity: 0.7;
+    }
+
+    .label-tmpl-val {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+    }
+
+    .edit-btns-margin {
+        margin-top: 40px;
+    }
+
+    .edit-buttons {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-height: 80px;
+        padding: 2px 2px 0 3px;
+        z-index: 1;
+    }
+
+        .edit-buttons .k-button {
+            display: block;
+            clear: both;
+            margin-bottom: 2px;
+        }
+
+    .footerbuttons {
+        float: right;
+    }
+
+    .custpos label {
+        text-align: right;
+        font-weight: normal;
+        /*background-color: yellow !important;*/
+    }
+
+    .val {
+        text-align: left !important;
+    }
+
+    .lawfirm-details {
+        width: 100%;
+        overflow: auto;
+    }
+
+    .details_header {
+        /*background-color: grey;*/
+    }
+</style>
+
+
+<script type="text/javascript" src="Scripts/Controllers/MatterInfo/MatterAssignment/sfadController.js"></script>
+<div class="col-xs-12" ng-cloak lss-page pageName="SFAD" ng-controller="sfadMatter">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div>
+            <h4>
+                <label id="lblPageHeader">{{MAPage.MAPage_Header}}</label>
+            </h4>
+            <br />
+            <h4>
+                <label id="lblPageAssignVerificationHeader">{{MAPageAssignVerificationHeader}}</label>
+            </h4>
+            <div>
+                <table>
+                    <tr>
+                        <td width="60%"><label class="label-tmpl" id="lblMatterId" style="width: 270px">{{MatterId}}</label></td>
+                        <td width="60%"><label class="label-tmpl" id="lblMatterName" style="width: 270px">{{MatterName}}</label></td>
+                    </tr>
+                    <tr>
+                        <td width="60%"><label class="label-tmpl" id="lblClaimNumber" style="width: 270px">{{ClaimNumber}}</label></td>
+                        <td width="60%"> <label class="label-tmpl" id="lblPolicyNumber" style="width: 270px">{{PolicyNumber}}</label></td>
+                    </tr>
+                    <tr>
+                        <td width="60%"><label class="label-tmpl" id="lblClaimant" style="width: 270px">{{Claimant}}</label></td>
+                        <td width="60%"><label class="label-tmpl" id="lblInsured" style="width: 270px">{{Insured}}</label></td>
+                    </tr>
+                </table>
+                <br />
+                <br />
+
+                <div ng-bind-html="trustedHtml" class="label-tmpl" style="width:100%"></div>
+            </div>
+            <div>
+                <button kendo-button style="float:right; margin:20px 10px 10px 20px;"  id="btn_Cancel1" ng-click="CancelClick()" title="{{MAPage.Cancel}}" >
+                <i class="mdi mdi-close-circle-outline mdi-24px"></i></button>
+                <button kendo-button style="float:right; margin: 20px 10px 10px 20px;"  id="btn_Decline" ng-click="DeclineClick()" title="{{MAPage.MAPage_Decline}}">
+                <i class="mdi mdi-account-remove mdi-24px"></i></button>
+                <button kendo-button style="float:right; margin:20px 10px 10px 20px;"  id="btn_Accept" ng-click="AcceptClick()"title="{{MAPage.MAPage_Accept}}">
+                <i class= "mdi mdi-account-check mdi-24px"></i></button>
+
+            </div>
+        </div>
+    </div>
+    </div>

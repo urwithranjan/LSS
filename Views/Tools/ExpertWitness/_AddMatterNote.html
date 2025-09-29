@@ -1,0 +1,42 @@
+﻿<div class="container-fluid" ng-cloak ng-controller="addmatternoteCtrl">
+    <div modal="showModal" close="cancel()">
+       
+        <div class="modal-body container-fluid">
+
+            <div style="padding-top:2px">
+                <i class="mdi mdi-36px mdicolor2 mdi-note-plus"></i>
+                <div class="h3" style="font-size:19px !important;  margin-top:6px !important; margin-bottom:3px !important;">{{Labels.addnotelbl}}</div>
+                <p id="accountlbl">{{Labels.notedesc}}</p>
+            </div>
+            <div class="row" style="padding-bottom:20px">
+
+
+                <div class="col-xs-12 col-sm-2">
+                    <label class="label-tmpl1">{{Labels.matter}}</label>
+                </div>
+                <div class="col-xs-12 col-sm-10">
+                    <input id="mattersCtrl"
+                           name="matternote"
+                            kendo-combo-box
+                           tabindex="2"
+                           style="width:80%" />
+                </div>
+            </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-2">
+                        <label class="label-tmpl1">{{Labels.textLbl}}</label>
+                    </div>
+                    <div class="col-xs-12 col-sm-10">
+                        <textarea class="form-control" rows="5" ng-model="notetext" id="comment" style="width:80%"></textarea>
+                    </div>
+                </div>
+          
+   </div>
+        </div>
+        <div class="modal-footer">
+            <button class="k-button" title="Save" ng-click="save()"><i class="mdicolor2 fa fa-floppy-o fa-2x" aria-hidden="true"></i></button>
+            <button class="k-button" ng-click="cancel()" title="Cancel"><i class="mdicolor2 fa fa-close fa-lg"></i></button>
+        </div>
+    </div>
+
+

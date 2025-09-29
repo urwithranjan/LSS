@@ -1,0 +1,240 @@
+﻿<div lss-page pageName="ACCO">
+    <div ng-controller="CompCodeGuidelinesCtrl" class="k-widget panelHeight">
+        <form name="frmCompCodeGuidelines" novalidate ng-key-pressed>
+            <div class="menubar-panel">
+                <label ng-show="ShowHeader" id="lblScreenGLTitle">{{Labels.ScreenGLTitle}}</label>
+                <label ng-hide="ShowHeader" id="lblScreenGIEditTitle">{{Labels.ScreenGIEditTitle}} ({{SelectedCompCodeData.COMPLIANCE_CD}}, {{SelectedCompCodeData.COMPLIANCE_DESC}})</label>
+            </div>
+            <div>
+                <label id="lblHeaderContent" style="margin-left: 13px;" ng-show="ShowTitle">
+                    <img src="Content/images/appicons/AddComplianceCodeGuideLineIcon.png" />
+                    {{Labels.ScreenMsg}} - {{SelectedCompCodeData.COMPLIANCE_CD}} {{SelectedCompCodeData.COMPLIANCE_DESC}}
+                </label>
+                <label id="lblSubHeaderContent" style="margin-left: 13px;" ng-hide="ShowTitle">
+                    <img src="Content/images/appicons/UpdateComplianceCodeGuideLineIcon.png" />
+                    {{Labels.ScreenUpdateMsg}} - {{SelectedCompCodeData.COMPLIANCE_CD}} {{SelectedCompCodeData.COMPLIANCE_DESC}}
+                </label>
+            </div>
+            <div class="container-fluid row" style="padding-top:10px;">
+                <div class="col-xs-12 col-lg-6">
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblDivision">{{Labels.Division}}</label>
+                        <div class="col-sm-4">
+                            <select id="cboDivision" kendo-combo-box
+                                    k-placeholder="'All'"
+                                    k-data-text-field="'DivisionName'"
+                                    k-data-value-field="'DivisionId'"
+                                    k-min-length="3"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.DIVISION_ID"
+                                    ng-change="DivisionOnChange()"
+                                    k-data-source="dsDivision" style="width:100%" tabindex="1"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3">Division Office</label>
+                        <div class="col-sm-4">
+                            <select id="cboOffice" kendo-combo-box class="select-tmpl"
+                                    k-placeholder="'All'"
+                                    k-data-text-field="'Office'"
+                                    k-data-value-field="'OfficeID'"
+                                    k-min-length="3"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.DIVISION_OFFICE_ID"
+                                    k-data-source="dsOffice" style="width:100%" tabindex="13"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3">Line of Business</label>
+                        <div class="col-sm-4">
+                            <select id="cboLOB" kendo-combo-box class="select-tmpl"
+                                    k-placeholder="'All'"
+                                    k-data-text-field="'Description'"
+                                    k-data-value-field="'Code'"
+                                    k-min-length="3"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.LOBCode"
+                                    ng-change="OnChangeLOB()"
+                                    k-data-source="lobDataSource" style="width:100%" tabindex="13"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblEffDate">{{Labels.EffDate}}</label>
+                        <div class="col-sm-4">
+                            <input id="dtEffDate" type="text" class="form-control k-textbox" ng-model="CCGuidelineData.EFFECTIVE_DT" disabled="disabled" tabindex="3">
+                        </div>
+                    </div>
+
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblABR">{{Labels.ABR}}</label>
+                        <div class="col-sm-4">
+                            <input id="chkABR" type="checkbox" tabindex="5" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblCorrectinABR">{{Labels.CorrectinABR}}</label>
+                        <div class="col-sm-4">
+                            <input id="chkCorrectABR" type="checkbox" tabindex="6" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblReductionType">{{Labels.ReductionType}}</label>
+                        <div class="col-sm-4">
+                            <select id="cboReductionType" kendo-combo-box class="select-tmpl"
+                                    k-placeholder="''"
+                                    k-data-text-field="'ReductionTypeDesc'"
+                                    k-data-value-field="'ReductionTypeCD'"
+                                    k-min-length="3"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.REDUCTION_TYPE_CD"
+                                    k-data-source="dsReductionType" style="width:100%" tabindex="7"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblUseMaxRate">{{Labels.UseMaxRate}}</label>
+                        <div class="col-sm-4">
+                            <input id="cboUseMaxRate" tabindex="8" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblUseMaxUnits">{{Labels.UseMaxUnits}}</label>
+                        <div class="col-sm-4">
+                            <input id="cboUseMaxUnits" tabindex="9" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblTimekeeperCategory">{{Labels.TimekeeperCategory}}</label>
+                        <div class="col-sm-4">
+                            <select id="cboTimekeeperCategory" kendo-combo-box class="select-tmpl"
+                                    k-placeholder="''"
+                                    k-data-text-field="'TimekeeperCategoryDesc'"
+                                    k-data-value-field="'TimekeeperCategoryCode'"
+                                    k-min-length="3"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.TIMEKEEPER_CATEGORY_CD"
+                                    k-data-source="dsTimekeeperCategory" style="width:100%" tabindex="10"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblGuidelineURL">{{Labels.GuidelineURL}}</label>
+                        <div class="col-sm-4">
+                            <input id="txtGuidelineURL" type="text" class="k-textbox" ng-model="CCGuidelineData.GUIDELINE_URL" tabindex="11">
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3">AI Code Indicater</label>
+                        <div class="col-sm-4">
+                            <input id="chkAICodedInd" type="checkbox" tabindex="19" />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-xs-12 col-lg-6">
+
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblLawFirm">{{Labels.LawFirm}}</label>
+                        <div class="col-sm-4">
+                            <select id="cboLawFirm" kendo-combo-box class="select-tmpl"
+                                    k-placeholder="'All'"
+                                    k-data-text-field="'LawFirm'"
+                                    k-data-value-field="'LawFirmID'"
+                                    k-min-length="1"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.FIRM_ID"
+                                    ng-change="LawFirmOnChange()"
+                                    k-data-source="dsLawFirms" style="width:100%" tabindex="2"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblLawFirmOffice">{{Labels.LawFirmOffice}}</label>
+                        <div class="col-sm-4">
+                            <select id="cboLawFirmOffice" kendo-combo-box class="select-tmpl"
+                                    k-placeholder="'All'"
+                                    k-data-text-field="'Office'"
+                                    k-data-value-field="'OfficeID'"
+                                    k-min-length="3"
+                                    k-filter="'startswith'"
+                                    ng-model="CCGuidelineData.FIRM_OFFICE_ID"
+                                    k-data-source="dsLawFirmsOffice" style="width:100%" tabindex="14"></select>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblMatterId">{{Labels.MatterId}}</label>
+                        <div class="col-sm-4">
+                            <input id="txtMatterId" type="text" class="k-textbox" ng-model="CCGuidelineData.MATTER_ID" tabindex="4"><span id="errmsg"></span>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblExpDate">{{Labels.ExpDate}}</label>
+                        <div class="col-sm-4">
+                            <input id="dtExpDate" type="text" class="form-control k-textbox" ng-model="CCGuidelineData.EXPIRATION_DT" disabled="disabled" tabindex="15">
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblPanelOnly">{{Labels.PanelOnly}}</label>
+                        <div class="col-sm-4">
+                            <input id="cboPanelOnly" tabindex="12" style="width: 100%;" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblExclude">{{Labels.Exclude}}</label>
+                        <div class="col-sm-4">
+                            <input id="chkExclude" type="checkbox" tabindex="16" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblExecuteinABR">{{Labels.ExecuteinABR}}</label>
+                        <div class="col-sm-4">
+                            <input id="chkExecuteABR" type="checkbox" tabindex="17" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblSubmitASIs">{{Labels.SubmitAsIs}}</label>
+                        <div class="col-sm-4">
+                            <input id="chkSubmitAsIs" type="checkbox" tabindex="18" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblManulCoding">{{Labels.ManualCoding}}</label>
+                        <div class="col-sm-4">
+                            <input id="chkManualCoding" type="checkbox" tabindex="19" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblMaxRate">{{Labels.MaxRate}}</label>
+                        <div class="col-sm-4">
+                            <input id="txtMaxRate" type="text" class="k-textbox" ng-model="CCGuidelineData.MAXIMUM_RATE" tabindex="20" style="width: 100%;">
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3" id="lblMaxUnits">{{Labels.MaxUnits}}</label>
+                        <div class="col-sm-4">
+                            <input id="txtMaxUnits" type="text" class="k-textbox" ng-model="CCGuidelineData.MAXIMUM_UNITS" tabindex="21" style="width: 100%;">
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label class="col-sm-3">AI Percentage</label>
+                        <div class="col-sm-4">
+                            <input id="txtAIccPrediction" type="text" class="k-textbox" ng-model="CCGuidelineData.AI_CC_PREDICTION" tabindex="20" style="width:100%">
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <button id="btnCompGuideCancel" class="k-button" ng-click="CancelClick($event)" data-toggle="tooltip" tabindex="23" title="Cancel" kendo-button style="margin:0px 14px 0px 14px;"><i class="fa fa-times"></i></button>
+                        <button id="btnCompGuideDelete" class="k-button" ng-show="ShowDelete" ng-click="DeleteCompCodeGuideline($event)" tabindex="24" data-toggle="tooltip" title="Delete" kendo-button style="margin:0px 15px 0px 0px;"><i class="fa fa-trash-o"></i></button>
+                        <button id="btnCompGuideSave" class="k-button" ng-click="SaveCompCodeGuideline($event)" data-toggle="tooltip" tabindex="23" title="Save" kendo-button style="margin:0px 15px 0px 0px;"><i class="fa fa-floppy-o"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Admin/CompCodeGuidelinesController.js"></script>
+
+<style>
+    .col-lg-3 {
+        text-align: left !important;
+        display: inline-block !important;
+    }
+</style>

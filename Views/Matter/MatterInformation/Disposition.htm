@@ -1,0 +1,105 @@
+﻿<script src="Scripts/Controllers/MatterInfo/Disposition.js"></script>
+<div  class="m-matter-side-margins" lss-page pageName="EVLDE">
+    <div ng-controller="DispositionCtrl" class="container-fluid k-widget m-matter-side-margins" style="padding-top:2px;font-size:12px; height: auto" id="dispositionWindow">
+
+        <div class="popup-mpageTitle" id="DispositionTitle" ng-cloak>{{Labels.DispositionTitle}} </div>
+        <h5 id="descriptionLbl" style="font-size:12px;"></h5>
+
+        <div class="k-content col-md-6 col-md-offset-3 lightborder" style="padding-top:10px; border-style: solid; border-width: thin;">
+            <label id="lblClaimantsStatus" class="label-tmpl" ng-cloak><u></u></label><br />
+            <div class="form-group">
+                <div class="col-md-4" style="padding-top:10px; padding-left:0px;">
+                    <label id="lblTotal" ng-cloak></label>
+                    <label id="TotalClaimants" name="TotalClaimants" ng-cloak>{{TotalStatus}}</label>
+                </div>
+                <div class="col-md-4" style="padding-top:10px;">
+                    <label id="lblOpen" ng-cloak></label>
+                    <label id="OpenClaimants" name="OpenClaimants" ng-cloak>{{OpenStatus}}</label>
+                </div>
+                <div class="col-md-4" style="padding-top:10px;">
+                    <label id="lblClose" ng-cloak></label>
+                    <label id="ClosedClaimants" name="ClosedClaimants" ng-cloak>{{CloseStatus}}</label>
+                </div>
+                <div class="col-md-3" style="padding-bottom:10px;" ng-show="ShowCloseMatter">
+                    <button id="btnCloseMatter" kendo-button ng-disabled="DisablecloseButton" ng-click="CloseMatter()" tabindex="1">Close Matter</button>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="container-fluid k-widget col-md-6 col-md-offset-3" style="padding-top:10px;" id="dispositionControls">
+            <div class="menubar-panel" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; " ng-cloak>
+                <span id="lblFinal"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="form-group">
+                        <label id="cmbClaimantLbl" class="label-tmpl" ng-cloak></label>
+                        <input id="cmbClaimant" tabindex="2" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="form-group">
+                        <label id="cmbCaseTypeLbl" class="label-tmpl" ng-cloak></label>
+                        <select name="cmbCaseType" tabindex="3" id="cmbCaseType" ng-disabled="DisablecloseButton"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="form-group">
+                        <label id="dtDispositionDateLbl" class="label-tmpl requiredFieldLabel" ng-cloak></label>
+                        <input kendo-date-picker id="dtDispositionDate" name="dtDispositionDate" tabindex="4" max="MaxDate" ng-model="DispositionDate" ng-disabled="DisablecloseButton" required validationmessage="Disposition date is required." />
+                        <span data-for="dtDispositionDate" class="k-invalid-msg"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="form-group">
+                        <label id="cmbMethodLbl" class="label-tmpl requiredFieldLabel" ng-cloak></label>
+                        <select id="cmbMethod" name="cmbMethod" tabindex="4" ng-disabled="DisablecloseButton" required validationmessage="Disposition method is required."></select>
+                        <span data-for="cmbMethod" class="k-invalid-msg"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="form-group">
+                        <label id="txtAmountLbl" class="label-tmpl" ng-cloak></label>
+                        <input id="txtAmount" type="text" tabindex="5" min="0" placeholder="0.00" ng-model="Amount" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="form-group">
+                        <label id="LastRsrvLbl" class="label-tmpl" ng-cloak></label>
+                        <input id="LastRsrv" name="LastRsrv" type="text" tabindex="6" min="0" placeholder="0.00" ng-model="LastRsrv" />
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="col-md-6 col-md-offset-6" style="margin-top:10px;">
+            <div class="form-group">
+                <button style="margin-left:2%;float:right" id="btnSave" name="btnSave" data-toggle="tooltip" title={{Labels.lblDisposeSave}} class="menubar-btn" ng-disabled="DisablecloseButton" ng-click="SaveClaimant()" tabindex="7" ng-cloak>
+                    <i class="mdi mdicolor mdi-content-save"></i>
+                </button>
+                <button id="btnCloseClaimant" style="float:right" name="btnCloseClaimant" data-toggle="tooltip" title={{Labels.lblDisposeCloseClm}} class="menubar-btn" ng-disabled="DisablecloseButton" ng-click="CloseReopenClaimant()" tabindex="8" ng-cloak>
+                    <i class="mdi mdicolor mdi-close-box"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="form-group col-md-12">&nbsp;</div>
+    </div>
+</div>
+
+<style>
+    label{
+        font-weight: 500 !important;
+    }
+</style>

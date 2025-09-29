@@ -1,0 +1,429 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="INSE">
+    <div ng-controller="InvoiceSearchCtrl" id="InvoiceSearchMainDiv" class="panel k-widget" style="position: relative;">
+        <div id="lblScreenTitle" class="page-title h3" style="padding-top:2px; padding-bottom:2px;">
+            <span style="margin-right:25px;">{{Labels.InvoiceHomeTitle}}</span>
+            <span ng-show="ShowInvoiceSearchTitle">
+                <button id="btnDocuments" class="menubar-btn-small" data-toggle="tooltip" title={{Labels.lblInvSearchExpAplDocs}} ng-disabled="disableDocumentButton" ng-click="OnLoadDocumentsGrid()" style="opacity:0.5;padding: 0px 8px;">
+                    <i class="mdi mdi-receipt mdicolor1"></i>
+                </button>
+                <button id="btnRecon" class="menubar-btn-small" data-toggle="tooltip" title="{{Labels.BtnRecap}}" ng-disabled="disableRecapButton" ng-click="BtnRecapClick()" style="opacity: 0.5;padding-bottom: 2px;">
+                    <i class="fa fa-share mdicolor1"></i>
+                </button>
+                <button id="btnLineItems" class="menubar-btn-small" data-toggle="tooltip" title="Invoice Line Items" ng-disabled="disableLIBtn"  ng-click="BtnLIClick()" style="opacity: 0.5;padding-bottom: 2px;">
+                    <i class="mdicolor mdi mdi-clipboard-list-outline"></i>
+                </button>
+                <button class="menubar-btn-small" type="button" id="filterSortFin" data-toggle="tooltip" title="{{Labels.FilterCriteria}}" ng-click="toggleFilter()" prevent-enter-fireing>
+                    <i class="mdi mdicolor1 mdi-filter"><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="position:absolute;margin-left: -11px;"></i></i><br />
+                </button>
+                <label id="lblToolsInvSearchHead" class="h5"></label>
+            </span>
+        </div>
+        <div id="FilterPanel" ng-show="ShowInvoiceSearchDiv">
+      
+        </div>
+        <div class="d-flex" id="wrapper">
+            <div class="border-right" id="sidebar-wrapper" ng-show="ShowInvoiceSearchDiv">
+                <div class="sidebar-heading k-link k-header k-state-selected">
+                    <span>{{Labels.FilterCriteria}}<a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a></span>
+                </div>
+                <div class="list-group" id="style11" ng-enter="loadInvoiceGrid()">
+                    <div class="list-group-item">
+                        <button kendo-button type="submit" ng-click="loadInvoiceGrid()" tabindex="19" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                        <button kendo-button type="button" ng-click="clearFilter()" tabindex="20" style="width:50px;height:27px" title={{Labels.Clear}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.lblSortCriteria}}</label>
+                            <div class="col-sm-9">
+                                <textarea id="txtSortitem" disabled class="k-textbox" rows="3" style="width:85%"></textarea>
+                                <button class="btn btn-default btn-sm" id="btnSort" ng-click="sortCriteria()" tabindex="1"><span class="glyphicon glyphicon-sort"></span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label ng-bind="Labels.Phase" class="col-sm-3"></label>
+                            <div class="col-sm-9">
+                                <div id="phasecontainerDiv1"><div id="phaseitems1" tabindex="2"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.Division}}</label>
+                            <div class="col-sm-9">
+                                <div id="divisioncontainerDiv1"><div id="divisionitems1" tabindex="3"></div></div>
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.DivOffice}}</label>
+                            <div class="col-sm-9">
+                                <div id="DivisionOfficecontainerDiv1"><div id="DivisionOfficeitems1" tabindex="4"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3" id="lblSelectDataItem">{{Labels.SelectDataItem}}</label>
+                            <div class="col-sm-9">
+                                <input id="listDataitem" style="width:100%" tabindex="5" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <div class="form-check">
+                                <input id="rdBegin" class="form-check-input" ng-model="filterType" type="radio" value="b" tabindex="6" />
+                                <label id="lblBeginsWith" class="form-check-label">{{Labels.Beginswith}}</label>
+
+                                <input id="rdContain" class="form-check-input" ng-model="filterType" type="radio" value="c" tabindex="7" />
+                                <label id="lblContains" class="form-check-label">{{Labels.Contains}}</label>
+
+                                <input id="rdExact" class="form-check-input" ng-model="filterType" type="radio" value="e" tabindex="8" />
+                                <label id="lblExactMatch" class="form-check-label">{{Labels.ExactMatch}}</label>
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label ng-bind="Labels.Datavalue" class="col-sm-3"></label>
+                            <div class="col-sm-9">
+                                <input id="txtDataitem" type="text" class="k-textbox" style="width:100%;" ng-disabled="dataItemValue" tabindex="9">
+                            </div>
+                        </div>
+                        <div class="row no-gutters"><span id="errmsg"></span></div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.ReceiptDate}}</label>
+                            <div class="col-sm-9">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="receiptFrom" name="receiptFrom" k-options="receiptFromOptions" placeholder="{{MinRecDate}}" tabindex="10" />
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="receiptTo" name="receiptTo" k-options="receiptToOptions" placeholder="{{MaxRecDate}}" tabindex="11" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.InvoiceDate}}</label>
+                            <div class="col-sm-9">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="invoiceFrom" name="invoiceFrom" k-options="invoiceFromOptions" placeholder="{{MinInvDate}}" tabindex="12" />
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="invoiceTo" name="invoiceTo" k-options="invoiceToOptions" placeholder="{{MaxInvDate}}" tabindex="13" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.FinalizedDate}}</label>
+                            <div class="col-sm-9">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="FinalizationFrom" name="FinalizationFrom" k-options="finalizationFromOptions" placeholder="{{MinFinDate}}" tabindex="15" />
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="FinalizationTo" name="FinalizationTo" k-options="finalizationToOptions" placeholder="{{MaxFinDate}}" tabindex="16" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <label>{{Labels.Firm}}</label>
+                        <input id="filterFirms" type="text" class="k-textbox" ng-blur="focusOnFirmGrid()" ng-model="filterForFirms" ng-change="filterFirms()" tabindex="17" />
+                        <div id="firmsgrid" style="margin-top: 10px; height:135px; overflow:auto" tabindex="18"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="page-content-wrapper">
+                <div ng-show="ShowInvoiceSearchDiv && showInvGrid">
+                    <ul id="panelbarSummary" kendo-panel-bar>
+                        <li class="k-state-active">
+                            <span>{{Labels.lblInvseSummary}}</span>
+                            <div class="container-fluid" id="findInvSummary" style="padding-top:5px;">
+                                <div class="col-lg-12">
+                                    <div class="form-group col-xs-12 col-sm-12 col-lg-6 ">
+                                        <label class="label-tmpl_1">{{Labels.lblInvseCount}}</label>
+                                        <label id="InvoiceCount" class="label-tmplVal">{{InvoiceSearchResult.TotalRows}}</label>
+                                    </div>
+                                    <div class="form-group col-xs-12 col-sm-12 col-lg-6 ">
+                                        <label class="label-tmpl_1">{{Labels.lblInvseSearchBy}}</label>
+                                        <label id="SearchBy" class="label-tmplVal">{{EmployeeName}}</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-group col-xs-12 col-sm-12 col-lg-6 ">
+                                        <label class="label-tmpl_1">{{Labels.lblInvseTotalAmt}}</label>
+                                        <label id="TotalAmountUSD" class="label-tmplVal">{{InvoiceSearchResult.TotalAmount}}</label>
+                                    </div>
+                                    <div class="form-group col-xs-12 col-sm-12 col-lg-6 ">
+                                        <label class="label-tmpl_1">{{Labels.lblInvseSearchDate}}</label>
+                                        <label id="SearchDate" class="label-tmplVal">{{InvoiceSearchResult.SearchDtm}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div id="InvoiceSearchDiv" ng-show="showInvGrid" class="col-lg-12 form-group" style="padding-right:0px !important; padding-left:0px !important;">
+                    <!--Main Matter summary Grid-->
+                    <div id="DivInvoiceSearchGrid" ng-model="DivInvoiceSearchGrid" class="form-group" ng-show="ShowInvoiceSearchDiv">
+                        <div kendo-grid="InvoiceSearchGrid" id="InvoiceSearchGrid" k-options="InvoiceSearchGridOptions" k-on-change="onSelectExpenseReceipt()" style="font-size:11px;">
+                        </div>
+
+                    </div>
+
+                    <!--View Invoice-->
+                    <div class="col-lg-12 form-group">
+                        <div id="div_invoiceview" ng-model="div_InvoiceView" ng-show="ShowInvoiceDataDiv" ng-hide="HideInvoiceDataDiv">
+                            <div style="width:933px;">
+
+                                <div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"><span id="lblViewInvoice">{{Labels.ViewInvoice}}</span></div>
+                                <div class="menubar-panel"></div>
+                                <div class="form-group">
+                                    <label style="font-weight: 500 !important;" id="lblViewInvoiceHeader">{{Labels.lblViewInvoiceHeader}}</label><label style="font-weight: 500 !important;">&nbsp;{{ViewInvoiceID}}</label>
+                                    <button id="btnViewInvoiceClose" kendo-button type="button" ng-click="closeIt(this)" title="Close" style="float: right; margin:0px 0px 10px 0px;"><i class="fa fa-close fa-lg"></i></button>
+                                    <button id="btnInvoicecopyButton" kendo-button type="button" ng-click="copyIt(this)" title="Copy Invoice" style="float: right; margin:0px 15px 0px 0px;width:50px;"><i class="fa fa-files-o fa-lg"></i></button>
+                                </div>
+
+                                <div id="regTitle" style="width:933px !important;" class="xReadOnly LssDlgDataContainer" maintainminsize="No"></div><br /><br />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Expense Receipt and appeal Documents-->
+                    <div id="DivExpenseReciptDiv" ng-model="DivExpenseReciptDiv" class="form-group" ng-show="ShowDocumentGridDiv">
+
+                        <div class="h3" style="margin-top:3px !important; margin-bottom:3px !important;">
+                            <span id="lblInvoiceDocuments" style="font-size:19px !important;">{{Labels.lblInvoiceDocuments}}</span>
+                            <button id="btnDocumentClose" class="menubar-btn-small" type="button" ng-click="CancelDocumentGrid()" title="Close" style="float: right; margin:0px 5px 0px 0px;">
+
+                                <i class="fa fa-close fa-2x mdicolor"></i>
+                            </button>
+                        </div>
+                        <div class="menubar-panel"></div>
+                        <label class="label-tmplheader" id="lblInvDocHeader">{{Labels.lblInvDocHeader}}</label>
+                        <br />
+                        <div kendo-grid="DocumentGrid" id="ReceiptGrid" k-options="DocumentGridOptions">
+                        </div>
+                    </div>
+
+                    <!--Report-->
+                    <div id="DivReport" ng-model="DivReport" class="form-group" style="padding-top:.1%; width:99%;" ng-show="ShowReportDiv">
+                        <div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"></div>
+                        <div class="pull-left"></div>
+                        <div id="ReportHeader" ng-model="ReportHeader" style="margin:0;">
+                            <div class="container-fluid">
+                                <email-template-directive email-object="emailObject" send-email="SendEmailMatterSummaryReport()" print-report="PrintReport(this)" close-report="closeReport(this)"></email-template-directive>
+                            </div>
+                        </div>
+                        <div id="ReportBody" class="k-widget" ng-model="ReportBody" style="padding-top:.5%;overflow:auto;height:65vh;">
+                            <div id="ReportContent" ng-model="ReportContent" style="padding-top:.5%;">
+                            </div>
+                        </div>
+                    </div>
+                    <!--Reconsideration Versions-->
+                    <div id="DivRconVersion" ng-model="DivReconVersion" class="form-group" style="padding-top:.5%;width:70%" ng-show="ShowReconVersionDiv">
+                        <div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"><span id="lblReconVersionHeader" class="label-tmplheader">{{Labels.lblReconVersionHeader}}</span></div>
+                        <div class="menubar-panel"></div>
+                        <div>
+
+                            <label id="lblReconversionMsg" class="label-tmplheader">{{Labels.lblReconversionMsg}}</label>
+                        </div>
+                        <br />
+                        <div style="padding-left:5px;width:50%;">
+                            <fieldset>
+                                <div>
+                                    <h5 id="ReconVerMsg"></h5>
+                                </div>
+                                <ul style="list-style-type: none;">
+                                    <li ng-repeat="ReconVer in RconVersionList">
+                                        <label>
+                                            <input type="radio" ng-model="$parent.RconVersions" name="name" value="{{ReconVer.VersionId}}" required />
+                                            {{ReconVer.VersionId}}
+                                        </label>
+                                    </li>
+                                </ul>
+                            </fieldset>
+                        </div>
+                        <div>
+                            <button id="btnReconversionCancel" kendo-button class="directoryBtn" data-toggle="tooltip" title="Cancel" ng-click="OnCancelReconVersion()" style="float: right; margin:0px 200px 0px 0px; width:100px;">{{Labels.ReconVersionCancel}}</button>
+                            <button id="btnReconversionOK" kendo-button class="directoryBtn" data-toggle="tooltip" title="OK" ng-click="OnLoadReconReportWithVersion()" style="float: right; margin:0px 15px 0px 0px; width:100px;">{{Labels.ReconVersionOk}}</button>
+                        </div>
+                    </div>
+
+                    <!--Recap Bulk-->
+                    <div id="DivRecapBulk" ng-model="DivRecapBulk" class="form-group" style="padding-top:.5%; width:850px;" ng-show="ShowRecapBulkDiv">
+                       <button id="Close" tabindex="8" ng-click="closeRecapSend()" style="float:right;" class="menubar-btn">
+                            <i class="mdi mdi-close mdicolor1"></i><br />
+                        </button>
+
+                        <button id="sendEmail" title="{{Labels.SendInvoice}}" ng-click="BtnRecapSendClick()" tabindex="6" style="float:right;" class="menubar-btn">
+
+                            <i class="mdi mdi-email mdicolor1"></i>
+
+                        </button>
+                        <div id="RecapHeader" ng-model="RecapHeader" class="container-fluid k-widget" style="padding-top:.5%;">
+
+                            <span style="font-size:medium; ">Sending multiple RECAP letters</span>
+                            <div>
+                                <input class="k-textbox label-letter" tabindex="1" type="text"
+                                       id="fromMailRecap" name="fromMailRecap" style="display:none !important;" />
+                                <span data-for="fromMailRecap" class="k-mailTo-msg k-invalid-msg"></span><br /><br />
+                                <label id="ToLblRecap" class="requiredFieldLabel label-tmpl">To</label>
+                                <input class="form-control k-textbox" tabindex="1" type="text" ng-model="ToMailRecap" id="toMailRecap" name="toMailRecap" style="width:50%;" />
+                                <span data-for="toMailRecap" style="margin-top: 2px !important;margin-left: 70px !important;" class="k-mailTo-msg k-invalid-msg"></span>
+                                <br /><br />
+                                <label id="CCLblRecap" class="label-tmpl">Cc </label>
+                                <input type="text" class="form-control k-textbox" tabindex="3" ng-model="CCMailRecap" id="cCMailRecap" name="cCMailRecap" style="width:50%;" />
+                                <span data-for="cCMailRecap" style="margin-top: 2px;margin-left: 70px;" class="k-mailCC-msg k-invalid-msg"></span>
+                                <br /> <br />
+                                <label id="BCCLblRecap" class="label-tmpl">Bcc </label>
+                                <input type="text" class="form-control k-textbox" tabindex="4" ng-model="BCCMailRecap" id="BcCMailRecap" name="BcCMailRecap" style="width:50%;" />
+                                <span data-for="BcCMailRecap" style="margin-top: 2px;margin-left: 70px;" class="k-mailBCC-msg k-invalid-msg"></span>
+                                <br /><br />
+                                <label id="SubjectLblRecap" class="label-tmpl requiredFieldLabel">Subject</label>
+                                <input type="text" class="k-textbox" ng-model="SubjectMailRecap" id="SubjectMailRecap" tabindex="5" name="SubjectMailRecap" style="width:50%;" />
+                                <span data-for="SubjectMailRecap" class="k-subject-msg k-invalid-msg"></span><br /><br />
+                                <div class="container-fluid">
+                                    <label>{{emailObject.Labels.IncludeReceipts}}</label>
+                                    <input id="chkMultiReceipts" type="checkbox" ng-model="IncludeMultiReceipts" ng-checked="IsMultiReceiptsExists" />
+                                </div>
+                                <div class="container-fluid" style="padding-top:10px; padding-bottom:10px;">
+                                    <label>Selected Invoice Ids will be send as attachment</label>
+                                    <ul id="recapInvoiceIds">
+                                        <li ng-repeat="invoice in RecapInvoices | orderBy: 'Id' | limitTo:100">
+                                            <input type="checkbox" id="chkRecap_{{invoice.InvoiceID}}" ng-model="invoice.Selected" tabindex="6" style="" /> {{invoice.InvoiceID}}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="RecapBody" ng-model="RecapBody" class="container-fluid k-widget" style="padding-top:.5%;">
+                            <div>
+                                <label id="BodyLblRecap" class="label-tmpl" style="width: 158px !important;">Email text entry area</label><br />
+                                <textarea ng-model="EmailTextRecap" id="emailTextRecap" name="EmailTextRecap" tabindex="5" spellcheck="true" rows="5" cols="110"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Line Item Details-->
+                    <div id="DivLineItemDetails" ng-model="DivLineItemDetails" class="form-group" ng-show="ShowLineItemDetailsDiv">
+
+                        <div class="h3" style="margin-top:3px !important; margin-bottom:3px !important;">
+                            <span id="lblInvoiceLIDetails" style="font-size:19px !important;">{{Labels.lblInvoiceLIDetails}}</span>
+                            <button id="btnLIClose" class="menubar-btn-small" type="button" ng-click="CancelLineItemGrid()" title="Close" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="fa fa-close fa-2x mdicolor"></i>
+                            </button>
+                        </div>
+                        <br />
+                        <div kendo-grid="InvoiceLIGrid" id="InvoiceLIGrid" k-options="InvoiceLIGridOptions">
+                        </div>
+                    </div>
+                    <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+                         k-visible="false" k-resizable="false" k-modal="true">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Tools/InvoiceSearchController.js"></script>
+<style>
+    .k-state-selected a {
+        color: white;
+    }
+
+    .page-title {
+        margin-bottom: 0px !important;
+    }
+
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 2px;
+        margin-bottom: 10px;
+        padding-top: 0.35em;
+        padding-bottom: 0.625em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        border-radius: 5px 5px;
+        border-width: thin;
+    }
+
+    .label-tmpl_1 {
+        text-align: left !important;
+        width: 150px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmplheader {
+        text-align: left !important;
+        width: 80%;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .vwpanel-close {
+        margin-top: -3px;
+    }
+
+    .k-tooltip {
+        text-align: left !important;
+    }
+
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    label {
+        font-weight: 100;
+    }
+
+    .col-sm-4 .col-sm-3 {
+        padding-left: 10px;
+        padding-right: 5px;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .highlight {
+        background-color: lightgray;
+    }
+
+    ul#recapInvoiceIds li {
+        display: inline;
+    }
+</style>

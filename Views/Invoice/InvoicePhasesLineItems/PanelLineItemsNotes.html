@@ -1,0 +1,115 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="PLIN">
+    <div id="PaneLineItemNotesDiv" ng-controller="PaneLineItemNotesCtrl" style="font-size: 12px;">
+        <form name="frmPaneLineItemNotes" novalidate ng-key-pressed>
+                <div class="form-group col-xs-12 col-sm-11" style="padding: 5px 0px 0px 15px;">
+                    <span id="lblNotesSubtitle">{{Labels.NotesSubtitle}}</span>
+                </div>
+                <div class="form-group col-xs-12 col-sm-1" style="padding-left:10px;">
+                    <button id="btnNotesSave1" kendo-button style="float:left;" ng-model="Save" tabindex="10" ng-click="UpdateNotes()"><i class="mdi mdi-content-save mdicolor2"></i></button>
+                </div>
+                <div id="divLINotes" class="col-xs-12" style="padding-left:0px;padding-top:7px;">
+                    <div id="firstColumn">
+                        <div id="intakeBar" ng-model="IntakeNotediv" ng-hide="HideIntakeNote" class="k-state-active">
+                            <span style="width:100px;" id="lblIntakeNotes">{{Labels.IntakeNotes}}</span>
+                            <div style="padding-top:2px;">
+                                <textarea ng-model="IntakeNotes" ng-readonly="IntakeNotesReadonly" maxlength="2000" ng-minlength="0" ng-trim="false" tabindex="1" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblINMaxCharacters">{{Labels.MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblINTextLength">{{Labels.TextLength}}</label> {{IntakeNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <div id="codingBar" ng-model="CodingNotediv" ng-hide="HideCodingNote">
+                            <span id="lblCodingNote" style="width:100px;">{{CodingNoteText}}</span>
+                            <div style="padding-top:2px;">
+                                <textarea id="txtCodingNotes" ng-model="CodingNotes" ng-readonly="CodingNotesReadonly" maxlength="2000" ng-minlength="0" ng-trim="false" class="k-textbox" tabindex="3" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblCNMaxCharacters">{{Labels.CN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblCNTextLength">{{Labels.CN_TextLength}}</label> {{CodingNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <div id="extrnalBar" ng-model="ExternalNoteDiv" ng-hide="HideExternalNote">
+                            <span style="width:100px;" id="lblExternalNote">{{ExternalNoteText}}</span>
+                            <div style="padding-top:2px;">
+                                <textarea id="txtExternalNotes" ng-model="ExternalNotes" ng-readonly="ExternalNotesReadonly" maxlength="2000" ng-minlength="0" ng-trim="false" class="k-textbox" tabindex="4" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblENMaxCharacters"> {{Labels.EN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblENTextLength">{{Labels.EN_TextLength}}</label> {{ExternalNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <div id="notificationBar" ng-model="NotificationCommentsNotesDiv" ng-hide="HideNotificationComments">
+                            <span style="width:100px;" ng-bind="NotificatinoCommentsNote"></span>
+                            <div style="padding-top:2px;">
+                                <textarea ng-model="NotificationCommentsNotes" ng-readonly="true" maxlength="2000" tabindex="8" ng-minlength="0" ng-trim="false" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblNRNMaxCharacters"> {{Labels.NRN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblNRNTextLength">{{Labels.NRN_TextLength}}</label> {{NotificationCommentsNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <!--Notification Response comments-->
+                        <div id="notificationresBar" ng-model="NotificationResponseCommentDiv" ng-hide="HideNotificationResponseComments">
+                            <span style="width:100px;" ng-bind="NotificationResponseCommentsNote"></span>
+                            <div style="padding-top:2px;">
+                                <textarea ng-model="NotificationResponseNotes" ng-readonly="NotificationResponseReadonly" maxlength="2000" tabindex="8" ng-minlength="0" ng-trim="false" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblNRNMaxCharacters"> {{Labels.NRN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblNRNTextLength">{{Labels.NRN_TextLength}}</label> {{NotificationResponseNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <!--Resubmit Notes-->
+                        <div id="resubmitBar" ng-model="ResubmitNotesDiv" ng-hide="HideResubmitNotes">
+                            <span style="width:100px;" id="lblResubmitNotes" ng-bind="Labels.ResubmitNotes"></span>
+                            <div style="padding-top:2px;">
+                                <br />
+                                <textarea ng-model="ResubmitNotes" ng-readonly="ResubmitNotesReadonly" maxlength="2000" ng-minlength="0" tabindex="9" ng-trim="false" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblRNMaxCharacters"> {{Labels.RN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblRNTextLength">{{Labels.RN_TextLength}}</label> {{ResubmitNotes.length}}</span></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="secondColumn">
+                        <div id="reconBar" ng-model="IntakeReconNotediv" ng-hide="HideIntakeReconNote">
+                            <span style="width:100px;" id="lblInternalReconsideration">{{Labels.InternalReconsideration}}</span>
+                            <div style="padding-top:2px;">
+                                <textarea id="txtInternalNotes" ng-model="InternalReconNotes" ng-readonly="InternalReconReadonly" maxlength="2000" ng-minlength="0" ng-trim="false" tabindex="2" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblIRNMaxCharacters">{{Labels.IRN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblIRNTextLength">{{Labels.IRN_TextLength}}</label> {{InternalReconNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <div id="reconsidarationBar" ng-model="ReconsiderationNotediv" ng-hide="HideReconsiderationNote">
+                            <span style="width:100px;" id="lblReconsiderationNote">{{Labels.ReconsiderationNote}}</span>
+                            <div style="padding-top:2px;">
+                                <label id="lblPreReconsiderationNote" ng-hide="LableReconsiderationNote">{{Labels.PreReconsiderationNote}}</label>
+                                <textarea ng-model="PreReconsiderationNotes" ng-readonly="true" maxlength="2000" tabindex="5" ng-minlength="0" ng-trim="false" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <br />
+                                <a href="#" ng-model="SelectNotes" ng-click="OpenSelectNotes($event)" style="float:right;padding:0px 180px 4px 0px">{{Labels.lnkSelectNotes}}</a>
+                                <textarea id="txtReconNotes" ng-model="ReconsiderationNotes" ng-readonly="ReconsiderationNotesReadonly" maxlength="2000" tabindex="5" ng-minlength="0" ng-trim="false" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblPRCNMaxCharacters">{{Labels.PRCN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblPRCNTextLength">{{Labels.PRCN_TextLength}}</label> {{ReconsiderationNotes.length}}</span></label>
+                            </div>
+                        </div>
+                        <div id="apealBar" ng-model="ReconAppealdiv" ng-hide="HideReconAppealNote">
+                            <span style="width:100px;" id="lblReconsiderationAppealNote">{{ReconsiderationAppealNoteText}}</span>
+                            <div style="padding-top:2px;">
+                                <textarea ng-model="ReconsiderationAppealNotes" ng-readonly="ReconAppealReadonly" maxlength="2000" ng-minlength="0" tabindex="6" ng-trim="false" class="k-textbox" style="height:75px; width: 100%;"></textarea>
+                                <label><span style="float:left;color:#a8a8a8;" id="lblRANMaxCharacters"> {{Labels.RAN_MaxCharacters}}</span><span class="{{spnLength}}"><label id="lblRANTextLength">{{Labels.RAN_TextLength}}</label> {{ReconsiderationAppealNotes.length}}</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 form-group" style="padding-left:20px;">
+                    <span style="color: darkcyan;"><b>{{LineItemId}}</b></span>
+                </div>
+
+                <div kendo-window="dialogNotice" id="dialogNotice" k-width="'90%'" k-height="'90%'"
+                     k-visible="false" k-resizable="false" k-modal="true">
+                </div>
+
+                <div id="dlgDummy"></div>
+</form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/PanelLineItemNotesController.js"></script>
+
+<style>
+    textarea[readonly] {
+        background-color: #dddddd;
+        /*pointer-events: none;*/
+    }
+
+    .spanLen250 {
+        padding-left: 250px;
+        color: #a8a8a8;
+    }
+
+    .spanLen720 {
+        padding-left: 720px;
+        color: #a8a8a8;
+    }
+</style>

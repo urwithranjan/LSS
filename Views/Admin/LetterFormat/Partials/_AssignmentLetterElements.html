@@ -1,0 +1,60 @@
+﻿
+<style>
+    table {
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: .1em;
+        border: 1px dotted #94c0d2;
+        font-size: 14px !important;
+    }
+
+    .vwpanel {
+        border: solid 0px #666 !important;
+    }
+
+    tr {
+        font-size: 14px !important;
+    }
+</style>
+
+<div lss-page pageName="AMALE">
+    <div class="container-fluid" style="overflow:auto" ng-controller="MatterManagerLetterElementsCtrl">
+
+        <div class="form-group" style="padding-top:5px; margin-bottom:7px;">
+            <button id="btnMatterMgtSave" kendo-button ng-click="SaveElements()" class="k-button" title="Save" ng-disabled=false><span title="Save" class="mdi saveclass mdi-18px mdi-content-save"></span></button>
+            <button id="btnMatterMgtReturn" kendo-button ng-click="ReturnViewPara()" class="k-button" title="Return" ng-disabled=false><span title="Return" class="mdi saveclass mdi-18px mdi-keyboard-return"></span></button>
+        </div>
+        <table class="table-hover s-table" style="border:1px solid #94c0d2">
+            <thead class="header">
+                <tr style="font-size:16px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;">
+                    <td style="text-align:left;padding-left:10px; width:35%; margin-bottom:2% !important;">{{Labels.LabelElementName}}</td>
+                    <td style="text-align:left;">{{Labels.LabelElementTitle}}</td>
+                    <td style="text-align:left;">{{Labels.LabelOtherTitle}}</td>
+                    <td style="text-align:left;">{{Labels.LabelInclude}}</td>
+                </tr>
+            </thead>
+
+            <tr ng-repeat="record in ElementData | orderBy:'-IncludedIndicator'" ng-if="record.ElementName != 'SALUTATION'" style="height:21%;">
+                <td style="text-align:left;padding-left:10px">{{record.ElementName | uppercase}}</td>
+                <td style="text-align:center;"><input type="text" class="k-textbox" ng-model="record.ElementTitle" /></td>
+                <td style="text-align:center;"><input type="text" class="k-textbox" style="background-color:lightgray;" disabled="disabled" /></td>
+                <td style="text-align:center;"><input type="checkbox" class="checkbox-inline" ng-model="record.IncludedIndicator"></td>
+            </tr>
+            <tr ng-repeat="record in ElementData " ng-if="record.ElementName == 'SALUTATION' ">
+                <td style="text-align:left;padding-left:10px">{{record.ElementName | uppercase}}</td>
+                <td style="text-align:center;">
+                    <select id="ddlDropDown" kendo-drop-down-list ng-model="record.ElementTitle">
+                        <option value="Claim Rep">Claim Rep</option>
+                        <option value="Logged On User">Logged On User</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </td>
+                <td style="text-align:center;"><input type="text" class="k-textbox" ng-model="record.OtherElementTitle" /></td>
+                <td style="text-align:center;"><input type="checkbox" class="checkbox-inline" ng-model="record.IncludedIndicator"></td>
+            </tr>
+        </table>
+
+    </div>
+</div>

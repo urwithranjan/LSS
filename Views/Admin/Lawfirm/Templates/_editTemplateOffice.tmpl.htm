@@ -1,0 +1,166 @@
+﻿<script type="text/x-kendo-tmpl" id="editTemplateOffice">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class=" k-widget" ng-show="showNewOffice" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; background-color: rgb(218, 236, 244); ">
+            {{editTemplatesTitles.OfficeTemplate}}
+        </div>
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" tabindex="23" href=""><span title="Update" class="k-icon k-update"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" tabindex="24" href=""><span title="Cancel" class="k-icon k-cancel"></span></a>
+        </div>
+        <div class="row" ng-hide="showGrid">
+            <div class="col-lg-12">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeLawFirm]">{{LabelsTK.LawFirm}}:</label>
+                    <input name="officeLawFirmComboBox" id="officeLawFirmComboBox" required="required" validationmessage="Selection required" tabindex="1"
+                           ng-disabled="disableLawfirm || showGrid" ng-class="disableclass"  />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeOffice]">{{LabelsTK.Office}}:</label>
+                    <input id="OfficeName" type="text" style="width: 80%; max-width: none;" class="k-textbox" data-bind="value:Office" name="Office" required="required"
+                           validationmessage="Office is required" tabindex="2" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeAddr1]">{{LabelsTK.TemplateLFAddr1}}</label>
+                    <input id="officeAddr1" type="text" class="k-textbox" data-bind="value:Addr1" name="Addr1" required="required"
+                           validationmessage="Address 1 is required" tabindex="3" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeAddr2]">{{LabelsTK.TemplateLFAddr2}}</label>
+                    <input id="officeAddr2" type="text" class="k-textbox" data-bind="value:Addr2" name="Addr2" tabindex="4" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeAddr3]">{{LabelsTK.TemplateLFAddr3}}</label>
+                    <input id="officeAddr3" type="text" class="k-textbox" data-bind="value:Addr3" name="Addr3" tabindex="5" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeCity]">{{LabelsTK.TemplateLFCity}}</label>
+                    <input id="officeCity" type="text" class="k-textbox" data-bind="value:City" name="City" required="required"
+                           validationmessage="City is required" tabindex="6" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeCountry]">{{LabelsTK.TemplateLFCountry}}</label>
+                    <select id="officeCountry" class="country" name="country" kendo-combo-box k-data-text-field="'Country'" k-data-value-field="'CountryID'" k-data-source="sourceCountry"
+                            required="required" validationmessage="Selection required" tabindex="7"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeState]">{{LabelsTK.TemplateLFState}}</label>
+                    <select id="officeState" class="state" name="state" kendo-combo-box k-data-text-field="'State'" k-placeholder="'Must Select Country First'" k-data-value-field="'StateCd'" tabindex="8"></select>
+                    <span data-for="state" class="k-statevalidation-msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficePostalCode]">{{LabelsTK.TemplateLFPost}}</label>
+                    <input id="officePostalCode" maxlength="12"
+                           type="text" class="k-textbox" data-bind="value:PostalCode" name="PostalCode" required="required"
+                           validationmessage="Postal Code is required" tabindex="9"  />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeEmail]">{{LabelsTK.TemplateOfficeEmail}}</label>
+                    <input type="email" class="k-textbox" data-bind="value:Email" name="Email" required="required"
+                           validationmessage="Email is required" data-email-msg="Email format is not valid" tabindex="10" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficePhone]">{{LabelsTK.TemplateOfficePhone}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:Phone" id="OfficePhone" data-phonevalidation-msg="{{Labels.ValidationMsg1}}" name="Phone" tabindex="11" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeTollFree]">{{LabelsTK.TemplateOfficeTollFree}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:Tollfree" id="OfficeToll" data-tollvalidation-msg="{{Labels.ValidationMsg4}}" name="Tollfree" tabindex="12" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeFax]">{{LabelsTK.TemplateOfficeFax}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:Fax" name="Fax" id="OfficeFax" data-faxvalidation-msg="{{Labels.ValidationMsg3}}" tabindex="13" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeCode]">{{LabelsTK.TemplateOfficeCode}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:OfficeCode" name="OfficeCode" tabindex="14" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-init="StatusOffice='A'">
+                    <label class="label-tmpl">{{LabelsTK.TemplateLFStatus}}</label>
+                    <label class="label-tmpl-radio">
+                        <label><input name="StatusOffice" id="StatusOfficeA" type="radio" ng-model="StatusOffice" value="A" tabindex="15" /> {{LabelsTK.TemplateLFStatusActive}}</label>
+                        <label><input name="StatusOffice" id="StatusOfficeI" type="radio" ng-model="StatusOffice" value="I" tabindex="16" /> {{LabelsTK.TemplateLFStatusInactive}}</label>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficePContact]">{{LabelsTK.TemplateOfficePContact}}</label>
+                    <select class="PrimaryContacts" kendo-combo-box k-data-text-field="'EmpName'" k-data-value-field="'EmpID'" k-data-source="sourceContacts" tabindex="17"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeBContact]">{{LabelsTK.TemplateOfficeBContact}}</label>
+                    <select class="BillingContacts" kendo-combo-box k-data-text-field="'EmpName'" k-data-value-field="'EmpID'" k-data-source="sourceContacts" tabindex="18"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-hide="showNewOffice">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeAContact]">{{LabelsTK.TemplateOfficeAContact}}</label>
+                    <select class="AdditionalContacts" kendo-combo-box k-data-text-field="'EmpName'" k-data-value-field="'EmpID'" k-data-source="sourceContacts" tabindex="19"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateOfficeTaxId]">{{LabelsTK.TemplateOfficeTaxId}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:FirmtaxId" name="FirmtaxId" tabindex="20" required="required" validationmessage="Tax Id is required" />
+                    <span data-for="FirmtaxId" class="k-firmtaxidvalidation-msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-show="showNewOffice">
+                    <label class="checkboxLabel-tmpl">{{Labels.TemplateAddAnotherOffice}}: <input name="AddAnotherOffice" id="AddAnotherOffice" type="checkbox" ng-model="checkboxModel.AddAnotherOffice" ng-change="CheckboxChange('AddAnotherOffice')" tabindex="21" /></label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-show="showNewOffice">
+                    <label class="checkboxLabel-tmpl">{{Labels.TemplateAddAnotherLFOffEmp}}: <input name="AddLawFirmOfficeEmployees" id="AddLawFirmOfficeEmployees" type="checkbox" ng-model="checkboxModel.AddLawFirmOfficeEmployees" ng-change="CheckboxChange('AddLawFirmOfficeEmployees')" tabindex="22" /></label>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>

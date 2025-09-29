@@ -1,0 +1,255 @@
+﻿<div class="panel" lss-page pageName="MNTN">    
+   
+    <div ng-controller="MaintenanceCtrl" id="MaintenanceDiv">
+        <div class="page-title h3 fixed"> Maintenance </div>
+        <form name="frmMaint" novalidate ng-key-pressed>
+            <ul id="panelbar" kendo-panel-bar ng-enter="loadGridData()" ng-escape="clearFilter()" style="margin-top: 30px;">
+                <li class="k-state-active" ng-cloak>
+                    <span id="SearchCriteriaLabel">{{Labels.SearchCriteria}}</span>
+                    <div class="container-fluid" style="padding-top: 10px; padding-left: 10px; padding-right: 10px; ">
+                        <div class="form-group col-xs-12" id="mCustomFilters">
+                            <div class="row">
+                                <div class="form-group col-xs-12 col-sm-4">
+                                    <div style="float:left; width: 50%;">
+                                        <label>
+                                            <input type="radio" ng-model="rTree.dataType" tabindex="1" value="mat" ng-change="filterTypeChange()">
+                                            <span id="MatterLabel">{{Labels.Matter}}</span>
+                                        </label><br />
+                                        <div ng-show="rTree.dataType == 'mat'" ng-hide="rTree.dataType != 'mat'" style="margin-left:20px;">
+                                            <div ng-show="showMatDelete">
+                                                <label>
+                                                    <input type="radio" ng-model="rTree.matters.actionType" ng-disabled="rTree.dataType != 'mat'" tabindex="2" value="del" ng-change="filtersChange()">
+                                                    <span id="DeleteLabel">{{Labels.Delete}}</span>
+                                                </label><br />
+                                            </div>
+                                            <label>
+                                                <input type="radio" ng-model="rTree.matters.actionType" ng-disabled="rTree.dataType != 'mat'" tabindex="3" value="trsf" ng-change="filtersChange()">
+                                                <span id="TransferLabel">{{Labels.Transfer}}</span>
+                                            </label><br />
+                                            <div ng-show="rTree.dataType == 'mat' && rTree.matters.actionType == 'trsf'" ng-hide="rTree.dataType != 'mat' || rTree.matters.actionType != 'trsf'" style="margin-left:20px;">
+                                                <div ng-show="showMatterTransfer">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.matters.transfer.actionType" tabindex="4" ng-disabled="rTree.dataType != 'mat' || rTree.matters.actionType != 'trsf'" value="div" ng-change="filtersChange()">
+                                                        <span id="lblDivisionLabel">{{Labels.Division}}</span>
+                                                    </label><br />
+                                                </div>
+                                                <div ng-show="showMatterClaimRepTransfer">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.matters.transfer.actionType" tabindex="5" ng-disabled="rTree.dataType != 'mat' || rTree.matters.actionType != 'trsf'" value="cRep" ng-change="filtersChange()">
+                                                        <span id="ClaimRepLabel">{{Labels.ClaimRep}}</span>
+                                                    </label><br />
+                                                </div>
+                                                <div ng-show="showMatterClaimMngrTransfer">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.matters.transfer.actionType" tabindex="6" ng-disabled="rTree.dataType != 'mat' || rTree.matters.actionType != 'trsf'" value="cMan" ng-change="filtersChange()">
+                                                        <span id="ClaimManagerLabel">{{Labels.ClaimManager}}</span>
+                                                    </label><br />
+                                                </div>
+                                                <div ng-show="showMatterClaimSupTransfer">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.matters.transfer.actionType" tabindex="7" ng-disabled="rTree.dataType != 'mat' || rTree.matters.actionType != 'trsf'" value="cSup" ng-change="filtersChange()">
+                                                        <span id="ClaimSupervisorLabel">{{Labels.ClaimSupervisor}}</span>
+                                                    </label><br />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="float:right; width: 50%;">
+                                        <label>
+                                            <input type="radio" ng-model="rTree.dataType" value="inv" tabindex="8" ng-change="filterTypeChange()">
+                                            <span id="InvoiceLabel">{{Labels.Invoice}}</span>
+                                        </label><br />
+                                        <div ng-show="rTree.dataType == 'inv'" ng-hide="rTree.dataType != 'inv'" style="margin-left:20px;">
+                                            <div ng-show="showInvoiceDelete">
+                                                <label>
+                                                    <input type="radio" ng-model="rTree.invoices.actionType" tabindex="9" ng-disabled="rTree.dataType != 'inv'" value="del" ng-change="filtersChange()">
+                                                    <span id="DeleteLabel">{{Labels.Delete}}</span>
+                                                </label><br />
+                                            </div>
+                                            <div ng-show="showInvoiceTransfer">
+                                                <label>
+                                                    <input type="radio" ng-model="rTree.invoices.actionType" tabindex="10" ng-disabled="rTree.dataType != 'inv'" value="trsf" ng-change="filtersChange()">
+                                                    <span id="TransferLabel">{{Labels.Transfer}}</span>
+                                                </label><br />
+                                            </div>
+                                            <div ng-show="showInvoiceUpdate">
+                                                <label>
+                                                    <input type="radio" ng-model="rTree.invoices.actionType" tabindex="11" ng-disabled="rTree.dataType != 'inv'" value="upd" ng-change="filtersChange()">
+                                                    <span id="UpdateLabel">{{Labels.Update}}</span>
+                                                </label><br />
+                                            </div>
+                                            <div ng-show="showReleaseInvoice">
+                                                <label>
+                                                    <input type="radio" ng-model="rTree.invoices.actionType" tabindex="12" ng-disabled="rTree.dataType != 'inv'" value="rls" ng-change="filtersChange()">
+                                                    <span id="ReleaseLabel">{{Labels.Release}}</span>
+                                                </label><br />
+                                            </div>
+                                            <label>
+                                                <input type="radio" ng-model="rTree.invoices.actionType" tabindex="13" ng-disabled="rTree.dataType != 'inv'" value="cnl" ng-change="filtersChange()">
+                                                <span id="CancelLabel">{{Labels.Cancel}}</span>
+                                            </label><br />
+                                            <div ng-show="rTree.dataType == 'inv' && rTree.invoices.actionType == 'cnl'" tabindex="14" ng-hide="rTree.dataType != 'inv' || rTree.invoices.actionType != 'cnl'" style="margin-left:20px;">
+                                                <div ng-show="showInvoiceCancelFinalized">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.invoices.cancel.actionType" tabindex="15" ng-disabled="rTree.dataType != 'inv' || rTree.invoices.actionType != 'cnl'" value="fin" ng-change="filtersChange()">
+                                                        <span id="FinalizedLabel">{{Labels.Finalized}}</span>
+                                                    </label><br />
+                                                </div>
+                                                <div ng-show="showInvoiceCancelAppeal">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.invoices.cancel.actionType" tabindex="16" ng-disabled="rTree.dataType!= 'inv' || rTree.invoices.actionType != 'cnl'" value="app" ng-change="filtersChange()">
+                                                        <span id="AppealLabel">{{Labels.Appeal}}</span>
+                                                    </label><br />
+                                                </div>
+                                                <div ng-show="showInvoiceCancelRecon">
+                                                    <label>
+                                                        <input type="radio" ng-model="rTree.invoices.cancel.actionType" tabindex="17" ng-disabled="rTree.dataType != 'inv' || rTree.invoices.actionType != 'cnl'" value="rec" ng-change="filtersChange()">
+                                                        <span id="ReconsiderationLabel">{{Labels.Reconsideration}}</span>
+                                                    </label><br />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-xs-12 col-sm-4">
+                                    <div class="form-group row">
+                                        <label ng-bind="Labels.Division" class="col-sm-3 col-form-label"></label>
+                                        <!--<select id="listDivision" kendo-multi-select k-options="listDivisionOptions" k-ng-model="searchSelectedValues.divisions"></select>-->
+                                        <div class="col-sm-9">
+                                            <div id="divisioncontainerDiv" ng-disabled="!EnableSearch"><div id="divisionitems" tabindex="1" ng-disabled="!EnableSearch"></div></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" style="padding-top:10px">
+                                        <label ng-bind="Labels.DivisionOffice" class="col-sm-3 col-form-label" ng-disabled="!EnableSearch"></label>
+                                        <!--<select id="listDivisionOffice" kendo-multi-select k-options="listDivisionOfficesOptions" k-ng-model="searchSelectedValues.divisionOffices"></select>-->
+                                        <div class="col-sm-9">
+                                            <div id="DivisionOfficecontainerDiv" ng-disabled="!EnableSearch"><div id="DivisionOfficeitems" tabindex="2"></div></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" style="padding-top:10px">
+                                        <fieldset class="form-group" ng-hide="rTree.dataType != 'inv'">
+                                            <div class="form-group row">
+                                                <label class="col-sm-12 col-form-label" id="lblReceiptDate">{{Labels.ReceiptDt}}: </label>
+                                            </div>
+                                            <div class="form-group row"  style="padding-bottom:10px">
+                                                <div class="col-sm-12">
+                                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" id="receiptFrom" name="receiptFrom" k-options="receiptFromOptions" placeholder="{{MinRecDate}}" tabindex="8" ng-disabled="!EnableSearch" />
+                                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" id="receiptTo" name="receiptTo" k-options="receiptToOptions" placeholder="{{MaxRecDate}}" tabindex="9" ng-disabled="!EnableSearch" />
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                    <div class="form-group row" style="padding-top:10px">
+                                        <div class="col-md-6">
+                                            <select id="searchByComboBox" name="searchByComboBox" kendo-combo-box k-data-text-field="'InvoiceSearchCriteriaDesc'" k-data-value-field="'InvoiceSearchCriteriaID'"
+                                                    ng-model="SearchCriteria" k-min-length="3" k-placeholder="'Select'" tabindex="18" ng-cloak ng-disabled="!EnableSearch"></select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input name="searchText" id="searchText" type="text" class="k-textbox" tabindex="19" ng-model="SearchValue" ng-disabled="!EnableSearch" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label id="lblFirmStartWith" style="font-weight: 500 !important;"></label>
+                                        <input id="filterFirms" type="text" class="k-textbox" ng-blur="focusOnFirmGrid()" ng-model="filterForFirms" placeholder="Search Firms .." ng-change="filterFirms()" tabindex="16" ng-disabled="!EnableSearch" />
+                                        <div id="firmsgrid" ng-hide="!EnableSearch" style="margin-top: 10px; height:135px; overflow:auto" tabindex="17"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="padding-top:5px">
+                                <div class="form-group col-xs-12 col-md-4">
+                                </div>
+                                <div class="form-group col-xs-12 col-md-4">
+                                    
+                                </div>
+                                <div class="form-group col-xs-12 col-md-4">
+                                    <button ng-disabled="(!EnableSearch && !MatterTextBoxDisabled)" title="{{Labels.Search}}" kendo-button type="button" ng-click="loadGridData()" tabindex="20" style="float: left;width:50px; margin:0px 10px 10px 0px;height:27px;"><i class="fa fa-search fa-lg"></i></button>
+                                    <button kendo-button type="reset" ng-click="clearButtonPressed()" title="{{Labels.Clear}}" tabindex="21" style="float: left;width:50px; margin:0px 10px 10px 0px;"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>           
+            <div ng-show="showMessage" class="center-block badge alert-info">
+                <span class="h4">
+                    <span class="glyphicon glyphicon-hand-right"></span>
+                    <span id="DetermineSearchCriteriaLabel">{{Labels.DetermineSearchCriteria}}</span>
+                    <span class="glyphicon glyphicon-search"></span>
+                </span>
+            </div>
+            <div ng-show="!showMessage">
+                <div kendo-grid="mInvoiceGrid" id="mInvoiceGrid" k-options="InvoiceGridOptions" ng-show="showInvoiceGrid" ng-hide="showMatterGrid"></div>
+                <div kendo-grid="matterGrid" id="matterGrid" k-options="MatterGridOptions" ng-show="showMatterGrid"
+                     ng-hide="showInvoiceGrid || matterBulkTransferSelected()"></div>
+                <div>
+        <a id="btnContinue" ng-click="btnContinue_Click($event)" title="Continue" class="k-button" href="" style="float: right; margin: 5px 25px 5px 5px;"
+           ng-disabled="btnDisable"><i class="mdi mdicolor2 mdi-24px mdi-plex"></i></a>
+    </div><br /><br />
+
+           
+            </div>
+            <!--<div id="dialogMatter"></div>-->
+            <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+
+            <div kendo-window="dialogDetails" k-width="'940px'" k-height="'380px'"
+                 k-visible="false" k-resizable="false" modal="true"
+                 k-content="{ url: 'Views/Admin/Maintenance/InvoiceDetails.htm' }"></div>
+
+            <div kendo-window="dialogTransfer" k-width="'500px'" k-height="'300px'"
+                 k-visible="false" k-resizable="false" modal="true"
+                 k-content="{ url: 'Views/Admin/Maintenance/InvoiceTransfer.htm' }"></div>
+
+            <div kendo-window="dialogUpdate" k-width="'500px'" k-height="'300px'"
+                 k-visible="false" k-resizable="false" modal="true"
+                 k-content="{ url: 'Views/Admin/Maintenance/InvoiceUpdate.htm' }"></div>
+
+            <!--<div kendo-window="dialogFinalization" k-width="'500px'" k-height="'300px'"
+                 k-visible="false" k-resizable="false" modal="true"
+                 k-content="{ url: 'Views/Admin/Maintenance/InvoiceFinalization.htm' }"></div>-->
+
+            <div kendo-window="dialogFinalization" k-width="'500px'" k-height="'300px'"
+                 k-visible="false" k-resizable="false" modal="true"></div>
+
+            <!--<div kendo-window="matterTransferWindow" k-width="'500px'" k-height="'350px'"
+                 k-visible="false" k-resizable="false" modal="true"
+                 k-content="{ url: 'Views/Admin/Maintenance/MatterTransfer.htm' }"></div>-->
+
+            <div kendo-window="bulkMatterTransferWindow" id="bulkMatterTransferWindow" k-width="'500px'" k-height="'500px'" modal="true"
+                 k-visible="false" k-resizable="false" k-activate="OpenBulkMatterTransfer" k-close="CloseMatterWindow"
+                 k-content="{ url: 'Views/Admin/Maintenance/MatterBulkTransfer.htm' }"></div>
+
+            <div kendo-window="matterTransferWindow" k-width="'500px'" k-height="'350px'"
+                 k-visible="false" k-resizable="false" modal="true"></div>
+
+            <!--<div kendo-window="bulkMatterTransferWindow" id="bulkMatterTransferWindow" k-width="'500px'" k-height="'500px'" modal="true"
+                 k-visible="false" k-resizable="false" k-activate="OpenBulkMatterTransfer" k-close="CloseMatterWindow"></div>-->
+        </form>
+    </div>
+</div>
+
+<style>
+    .label-validation-error {
+        text-align: left;
+        color: red;
+    }
+
+    .k-state-selected a {
+        color: white;
+    }
+
+    span{
+        font-weight: 500 !important;
+    }
+</style>
+
+<script src="Scripts/Controllers/Admin/MaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/MatterTransferController.js"></script>
+<script src="Scripts/Controllers/Admin/MatterBulkTransferController.js"></script>
+<script src="Scripts/Controllers/Admin/InvoiceDetailsController.js"></script>
+<script src="Scripts/Controllers/Admin/InvoiceFinalizationController.js"></script>
+<script src="Scripts/Controllers/Admin/InvoiceTransferController.js"></script>
+<script src="Scripts/Controllers/Admin/InvoiceUpdateController.js"></script>

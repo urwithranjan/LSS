@@ -1,0 +1,153 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="TRKCD">
+    <div class="panel " ng-controller="TrackCodeMaintenanceCtrl" ng-cloak>
+        <div class="page-title h3" ng-cloak>
+            <span style="margin-right:25px;">{{Labels.LabelScreenTitle}}</span>
+            <button class="menubar-btn-small" ng-click="AddTrackCode()" title="Add Track Code" ng-disabled=false>
+                <i class="fa fa-plus-circle fa-2x mdicolor"></i>
+            </button>
+            <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                <i class="mdi mdicolor1 mdi-filter"><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="position:absolute;margin-left: -11px;"></i></i><br />
+            </button>
+        </div>
+
+        <!--ng-enter="loadGrid()" ng-escape="clearFilter()-->
+        <!--<ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                {{Labels.lblSearchTrackCode}}
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label class="label-tmpl" id="LabelCode">{{Labels.LabelCode}}</label>
+                            <input type="text" class="k-textbox" id="txtCode" ng-model="TrackCode" name="txtCode" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="LabelDescription" class="label-tmpl">{{Labels.LabelDescription}}</label>
+                            <input type="text" class="k-textbox" id="txtDescription" ng-model="TrackCodeDesc" name="txtDescription" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="LabelMatterID" class="label-tmpl">{{Labels.LabelMatterID}}</label>
+                            <input type="text" class="k-textbox" ng-key-pressed="Numeric" id="txtMatterID" ng-model="MatterID" name="txtMatterID" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="LabelCaseID" class="label-tmpl">{{Labels.LabelCaseID}}</label>
+                            <input type="text" class="k-textbox" ng-key-pressed="Numeric" id="txtCaseID" ng-model="CaseID" name="txtCaseID" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <label id="LabelStatus" class="label-tmpl">{{Labels.LabelStatus}}</label>
+                            <input id="ddlStatus" name="ddlStatus" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="form-group">
+                            <button kendo-button type="button" id="submitButton" title="{{Labels.Search}}" ng-click="SearchHome()" style="float: right;width:50px; margin:0px 10px 10px 0px;">
+                                <i class="fa fa-search fa-2X"  ng-click="SearchHome()"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>-->
+        <div class="d-flex" id="wrapper">
+            <div class="border-right" id="sidebar-wrapper">
+                <div class="sidebar-heading k-link k-header k-state-selected">
+                    <span id="FilterCriteriaLbl">{{Labels.lblSearchTrackCode}}</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                </div>
+                <div id="style-11" class="list-group">
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <button kendo-button type="submit" ng-click="SearchHome()" tabindex="18" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                            <!--<button kendo-button type="button" ng-click="ClearSearch()" tabindex="19" style="width:50px;height:27px" title={{Labels.ClearButtonText}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>-->
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3" id="LabelCode">{{Labels.LabelCode}}</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="k-textbox" id="txtCode" ng-model="TrackCode" name="txtCode" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label id="LabelDescription" class="col-sm-3">{{Labels.LabelDescription}}</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="k-textbox" id="txtDescription" ng-model="TrackCodeDesc" name="txtDescription" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label id="LabelMatterID" class="col-sm-3">{{Labels.LabelMatterID}}</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="k-textbox" ng-key-pressed="Numeric" id="txtMatterID" ng-model="MatterID" name="txtMatterID" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label id="LabelCaseID" class="col-sm-3">{{Labels.LabelCaseID}}</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="k-textbox" ng-key-pressed="Numeric" id="txtCaseID" ng-model="CaseID" name="txtCaseID" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label id="LabelStatus" class="col-sm-3">{{Labels.LabelStatus}}</label>
+                            <div class="col-sm-9">
+                                <input id="ddlStatus" name="ddlStatus" style="width:100%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-content-wrapper">
+                <div ng-show="boolGridDisplay" style="overflow-x:auto; border:0px">
+                    <div kendo-grid="TrackCodeGrid" id="TrackCodeGrid" k-options="TrackCodeGridOptions"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row vwpanel animated hidden">
+            <div class="vwpanel-header" ng-cloak>
+                {{Labels.LabelAddScreenTitle}}
+                <i class="fa fa-close fa-1x vwpanel-close"></i>
+                <!--<button aria-hidden="true" class="vwpanel-close" type="button" title="Close">×</button>-->
+            </div>
+
+
+            <div>
+                <ng-include src="navigateToContentTemplate()"></ng-include>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="Scripts/Controllers/Admin/Track Code Maintenance/TrackCodeMaintHomeController.js"></script>
+<script src="Scripts/Controllers/Admin/Track Code Maintenance/TrackCodeMaintAddController.js"></script>
+
+<style>
+    .vwpanel {
+        top: 43px !important;
+        height: auto;
+        min-height: 100%;
+    }
+
+    .li {
+        line-height: 1 !important;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 22% !important;
+        font-weight: 500 !important;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 380px !important;
+    }
+</style>

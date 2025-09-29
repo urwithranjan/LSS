@@ -1,0 +1,54 @@
+﻿<div ng-controller="DisplayConfigurationCtrl" class="container-fluid k-widget" style="padding-top:4px;" lss-page pageName="LICON">
+    <div class="popup-pageTitle" ng-cloak>{{Labels.lblHeader}}</div>
+    
+    <form name="frmLIConfiguration" novalidate ng-key-pressed>
+        <div>
+            <label id="lblHeaderContent" style="font-size:12px;">
+                {{Labels.lblHeaderContent}}
+            </label>
+        </div>
+        <div class="container-fluid k-widget" style="border:none;font-size:12px;">
+            <div class="form-group">
+                <ul style="list-style:none">
+                    <li>
+                        <input id="chkInvSummary" type="checkbox" ng-model="DisplaySummary" /><label id="lblInvSummary">&nbsp; {{Labels.lblInvSummary}}</label>
+                    </li>
+                    <li>
+                        <input id="chkDollar" type="checkbox" ng-model="DisplayDollarSigns" /><label id="lblDollar">&nbsp; {{Labels.lblDollar}}</label>
+                    </li>
+                    <li>
+                        <input id="chkTotals" type="checkbox" ng-model="HideTotals" /><label id="lblHideTotals">&nbsp; Hide Sub-Total Rows</label>
+                    </li>
+                    <li>
+                        <input id="chkException" type="checkbox" ng-model="ExceptionNoteEyeCatcher" /><label id="lblException">&nbsp; {{Labels.lblException}}</label>
+                    </li>
+                    <li>
+                        <input id="chkUseLargeFont" type="checkbox" ng-model="UseLargeFont" /><label id="lblUseLargeFont">&nbsp; {{Labels.lblUseLargeFont}}</label>
+                    </li>
+                    <li>
+                        <input id="chkReduction" type="checkbox" ng-model="UseReductionIcon" /><label id="lblReduction">&nbsp; {{Labels.lblReduction}}</label>
+                    </li>
+                    <li>
+                        <input id="chkCircular" type="checkbox" ng-model="DisplayCircularArrow" /><label id="lblCircular">&nbsp; {{Labels.lblCircular}}</label>
+                    </li>
+                    <li>
+                        <input id="chkExclude" type="checkbox" ng-model="DisplayGlobalExcludeIcon" /><label id="lblExclude">&nbsp; {{Labels.lblExclude}}</label>
+                    </li>
+                    <li>
+                        <input id="chkRecon" type="checkbox" ng-model="DisplayReconIcon" /><label id="lblRecon">&nbsp; {{Labels.lblRecon}}</label>
+                    </li>
+                    <li>
+                        <input id="chkExceptionOpen" type="checkbox" ng-model="ExceptionNoteOpen" /><label id="lblExceptionOpen">&nbsp; {{Labels.lblExceptionOpen}}</label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container-fluid k-widget" style="border:none;">
+            <button id="lblOK" data-toggle="tooltip" title={{Labels.lblDisConfigOK}} class="menubar-btn" type="submit" ng-click="SaveConfiguration()" style="float: right; margin:0px 10px 10px 40px;">
+                <!--<span id="lblDisConfigOK">OK</span><br>-->
+                <i class="fa fa-check-circle fa-2x mdicolor"></i>
+            </button>
+        </div>
+    </form>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/DisplayConfigurationController.js"></script>

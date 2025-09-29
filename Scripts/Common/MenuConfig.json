@@ -1,0 +1,294 @@
+[
+  {
+    "Key": "ADMNT",
+    "Screen": "Admin/Division",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-warehouse"
+  },
+  {
+    "Key": "ADMNL",
+    "Screen": "Admin/Lawfirm",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-office-building"
+  },
+  {
+    "Key": "ADMEA",
+    "Screen": "Admin/EmailsAudit",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-office-building"
+  },
+  {
+    "Key": "LFOC",
+    "Screen": "Admin/CloneLawfirm",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-image-multiple"
+  },
+  {
+    "Key": "MNTN",
+    "Screen": "Admin/Maintenance",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-server-security"
+  },
+  {
+    "Key": "TKR",
+    "Screen": "Admin/Timekeeper",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-timetable"
+  },
+  {
+    "Key": "CLLST",
+    "Screen": "Admin/Claimlist",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-clipboard-list"
+  },
+  {
+    "Key": "COMPL",
+    "Screen": "Admin/CompCodeDetails",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-creative-commons"
+  },
+  {
+    "Key": "DEXL",
+    "Screen": "Admin/DataExchangeLogging",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-swap-horizontal-bold"
+  },
+  {
+    "Key": "LET",
+    "Screen": "Admin/LetterFormat",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-format-paint"
+  },
+  {
+    "Key": "CHMI",
+    "Screen": "Admin/ClaimHandlerMapping",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-map-plus"
+  },
+  {
+    "Key": "ADMSM",
+    "Screen": "Admin/SystemOptions",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-settings-outline"
+  },
+  {
+    "Key": "ADMMM",
+    "Screen": "Admin/CaseManagement",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-menu-open"
+  },
+  {
+    "Key": "XPY",
+    "Screen": "Admin/PaymentInformation",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-credit-card-outline"
+  },
+  {
+    "Key": "ANFOS",
+    "Screen": "Admin/NoFaultOfficeState",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-view-dashboard-variant"
+  },
+  {
+    "Key": "CTRLG",
+    "Screen": "Admin/ControlLogMaintenanace",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-post"
+  },
+  {
+    "Key": "SESS",
+    "Screen": "Admin/SessionSettings",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-ballot"
+  },
+  {
+    "Key": "SUP",
+    "Screen": "Admin/SupportData",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-slot-machine"
+  },
+  {
+    "Key": "TRSD",
+    "Screen": "Admin/SupportDataTranslation",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-transition"
+  },
+  {
+    "Key": "APV",
+    "Screen": "Admin/ApprovalMaintenance",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-chart-tree"
+  },
+  {
+    "Key": "TRKCD",
+    "Screen": "Admin/TrackCodeMaintenance",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-radar"
+  },
+  {
+    "Key": "AVHMI",
+    "Screen": "Admin/VendorHandler/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-alpha-v-circle-outline"
+  },
+  {
+    "Key": "LFC",
+    "Screen": "Admin/LawFirmContract",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-office-building"
+  },
+  {
+    "Key": "LFGA",
+    "Screen": "Admin/LawFirmGuidelineAudit",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-office-building"
+  },
+  {
+    "Key": "SMT",
+    "Screen": "Matter/Matter",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-briefcase"
+  },
+  {
+    "Key": "NMT",
+    "Screen": "Matter/Matter/NewMatter",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-briefcase-plus"
+  },
+  {
+    "Key": "HOM",
+    "Screen": "Invoice/ResponseHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-home-export-outline"
+  },
+  {
+    "Key": "INVHM",
+    "Screen": "Invoice/InvoiceHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-home-edit-outline"
+  },
+  {
+    "Key": "INTN",
+    "Screen": "Invoice/InvoiceSubmissionStatus/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-progress-wrench"
+  },
+  {
+    "Key": "INAPL",
+    "Screen": "Invoice/AppealHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-gavel"
+  },
+  {
+    "Key": "ANA",
+    "Screen": "Invoice/InvoicePhasesHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-file-find"
+  },
+  {
+    "Key": "RVW",
+    "Screen": "Invoice/InvoicePhasesHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-account-check"
+  },
+  {
+    "Key": "RES",
+    "Screen": "Invoice/InvoicePhasesHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-account-multiple-check"
+  },
+  {
+    "Key": "FIN",
+    "Screen": "Invoice/InvoicePhasesHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-file-document-box-check-outline"
+  },
+  {
+    "Key": "IRE",
+    "Screen": "Invoice/InvoicePhasesHome/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-file-document-box-search-outline"
+  },
+  {
+    "Key": "TPE",
+    "Screen": "Invoice/ThirdPartyExpense/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-cash-multiple"
+  },
+  {
+    "Key": "TDO",
+    "Screen": "Tools/Todo/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-format-list-checks"
+  },
+  {
+    "Key": "CLFC",
+    "Screen": "Tools/Calendar/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-calendar-range"
+  },
+  {
+    "Key": "GCA2L",
+    "Screen": "Tools/GlobalCalendar/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-calendar-clock"
+  },
+  {
+    "Key": "LFL",
+    "Screen": "Tools/LawFirmLookup/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-target-account"
+  },
+  {
+    "Key": "LFP",
+    "Screen": "Tools/LawfirmProfile/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-domain"
+  },
+  {
+    "Key": "INSE",
+    "Screen": "Tools/InvoiceSearch/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-eye-settings"
+  },
+  {
+    "Key": "DASH",
+    "Screen": "Tools/DashBoard/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-view-dashboard"
+  },
+  {
+    "Key": "LDA",
+    "Screen": "Tools/LegalDataAnalytics/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-home-analytics"
+  },
+  {
+    "Key": "LSR",
+    "Screen": "Tools/LitigationScanSummary/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-magnify-scan"
+  },
+  {
+    "Key": "LTS",
+    "Screen": "Tools/LitigationScan/",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-magnify-scan"
+  },
+  {
+    "Key": "DIR",
+    "Screen": "Common/SearchDirectory",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-account-multiple"
+  },
+  {
+    "Key": "ADASM",
+    "Screen": "Admin/AuditorAssignment",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-clipboard-account"
+  },
+  {
+    "Key": "ATDLA",
+    "Screen": "Admin/ToDoListAccess",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-clock-outline"
+  },
+  {
+    "Key": "ADMRO",
+    "Screen": "Admin/RelatedOffice",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-vector-link"
+  },
+  {
+    "Key": "PMPAY",
+    "Screen": "Admin/PromptPayMaint",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-cogs"
+  },
+  {
+    "Key": "TOO",
+    "Screen": "",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-"
+  },
+  {
+    "Key": "SISE",
+    "Screen": "",
+    "ImageClass": "mdicolor2 mdi-48px  mdi-chart-areaspline"
+  },
+  {
+    "Key": "ALIR",
+    "Screen": "",
+    "ImageClass": "mdicolor2 mdi-48px  mdi-chart-areaspline"
+  },
+
+  {
+    "Key": "SISD",
+    "Screen": "Tools/LegalDhashboeard",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-"
+  },
+  {
+    "Key": "EPTWS",
+    "Screen": "Tools/ExpertWitness",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-table-eye"
+  },
+  {
+    "Key": "BRTKR",
+    "Screen": "Admin/BulkRemoveTKRates",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-currency-usd-off"
+  },
+
+  {
+    "Key": "LINS",
+    "Screen": "Tools/LegalInsights",
+    "ImageClass": "mdicolor2 mdi-48px  mdi mdi-poll"
+  }
+]

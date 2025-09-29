@@ -1,0 +1,40 @@
+﻿<div class="panel" lss-page pageName="SESS">
+    <div ng-controller="SessionSettingsCtrl" >
+        <form name="frmName"  novalidate  ng-key-pressed>
+            <div class="page-title h3" ng-cloak>{{Labels.SessionSettingsTitle}}</div>
+            <ul id="panelbar" kendo-panel-bar>
+                <li class="k-state-active">
+
+                    <div class="row">
+                        <div class="container-fluid" style="padding-top:30px;">
+                            <div class="form-group col-xs-6">
+                                <div class="form-group">
+                                    <label id="lblSessionTimeout" class="label-tmpl">{{Labels.SessionTimeout}}</label>
+                                    <input type="number" id="SessionTimeout" name="SessionTimeout" class="k-textbox inputnumber" tabindex="1"   ng-model="SessionTimeout"  min="1" data-required-msg="Session Timeout cannot be blank" required />
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblSessionTimoutWarning" class="label-tmpl">{{Labels.SessionTimoutWarning}}</label>
+                                    <input name="TimeoutWarning" type="number" class="k-textbox inputnumber" tabindex="2" ng-model="TimeoutWarning" data-required-msg="Timeout Warning cannot be blank" required />
+                                </div>
+                                <div class="form-group">
+                                    <button kendo-button type="submit" title="{{Labels.Save}}" ng-click="saveTimeouts()" tabindex="3" style="width:50px; margin:10px 10px 10px 0px;"><i class="mdi saveclass mdi-18px mdi-content-save"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </li>
+            </ul>
+</form>
+
+</div>
+</div>
+    <script src="Scripts/Controllers/Admin/SessionSettingsController.js"></script>
+<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 180px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+</style>

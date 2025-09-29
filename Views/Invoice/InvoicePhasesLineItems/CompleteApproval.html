@@ -1,0 +1,81 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="ICOMA" ng-controller="CompleteApprovalCtrl">
+    <div id="CompleteApprovalCtrl" class="container-fluid k-widget" style="padding-top:30px;border:none;">
+        <form name="frmCompleteApproval" novalidate ng-key-pressed>
+            <div class="container-fluid k-widget" style="border:none;">
+                <label id="lblContent">
+                    {{Labels.InsufficientApprovalMsg}}
+                </label>
+            </div>
+            <br />
+            <div class="container-fluid k-widget" style="border:none;">
+                <button id="btnSend1" class="menubar-btn-small" ng-click="SendApprovalEmail()" data-toggle="tooltip" title="{{Labels.SendBtn}}" kendo-button style="float: left; margin:0px 15px 0px 0px;">
+                    <i class="mdi mdicolor1 mdi-email-outline mdi-24px"></i>
+                </button>
+            </div>
+            <br />
+            <div class="container-fluid k-widget" style="border:none;">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label id="lblEmailTo" class="label-tmpl requiredFieldLabel">{{Labels.EmailTo}}</label>
+                            <input id="txtEmailTo"  name="txtEmailTo" ng-model="EmailTo" type="text" class="k-textbox" style="width:50%" />
+                            <button kendo-button id="btnSearchDirTo" ng-click="SearchDirectory('D00', 'EmailTo')"><span class="glyphicon glyphicon-user"></span></button>
+                            <span data-for="txtEmailTo" class="k-firmtaxidvalidation-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="label-tmpl" id="lblEmailCC">{{Labels.EmailCc}}</label>
+                            <input name="txtEmailCC" id="txtEmailCC" ng-model="EmailCC" type="text"  class="k-textbox" style="width:50%" />
+                            <button kendo-button id="btnSearchDirCC" ng-click="SearchDirectory('D00', 'EmailCC')"><span class="glyphicon glyphicon-user"></span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="label-tmpl" id="lblEmailBCC"> {{Labels.EmailBCc}}</label>
+                            <input name="txtEmailBCC" id="txtEmailBCC" ng-model="EmailBCC" type="text"
+                                    class="k-textbox" style="width:50%" />
+                            <button kendo-button id="btnSearchDirBCC" ng-click="SearchDirectory('D00', 'EmailBCC')"><span class="glyphicon glyphicon-user"></span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label id="lblSubject" class="label-tmpl requiredFieldLabel">{{Labels.EmailSubject}}</label>
+                            <input name="txtSubject" validationmessage={{Labels.SubjectValidation}} id="txtSubject" ng-model="Subject" required="required" type="text" class="k-textbox" style="width:50%" />
+                            <span data-for="txtSubject" class="k-firmtaxidvalidation-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="label-tmpl" id="lblText">{{Labels.EmailText}}</label>
+                            <textarea name="txtMailText" ng-model="EmailContent" validationmessage={{Labels.TextValidation}} id="txtMailText" type="text" style="width:50%" required="required" class="form-control k-textbox" spellcheck="true" maxlength="2000" rows="4"></textarea>
+                            <span data-for="txtMailText" class="k-firmtaxidvalidation-msg"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div kendo-window="directoryWindow" id="directoryWindow" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true"></div>
+
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/CompleteApprovalController.js"></script>
+
+<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 80px;
+        display: inline-block;
+        font-weight:500 !important;
+    }
+</style>

@@ -1,0 +1,30 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="SINV">
+    <div ng-controller="SingleInvoiceSelectionCtrl" class="container-fluid k-widget" style="padding-top:10px;">
+        <form name="frmSingleInvoiceSelection" novalidate ng-key-pressed>
+            <div id="invSelection">
+                <div>
+                    <img src="Content/images/appicons/InvoiceSelection.png" />
+                    <label id="lblHeaderContent">
+                        {{Labels.HeaderContent}}
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-12">
+                    <div class="form-group">
+                        <ul style="list-style-type: none;">
+                            <li ng-repeat="inv in invoices">
+                                <label>
+                                    <input type="radio" ng-model="$parent.invoicevm" name="invoicevm" value="{{inv.invoiceId}}" required />
+                                    {{inv.invoiceId}}
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="form-group" style="padding-top:20px;">
+                        <button kendo-button id="btnInvOK" ng-click="btnInvOK()" style="float: right;width:50px; margin:0px 10px 10px 0px;">{{Labels.OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/SingleInvoiceSelectionController.js"></script>

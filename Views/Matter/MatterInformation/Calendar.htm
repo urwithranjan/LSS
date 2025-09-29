@@ -1,0 +1,55 @@
+﻿<script src="Scripts/Controllers/CalendarController.js"></script>
+<div ng-controller="CalCtrl" class="panel" lss-page pageName="CLFC">
+    <div class="popup-mpageTitle" ng-cloak>Calendar</div>
+    <p id="lblCalendarTitle" style="font-size:12px;">To view a calendar item click on the small calendar icon and the data will appear to the right of the calendar.</p>
+    <div class="panel">
+        <!--<label style="font-weight:500 !important;" ><span>{{DateVal | date:'EEEE, MMMM dd, yyyy'}}</span></label>-->
+        <label style="font-weight:500 !important;"><span>{{DateFinalVal}}</span></label>
+    </div>
+    <div>
+        <div class="row" style="font-size:.9em; padding-top:.5%; font-size:12px;">
+            <div class="col-xs-12 col-xs-2" style="min-width:250px;">
+                <div class="grid" id="calendar" style="width:100%;"></div>
+            </div>
+            <div class="col-xs-12 col-xs-9" style="padding-left:initial; padding-right:initial;">
+                <div class="grid m-cal-margin" kendo-grid="gridCalEvents" id="gridCalEvents" k-options="gridCalEventsOptions"></div>
+            </div>
+        </div>
+        <div>&nbsp;</div>
+    </div>
+    <div kendo-window="dialogOutlook" id="dialogViewInvoice" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+
+            </div>
+</div>
+
+
+<style>
+
+    /*.k-widget
+    {
+        max-height:232px!important;
+    }*/
+    /*.eventDay {
+        background-color: red;
+    }
+
+    .eventToday {
+        background-color: blue;
+    }*/
+
+    /*.k-grid td {
+        padding: 0.1em 0.1em;
+        height: 93px;
+    }*/
+    #gridCalEvents .k-grid-content tr:last-child > td {
+        border-bottom: 1px solid;
+        /*border-color: #94c0d2;*/
+    }
+        /*For mobile*/
+    @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .m-cal-margin {
+            margin-left: 15px;
+    }
+    }
+</style>

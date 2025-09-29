@@ -1,0 +1,63 @@
+﻿<div lss-page pageName="LET" id="LET">
+    <div ng-controller="ExternalAddressesCtrl">
+        <div kendo-grid="externalAddressesHomeGrid" id="externalAddressesHomeGrid" k-options="externalAddressesGridOptions"></div>
+
+        <div id="addressDialog" style="padding-top: 10px;">
+            <span style="font-weight: bold;">Given Address:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul>
+                            <li class="addr-font-capitalize" ng-click="SelectGivenAddress(GivenFormattedAddressModel,controlObj,ExistingAddressList)" id="liGivenFormattedAddress">{{GivenFormattedAddressModel.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <span id="spnTitle" style="font-weight: bold;">Address Suggestions:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul ng-repeat="addressLine in responseAddress.Records">
+                            <li class="addr-font-capitalize" title="{{addressLine.RecordStatusToolTip}}" ng-click="SelectMelissaAddress(addressLine,controlObj,ExistingAddressList)">{{addressLine.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="hdnAddressVerifiedByMelissa" />
+        <input type="hidden" id="hdnMelissaOriginalAddress" />
+    </div>
+</div>
+
+<style>
+    .address-check-btn {
+        display: none;
+    }
+    /*Button disabled - CSS color class*/
+    .btn-disable {
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+        .btn-disable > span {
+            color: #c0c0c0 !important;
+        }
+
+    .k-autocomplete.k-state-hover > .k-i-close {
+        top: 80% !important;
+    }
+
+    .k-autocomplete > .k-icon {
+        top: 80% !important;
+    }
+
+    .addr-font-capitalize {
+        text-transform: lowercase;
+    }
+
+        .addr-font-capitalize::first-line {
+            text-transform: capitalize;
+        }
+</style>
+

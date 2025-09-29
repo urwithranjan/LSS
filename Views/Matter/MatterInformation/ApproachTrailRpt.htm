@@ -1,0 +1,143 @@
+﻿<script src="Scripts/Controllers/ApproachTrialReportController.js"></script>
+<div lss-page pageName="EATP">
+    <div id="apprTrialReportDiv" ng-controller="ApproachTrialReportCtrl" class="panel" style="padding-top:10px;">
+        <div class="popup-mpageTitle" ng-cloak ng-bind="Labels.Title"></div>   
+        <div class="form-group">
+            <button id="btnSubmit" data-toggle="tooltip" title={{Labels.Submit}} class="menubar-btn-small" ng-click="SubmitDoc()">
+                <i class="mdi mdi-content-save mdicolor1"></i>
+            </button>
+            <button id="btnNewVersion" data-toggle="tooltip" title={{Labels.NewVersion}} class="menubar-btn-small" ng-click="NewVersion()" style="height:25px; width:25px;">
+                <i class="fa fa-plus-square-o fa-2x mdicolor1"></i>
+            </button>
+            <button id="btnPrint" data-toggle="tooltip" title={{Labels.Print}} class="menubar-btn-small" ng-click="Print()">
+                <i class="mdi mdi-printer mdicolor1"></i>
+            </button>
+            <button id="btndownload" data-toggle="tooltip" title="download" class="menubar-btn-small" ng-click="downloadAprchTrialReport()" style="display:none;">
+                <i class="fa fa-download fa-2x mdicolor1"></i>
+            </button>
+            <button id="btnSave" data-toggle="tooltip" title={{Labels.SaveDoc}} class="menubar-btn-small" ng-click="SaveChanges()" style="display: inline-block;height: 25px;width: 20px;">
+                <i class="fa fa-check-circle fa-2x"></i>
+            </button>
+            <button id="btnOpenDocument" class="menubar-btn-small" data-toggle="tooltip" tabindex="12" title={{Labels.OpenDoc}} ng-click="OpenDocument()">
+                <i class="mdi mdi-book-open-variant mdicolor1"></i>
+            </button>
+            <button id="btnSaveDocument" class="menubar-btn-small" data-toggle="tooltip" tabindex="11" title={{Labels.SaveTRAILDoc}} type="submit" ng-hide="true" ng-click="SaveDocument()">
+                <i class="mdi mdi-content-save mdicolor1"></i>
+            </button>
+            <button id="btnSaveNSubmitDocument" class="menubar-btn-small" data-toggle="tooltip" tabindex="11" title="Save & Submit" type="submit" ng-click="SaveNSubmit()">
+                <i class="mdi mdi-content-save-all mdicolor1"></i>
+            </button>
+            <button id="btnAddNotes" data-toggle="tooltip" title={{Labels.ATR_AddNotes}} ng-click="AddNotes()" class="menubar-btn-small">
+                <i class="mdi mdi-file-plus mdicolor1"></i>
+            </button>
+            <button id="btnRemindTrailBudget" data-toggle="tooltip" title="Notify firm to update the budget with anticipated trial costs." ng-click="NotifyFirm()" class="menubar-btn-small">
+                <i class="mdi mdi-email-send-outline mdicolor1"></i>
+            </button>
+        </div>
+        <div class="col-lg-12 form-group m-matter-side-margins">
+            
+            <div class="menubar-panel"></div>
+            <div class="center-block">
+                <span id="sTrialReportHeader" class="h5">
+                    {{Labels.TrialReportHeader}}
+                </span>
+            </div>
+        </div>
+
+        <div id="divShield" ng-cloak ng-show="hideLoading" ng-hide="!hideLoading">
+            <div class="loaderImg">
+                <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px;">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12 form-group m-matter-side-margins" style="font-size:12px">
+            <label id="status" style="float: right; margin:0px 15px 0px 0px;"></label>
+            <label id="lblStatus" ng-bind="Labels.Status" style="float: right; margin:0px 15px 0px 0px; font-weight:normal;"></label>
+            <div id="tabstrip" kendo-tab-strip class="tab-details" k-options="configOptions" style="margin-top:30px;">
+                <ul>
+                    <li id="lblTabName1" class="k-state-active" ng-click="getselectedtab(Labels.TabName1)">{{Labels.TabName1}}</li>
+                    <li id="lblTabName2" ng-click="getselectedtab(Labels.TabName2)">{{Labels.TabName2}}</li>
+                    <li id="lblTabName3" ng-click="getselectedtab(Labels.TabName3)">{{Labels.TabName3}}</li>
+                </ul>
+                <div style="height:900px;overflow-x:hidden;overflow:scroll;">
+                    <div ng-bind-html="mainviewinfo"></div>
+                </div>
+                <div id="editortabstrip" k-ng-delay="tabsDelayed">
+                        <ul>
+                            <li ng-repeat="tab in tabsDelayed" ng-click="onClickTab(tab)"
+                                style="width:100px;height:90px;font-size:x-small;font-weight:bold" class="{{tab.headerClass}}">{{tab.title}}</li>
+                        </ul>
+                        <div ng-repeat="tab in tabsDelayed">
+                            <textarea id={{tab.id}} kendo-editor k-ng-model="tabsBodyData[{{tab.id}}]" spellcheck="true"></textarea>
+                        </div>
+                    </div>
+                <div class="light">
+                    <div class="container-fluid k-widget docuploadform light" style="padding-top:10px;">
+                        <div class="form-group row">
+                            <label id="lbldocumentName" ng-bind="Labels.DocName" class="lblWeight requiredFieldLabel" style="padding-left:16px;"></label>
+                            <input id="documentName" disabled="disabled" type="text" tabindex="3" style="width: 60%; max-width: none; padding-left:10px;" class="k-textbox" ng-model="DocumentName" data-bind="value:DocumentName" name="DocumentName" required="required" validationmessage="Document Name is required" />
+                        </div>
+                        <div class="row col-xs-12 col-sm-2">
+                            <div class="form-group">
+                                <label id="lblauthor" class="lblWeight requiredFieldLabel" ng-bind="Labels.Author"></label>
+                                <input id="author" type="text" class="k-textbox" tabindex="4" disabled="disabled" ng-model="Author" data-bind="value:author" name="author" required="required" validationmessage="Author is required" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lbldescription" class="lblWeight requiredFieldLabel" ng-bind="Labels.Description"></label>
+                                <textarea id="description" style="height:100px;" type="text" multiple="true" class="k-textbox" tabindex="7" ng-model="Description" data-bind="value:DocumentName" name="Description" required="required" validationmessage="Description is required" spellcheck="true"></textarea>
+                            </div>
+
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <div class="form-group">
+                                <label id="lblauthordate" class="lblWeight" ng-bind="Labels.AuthorDate"></label>
+                                <input id="authordate" name="authordate" tabindex="5" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lblkeywords" class="lblWeight requiredFieldLabel" ng-bind="Labels.Keywords"></label>
+                                <textarea id="keywords" style="height:100px;" type="text" class="k-textbox" ng-model="Keywords" tabindex="8" data-bind="value:Keywords" name="Keywords" validationmessage="Keywords is required" required="required" spellcheck="true"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-xs-12 col-m-2">
+                                <label id="lblFile" class="lblWeight requiredFieldLabel" ng-bind="Labels.File" style="padding-left:3px;"></label>
+                                <input id="Filename" disabled="disabled" type="text" class="k-textbox" style="width: 25%;" tabindex="6" ng-model="Filename" data-bind="value:Filename" name="Filename" validationmessage="File Name is required" required="required" />
+                            </div>
+                            <div class="col-xs-12 col-m-2" style="padding-left:30px;">
+                                <input type="file" name="files" id="files" tabindex="9" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+           
+        </div>
+    </div>
+    <!--<div id="addNotesDialog"></div>-->
+    <div kendo-window="addNotesDialog" id="addNotesDialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+</div>
+<style>
+      .k-tabstrip-scrollable .k-tabstrip-items {
+    white-space:inherit;
+    overflow: hidden;
+}
+    .k-table {
+    }
+
+        .k-table, .k-table td {
+            outline: 0;
+            border: 1px dotted #ccc;
+        }
+
+    .k-table {
+        table-layout: fixed;
+        width: 100%;
+        border-spacing: 0;
+        margin: 0 0 1em;
+    }
+    .menubar-btn-small {
+        color: white !important;
+    }
+</style>

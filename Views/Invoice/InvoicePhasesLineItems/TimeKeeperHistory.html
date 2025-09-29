@@ -1,0 +1,18 @@
+﻿<div class="container-fluid k-widget" style="padding-top:10px;" ng-cloak lss-page pageName="PLITH">
+    <div ng-controller="TKHistoryCtrl" style="font-size: 12px;">
+        <img ng-src="Content/images/appicons/TimeKeeperHistoryIcon.png" style="height:53px;" src="Content/images/appicons/TimeKeeperHistoryIcon.png">
+        <div class="menubar-panel"></div>
+        <form name="frmTKHistory" novalidate ng-key-pressed>
+            <div class="col-md-12">
+                <span id="lblTKHeader"><b>{{Labels.HeaderText}}</b></span>
+            </div><br />
+            <div class="col-md-12">
+                <span style="color: darkcyan;"><b>{{TKName}}</b></span>
+            </div>
+            <div class="col-md-12" style="margin-bottom:4px;">
+                <div kendo-grid="gridTKHistory" k-options="gridOptionsTKHistory" id="gridTKHistory"></div>
+            </div>
+        </form>
+    </div>    
+</div>
+    <script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/TKHistoryController.js"></script>

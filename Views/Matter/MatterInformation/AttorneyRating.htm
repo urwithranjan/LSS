@@ -1,0 +1,100 @@
+﻿<script src="Scripts/Controllers/MatterInfo/AttorneyRatingController.js"></script>
+<div lss-page pageName="ATRAT" class="panel">
+    <div ng-controller="AttorneyRatingCtrl" style="padding-top:2px; font-size:12px;" class="container-fluid k-widget m-matter-side-margins">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.Header}}</div>
+        <div class="form-group col-md-12">
+            <button id="btnSave" data-toggle="tooltip" title={{Labels.lblAttRatingSave}} class="menubar-btn-small" ng-click="SaveAttorneyRating()" tabindex="6">
+                <i class="mdi mdicolor mdi-content-save"></i>
+            </button>
+            <button id="btnPrint" data-toggle="tooltip" title={{Labels.lblAttRatingPrint}} class="menubar-btn-small" ng-click="Print()" tabindex="5">
+                <i class="mdi mdi-printer mdicolor1"></i>
+            </button>
+            <button id="btnAddNotes" data-toggle="tooltip" title={{Labels.lblAttRatingAddNotes}} ng-click="AddNotes()" tabindex="4" class="menubar-btn-small">
+                <i class="mdi mdi-plus-circle mdicolor1"></i>
+            </button>
+            <button id="btnViewReport" data-toggle="tooltip" title={{Labels.lblAttRatingAddNotes}} ng-click="ViewAttRatingReport()" tabindex="5" class="menubar-btn-small">
+                <i class="mdicolor mdi mdi-file-document"></i>
+            </button>
+        </div>
+        <div ng-show="!PageRequired" class="center-block badge alert-info">
+            <span class="h4">
+                <span class="glyphicon glyphicon-hand-right"></span>
+                <span id="NoFirmLbl">{{Labels.NoFirmAssigned}}</span>
+            </span>
+        </div>
+
+        <div id="AttRating" ng-show="PageRequired">
+            <div class="form-group col-md-12">
+                <label id="lblnotes" style="font-weight:500 !important;">{{Labels.ExplanationNote}}</label>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6" style="padding-left:0px;">
+                <div class="form-group">
+                    <label id="LeadAttorneyLbl" class="label-tmpl">{{Labels.LeadAttorney}}</label>
+                    <input id="LeadAttorney" name="LeadAttorney" ng-model="LeadAttorney" tabindex="1" type="text" class="k-textbox select-tmpl" />
+                    <button kendo-button id="SearchDirectoryBtn" class="directoryBtn" data-toggle="tooltip" tabindex="2" title={{Labels.SearchDirectory}} ng-click="SearchDirectory('LFA','LeadAttorney')"><span class="glyphicon glyphicon-user"></span></button>
+                </div>
+            </div>
+            <div class="form-group col-xs-12 col-sm-12 col-md-12">
+                <ul kendo-panel-bar ng-repeat="x in empAttorneys" id="attorneyPanel{{x.AttorneyId}}">
+                    <li id="pnl{{x.AttorneyId}}">
+                        <span id="PanelHeaderLbl">{{Labels.PanelHeader}} Lawfirm "{{x.AttorneyName}}" (Composite rating {{x.CompositeRating}})</span>
+                        <div class="container-fluid" style="padding: 10px;">
+                            <div class="form-group">
+                                <span id="RatingNoteLbl">{{Labels.RatingNote}}</span>
+                                <span class="pull-right">{{Scale}}</span>
+                            </div>
+                            <div class="AttorneyRatingGrid" id="grid{{x.AttorneyId}}" kendo-grid k-options="AttorneyRatingGrid('{{x.AttorneyId}}')"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!--<div id="addNotesDialog"></div>-->
+        <div kendo-window="addNotesDialog" id="addNotesDialog" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+        <div kendo-window="viewReportlog" id="viewReportlog" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+
+    </div>
+</div>
+
+
+<style>
+    .no-scroll {
+        overflow: hidden;
+    }
+
+    .label-attorney {
+        text-align: left !important;
+        width: 300px;
+        display: inline-block !important;
+        font-weight: 500 !important;
+    }
+
+    .form-group {
+        padding-left: 0px !important;
+        padding-right: 0px !important;
+    }
+
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+
+        #AttRating, #AttRating * {
+            visibility: visible;
+        }
+
+        #AttRating {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        label {
+            font-weight: 500 !important;
+        }
+    }
+</style>

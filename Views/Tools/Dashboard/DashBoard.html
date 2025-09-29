@@ -1,0 +1,140 @@
+﻿<div id="dashbord" class="panel" style="overflow:auto"  lss-page pageName="DASH">
+    <div ng-controller="CompdashboardCtrl">
+        <style>
+            .k-grid-content {
+                min-height: 100px;
+                max-height: 300px;
+            }
+
+            .paddingtop {
+                padding-top: 22px;
+            }
+
+            .paddingleft {
+                padding-left: 10px;
+            }
+        </style>
+       
+        <div id="lblScreenTitle" class="page-title h3">{{Labels.CompanyDashbardid}}</div>    
+        <div class="row paddigbottam">
+            <div class="col-lg-6 col-xs-12">
+                <h5>
+                    <label id="Companyfirmname" style="font-weight:500;font-size:14px;"></label>
+
+                </h5>
+                <label class="label-tmpl-radio">
+
+                    <label style="font-weight: 500 !important;" id="rdooffice"></label>
+                    <input name="TypeCd" id="TypeO" type="radio" value="O" tabindex="1" ng-model="changedVal" checked />
+                    &nbsp;
+                    <label style="font-weight: 500 !important;" id="rdofirm"></label>
+                    <input name="TypeCd" id="TypeF" type="radio" value="F" tabindex="2" ng-model="changedVal" />
+
+                </label>
+
+                <div kendo-grid="DashboardGrid" id="DashboardGrid" k-options="DashboardGridOptions" style="font-size: 11px;">
+
+
+                </div>
+            </div>
+            <div class="col-lg-6 col-xs-12 paddingtop">
+                <div>
+
+
+                    <div id="chart" style="height:300px;font-size: 11px;"></div>
+
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="row paddigbottam" id="officediv" ng-show="officevisible">
+          
+
+            <h5>
+                <label id="firmofficename" class="paddingleft" style="font-weight:500;font-size:14px;"></label>
+
+            </h5>
+            <div class="col-lg-6 col-xs-12">
+                <span>{{Labels.Year}} :</span><span class="spanvaluepadding">{{currentyear}}</span>
+                <div kendo-grid="DashboardofficeGrid" id="DashboardofficeGrid" k-options="DashboardofficeGridOptions" style="font-size: 11px;">
+                </div>
+            </div>
+            <div class="col-lg-6 col-xs-12">
+                <div style="width:100%">
+
+
+                    <div id="chartoffice" ng-show="officepievisible" style="height:300px;font-size: 11px;"></div>
+                    <!--<div kendo-grid="DashboardfirmGrid" id="DashboardfirmGrid" k-options="DashboardfirmGridOptions" style="font-size: 11px;">
+
+                    </div>-->
+                </div>
+
+
+
+            </div>
+        </div>
+
+        <div class="row paddigbottam" id="firmdiv" ng-show="firmvisible">
+           
+            <h5>
+                <label id="firmname" class="paddingleft" style="font-weight:500;font-size:14px;"></label>
+
+            </h5>
+
+            <div class="col-lg-6 col-xs-12">
+                         <span>{{Labels.Year}} : </span><span class="spanvaluepadding">{{currentyear}}</span> <span>{{Labels.Division}} : </span><span class="spanvaluepadding">{{comapnyname}}</span> <span>{{Labels.Office}} : </span><span class="spanvaluepadding">{{officename}}</span>
+       <div kendo-grid="DashboardfirmGrid" id="DashboardfirmGrid" k-options="DashboardfirmGridOptions" style="font-size: 11px;">
+                </div>
+            </div>
+            <div class="col-lg-6 col-xs-12">
+
+
+
+                <div id="chartfirm" ng-show="firmpievisible" style="height:200px;font-size: 11px;"></div>
+
+            </div>
+        </div>
+        <div class="row paddigbottam" id="matterdiv" ng-show="mattervisible">
+         
+            <h5>
+                <label id="firmmatter" class="paddingleft" style="font-weight:500;font-size:14px;"></label>
+
+            </h5>
+            <div class="col-lg-12 col-xs-12">
+                <span>{{Labels.Year}} : </span><span class="spanvaluepadding">{{currentyear}}</span> <span>{{Labels.Division}} : </span><span class="spanvaluepadding">{{comapnyname}}</span> <span>{{Labels.Office}} : </span><span class="spanvaluepadding">{{officename}}</span>
+    <div kendo-grid="DashboardmatterGrid" id="DashboardmatterGrid" k-options="DashboardmatterGridOptions" style="font-size: 11px;">
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+    <style>
+        .paddigleft {
+            padding-left: 25px !important;
+        }
+         .paddigbottam {
+            padding-bottom: 15px !important;
+            margin-left:0px !important;
+            margin-right:0px !important;
+                
+        }
+          .spanvaluepadding {
+            padding: 7px!important;
+            color:#4286f4
+        }
+        .color {
+            color: blue;
+        }
+        .linkgrid {
+        cursor:pointer;
+        }
+    </style>
+    <script src="Scripts/Controllers/CompanyDashBoardController.js"></script>
+
+
+

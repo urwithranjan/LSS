@@ -1,0 +1,1306 @@
+﻿<div class="col-xs-12 m-matter-side-margins" ng-cloak lss-page pageName="MATN" style="padding-right: 0%; padding-left: 0%;">
+    <script type="text/ng-template" id="PanelLoader">
+        <div id="divShieldPanel" class="divShield" style="z-index: 99999;background-color: transparent;display: none;">
+            <div class="loaderImg">
+                <div class="k-loading-mast k-loading-image k-loading-color">
+                </div>
+            </div>
+        </div>
+    </script>
+    <div ng-controller="MatterInfoCtrl" class="main-cntlr" id="MatterInfoMainDiv" ng-disabled="isPopup">
+        <!--For Desktop-->
+        <div id="menuBarPanelDesktop1" class="fixed page-title h3" style="padding-top:5px; padding-bottom:2px;">
+            <div id="menuBarPanelDesktopm" style="overflow:hidden">
+                <span id="TitleLbl" style="float:left;padding-top: 10px;">Matter Information Page</span>
+                <!--<nav class="clearfix menu-scroll-wrapper" style="height:35px;overflow:hidden;">-->
+                <ul class="nav menu-scroll mip-submenu" style="margin-left:5px;">
+                    <li ng-repeat="mnugrp in menuBarData" class="group-border">
+                        <!--<span>&nbsp;</span>-->
+                        <button id="{{menu.HtmlName}}" title={{menu.ToolTip}} data-toggle="tooltip" ng-click="getCurrentPanelId(menu.HtmlName)"
+                                ng-show="{{menu.isVisible}}" ng-disabled="{{menu.isDisabled}}" ng-repeat="menu in mnugrp.MenuItems"
+                                class={{menu.className}} ng-class="(menu.mnuShowDataContainFlag==true) ? 'activeMenu' : ''" ng-switch="menu.HtmlName">
+                            <!--{{menu.DisplayName}}<br />-->
+                            <!--<img class="menuImg" ng-src="{{menu.Image}}"><br />-->
+                            <!--<i class="mdicolor1 {{menu.Image}}"></i>-->
+                            <!--<img class="menuImg" ng-src="Content/images/appicons/{{menu.Image}}" ng-switch-when="LitigationScan" style="height:25px;">-->
+                            <i ng-switch-when="LitigationScan" class="mdicolor1 fa fa-balance-scale"></i>
+                            <!--<i ng-switch-when="LitigationScan" class="mdicolor1 fa fa-search" style="font-size:14px!important;margin-left:-28px;"></i>-->
+                            <i ng-switch-default class="mdicolor1 {{menu.Image}}"></i>
+                        </button>
+                        <!--<span>&nbsp;</span>-->
+                    </li>
+                </ul>
+                <!--</nav>-->
+            </div>
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar1" aria-controls="navbar">
+                    <span class="sr-only label-info">Toggle navigation</span>
+                    <span class="icon-bar label-info"></span>
+                    <span class="icon-bar label-info"></span>
+                    <span class="icon-bar label-info"></span>
+                </button>
+            </div>
+            <ul class="nav navbar-nav navbar-right" style="margin-right:0.1px;">
+                <li ng-repeat="link in toolbarConfig">
+                    <span ng-click="Toolbaarfunction(link.CLIENT_ID)" ng-show="link.PARENT_ID=='0'" style="color:white !important" title="{{link.TOOL_TIP}}" class="{{link.SERVER_EVENT_IND=='TRUE' && 'dropdown-toggle' || ''}} spanclass" data-toggle="{{link.SERVER_EVENT_IND=='TRUE' && 'dropdown' || ''}}">
+                        <i class="{{link.IMAGE_SOURCE}}"></i> <!--{{link.TOOL_TEXT}}-->
+                        <!--<b ng-show="link.SERVER_EVENT_IND=='TRUE'" class="caret"></b>-->
+                    </span>
+                    <ul class="dropdown-menu" ng-show="link.SERVER_EVENT_IND=='TRUE'" style="font-weight:normal">
+                        <li ng-repeat="link in toolbarConfig">
+                            <span ng-click="Toolbaarfunction(link.CLIENT_ID)" ng-show="link.PARENT_ID!='0'" title="{{link.TOOL_TIP}}" style="cursor:pointer">
+                                <i class="{{link.IMAGE_SOURCE}}" style="padding:15px;cursor:pointer;height:10px"></i> {{link.TOOL_TEXT}}
+
+                            </span>
+                        </li>
+                    </ul>
+                </li>
+                <!--<li>
+                    <span ng-click="callprint()" style="color:white !important" title="{{Labels.lblPrint}}" class="spanclass">
+                        <i class="fa fa-print"></i> {{Labels.lblPrint}}
+                    </span>
+                </li>-->
+            </ul>
+            <!--<div class="col-xs-12 col-sm-12 col-md-1 col-lg-1">
+                <a id="Print" title="Print" data-toggle="tooltip" ng-click="callprint()" style="float:right; z-index:99; right:15px;color:black; cursor:pointer; padding-right:0px"> Print</a>
+            </div>-->
+            <div style="display:inline-block; padding-top:10px"><span ng-bind-html="MatterTitle"></span></div>
+        </div>
+        <div class="main-cntlr">
+            <form name="frmMatterInfo" id="maincntlrform" novalidate ng-key-pressed class="frmMatter-topMargin">
+                <!--For Mobile/tables-->
+                <div class="menubar-panel visible-xs" id="menuBarPanelMob" style="top:0px">
+                    <div class="row pagetitlehdr page-title h3" style="padding-top:0; padding-bottom:0px;min-height: 20px;margin-top: -2px !important;">
+                        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                            <div id="TitleLbl">Matter Information Page</div>
+                        </div>
+                    </div>
+                    <div>
+                        <nav class="clearfix">
+                            <ul class="nav menubar-nav">
+                                <li ng-repeat="mnugrp in menuBarData" class="{{mnugrp.className}}">
+                                    <button id="{{mnugrp.groupId}}" title={{mnugrp.groupText}} class="menubar-btn" data-toggle="dropdown">
+                                        {{mnugrp.groupText}} <br /><i class="mdi mdi-18px mdicolor1 {{mnugrp.groupImage}}"></i><br />
+                                        <span class="caret caret-sign" ng-show="mnugrp.MenuItems"></span>
+                                    </button>
+                                    <ul class="dropdown-menu" ng-show="mnugrp.MenuItems">
+                                        <li ng-repeat="menu in mnugrp.MenuItems">
+                                            <button id="{{menu.HtmlName}}" title={{menu.ToolTip}} class="menubar-btn" data-toggle="dropdown" ng-click="getCurrentPanelId(menu.HtmlName)"
+                                                    ng-show="{{menu.isVisible}}" ng-disabled="{{menu.isDisabled}}" ng-switch="menu.HtmlName">
+                                                <!--{{menu.DisplayName}}<br />-->
+                                                <!--<img class="menuImg" ng-src="Content/images/appicons/{{menu.Image}}" ng-switch-when="LitigationScan" style="height:25px;">-->
+                                                <i ng-switch-when="LitigationScan" class="mdicolor1 fa fa-balance-scale" style="opacity:.8;"></i>
+                                                <i ng-switch-when="LitigationScan" class="mdicolor1 fa fa-search" style="font-size:20px!important;margin-left:-28px;"></i>
+                                                <i ng-switch-default class="mdi mdi-18px mdicolor1 {{menu.Image}}"></i>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <!--
+                    Templates to be shown
+                -->
+
+                <div class="row vwpanel animated hidden">
+                    <div class="vwpanel-header inner-vwpanel" ng-cloak>
+                        <!--<div style="float:right">
+                            <span ng-bind-html="MatterTitle"></span> &nbsp;&nbsp;&nbsp;
+                            <i class="fa fa-close fa-1x vwpanel-close"></i>
+                        </div>-->
+                        <div id="vwpanelheaderdiv">
+                            <p style="text-align:right">
+                                <span id="vwpaneltitle" style="float:left; padding-left: 25px;"></span>
+                                <span ng-bind-html="MatterTitle"></span> &nbsp;&nbsp;&nbsp;
+                                <i class="fa fa-close fa-1x vwpanel-close"></i>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <ng-include src="navigateToContentTemplate()" onload="onContentTemplateLoaded()"></ng-include>
+                    </div>
+                </div>
+
+                <ul id="panelbar" class="panelBarId" kendo-panel-bar style="font-size:12px;">
+                    <li class="">
+                        <span ng-show="isPopup"><span ng-bind-html="MatterTitle"></span></span>
+                        <div id="searchInfoListView" kendo-list-view="searchInfoListView" k-data-source="matterInfoSource" k-template="listViewTemplateSearchInfo"></div>
+                    </li>
+                </ul>
+                <!--<br />-->
+                <ul id="statusPanel" kendo-panel-bar style="font-size:12px;">
+                    <li class="">
+                        <span><span ng-bind-html="StatusTitle"></span></span>
+                        <div id="statusListView" kendo-list-view="statusListView" k-data-source="matterInfoSource" k-template="listViewTemplateStatusInfo"></div>
+                    </li>
+                </ul>
+                <!--<br />-->
+                <ul id="claimPanel" kendo-panel-bar style="font-size:12px;">
+                    <li class="">
+                        <span><span ng-bind-html="ClaimTitle"></span></span>
+                        <div id="claimListView" kendo-list-view="claimListView" k-data-source="matterInfoSource" k-template="listViewTemplateClaimInfo"></div>
+                    </li>
+                </ul>
+                <!--<br />-->
+                <ul id="claimantsPanel" kendo-panel-bar style="font-size:12px;">
+                    <li class="">
+                        <span class="smallerText " id="ClaimantsTitle">Claimants</span>
+                        <div kendo-grid="claimGrid" id="claimGrid" k-options="MatterGridOptions(dataItem)"></div>
+                    </li>
+                </ul>
+                <!--<br />-->
+
+                <ul id="countryPanel" kendo-panel-bar style="font-size:12px;">
+                    <li class="">
+                        <span><span ng-bind-html="CountryTitle" class="spanHeader100"></span></span>
+                        <div id="countryListView" kendo-list-view="countryListView" k-data-source="matterInfoSource" k-template="listViewTemplateCountryInfo"></div>
+                    </li>
+                </ul>
+                <!--<br />-->
+                <ul id="policyPanel" kendo-panel-bar style="font-size:12px;">
+                    <li class="">
+                        <span><span ng-bind-html="PolicyTitle" class="spanHeader100"></span></span>
+                        <div id="policyListView" kendo-list-view="policyListView" k-data-source="matterInfoSource" k-template="listViewTemplatePolicyInfo"></div>
+                    </li>
+                </ul>
+
+                <!--<br />-->
+            </form>
+        </div>
+    </div>
+
+    <div id="dialog"></div>
+    <!--<div id="dlgLawFirm"></div>-->
+    <div kendo-window="dlgLawFirm" id="dlgLawFirm" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <!--<div id="dlgMatterFirms"></div>-->
+    <div kendo-window="dlgMatterFirms" id="dlgMatterFirms" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <div kendo-window="directoryWindow" id="directoryWindow" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true"></div>
+    <div kendo-window="litigationWindow" id="litigationWindow" k-width="'70%'" k-height="'40%'" title="Litigation Case Details"
+         k-visible="false" k-resizable="false" k-modal="true"></div>
+</div>
+
+<style>
+    input[type=text]:disabled {
+        color: #bebaba;
+        background: #f5f4f0;
+    }
+
+    textarea[type=text]:disabled {
+        color: #bebaba;
+        background: #f5f4f0;
+    }
+
+    /*.inner-vwpanel {
+        margin-top: 8px;
+    }*/
+
+    .k-grid tr:hover {
+        background: none;
+    }
+
+    /*settlement screen's pop up size were distorting. checked for other
+        pop up and found working fine after commentting this code*/
+    /*@media only screen and (min-width: 1025px) {
+        div.k-window {
+            min-width: 1025px !important;
+        }
+    }*/
+
+    @media only screen and (max-width: 1025px) {
+        div.k-window {
+            width: 100% !important;
+        }
+    }
+
+    .activeMenu {
+        background: #ffb2b2 !important;
+    }
+
+    /*.requiredFieldLabel::before {
+        content: '*';
+        color: red;
+    }*/
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 10px;
+        margin-bottom: 10px;
+        padding-top: 0.35em;
+        padding-bottom: 0.625em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        border: 1px groove !important;
+    }
+
+    /*.vwpanel-close {
+        margin-top: 0px;
+        margin-right: 15px;
+    }
+    .fade1{
+        color: #606060;
+    }*/
+    .lookupBtn {
+        width: 26px;
+        height: 26px;
+        border-radius: 0px;
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .directoryBtn {
+        width: 26px;
+        height: 26px;
+        border-radius: 0px;
+        vertical-align: bottom;
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 158px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl1 {
+        text-align: left !important;
+        width: 158px;
+        display: inline-block;
+        font-weight: 700 !important;
+    }
+
+    .label-tmpl2 {
+        text-align: left !important;
+        width: 120px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl3 {
+        text-align: left !important;
+        width: 170px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-firm {
+        text-align: left !important;
+        width: 130px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-claimright {
+        text-align: left !important;
+        width: 130px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-opposingcouncel {
+        text-align: left !important;
+        width: 180px;
+        display: inline-block !important;
+    }
+
+    .label-tmpl-val {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .spanHeader25 {
+        width: 25%;
+        display: inline-block;
+    }
+
+    .spanHeader30 {
+        width: 30%;
+        display: inline-block;
+    }
+
+    .spanHeader50 {
+        width: 50%;
+        display: inline-block;
+    }
+
+    .spanHeaderMiddle50 {
+        width: 45%;
+        display: inline-block;
+        text-align: right;
+    }
+
+    .spanHeader100 {
+        width: 100%;
+        display: inline-block;
+    }
+
+    .input70 {
+        width: 70%;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+    }
+
+    .edit-btns-margin {
+        margin-top: 40px;
+    }
+
+    .edit-buttons {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-height: 80px;
+        padding: 7px 2px 0 3px;
+    }
+
+        .edit-buttons .k-button {
+            display: block;
+            clear: both;
+            margin-bottom: 2px;
+        }
+
+    .claimantsDetailsBorder {
+        border: 2px;
+        border-color: #7ec6e3;
+        border-style: solid;
+    }
+
+    .menubar-btn-small {
+        padding: 1px 3px 0px 3px !important;
+        /*color: white;*/
+        margin-right: 0px;
+        /*border:none;*/
+    }
+
+    .menubar-btn-disabled {
+        padding: 1px 3px 0px 3px !important;
+    }
+
+    .menubar-btn {
+        color: white;
+    }
+
+    .k-window {
+        top: 10px !important;
+    }
+
+    /*.mdicolor {
+        color: white;
+        font-size: 22px !important;
+        line-height: 1.156 !important;
+    }*/
+
+    .saveclass {
+        color: #003f59 !important;
+        font-size: 24px !important;
+        line-height: 1 !important;
+    }
+    /*For mobile*/
+    @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .mobile-left-padding {
+            padding-left: 0px;
+        }
+
+        .label-tmpl-firm {
+            width: 104px;
+        }
+
+        .label-tmpl-claimright {
+            width: 83px;
+        }
+
+        .m-matter-side-margins {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .fixed {
+            margin-left: 0px;
+        }
+
+        .m-label-tmpl-country {
+            width: 125px;
+        }
+
+        .badge {
+            white-space: normal;
+        }
+    }
+
+    @media Print {
+        @page {
+            size: A4 landscape;
+        }
+    }
+</style>
+
+<script async src="Scripts/Controllers/MatterInfo/LtigationPopUp.js"></script>
+<script src="Scripts/Controllers/MatterInfoController.js"></script>
+<script async src="Scripts/Controllers/LawFirmLookupController.js"></script>
+<script async src="Scripts/Controllers/LawFirmLookupTimekeeperController.js"></script>
+<script async src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<script src="Scripts/Controllers/MatterInfo/MatterSavedSearchController.js"></script>
+
+<!--<script defer src="Scripts/Controllers/MatterInfo/ClaimSplit.js"></script>
+<script defer src="Scripts/Controllers/CalendarController.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/MatterDirectory.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/Disposition.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/DamageAssessment.js"></script>
+<script defer src="Scripts/Controllers/CloneMatter.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/CloseMatter.js"></script>
+<script defer src="Scripts/Controllers/NotesController.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/DocumentManagement.js"></script>
+<script defer src="Scripts/Controllers/ApproachTrialReportController.js"></script>
+<script defer src="Scripts/Controllers/CaseAssessmentReportController.js"></script>
+<script defer src="Scripts/Controllers/InterimReportController.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/MatterAssignment/AssignMController.js"></script>
+<script defer src="Scripts/Controllers/MatterSummary.js"></script>
+<script defer src="Scripts/Controllers/SettlementStatus.js"></script>
+<script defer src="Scripts/Controllers/ClaimDepartmentController.js"></script>
+<script defer src="Scripts/Controllers/StaffingController.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/BudgetController.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/AttorneyRatingController.js"></script>
+<script defer src="Scripts/Controllers/MatterInfo/BudgetByCompanyController.js"></script>-->
+
+<script type="text/x-kendo-tmpl" id="empty-template">
+    <div class="container-fluid" style="padding-top:10px;"></div>
+</script>
+
+<script async type="text/x-kendo-tmpl" id="detail-template">
+    <div class="container-fluid" style="padding-top: 5px;">
+        <div class="edit-buttons" style="float: right; position: inherit; margin-top: -10px; margin-right: -16px;" ng-show="isclosematter && isFromInvoice && !isPopup">
+            <a class="k-button k-button-icontext k-update-button lookupBtnedit" tabindex="134"><span title="{{Labels.lblSaveMatInf}}" class="mdi mdi-18px mdi-check saveclass"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button lookupBtnedit" ng-click="Closeclaimentpopup()" tabindex="135"><span title="{{Labels.lblCancelMatInf}}" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+        </div>
+        <div class="container-fluid" style="margin-right: 30px;" id="ClaimantInfo">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label id="ClaimantNameLbl" class="label-tmpl">Claimant:&nbsp;</label>
+                            <input name="Claimant" id="ClaimantName" tabindex="115" type="text" class="k-textbox" ng-model="dataItem.Claimant" />
+                        </div>
+                        <div class="form-group" style="margin-right: -22px;">
+                            <input id="PrimaryClaimant" name="PrimaryClaimant" type="checkbox" ng-model="dataItem.PrimaryClaimant" ng-disabled="disablePrimaryClaimant" /><label id="PrimaryClaimantLbl" style="width:145px;" class="label-tmpl">Primary Claimant</label>
+                            <div style="display: inline-block;">
+                                <input id="LowImpact" name="LowImpact" tabindex="116" type="checkbox" ng-model="dataItem.LowImpact" /><label id="LowImpactLbl" class="label-tmpl">Low Impact </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label id="SpecialitiesLbl" class="label-tmpl">Specialities:</label>
+                            <input id="Specialities" name="Specialities" tabindex="117"
+                                   kendo-combo-box k-data-text-field="'Description'" k-data-value-field="'Id'"
+                                   k-data-source="sourceSpecialities" k-placeholder="'{{Labels.SpecialitiesLbl}}'" />
+                        </div>
+                        <div class="form-group">
+                            <input id="LegalOpinion" name="LegalOpinion" type="checkbox" tabindex="118" ng-model="dataItem.LegalOpinion" /><label id="LegalOpinionLbl" class="label-tmpl paddingleft">Legal Opinion </label>
+                        </div>
+                        <div class="form-group">
+                            <label id="TotalSpecialsLbl" class="label-tmpl">Total Specials:&nbsp;</label>
+                            <input id="TotalSpecials" name="TotalSpecials" type="number" onpaste="return false" class="k-textbox" tabindex="119" ng-model="dataItem.TotalSpecials" />
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label id="ClaimantRefLbl" class="label-tmpl">Claimant Reference:&nbsp;</label>
+                            <input id="ClaimantRef" name="ClaimantRef" type="text" tabindex="120" class="k-textbox" ng-model="dataItem.ClaimantRef" />
+                        </div>
+                        <div class="form-group">
+                            <label id="SymbolLbl" class="label-tmpl">Symbol:</label>
+                            <input name="Symbol" id="Symbol"
+                                   kendo-combo-box k-data-text-field="'Description'" k-data-value-field="'Code'" tabindex="121"
+                                   k-data-source="sourceSymbol" k-placeholder="'{{Labels.plcSymbolMatInfo}}'" />
+                            <div class="validator-msg"><span data-for="Symbol" class="k-invalid-msg"></span></div>
+                        </div>
+                        <div class="form-group">
+                            <label id="IssueDisputeLbl" class="label-tmpl">Issue In Dispute:</label>
+                            <input id="IssueDispute" name="IssueDispute"
+                                   kendo-combo-box k-data-text-field="'Name'" k-data-value-field="'Id'" tabindex="122"
+                                   k-data-source="sourceIssueDispute" k-placeholder="'{{Labels.plcIssueInDisMatInfo}}'" />
+                            <div class="validator-msg"><span data-for="IssueDispute" class="k-invalid-msg"></span></div>
+                        </div>
+                        <div class="form-group">
+                            <label id="ProvidedByLbl" class="label-tmpl">Provided By:&nbsp;</label>
+                            <input id="ProvidedBy" name="ProvidedBy" type="text" class="k-textbox" tabindex="123" ng-model="dataItem.ProvidedBy" />
+                        </div>
+                        <div class="form-group">
+                            <label id="TotalWageLossLbl" class="label-tmpl">Total Wage Loss:&nbsp;</label>
+                            <input id="TotalWageLoss" name="TotalWageLoss" type="number" onpaste="return false" class="k-textbox" tabindex="124" ng-model="dataItem.TotalWageLoss" />
+                        </div>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                        <label id="DescriptionLbl" class="label-tmpl">Claimant Description:&nbsp;</label>
+                        <textarea id="Description" ng-model="dataItem.Description" class="k-textbox" tabindex="125" spellcheck="true" style="height:55px">#:Description#</textarea>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group" ng-hide="IsSuperUserArch">
+                        <label id="OpposingLawFirmLbl" class="label-tmpl">Opposing Law Firm:&nbsp;</label>
+                        <input id="OpposingLawFirm" name="OpposingLawFirm" type="text" class="k-textbox" tabindex="126" ng-model="dataItem.OpposingLawFirm" ng-disabled="true" />
+                    </div>
+                    <div class="form-group" ng-hide="IsSuperUserArch">
+                        <label id="OppCounselLbl" class="label-tmpl">Opposing Counsel:&nbsp;</label>
+                        <div style="display:inline-block ;margin-right: -40px;">
+                            <input name="OpposingCounsel" id="OppCounsel" type="text" class="k-textbox form-control" tabindex="127" ng-model="dataItem.OpposingCounsel" onchange="angular.element(this).scope().OpposingChange()" disabled="disabled" />
+                            <button id="OppCounselDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" ng-click="SearchDirectory('','OPC','dataItem.OpposingCounselId', 'dataItem.OpposingCounsel', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                            <button id="OppCounselUnassBtn" kendo-button class="directoryBtn" ng-click="UnAssignOpposingCounsel()" tabindex="128" title="{{Labels.lblUnassignMatInf}}" style="margin-left:-4px">
+                                <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="FileNosLbl" class="label-tmpl">File Nos:&nbsp;</label>
+                        <input id="FileNos" name="FileNos" type="text" class="k-textbox" tabindex="129" ng-model="dataItem.FileNos" />
+                    </div>
+
+                    <fieldset style="margin-right: -15px; padding-right: 0.5em;">
+                        <legend id="KeyDates" style="font-size:16px; margin-bottom:0px;">Key Dates</legend>
+                        <div class="form-group">
+                            <label id="SuitFiledLbl" class="label-tmpl">Suit Filed:&nbsp;</label>
+                            <input kendo-date-picker id="SuitFiled" ng-model="dataItem.SuitFiled" tabindex="130" />
+                        </div>
+                        <div class="form-group">
+                            <label id="ProcessServedLbl" class="label-tmpl">Process Served:&nbsp;</label>
+                            <input kendo-date-picker id="ProcessServed" ng-model="dataItem.ProcessServed" tabindex="131" />
+                        </div>
+                        <div class="form-group">
+                            <label id="AnswerDueLbl" class="label-tmpl">Answer Due:&nbsp;</label>
+                            <input kendo-date-picker id="AnswerDue" ng-model="dataItem.AnswerDue" tabindex="132" />
+                        </div>
+                        <div class="form-group">
+                            <label id="AnswerFiledLbl" class="label-tmpl">Answer Filed:&nbsp;</label>
+                            <input kendo-date-picker id="AnswerFiled" ng-model="dataItem.AnswerFiled" tabindex="133" />
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row" id="coverageGrid" style="margin-bottom:5px;" ng-hide="(MatterData.MatterStatus == 'Closed' || CompanyTypeCode == 'L')"></div>
+            <div class="row" id="ReserveSplitDiv" ng-show="CarrierCustomerInd">
+                <label id="EnReserveSplitLbl" class="label-tmpl">Enable Reserve Split</label><input id="EnReserveSpilt" name="EnReserveSpilt" type="checkbox" ng-model="dataItem.ReserveSpiltInd" />
+            </div>
+        </div>
+    </div>
+</script>
+<!--Search Template --------------------------------------------------------->
+<script async type="text/x-kendo-tmpl" id="templateSearchInfo">
+    <div ng-include src="'PanelLoader'"></div>
+    <div class="container-fluid k-widget mobile-left-padding" style="padding-top:5px;" id="SearchInfo">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="MatterNameLbl" class="label-tmpl" style="width:165px">Matter Name:</label>
+                <input name="MatterName" id="MatterName" type="text" class="form-control k-textbox" tabindex="1" ng-model="MatterData.MatterName" onkeyup="ValidateSpclChars('MatterName');" style="width: 100%; max-width: none;" />
+            </div>
+            <div class="form-group">
+                <label id="DivisionAndOfficeLbl" class="label-tmpl" style="width:165px">Division / Division Office:</label>
+                <input id="DivisionAndOffice"
+                       tabindex="2"
+                       kendo-combo-box
+                       k-data-text-field="'DivAndOfficeName'"
+                       k-data-value-field="'DivAndOfficeId'"
+                       k-data-source="sourceDivisionAndOffice"
+                       style="width: 100%; max-width: none;" k-placeholder="'Division / Division Office'" />
+            </div>
+            <div class="form-group">
+                <label id="PreExistingMatterLbl" style="width:170px" class="label-tmpl">Pre-Existing Matter </label><input id="PreExistingMatter" name="PreExistingMatter" type="checkbox" tabindex="6" ng-disabled="DisablePreExistingMatter" ng-model="MatterData.PreExistingMatter" />
+            </div>
+            <div class="form-group">
+                <label id="VcoLbl" style="width:170px" class="label-tmpl">V. Co. </label><input id="Vco" name="Vco" type="checkbox" tabindex="7" ng-model="MatterData.Vco" />
+            </div>
+            <div class="form-group">
+                <label id="rl2ParentCrLbl" style="width:170px" class="label-tmpl">Recap to Parent Matter's Claim Handler</label><input id="rl2ParentCr" name="rl2ParentCr" type="checkbox" tabindex="7" ng-model="MatterData.rl2ParentCr" ng-disabled="!DisablePreExistingMatter" />
+            </div>
+            <div class="form-group">
+                <label class="label-tmpl"></label><div ng-show="OptsSec" style="text-align:center"><label id="OptsLbl" class="label-tmpl">Opts:</label><button id="btn_options" tabindex="8" ng-model="SelectProcessingOption" ng-click="OptsBtnSelectProcessingOption()" ng-disabled="$scope.disableButton" data-translate>#:Options#</button></div>
+                <label id="OptsSuccessLbl" ng-model="Message" style="margin-left:170px" ng-show="show_Message" ng-hide="true" ng-bind="Labels.SavedSucessfully" />
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="MatterEffDtLbl" class="label-tmpl">Matter Eff Dt&nbsp;</label>
+                <input id="MatterEffDt" name="MatterEffDt" tabindex="3" ng-model="MatterData.MatterEffectiveDate" disabled="disabled">
+            </div>
+            <div class="form-group">
+                <label id="MatterStatusLbl" class="label-tmpl">Matter Status&nbsp;</label>
+                <input id="MatterStatus" name="MatterStatus" type="text" class="form-control k-textbox" tabindex="4" ng-model="MatterData.MatterStatus" disabled="disabled" />
+            </div>
+            <div class="form-group">
+                <label id="CaseLevelIdLbl" class="label-tmpl" ng-bind="Labels.CaseLevelId"></label>
+                <input id="CaseLevelId" name="CaseLevelId" type="text" class="form-control  k-textbox" tabindex="5" ng-model="MatterData.CaseLevelId" disabled="disabled" />
+            </div>
+            <div class="form-group">
+                <label id="MatterClosedDtLbl" class="label-tmpl">Closed Date&nbsp;</label>
+                <input id="MatterClosedDt" type="text" class="form-control k-textbox" tabindex="3" ng-model="MatterData.MatterClosedDate" disabled="disabled">
+            </div>
+            <div class="form-group">
+                <label id="MatterRateEffDtLbl" class="label-tmpl">Matter Rate Eff Dt&nbsp;</label>
+                <input id="MatterRateEffDt" name="MatterRateEffDt" tabindex="7" ng-model="MatterData.MatterRateEffectiveDate">
+            </div>
+    <!-- rajnarayananv -->
+            <div class="form-group">
+                <label id="CatastropheCodeLabel" class="label-tmpl">Catastrophe Code</label>
+                <input name="CatastropheCode" id="CatastropheCode" kendo-combo-box k-data-text-field="'Description'" k-data-value-field="'Code'" tabindex="121" k-data-source="sourceCatastropheCode" k-placeholder="''" />
+            </div>
+            <div class="form-group" ng-show="ShowBudgetTypeInd=='Y' && Option=='ManagedMatter' && Budgeting">
+                <label id="BudgetTypeLabel" class="label-tmpl">Budget Type</label>
+                <label id="BudgetTypeValue" class="label-tmpl3">{{vBudgetType}}</label>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <!--<div class="form-group" style="padding-left:20%">
+                <label id="PreExistingMatterLbl" class="label-tmpl">Pre-Existing Matter </label><input id="PreExistingMatter" name="PreExistingMatter" type="checkbox" tabindex="6" ng-model="MatterData.PreExistingMatter" />
+            </div>
+            <div class="form-group" style="padding-left:20%">
+                <label id="VcoLbl" class="label-tmpl">V. Co. </label><input id="Vco" name="Vco" type="checkbox" tabindex="7" ng-model="MatterData.Vco" />
+            </div>
+            <div class="form-group">
+                <label class="label-tmpl"></label><div ng-show="OptsSec" style="text-align:center"><label id="OptsLbl" class="label-tmpl">Opts:</label><button id="btn_options" tabindex="8" ng-model="SelectProcessingOption" ng-click="OptsBtnSelectProcessingOption()" ng-disabled="$scope.disableButton" data-translate>#:Options#</button></div>
+                <label id="OptsSuccessLbl" ng-model="Message" style="margin-left:160px" ng-show="show_Message" ng-hide="true" ng-bind="Labels.SavedSucessfully" />
+            </div>-->
+            <div class="form-group" ng-if="VisibleMiMatAssignedAuditor">
+                <label id="lblMiMatAssignedAuditor" class="label-tmpl">{{Labels.lblAssignedAuditor}}</label>
+                <input id="MiMatAssignedAuditor" ng-disabled="disableMiMatAssignedAuditor"
+                       tabindex="2"
+                       kendo-drop-down-list
+                       k-data-text-field="'AuditorName'"
+                       k-data-value-field="'AuditorId'"
+                       k-data-source="MatterData.AssignedAuditor" ng-model="MatterData.SelectedAuditor"
+                       style="width: 40%; max-width: none;" k-placeholder="'Auditor Name'"
+                       k-change="'HandleClearAuditorRevCb()'" />
+            </div>
+            <div class="form-group" ng-if="VisibleMiMatAuditorRev">
+                <label id="lblMiMatAuditorRev" class="label-tmpl">{{Labels.lblAuditorReviewed}}</label><input id="MiMatAuditorRev" name="MiMatAuditorRev" type="checkbox" tabindex="7" ng-model="MatterData.AuditorReviewed" ng-disabled="disableMiMatAuditorRev" />
+            </div>
+            <div ng-model="maindivSelectprocessingoption" id="maindivSelectprocessingoption" ng-show="showme">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label id="ChooseOptsLbl" class="label-tmpl"></label>
+                        <input name="ChooseOpts1" id="rd_NP" ng-hide="!NonPanelDivInd" type="radio" ng-model="OptionNP" value="NP" tabindex="9" ng-disabled="true" />&nbsp; <label id="rd_NPLbl" ng-hide="!NonPanelDivInd" class="label-tmpl">{{Labels.lblNP}}</label>
+                        <br /><p ng-hide="NonPanelDivInd">
+                            <input name="ChooseOpts" id="rd_Ebilling" type="radio" ng-model="Option" value="Ebilling" ng-click="SelectEbilling()" tabindex="9" ng-disabled="maindivSelectprocessingoption" />&nbsp; <label id="rd_EbillingLbl" class="label-tmpl" style="width:100px"> {{Labels.Ebillingonly}}</label>
+                            <br /><input name="ChooseOpts" id="rd_ManagedMatter" type="radio" ng-click="SelectManaged()" ng-model="Option" tabindex="10" value="ManagedMatter" ng-disabled="maindivSelectprocessingoption" />&nbsp; <label id="rd_ManagedMatterLbl" class="label-tmpl" style="width:100px"> {{Labels.ManagedMatter}}</label>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-sm-6" style="max-height: 81px;">
+                    <div class="form-group" id="ManagedMatter" ng-hide="Option=='Ebilling' || Option=='NP'">
+                        <fieldset style="width: 100%;">
+                            <legend>{{Labels.RequriedOptions}}</legend>
+                            <input id="chk_planning" type="checkbox" ng-model="Planning" ng-change="selectprocessingoption_managedmatter()" tabindex="11" ng-disabled="maindivSelectprocessingoption" /> &nbsp;<label id="chk_planningLbl" class="label-tmpl" style="width:100px;margin: 0px;" ></label> <br />
+                            <input id="chk_staffing" type="checkbox" ng-model="Staffing" ng-change="selectprocessingoption_managedmatter()" tabindex="12" ng-disabled="maindivSelectprocessingoption" />&nbsp; <label id="chk_staffingLbl" class="label-tmpl" style="width:100px;margin: 0px;" ></label> <br />
+                            <input id="chk_budgeting" type="checkbox" ng-model="Budgeting" ng-change="selectprocessingoption_managedmatter()" tabindex="13" ng-disabled="maindivSelectprocessingoption" />&nbsp; <label id="chk_budgetingLbl" class="label-tmpl" style="width:100px;margin: 0px;" ></label> <br />
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="form-group"  id="MatterStatusDisplay" ng-hide="Option=='Ebilling' || Option=='NP'">
+                    <fieldset style="width:85%;float:right;    margin-right: 3px;margin-bottom: 2px;">
+                        <legend>{{Labels.MatterTaskStatusLbl}}</legend>
+                        <label id="PlanningTaskLbl" class="label-tmpl2">&nbsp;</label> <label id="PlanningStatusLbl" class="label-tmpl3" >{{varPlanningStatus}} </label><br />
+                        <label id="StaffingTaskLbl" class="label-tmpl2">&nbsp;</label> <label id="StaffingStatusLbl" class="label-tmpl3" >{{varStaffingStatus}} </label><br />
+                        <label id="BudgetingTaskLbl" class="label-tmpl2">&nbsp;</label> <label id="BudgetingStatusLbl" class="label-tmpl3">{{varBudgettingStatus}} </label><br />
+                    </fieldset>
+                </div>
+                <!--<div style="padding-left:43%">
+                    <button kendo-button ng-model="SelectProcessingOption" ng-bind="Labels.Save" ng-click="SaveSelectProcessingOption()" data-translate />
+                    <button kendo-button ng-model="CancelProcessingOption" ng-click="CancelSelectProcessingOption()" ng-bind="Labels.cancel" />
+                </div>-->
+                <!--<br /><br />-->
+            </div>
+
+        </div>
+    </div>
+    <div class="edit-buttons" ng-show="isclosematter && isFromInvoice && !isPopup">
+        <!--<a class="k-button k-button-icontext k-update-button lookupBtnedit" href="" ng-click="SaveMatter(true)" ng-disabled="MatterChangesNotExist()">
+
+            <span title="{{Labels.lblSaveMatInf}}" tabindex="68" class="mdi saveclass mdi-18px mdi-content-save"></span>
+        </a>-->
+        <a class="k-button k-button-icontext k-cancel-button lookupBtnedit" href="" ng-click="CancelMatterSearch()" ng-disabled="MatterChangesNotExist()"><span tabindex="15" title="{{Labels.lblCancelMatInf}}" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+    </div>
+
+</script>
+
+<!--Status Template --------------------------------------------------------->
+<script async type="text/x-kendo-tmpl" id="templateStatusInfo">
+    <div ng-include src="'PanelLoader'"></div>
+    <div class="container-fluid k-widget mobile-left-padding" id="firmstatustemplateinfo" style="padding-top:5px;">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="MatterFirmLbl" class="label-tmpl-firm">Firm:</label>
+                <input name="MatterFirm" id="MatterFirm" type="text" class="form-control k-textbox" tabindex="16" readonly="readonly" ng-model="MatterStatusInfo.Firm" disabled="disabled" />
+                <button kendo-button id="LawfirmBtn" tabindex="17" title="{{Labels.LawfirmLookup}}" class="lookupBtn" ng-click="SearchLawFirm('#:MatterFirm#', '#:MatterStatusInfo.Status#','MatterStatusInfo.FirmId','MatterStatusInfo.Firm')"><i class="mdi mdi-18px mdicolor2 mdi-scale-balance"></i></button>
+                <button kendo-button id="lfListBtn" tabindex="18" title="{{Labels.MatterFirms}}" class="lookupBtn" ng-click="LawFirmList('MatterStatusInfo.MatterId','MatterStatusInfo.Firm')"><i class="mdi mdi-18px mdicolor2 mdi-account-card-details-outline"></i></button>
+            </div>
+            <div class="form-group">
+                <label id="LFOfficeCtrlLbl" class="label-tmpl-firm">Office:</label>
+                <input id="LFOfficeCtrl"
+                       kendo-combo-box="LFOfficeCtrl" k-data-text-field="'OfficeName'" k-data-value-field="'OfficeId'" ng-model="MatterStatusInfo.Office" tabindex="19"
+                       k-data-source="sourceLFOffice" k-placeholder="''" />
+
+            </div>
+            <div class="form-group">
+                <label id="ContactLbl" class="label-tmpl-firm">Contact:</label>
+                <input name="Contact" id="Contact" type="text" class="form-control k-textbox" title="{{MatterStatusInfo.Contact}}" ng-model="MatterStatusInfo.Contact" disabled="disabled" tabindex="20" />
+                <button kendo-button id="ContactDirBrn" class="directoryBtn" ng-disabled="!FirmSelected" title="{{Labels.lblAssignMatInf}}" ng-click="SearchDirectory('', 'LFA','MatterStatusInfo.ContactId','MatterStatusInfo.Contact', 'EmailId')" tabindex="21">
+                    <i class="mdi mdi-18px mdi-account mdicolor2"></i>
+                </button>
+                <button kendo-button id="ContactRmBtn" class="directoryBtn" ng-disabled="!FirmSelected" ng-click="UnAssignContact()" title="{{Labels.lblUnassignMatInf}}" tabindex="22">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="LeadAttorneyLbl" class="label-tmpl-firm">Lead Attorney:</label>
+                <input name="LeadAttorney" id="LeadAttorney" type="text" class="form-control k-textbox" ng-model="MatterStatusInfo.LeadAttorney" disabled="disabled" tabindex="23" />
+                <button kendo-button id="LeadAttorneyDirBtn" class="directoryBtn" ng-hide="hideLeadAttorneyBtn" ng-disabled="AttrIcon || !FirmSelected" ng-click="SearchDirectory('','LFA','MatterStatusInfo.LeadAttorneyId','MatterStatusInfo.LeadAttorney', 'MatterStatusInfo.LeadAttorneyEmail')" title="{{Labels.lblAssignMatInf}}" tabindex="24">
+                    <i class="mdi mdi-18px mdi-account mdicolor2"></i>
+                </button>
+                <button kendo-button id="LeadAttorneyRmBtn" class="directoryBtn" ng-hide="hideLeadAttorneyBtn" ng-disabled="!FirmSelected" ng-click="UnAssignLeadAttorney()" title="{{Labels.lblUnassignMatInf}}" tabindex="25">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="StatusStatusLbl" class="label-tmpl-firm">Status:</label>
+                <input name="StatusStatus" id="StatusStatus" type="text" class="form-control k-textbox" ng-model="MatterStatusInfo.Status" disabled="disabled" tabindex="28" />&nbsp;
+                <div id="nav-user-info-icon" ng-show="MatterStatusInfo.Status=='Unassigned'" class="glyphicon glyphicon-info-sign" uib-tooltip="{{Labels.MATN_UnassignedMsg}}"></div>
+            </div>
+            <div class="form-group">
+                <label id="DateAssignedLbl" class="label-tmpl-firm">Date Assigned:</label>
+                <input name="DateAssigned" id="DateAssigned" type="text" class="form-control k-textbox" ng-model="MatterStatusInfo.DateAssigned" disabled="disabled" tabindex="29" />
+            </div>
+            <div class="form-group">
+                <label id="DateAcceptedDeclinedLbl" class="label-tmpl-firm">Date Accepted/Declined:</label>
+                <input name="DateAcceptedDeclined" id="DateAcceptedDeclined" type="text" class="form-control k-textbox" ng-model="MatterStatusInfo.DateAcceptedDeclined" disabled="disabled" tabindex="30" />
+            </div>
+            <div class="form-group">
+                <label id="AttorneyTypeCtrlLbl" class="label-tmpl-firm">Attorney Type:</label>
+                <input id="AttorneyTypeCtrl"
+                       kendo-combo-box="AttorneyTypeCtrl" k-data-text-field="'Name'" k-data-value-field="'Id'" ng-model="MatterStatusInfo.AttorneyType" tabindex="31"
+                       k-data-source="sourceAttorneyType" k-placeholder="''" />
+            </div>
+
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="LawfirmCaseNumberLbl" class="label-tmpl-firm">Law Firm Case Number:</label>
+                <input name="LawfirmCaseNumber" id="LawfirmCaseNumber" type="text" class="k-textbox" ng-model="MatterStatusInfo.LawfirmCaseNumber" tabindex="26" />
+            </div>
+            <div class="form-group">
+                <label id="UnauditedFeesLbl" class="label-tmpl-firm">Unaudited Fees:</label>
+                <input name="UnauditedFees" kendo-numeric-text-box id="UnauditedFees" type="text" ng-model="MatterStatusInfo.UnauditedFees" tabindex="27" />
+            </div>
+            <div class="form-group">
+                <label id="UnauditedExpensesLbl" class="label-tmpl-firm">Unaudited Expenses:</label>
+                <input name="UnauditedExpenses" kendo-numeric-text-box id="UnauditedExpenses" type="text" ng-model="MatterStatusInfo.UnauditedExpenses" ng-blur="UnauditedExpenses_click()" tabindex="32" />
+            </div>
+            <div class="form-group">
+                <label id="SubrogationLbl" ng-show="IsSubrogationVisi" class="label-tmpl-firm">Is related to Subrogation</label>
+                <input id="Subrogation" ng-show="IsSubrogationVisi" name="Subrogation" type="checkbox" ng-model="MatterStatusInfo.relTOSubrogationInd" tabindex="33" />
+            </div>
+            <div class="form-group">
+                <label id="RemainingDeductibleLbl" class="label-tmpl-firm">Remaining Deductible</label>
+                <input name="RemainingDeductible" kendo-numeric-text-box ng-disabled="true" id="RemainingDeductible" type="text" ng-model="RemainingDeductible" tabindex="33" />
+            </div>
+        </div>
+    </div>
+    <div class="edit-buttons" ng-show="isclosematter && isFromInvoice && !isPopup">
+        <!--<a class="k-button k-button-icontext k-update-button lookupBtnedit" href="" ng-click="SaveMatter(true)" ng-disabled="StatusChangesNotExist()">
+
+            <span title="{{Labels.lblSaveMatInf}}" tabindex="68" class="mdi saveclass mdi-18px mdi-content-save">
+            </span>
+        </a>-->
+        <a class="k-button k-button-icontext k-cancel-button lookupBtnedit" href="" ng-click="CancelFirmStatus()" ng-disabled="StatusChangesNotExist()"><span tabindex="35" title="{{Labels.lblCancelMatInf}}" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+    </div>
+</script>
+
+<!--Claim Template --------------------------------------------------------->
+<script async type="text/x-kendo-tmpl" id="templateClaimInfo">
+    <div ng-include src="'PanelLoader'"></div>
+    <div class="container-fluid k-widget mobile-left-padding" id="claimForm" style="padding-top:5px;">
+        <div class="col-xs-12 col-sm-8 mobile-left-padding">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label id="ClaimNumberLbl" class="label-tmpl">Claim Number:</label>
+                    <input name="ClaimNumber" id="ClaimNumber" type="text" class="k-textbox" ng-model="MatterClaimInfo.ClaimNumber" tabindex="36" />
+                </div>
+                <div class="form-group">
+                    <label id="ReferenceIdLbl" class="label-tmpl">Reference ID:</label>
+                    <input name="ReferenceId" id="ReferenceId" type="text" class="k-textbox" ng-model="MatterClaimInfo.ReferenceId" tabindex="37" />
+                </div>
+                <div class="form-group">
+                    <label id="LossLocationLbl" class="label-tmpl">Loss Location:</label>
+                    <div style="display: inline-block !important;">
+                        <input id="LossCountry"
+                               kendo-combo-box k-data-text-field="'Country'" k-data-value-field="'CountryID'" tabindex="38"
+                               k-data-source="sourceCountry" k-placeholder="'Country'" style="width:80px;" />
+                        <input id="LossState"
+                               kendo-combo-box k-data-text-field="'State'" k-data-value-field="'StateID'" tabindex="39"
+                               k-data-source="sourceState" k-placeholder="'State'" style="width:110px;" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label id="LossCityLbl" class="label-tmpl">Loss City:</label>
+                    <input name="LossCity" id="LossCity" type="text" class="k-textbox" ng-model="MatterClaimInfo.LossCity" tabindex="40" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label id="DateOfLossLbl" class="label-tmpl">Date of Loss:</label>
+                    <input id="DateOfLoss" name="DateOfLoss" ng-model="MatterClaimInfo.DateOfLoss" tabindex="41" />
+                    <span class="k-invalid-msg" data-for="DateOfLoss"></span>
+                </div>
+                <div class="form-group">
+                    <label id="DateOfNoticeLbl" class="label-tmpl">Date of Notice:&nbsp;</label>
+                    <input id="DateOfNotice" name="DateOfNotice" ng-model="MatterClaimInfo.DateOfNotice" tabindex="42" />
+                    <span class="k-invalid-msg" data-for="DateOfNotice"></span>
+                </div>
+                <div class="form-group">
+                    <label id="ShareLbl" class="label-tmpl">Share %:</label>
+                    <input name="Share" id="Share" type="text" tabindex="43"
+                           ng-model="MatterClaimInfo.Share" />
+                    <span class="k-invalid-msg" data-for="Share"></span>
+                </div>
+                <div class="form-group">
+                    <label id="LossCountyLbl" class="label-tmpl">County:</label>
+                    <input id="LossCounty" tabindex="44"
+                           kendo-combo-box="lossCountyCtrl" k-data-text-field="'Name'" k-data-value-field="'Id'"
+                           k-data-source="sourceCounty" k-placeholder="''">
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-12">
+                <div class="form-group">
+                    <label id="DescriptionDescriptionLbl" class="label-tmpl">Description:</label>
+                    <textarea name="Description" id="DescriptionDescription" type="text" class="k-textbox" ng-model="MatterClaimInfo.Description" style="width:69.8%;" tabindex="45"></textarea>
+                </div>
+                <div class="form-group">
+                    <label id="PotentialThirdPartiesLbl" class="label-tmpl">Potential 3rd Parties:</label>
+                    <textarea name="PotentialThirdParties" id="PotentialThirdParties" type="text" class="k-textbox" ng-model="MatterClaimInfo.PotentialThirdParties" style="width:69.8%;" tabindex="46"></textarea>
+                </div>
+                <div class="form-group">
+                    <label id="SensitiveClaimLbl" class="label-tmpl">Sensitive Claim</label> <input name="SensitiveClaim" id="SensitiveClaim" type="checkbox" ng-model="MatterClaimInfo.SensitiveClaim" tabindex="47" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 paddingdiv">
+            <div class="form-group">
+                <label id="ClaimHandlerLbl" class="label-tmpl-claimright">Claim Handler:</label>
+                <input name="ClaimHandler" id="ClaimHandler" type="text" class="form-control k-textbox" ng-model="MatterClaimInfo.ClaimHandler" disabled="disabled" tabindex="48" />
+                <button kendo-button id="ClaimHandlerDirBtn" class="directoryBtn" title="{{Labels.lblAssignMatInf}}" ng-click="SearchDirectory('','D04','MatterClaimInfo.ClaimHandlerId','MatterClaimInfo.ClaimHandler', 'EmailId')" tabindex="49">
+                    <i class="mdi mdi-18px mdi-account mdicolor2"></i>
+                </button>
+                <button id="ClaimHandlerRmBtn" ng-disabled="disable" kendo-button class="directoryBtn" ng-click="UnAssignClaimHandler()" title="{{Labels.lblUnassignMatInf}}" tabindex="50">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="ClaimHandlerSecLbl" class="label-tmpl-claimright" />&nbsp;</label>
+                <input name="ClaimHandlerSec" id="ClaimHandlerSec" type="text" class="form-control k-textbox" ng-model="MatterClaimInfo.ClaimHandlerSec" disabled="disabled" tabindex="51" />
+                <button id="ClaimHandlerSecDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="52" ng-click="SearchDirectory('','D04','MatterClaimInfo.ClaimHandlerSecId','MatterClaimInfo.ClaimHandlerSec', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="ClaimHandlerSecRmBtn" ng-disabled="disable" kendo-button class="directoryBtn" tabindex="53" ng-click="UnAssignClaimHandlerSec()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="ClaimSupervisorLbl" class="label-tmpl-claimright">Supervisor:</label>
+                <input name="ClaimSupervisor" id="ClaimSupervisor" type="text" class="form-control k-textbox" ng-model="MatterClaimInfo.ClaimSupervisor" disabled="disabled" tabindex="54" />
+                <button id="ClaimSupervisorDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="55" ng-click="SearchDirectory('','D05','MatterClaimInfo.ClaimSupervisorId','MatterClaimInfo.ClaimSupervisor', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="ClaimSupervisorRmBtn" ng-disabled="disable" kendo-button class="directoryBtn" tabindex="56" ng-click="UnAssignClaimSupervisor()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="ClaimSupervisorSecLbl" class="label-tmpl-claimright" />&nbsp;</label>
+                <input id="ClaimSupervisorSec" name="ClaimSupervisorSec" type="text" class="form-control k-textbox" ng-model="MatterClaimInfo.ClaimSupervisorSec" disabled="disabled" tabindex="57" />
+                <button id="ClaimSupervisorSecDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="58" ng-click="SearchDirectory('','D05','MatterClaimInfo.ClaimSupervisorSecId','MatterClaimInfo.ClaimSupervisorSec', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="ClaimSupervisorSecRmBtn" ng-disabled="disable" kendo-button tabindex="59" class="directoryBtn" ng-click="UnAssignClaimSupervisorSec()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="ClaimManagerLbl" class="label-tmpl-claimright">Manager:</label>
+                <input name="ClaimManager" id="ClaimManager" type="text" class="form-control k-textbox" ng-model="MatterClaimInfo.ClaimManager" disabled="disabled" tabindex="60" />
+                <button id="ClaimManagerDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="61" ng-click="SearchDirectory('','D06','MatterClaimInfo.ClaimManagerId','MatterClaimInfo.ClaimManager', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="ClaimManagerRmBtn" ng-disabled="disable" kendo-button class="directoryBtn" tabindex="62" ng-click="UnAssignClaimManager()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="ClaimManagerSecLbl" class="label-tmpl-claimright" />&nbsp;</label>
+                <input name="ClaimManagerSec" id="ClaimManagerSec" type="text" class="form-control k-textbox" ng-model="MatterClaimInfo.ClaimManagerSec" disabled="disabled" tabindex="63" />
+                <button id="ClaimManagerSecDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="64" ng-click="SearchDirectory('','D06','MatterClaimInfo.ClaimManagerSecId','MatterClaimInfo.ClaimManagerSec', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="ClaimManagerSecRmBtn" ng-disabled="disable" kendo-button class="directoryBtn" tabindex="65" ng-click="UnAssignClaimManagerSec()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="ClaimStatusLbl" class="label-tmpl-claimright">Claim Status:</label>
+                <input id="ClaimStatus"
+                       kendo-combo-box="ClaimStatusCtrl" k-data-text-field="'Description'" k-data-value-field="'Code'" tabindex="66"
+                       k-data-source="sourceClaimStatus" k-placeholder="''" />
+            </div>
+            <div class="form-group">
+                <label id="ClaimDeptLbl" class="label-tmpl-claimright">Claim Dept:</label>
+                <input name="ClaimDept" id="ClaimDept" type="text" class="k-textbox" ng-model="MatterClaimInfo.ClaimDept" tabindex="67" />
+            </div>
+            <div class="form-group">
+                    <label id="StrategyLbl" class="label-tmpl-claimright">Strategy:</label>
+                    <input id="Strategy" tabindex="68" kendo-combo-box="strategyCtrl" k-data-text-field="'StrategyName'" k-data-value-field="'StrategyId'"
+                           k-data-source="sourceStrategyData" k-placeholder="''">
+            </div>
+
+        </div>
+    </div>
+    <div class="edit-buttons" ng-show="isclosematter && isFromInvoice  && !isPopup">
+        <!--<a class="k-button k-button-icontext k-update-button lookupBtnedit" href="" ng-click="SaveClaimInfo(true)" ng-disabled="ClaimInfoChangesNotExist()"><span title="{{Labels.lblSaveMatInf}}" tabindex="68" class="mdi saveclass mdi-18px mdi-content-save"></span></a>-->
+        <a class="k-button k-button-icontext k-cancel-button lookupBtnedit" href="" ng-click="CancelClaimInfo()" ng-disabled="ClaimInfoChangesNotExist()"><span title="{{Labels.lblCancelMatInf}}" tabindex="69" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+    </div>
+</script>
+
+<!--Country Template --------------------------------------------------------->
+<script async type="text/x-kendo-tmpl" id="templateCountryInfo">
+    <div ng-include src="'PanelLoader'"></div>
+    <div class="container-fluid k-widget mobile-left-padding" id="CountryInfo" style="padding-top:5px;">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="LitVenueCountryLbl" class="label-tmpl">Country:&nbsp;</label>
+                <input id="LitVenueCountry" kendo-combo-box class="select-tmpl" tabindex="71"
+                       k-placeholder="''"
+                       k-data-text-field="'Country'" k-auto-bind="true"
+                       k-data-value-field="'CountryID'"
+                       k-min-length="3"
+                       k-data-source="sourceVenueCountry" disabled="disabled" />
+
+            </div>
+            <div class="form-group">
+                <label id="LitVenueJurisTypeLbl" class="label-tmpl">Juris Type:&nbsp;</label>
+                <input id="LitVenueJurisType"
+                       k-placeholder="''"
+                       kendo-combo-box class="select-tmpl" tabindex="72"
+                       k-data-text-field="'Description'"
+                       k-data-value-field="'Code'"
+                       k-min-length="3"
+                       k-data-source="sourceJurisdiction" />
+
+            </div>
+            <div class="form-group">
+                <label id="LitVenueStateLbl" class="label-tmpl">State/Prov:&nbsp;</label>
+                <input id="LitVenueState" kendo-combo-box class="select-tmpl" tabindex="73"
+                       k-placeholder="''"
+                       k-data-text-field="'State'"
+                       k-data-value-field="'StateId'"
+                       k-min-length="3"
+                       k-data-source="sourceVenueState" />
+
+            </div>
+            <div class="form-group">
+                <label id="LitVenueFedDistrictLbl" class="label-tmpl">Fed. District:&nbsp;</label>
+                <input id="LitVenueFedDistrict" kendo-combo-box class="select-tmpl" tabindex="74"
+                       k-placeholder="''"
+                       k-data-text-field="'Name'"
+                       k-data-value-field="'Id'"
+                       k-min-length="3"
+                       k-data-source="sourceDistricts" />
+            </div>
+            <div class="form-group">
+                <label id="LitVenueCountyLbl" class="label-tmpl">County:&nbsp;</label>
+                <input id="LitVenueCounty" kendo-combo-box class="select-tmpl" tabindex="75"
+                       k-placeholder="''"
+                       k-data-text-field="'Name'"
+                       k-data-value-field="'Id'"
+                       k-min-length="3"
+                       k-data-source="sourceVenueCounty" />
+            </div>
+            <div class="form-group">
+                <label id="LitVenueDefendantsLbl" class="label-tmpl">Defendants:&nbsp;</label><textarea id="LitVenueDefendants" name="LitVenueDefendants" tabindex="76" class="k-textbox" ng-model="MatterVenueInfo.Defendants" spellcheck="true"></textarea>
+            </div>
+            <div class="form-group">
+                <label id="PlaintifIsLbl" class="label-tmpl pull-left">Plaintiff Is:&nbsp;</label>
+                <ul class="list-unstyled pull-left" id="PlaintifIs">
+                    <li>
+                        <input name="rbProvider" tabindex="77" id="Provider" type="radio" ng-model="MatterVenueInfo.PlaintiffIs" ng-change="PlaintiffChange()" ng-value="true" />
+                        <label id="ProviderLbl" class="label-tmpl"> Provider</label>
+                    </li>
+                    <li>
+                        <input name="rbProvider" tabindex="78" id="claimant" type="radio" ng-model="MatterVenueInfo.PlaintiffIs" ng-change="PlaintiffChange()" ng-value="false" />
+                        <label id="claimantLbl" class="label-tmpl"> Claimant</label>
+                    </li>
+                </ul>
+            </div>
+            <div class="form-group">
+                <label id="LitVenuePlaintiffLbl" class="label-tmpl">Plaintiff:&nbsp;</label><textarea id="LitVenuePlaintiff" name="LitVenuePlaintiff" rows="6" class="k-textbox" ng-model="MatterVenueInfo.Plaintiff" spellcheck="true" tabindex="79" disabled="disabled" style="max-height:45px;"></textarea>
+            </div>
+        </div>
+        <div class="col-sm-4 paddingdiv">
+            <div class="form-group">
+                <label id="LitVenueJurisdictionLbl" class="label-tmpl-claimright">Jurisdiction:&nbsp;</label>
+                <input id="LitVenueJurisdiction" kendo-combo-box class="select-tmpl" tabindex="80"
+                       k-placeholder="''"
+                       k-data-text-field="'Description'"
+                       k-data-value-field="'Code'"
+                       k-min-length="3"
+                       k-data-source="sourceJurisType" />
+            </div>
+            <div class="form-group">
+                <label id="LitVenueCourtLbl" class="label-tmpl-claimright">Court:&nbsp;</label>
+                <input id="LitVenueCourt" kendo-combo-box class="select-tmpl" tabindex="81"
+                       k-placeholder="''"
+                       k-data-text-field="'Name'"
+                       k-data-value-field="'Id'"
+                       k-min-length="3"
+                       k-data-source="sourceCourts" />
+            </div>
+            <div class="form-group">
+                <label id="LitVenueJudgeLbl" class="label-tmpl-claimright">Judge:&nbsp;</label>
+                <input id="LitVenueJudge" name="LitVenueJudge" tabindex="82" ng-model="MatterVenueInfo.Judge" type="text" class="form-control k-textbox select-tmpl" disabled="disabled" />
+                <button id="LitVenueJudgeDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="83" ng-click="SearchDirectory('','JUD','MatterVenueInfo.JudgeId','MatterVenueInfo.Judge', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="LitVenueJudgeRmBtn" kendo-button class="directoryBtn" tabindex="84" ng-click="UnAssignJudge()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="LitVenueDocketNumberLbl" class="label-tmpl-claimright">Docket No.:&nbsp;</label>
+                <input id="LitVenueDocketNumber" name="LitVenueDocketNumber" tabindex="85" ng-model="MatterVenueInfo.DocketNo" type="text" class="k-textbox" />
+                <button  ng-show="ldaFlag" id="LitVenueDocketNumberBtn" kendo-button class="docketBtn" title="{{Labels.lblAssignMatInf}}" tabindex="83" ng-click="LitigationPopUp()"><span class="glyphicon glyphicon-question-sign"></span></button>
+            </div>
+            <div class="form-group">
+                <label id="LitVenueCaptionLbl" class="label-tmpl-claimright">Caption:&nbsp;</label><textarea id="LitVenueCaption" name="LitVenueCaption" rows="4" tabindex="86" class="k-textbox" ng-model="MatterVenueInfo.Caption" spellcheck="true"></textarea>
+            </div>
+            <div class="form-group">
+                <label id="MiMatNFActionsLbl" class="label-tmpl-claimright">NF Actions:&nbsp;</label><input id="MiMatNFActions" name="MiMatNFActions" tabindex="87" ng-model="MatterVenueInfo.NfActions" type="text" class="k-textbox" onkeypress='return event.charCode >= 48 && event.charCode <= 57' />
+            </div>
+            <div class="form-group">
+                <label id="LitVenueProviderlistViewLbl" class="label-tmpl-claimright">Provider:&nbsp;</label>
+                <!--<textarea id="LitVenueProvider" name="LitVenueProvider" rows="6" class="k-textbox select-tmpl form-control" ng-model="MatterVenueInfo.Provider" spellcheck="true" disabled="disabled"></textarea>-->
+                <div id="LitVenueProviderlistView" class="k-textbox"></div>
+                <button id="LitVenueProviderlistViewDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="88" ng-click="SearchDirectory('','PVD','MatterVenueInfo.ProviderId','MatterVenueInfo.Provider', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="LitVenueProviderlistViewRmBtn" kendo-button class="directoryBtn" tabindex="89" ng-click="UnAssignProvider()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+        </div>
+        <div class="col-sm-4 paddingdiv">
+            <fieldset>
+                <legend id="LitKeyDatesLbl">Key Dates</legend>
+                <div class="form-group">
+                    <label id="LitVenueKdCloseDiscoveryLbl" class="label-tmpl">Close Discovery:&nbsp;</label><input kendo-date-picker id="LitVenueKdCloseDiscovery" name="LitVenueKdCloseDiscovery" tabindex="90" ng-model="MatterVenueInfo.CloseDiscovery" />
+                </div>
+                <div class="form-group">
+                    <label id="LitVenueKdExpertCutoffLbl" class="label-tmpl">Expert Cutoff:&nbsp;</label><input kendo-date-picker id="LitVenueKdExpertCutoff" name="LitVenueKdExpertCutoff" tabindex="91" ng-model="MatterVenueInfo.ExpertCutoff" />
+                </div>
+                <div class="form-group">
+                    <label id="LitVenueKdMotionCutoffLbl" class="label-tmpl">Motion Cutoff:&nbsp;</label><input kendo-date-picker id="LitVenueKdMotionCutoff" name="LitVenueKdMotionCutoff" tabindex="92" ng-model="MatterVenueInfo.MotionCutoff" />
+                </div>
+                <div class="form-group">
+                    <label id="LitVenueKdTrialLbl" class="label-tmpl">Trial:&nbsp;</label><input kendo-date-picker id="LitVenueKdTrial" name="LitVenueKdTrial" tabindex="93" ng-model="MatterVenueInfo.Trial" />
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <label id="indexnoTextLbl" class="label-tmpl">Index No:&nbsp;</label><input id="indexnoText" name="indexnoText" tabindex="94" ng-model="MatterVenueInfo.IndexNo" type="text" class="k-textbox" />
+
+            </div>
+            <div class="form-group">
+                <label id="nsfnoTextLbl" class="label-tmpl">NSF No:&nbsp;</label><input id="nsfnoText" name="nsfnoText" tabindex="95" ng-model="MatterVenueInfo.NsfNo" type="text" class="k-textbox" />
+            </div>
+            <div class="form-group">
+                <label id="MiMatRefIdLbl" class="label-tmpl">Matter Ref Id:&nbsp;</label><input id="MiMatRefId" name="MiMatRefId" tabindex="96" ng-model="MatterVenueInfo.MatterRefId" type="text" class="k-textbox" />
+            </div>
+            <div class="form-group">
+                <label id="txtDateOfserviceLbl" class="label-tmpl">Date of Service:&nbsp;</label>
+                <textarea id="txtDateOfservice" name="txtDateOfservice" rows="6" ng-model="txtDateOfservice" tabindex="97" class="k-textbox select-tmpl" spellcheck="true" style="max-height:40px;">#:txtDateOfservice#</textarea>
+                <input kendo-date-picker id="DateOfservice" name="DateOfservice" ng-model="DateOfservice" tabindex="98" ng-change="ServiceDateChange()" style="width:28px; margin-left:-5px;vertical-align:bottom" />
+            </div>
+        </div>
+    </div>
+    <div class="edit-buttons" ng-show="isclosematter && isFromInvoice   && !isPopup">
+        <!--<a class="k-button k-button-icontext k-update-button lookupBtnedit " href="" ng-click="SaveCountryStatus(true)" ng-disabled="VenueChangesNotExist()"><span title="{{Labels.lblSaveMatInf}}" tabindex="99" class="mdi saveclass mdi-18px mdi-content-save"></span></a>-->
+        <a class="k-button k-button-icontext k-cancel-button lookupBtnedit" href="" ng-click="CancelCountryStatus()" ng-disabled="VenueChangesNotExist()"><span title="{{Labels.lblCancelMatInf}}" tabindex="100" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+    </div>
+</script>
+
+<!--Policy Template --------------------------------------------------------->
+<script async type="text/x-kendo-tmpl" id="templatePolicyInfo">
+    <div ng-include src="'PanelLoader'"></div>
+    <div class="container-fluid k-widget mobile-left-padding" id="PolicyInfo" style="padding-top:5px;">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="MiPolNumberLbl" class="label-tmpl">Policy Number:&nbsp;</label><input id="MiPolNumber" name="MiPolNumber" tabindex="101" ng-model="MatterPolicyInfo.PolicyNumber" type="text" class="k-textbox" />
+            </div>
+            <div class="form-group">
+                <label id="MiPolLimitsLbl" class="label-tmpl">Limits:&nbsp;</label><input id="MiPolLimits" name="MiPolLimits" tabindex="102" ng-model="MatterPolicyInfo.Limits" type="text" class="k-textbox" />
+            </div>
+            <div class="form-group">
+                <label id="MiPolUwdLbl" class="label-tmpl">Underwriting Division:&nbsp;</label>
+                <input name="MiPolUwd" id="MiPolUwd" kendo-combo-box class="select-tmpl" tabindex="103"
+                       k-placeholder="''"
+                       k-data-text-field="'DivisionName'"
+                       k-data-value-field="'DivisionCode'"
+                       k-min-length="3"
+                       k-data-source="sourceUnderwritingDivisions" />
+            </div>
+            <!--Added Program Names-->
+            <div class="form-group">
+                <label id="MiPolProgLbl" class="label-tmpl">Program Names:&nbsp;</label>
+                <input name="MiPolProg" id="MiPolProg" kendo-combo-box class="select-tmpl" tabindex="103"
+                       k-placeholder="''"
+                       k-data-text-field="'ProgramName'"
+                       k-data-value-field="'ProgramNameId'"
+                       k-min-length="3"
+                       k-data-source="sourceProgramNames" />
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label id="MiPolEffDtLbl" class="label-tmpl">Effective Date:&nbsp;</label><input kendo-date-picker id="MiPolEffDt" name="MiPolEffDt" tabindex="104" ng-model="MatterPolicyInfo.EffectiveDate" />
+            </div>
+            <div class="form-group">
+                <label id="MiPolExpDtLbl" class="label-tmpl">Expiration Date:&nbsp;</label><input kendo-date-picker id="MiPolExpDt" name="MiPolExpDt" tabindex="105" ng-model="MatterPolicyInfo.ExpirationDate" />
+            </div>
+            <div class="form-group">
+                <label id="MiPolAgtNumberLbl" class="label-tmpl">Agent Number:&nbsp;</label><input id="MiPolAgtNumber" name="MiPolAgtNumber" tabindex="106" ng-model="MatterPolicyInfo.AgentNumber" type="text" class="k-textbox" />
+            </div>
+        </div>
+        <div class="col-sm-4 paddingdiv">
+            <div class="form-group">
+                <label id="MiPolHolderLbl" class="label-tmpl-claimright">Policy Holder:&nbsp;</label><input id="MiPolHolder" name="MiPolHolder" tabindex="107" ng-model="MatterPolicyInfo.PolicyHolder" type="text" class="k-textbox" />
+            </div>
+            <div class="form-group">
+                <label id="MiPolContactLbl" class="label-tmpl-claimright">Policy Contact:&nbsp;</label>
+                <input id="MiPolContact" name="MiPolContact" ng-model="MatterPolicyInfo.PolicyContact" tabindex="108" type="text" class="k-textbox select-tmpl form-control" disabled="disabled" />
+                <button id="MiPolContactDirBtn" kendo-button class="directoryBtn" title="{{Labels.lblAssignMatInf}}" tabindex="109" ng-click="SearchDirectory('','INS','MatterPolicyInfo.PolicyContactId', 'MatterPolicyInfo.PolicyContact', 'EmailId')"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                <button id="MiPolContactRmBtn" ng-disabled="disable" kendo-button class="directoryBtn" tabindex="110" ng-click="UnAssignPolicyContact()" title="{{Labels.lblUnassignMatInf}}">
+                    <i class="mdi mdi-18px mdi-close mdicolor2"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label id="MiPolLobLbl" class="label-tmpl-claimright">Line of Business:&nbsp;</label>
+                <input name="MiPolLob" id="MiPolLob" kendo-combo-box class="select-tmpl" tabindex="111" ng-disabled="disablelobratecd"
+                       k-placeholder="''"
+                       k-data-text-field="'Description'"
+                       k-data-value-field="'Code'"
+                       k-min-length="3"
+                       k-data-source="sourceLineOfBusiness" /> <!--LSS-12277-->
+            </div>
+        </div>
+    </div>
+    <div class="edit-buttons" ng-show="isclosematter && isFromInvoice  && !isPopup">
+        <!--<a class="k-button k-button-icontext k-update-button lookupBtnedit" href="" ng-click="SavePolicyInfo(true)" ng-disabled="PolicyInfoChangesNotExist()"><span title="{{Labels.lblSaveMatInf}}" tabindex="112" class="mdi saveclass mdi-18px mdi-content-save"></span></a>-->
+        <a class="k-button k-button-icontext k-cancel-button lookupBtnedit" href="" ng-click="CancelPolicyInfo()" ng-disabled="PolicyInfoChangesNotExist()"><span title="{{Labels.lblCancelMatInf}}" tabindex="113" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+    </div>
+</script>
+
+<script async id="addClaimantTemplate" type="text/x-kendo-template">
+    <a class="k-button" href="" ng-hide="(MatterData.MatterStatus == 'Closed' || CompanyTypeCode == 'L' || ParentCompanyName == 'AIG Zeus')" ng-click="getCurrentPanelId('AddClaimant', $event)"><span tabindex="70" class="k-icon k-i-plus"></span>{{Labels.AddClaimant}}</a>
+</script>
+
+<script async id="clmTemplate" type="text/x-kendo-template">
+    <select id="clm_#=data.CoverageID#_#=data.ClaimantId#" style="width:100%" data-role="dropdownlist"></select>
+</script>
+<script async id="accTemplate" type="text/x-kendo-template">
+    <select id="acc_#=data.CoverageID#_#=data.ClaimantId#" style="width:100%" data-role="dropdownlist"></select>
+</script>
+<script async id="sevTemplate" type="text/x-kendo-template">
+    <select id="sev_#=data.CoverageID#_#=data.ClaimantId#" style="width:100%" data-role="dropdownlist"></select>
+</script>
+<script async id="ntrTemplate" type="text/x-kendo-template">
+    <select id="ntr_#=data.CoverageID#_#=data.ClaimantId#" style="width:100%" data-role="dropdownlist"></select>
+</script>
+<script async id="splitTemplate" type="text/x-kendo-template">
+    <input id="split_#=data.CoverageID#" type="number" style="width:100%" />
+</script>
+
+<style>
+    .tooltip .tooltip-inner {
+        color: black;
+        background-color: lightgray !important;
+        border-color: gray !important;
+        border-radius: 5px;
+    }
+
+    .tooltip.top .tooltip-arrow {
+        border-top-color: gray !important;
+    }
+
+    #itVenueProviderlistView {
+        background-color: #fff;
+    }
+
+    .navbar-nav > li > .spanclass {
+        color: black !important;
+        padding-top: 4px;
+        font-size: 22px;
+    }
+
+    .vwpanel {
+        overflow-x: hidden;
+    }
+
+    .vwpanel-header {
+        width: 100%;
+    }
+
+    .modal-open {
+        padding-right: 0px !important;
+    }
+
+    body {
+        padding-right: 0 !important;
+    }
+
+    .paddingleft {
+        padding-left: 5px;
+    }
+
+    @media print {
+        body > * {
+            display: none !important;
+        }
+
+        body > .k-window {
+            display: block !important;
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            width: auto !important;
+            height: auto !important;
+            border-width: 0;
+            box-shadow: none !important;
+        }
+
+        .k-window .k-window-titlebar {
+            display: none;
+        }
+
+        #InvoiceUpdateDiv, #InvoiceTransferDiv, .bulk-main-area, #btnBlkCancel, #btnBlkTransfer {
+            display: none;
+        }
+    }
+
+    textarea[name=LitVenueCaption]:disabled {
+        color: #8b8787;
+        background: #f5f4f0;
+    }
+
+    .container-fluid.k-state-default, .k-widget {
+        border: 0px !important;
+    }
+
+    #LitVenueProviderlistView {
+        height: 45px;
+        overflow: auto;
+        border: 1px solid #7fc7e6;
+    }
+    /*#OppCounselDirBtn, #OppCounselUnassBtn{margin-left:3px;border: 1px solid; border-color:#a3d0e4 !important;background-color:#daecf4 !important;margin-bottom: 0px;}*/
+</style>

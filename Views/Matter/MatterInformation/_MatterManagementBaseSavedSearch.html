@@ -1,0 +1,20 @@
+﻿<div class="claimmoadal" ng-cloak ng-controller="mattersavedSearchCtrl">
+    <div modal="showModal" close="cancel()">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="cancel()"><i class="fa fa-close fa-1x"></i></button>
+            <span class="modal-title" ng-click="cancel()">{{Labels.matterlookuphdr}}</span>
+        </div>
+        <div class="modal-body container-fluid">
+            <div id="claimListDiv" ng-cloak>
+                <form name="frmClaim" novalidate ng-key-pressed>
+                    <div kendo-grid="MatterListGrid" id="MatterListGrid" k-options="MatterListGridOptions"></div>
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="k-button" ng-click="cancel()">Cancel</button>
+        </div>
+    </div>
+
+</div>
+

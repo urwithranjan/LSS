@@ -1,0 +1,471 @@
+﻿<script src="Scripts/Controllers/NotesController.js"></script>
+<div class="panel" ng-cloak lss-page pageName="NOTE">
+    <div ng-controller="NotesCtrl">
+        <div class="pageTitle" ng-cloak>{{Labels.MatterNotesHeader}}</div>
+        <form name="frmNotesAdd" novalidate ng-key-pressed>
+            <!--View Matter Notes in Grid-->
+            <div class="panel" ng-show="shownotesgrid">
+                <div class="menubar-panel"></div>
+                <div>
+                    <label style="font-size:12px;" id="lblMatterNotesLine1">{{Labels.MatterNotesLine1}} {{Labels.MatterNotesLine2}}</label>
+                    <label id="lblMatterNotesLine3">{{Labels.MatterNotesLine3}}</label>
+                </div>
+
+                <div class="menubar-panel">
+                    <button class="menubar-btn-small" id="addNotesBtn" data-toggle="tooltip" title={{Labels.lblNotesAddNew}} ng-click="addNotesBtn()">
+                        <i class="mdi mdi-plus-circle mdicolor1"></i>
+                    </button>
+                    <button class="menubar-btn-small" id="respondNotesBtn" data-toggle="tooltip" title={{Labels.lblNotesRespond}} ng-disabled="enablerespondbtn" ng-click="respondNotesBtn()">
+                        <i class="mdi mdi-share mdicolor1"></i>
+                    </button>
+                    <button class="menubar-btn-small" id="editNotesBtn" data-toggle="tooltip" title={{Labels.lblNotesEdit}} ng-disabled="enableeditbtn" ng-click="editNotesBtn()">
+                        <i class="mdi mdi-pencil-box mdicolor1"></i>
+                    </button>
+                    <button class="menubar-btn-small" id="btnNoteBack" data-toggle="Back" title={{Labels.lblNotesBack}} ng-click="editNotesBack()">
+                        <i class="mdi mdi-arrow-left mdicolor1"></i>
+                    </button>
+                    <button class="menubar-btn-small" id="btnDelNote" data-toggle="tooltip" title="Delete selected note" ng-disabled="enableDelBtn" ng-click="delNotes()">
+                        <i class="mdi mdi-delete mdicolor1"></i>
+                    </button>
+                </div>
+                <div class="form-group">
+                    <div kendo-grid="notesGrid" id="matterNotesGrid" k-options="NotesGridOptions" k-selectable="'row'" k-on-change="onSelectNotes()" style="font-size:11px;"></div>
+                </div>
+            </div>
+            <!--View Matter Notes in Grid-->
+            <!--Add Matter Notes UI-->
+            <div class="container-fluid k-widget" onclose="fnClose()" ng-show="showaddnotes" id="notesWindow">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h4 style="font-size:20px"> <i class="mdi mdi-36px mdicolor2 mdi-message-text"></i> Add Notes</h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label for="Profile">
+                            <span>User Profile :</span>
+                            <label>{{completename}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="Date">
+                            <span>Date :</span>
+                            <label>{{date}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="MatterID">
+                            <span>Matter ID :</span>
+                            <label>{{matId}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-5">
+                        <label for="MatterName">
+                            <span>Matter Name :</span>
+                            <label>{{MatName}}</label>
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <button id="btnSaveNotes" kendo-button ng-click="saveNotes()" data-toggle="tooltip" title="{{Labels.MatNotesaveToolMsg}}" style="width:40px;" tabindex="9">
+                            <i class="fa fa-check-circle mdicolor2"></i>
+                        </button>
+                        <button id="btnCancelNotes" kendo-button ng-click="cancelNotes()" data-toggle="tooltip" title="{{Labels.MatNotecancelToolMsg}}" style="width:40px;" tabindex="10">
+                            <i class="mdi mdi-cancel mdi-flip-h mdicolor2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-9">
+                        <div class="form-group">
+                            <input name="emailfrom" id="emailfrom" type="text" class="form-control k-textbox size" style="display:none !important;" />
+                            <span data-for="emailfrom" class="k-mailTo-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group" ng-show="showcheckboxadd" id="chkboxadd" style="margin-top:0px; margin-bottom:0px">
+                            <input type="checkbox" id="dontshowlawfirm" tabindex="1" class="k-checkbox">
+                            <label id="lbldontshowlawfirm" class="k-checkbox-label label-tmpl" for="dontshowlawfirm">{{Labels.DontShow}}</label>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblEmailTo" class="label-tmpl"></label>
+                            <input name="emailto" id="emailto" type="text" tabindex="2" ng-model="EmailTo" placeholder="your@email.com" class="form-control k-textbox size" />
+                            <button id="btnEmailTo" kendo-button class="directoryBtn" tabindex="3" ng-click="SearchDirectory('D00', 'EmailTo')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="emailto" class="k-mailTo-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="MatlblEmailCcNote" class="label-tmpl">{{Labels.MatlblEmailCcNote}}</label>
+                            <input name="emailcc" id="emailcc" type="text" tabindex="4" ng-model="EmailCc" placeholder="your@email.com" class="form-control k-textbox size" />
+                            <button id="btnEmailCc" kendo-button class="directoryBtn" tabindex="5" ng-click="SearchDirectory('D00', 'EmailCc')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="emailcc" class="k-mailCC-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblEmailBcc" class="label-tmpl"></label>
+                            <input name="emailbcc" id="emailbcc" type="text" tabindex="6" ng-model="EmailBCc" placeholder="your@email.com" class="form-control k-textbox size" />
+                            <button id="btnEmailBcc" kendo-button class="directoryBtn" tabindex="7" ng-click="SearchDirectory('D00', 'EmailBCc')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="emailbcc" class="k-mailBCC-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblSubject" class="label-tmpl requiredFieldLabel"></label>
+                            <input name="subject" id="subject" type="text" tabindex="6" class="form-control k-textbox size" maxlength="200" placeholder="{{Labels.matNoteSubReqMsg}}" />
+                            <span data-for="subject" class="k-subject-msg k-invalid-msg"></span>
+                        </div>
+                        <div ng-show="showNotesTask" class="form-group">
+                            <label id="lblNotesTaskTypeComboBox" class="label-tmpl"></label>
+                            <select name="NotesTaskTypeComboBox" id="NotesTaskTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="width:215px;margin-left:0px;"
+                                    k-data-text-field="'text'"
+                                    k-data-value-field="'value'"
+                                    k-data-source="dataNoteTask"
+                                    k-placeholder="'Note'"
+                                    k-index="0"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblNotesPriorityComboBox" class="label-tmpl">Priority</label>
+                            <select name="NotesPriorityComboBox" id="NotesPriorityComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="width:215px;margin-left:0px;"
+                                    k-data-text-field="'text'"
+                                    k-data-value-field="'value'"
+                                    k-data-source="NotePriority"
+                                    k-placeholder="'Low'"
+                                    k-index="0"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblNotesTypeComboBox" class="label-tmpl"></label>
+                            <select name="NotesTypeComboBox" id="NotesTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="width:215px;margin-left:0px;"
+                                    k-data-text-field="'Desc'"
+                                    k-data-value-field="'Code'"
+                                    k-data-source="GetRefTypeCodes"
+                                    ng-disabled="notesTypeCmbDisabled"
+                                    required
+                                    validationmessage="Notes Type is required"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblnotestext" class="label-tmpl requiredFieldLabel" style="vertical-align:top"></label>
+                            <textarea name="notestext" id="notestext" type="text" class="form-control k-textbox" spellcheck="true" maxlength="4000" rows="9" validationmessage="{{Labels.matNoteMaxLenMsg}}" tabindex="8" required placeholder="{{Labels.matNoteMaxLenMsg}}"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!--Add Matter Notes UI-->
+            <!--Respond to Matter Notes UI-->
+
+            <div class="container-fluid k-widget" ng-show="showrespondnotes" id="RespondWindow">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <h4> <i class="mdi mdi-36px mdicolor2 mdi-share-outline"></i> Respond To Notes</h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label for="Profile">
+                            <span>User Profile :</span>
+                            <label>{{completename}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-2" style="text-align: justify;">
+                        <label for="Date">
+                            <span>Date :</span>
+                            <label>{{date}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="MatterID">
+                            <span>Matter ID :</span>
+                            <label>{{matId}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-5">
+                        <label for="MatterName">
+                            <span>Matter Name :</span>
+                            <label>{{MatName}}</label>
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <button id="btnRespondNotes1" kendo-button ng-click="respondNotes()" data-toggle="tooltip" title="Respond" style="width:40px;">
+                            <i class="mdi mdicolor2 mdi-share"></i>
+                        </button>
+                        <button id="btnCancelNotes1" kendo-button ng-click="cancelNotes()" data-toggle="tooltip" title="{{Labels.MatNotecancelToolMsg}}" style="width:40px;">
+                            <i class="fa fa-ban fa-2x mdicolor2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div ng-show="showAuthor">
+                    <label id="authorDate"></label><br />
+                    <label id="authorName"></label>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-9">
+                        <div class="form-group">
+                            <input name="resemailfrom" id="resemailfrom" style="display:none !important;" type="text" class="form-control k-textbox" />
+                            <span data-for="resemailfrom" class="k-mailTo-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group" ng-show="showcheckboxadd" id="chkboxadd">
+                            <input type="checkbox" id="responddontshowlawfirm" tabindex="1" class="k-checkbox">
+                            <label id="lbldontshowfirm1" class="k-checkbox-label label-tmpl" for="responddontshowlawfirm" style="width:215px"></label>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblresemailto" class="label-tmpl"></label>
+                            <input name="resemailto" id="resemailto" style="width:215px" type="text" ng-model="ResEmailTo" placeholder="your@email.com" class="form-control k-textbox" autofocus />
+                            <button id="btnresemailto" kendo-button class="directoryBtn" ng-click="SearchDirectory('D00', 'ResEmailTo')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="resemailto" class="k-mailTo-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblresemailcc" class="label-tmpl"></label>
+                            <input name="resemailcc" id="resemailcc" type="text" style="width:215px" ng-model="ResEmailCc" placeholder="your@email.com" class="form-control k-textbox" />
+                            <button id="btnresemailcc" kendo-button class="directoryBtn" ng-click="SearchDirectory('D00', 'ResEmailCc')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="resemailcc" class="k-mailCC-msg k-invalid-msg"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="lblresemailbcc" class="label-tmpl"></label>
+                            <input name="resemailbcc" id="resemailbcc" type="text" style="width:215px" ng-model="ResEmailBCc" placeholder="your@email.com" class="form-control k-textbox" />
+                            <button id="btnresemailbcc" kendo-button class="directoryBtn" ng-click="SearchDirectory('D00', 'ResEmailBCc')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="resemailbcc" class="k-mailBCC-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblressubject" class="label-tmpl requiredFieldLabel"></label>
+                            <input name="ressubject" id="ressubject" type="text" style="width:215px" class="form-control k-textbox" maxlength="200" placeholder="{{Labels.matNoteSubReqMsg}}" />
+                            <span data-for="ressubject" class="k-subject-msg k-invalid-msg"></span>
+                        </div>
+                        <div ng-show="showNotesTask" class="form-group">
+                            <label id="lblresNotesTaskTypeComboBox" class="label-tmpl">{{Labels.lblNotesTaskTypeComboBox}}</label>
+                            <select name="resNotesTaskTypeComboBox" id="resNotesTaskTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="margin-left:0px ;width:215px"
+                                    k-data-text-field="'text'"
+                                    k-data-value-field="'value'"
+                                    k-data-source="dataNoteTask"
+                                    ng-disabled="true"
+                                    k-placeholder="'Note'"
+                                    k-index="0"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblresNotesPriorityComboBox" class="label-tmpl">{{Labels.lblNotesPriorityComboBox}}</label>
+                            <select name="resNotesPriorityComboBox" id="resNotesPriorityComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="margin-left:0px ;width:215px"
+                                    k-data-text-field="'text'"
+                                    k-data-value-field="'value'"
+                                    k-data-source="NotePriority"
+                                    ng-disabled="true"
+                                    k-placeholder="'Low'"
+                                    k-index="0"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblresNotesTypeComboBox" class="label-tmpl"></label>
+                            <select name="resNotesTypeComboBox" id="resNotesTypeComboBox" kendo-combo-box class="select-tmpl" style="margin-left:0px;width:215px"
+                                    k-data-text-field="'Desc'"
+                                    k-data-value-field="'Code'"
+                                    k-data-source="GetRefTypeCodes"
+                                    ng-disabled="true"
+                                    required
+                                    validationmessage="Notes Type is required"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblresnotestext" class="label-tmpl requiredFieldLabel" style="vertical-align:top"></label>
+                            <textarea name="resnotestext" id="resnotestext" type="text" class="form-control k-textbox" spellcheck="true" maxlength="4000" rows="9" validationmessage="{{Labels.matNoteMaxLenMsg}}" required placeholder="{{Labels.matNoteMaxLenMsg}}"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!--Respond to Matter Notes UI-->
+            <!--Edit Matter Notes UI-->
+
+            <div class="container-fluid k-widget" onclose="fnClose()" ng-show="showeditnotes" id="EditWindow">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <h4> <i class="mdi mdi-36px mdicolor2 mdi-account-edit"></i>Edit Notes</h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label for="Profile">
+                            <span>User Profile :</span>
+                            <label>{{completename}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-2" style="text-align: justify;">
+                        <label for="Date">
+                            <span>Date :</span>
+                            <label>{{date}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="MatterID">
+                            <span>Matter ID :</span>
+                            <label>{{matId}}</label>
+                        </label>
+                    </div>
+                    <div class="col-sm-5">
+                        <label for="MatterName">
+                            <span>Matter Name :</span>
+                            <label>{{MatName}}</label>
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <button id="btnEditNotes" kendo-button ng-click="editNotes()" data-toggle="tooltip" title="{{Labels.MatNotesaveToolMsg}}" style="width:40px;">
+                            <i class="fa fa-check-circle fa-2x mdicolor2"></i>
+                        </button>
+                        <button id="btnCancelNotes2" kendo-button ng-click="cancelNotes()" data-toggle="tooltip" title="{{Labels.MatNotecancelToolMsg}}" style="width:40px;">
+                            <i class="fa fa-ban fa-2x mdicolor2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div ng-show="showAuthor">
+                    <label id="authorDate"></label><br />
+                    <label id="authorName"></label>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-9">
+                        <div class="form-group">
+                            <input name="editemailfrom" id="editemailfrom" type="text" class="form-control k-textbox size" style="display:none !important;" />
+                            <span data-for="editemailfrom" class="k-mailTo-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group" ng-show="showcheckboxedit" id="chkboxedit">
+                            <input type="checkbox" id="editdontshowlawfirm" class="k-checkbox">
+                            <label id="lbleditdontshowlawfirm" class="k-checkbox-label label-tmpl" for="editdontshowlawfirm"></label>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbleditemailto" class="label-tmpl"></label>
+                            <input name="editemailto" id="editemailto" type="text" ng-model="EditEmailTo" placeholder="your@email.com" class="form-control k-textbox size" />
+                            <button id="btneditemailto" kendo-button class="directoryBtn" ng-click="SearchDirectory('D00', 'EditEmailTo')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="editemailto" class="k-mailTo-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbleditemailcc" class="label-tmpl"></label>
+                            <input name="editemailcc" id="editemailcc" type="text" ng-model="EditEmailCc" placeholder="your@email.com" class="form-control k-textbox size" />
+                            <button id="btneditemailcc" kendo-button class="directoryBtn" ng-click="SearchDirectory('D00', 'EditEmailCc')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="editemailcc" class="k-mailCC-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbleditemailbcc" class="label-tmpl"></label>
+                            <input name="editemailbcc" id="editemailbcc" type="text" ng-model="EditEmailBCc" placeholder="your@email.com" class="form-control k-textbox size" />
+                            <button id="btneditemailbcc" kendo-button class="directoryBtn" ng-click="SearchDirectory('D00', 'EditEmailBCc')"><i class="fa fa-user fa-lg"></i></button>
+                            <span data-for="editemailbcc" class="k-mailBCC-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbleditsubject" class="label-tmpl requiredFieldLabel"></label>
+                            <input name="editsubject" id="editsubject" type="text" class="form-control k-textbox size" maxlength="200" tabindex="4" placeholder="{{Labels.matNoteSubReqMsg}}" ng-disabled="true" />
+                            <span data-for="editsubject" class="k-subject-msg k-invalid-msg"></span>
+                        </div>
+                        <div ng-show="showNotesTask" class="form-group">
+                            <label id="lbleditNotesTaskTypeComboBox" class="label-tmpl">{{Labels.lblNotesTaskTypeComboBox}}</label>
+                            <select name="editNotesTaskTypeComboBox" id="editNotesTaskTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="width:215px;margin-left:0px"
+                                    k-data-text-field="'text'"
+                                    k-data-value-field="'value'"
+                                    k-data-source="dataNoteTask"
+                                    k-placeholder="'Note'"
+                                    ng-disabled="true"
+                                    k-index="0"></select>
+                        </div>
+                        <div  class="form-group">
+                            <label id="lbleditNotesPriorityComboBox" class="label-tmpl">{{Labels.lblNotesPriorityComboBox}}</label>
+                            <select name="editNotesPriorityComboBox" id="editNotesPriorityComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="width:215px;margin-left:0px"
+                                    k-data-text-field="'text'"
+                                    k-data-value-field="'value'"
+                                    k-data-source="NotePriority"
+                                    k-placeholder="'Low'"
+                                    ng-disabled="true"
+                                    k-index="0"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbleditNotesTypeComboBox" class="label-tmpl"></label>
+                            <select name="editNotesTypeComboBox" id="editNotesTypeComboBox" kendo-combo-box class="select-tmpl" style="width:215px;margin-left:0px"
+                                    k-data-text-field="'Desc'"
+                                    k-data-value-field="'Code'"
+                                    k-data-source="GetRefTypeCodes"
+                                    ng-disabled="true"
+                                    required
+                                    validationmessage="Notes Type is required"></select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbleditnotestext" class="label-tmpl requiredFieldLabel" style="vertical-align:top"></label>
+                            <textarea name="editnotestext" id="editnotestext" type="text" class="form-control k-textbox" spellcheck="true" maxlength="4000" rows="9" validationmessage="{{Labels.matNoteMaxLenMsg}}" required placeholder="{{Labels.matNoteMaxLenMsg}}"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!--Edit Matter Notes UI-->
+        </form>
+    </div>
+</div>
+
+<script id="notes-template" type="text/x-kendo-template">
+    # var notesArray = NotesBody.split("\n"); #
+    # notesArray.forEach(myFunction); #
+    # function myFunction(value, index, array) { #
+     <div>#: value #</div><br>
+    # } #
+</script>
+<script id="NotePrioritytemp" type="text/x-kendo-template">
+    #if(NotesPriority=="Low") {#
+    <div class="Lowp">#: NotesPriority #</div><br>
+    # }else if(NotesPriority=="Medium") { #
+     <div class="Mediump">#: NotesPriority #</div><br>
+    #}else if(NotesPriority=="High") {#
+     <div class="Highp" >#: NotesPriority #</div><br>
+    #}#
+</script>
+
+<style>
+    .k-grid tbody tr td {
+        vertical-align: top;
+    }
+
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 180px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .select-tmpl {
+        margin-left: 0px;
+        width: 216px;
+    }
+
+    label {
+        font-weight: 500 !important;
+    }
+
+    .size {
+        width: 215px !important;
+    }
+
+    h4 {
+        margin-top:0px;
+        margin-bottom:0px;
+    }
+    #notestext, #resnotestext, #editnotestext {
+        width: 400px;
+        height: 200px;
+    }
+    .Lowp {
+        /*color: green;*/
+        font-weight: bolder;
+        background-color: green;
+        /*display: inline-block;*/
+    }
+    .Mediump {
+        /*color: yellow;*/
+        font-weight: bolder;
+        background-color: yellow;
+        /*display: inline-block;*/
+    }
+    .Highp {
+        /*color: red;*/
+        font-weight: bolder;
+        background-color: red;
+        /*display: inline-block;*/
+    }
+</style>

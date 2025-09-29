@@ -1,0 +1,48 @@
+﻿<style>
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+    }
+</style>
+
+
+<script type="text/javascript" src="Scripts/Controllers/MatterInfo/MatterAssignment/LeadAttorneySelectionController.js"></script>
+
+<div ng-controller="lasMatter" class="container-fluid k-widget" style="padding-top:10px;" lss-page pageName="LDATN">
+    <div id="AttorneySelection">
+        <h4><label id="lblMALeadAttorneySelectionHeader" ng-bind="MALeadAttorneySelectionHeader"></label>
+       </h4>
+        <br />
+        <div class="form-group">
+            <div>
+                <table>
+                    <tr>
+                        <td width="60%"><label id="lblMatterId" class="label-tmpl" ng-bind="MatterId" style="width: 270px"></label></td>
+                        <td width="60%"><label id="lblMatterName" class="label-tmpl" ng-bind="MatterName" style="width:270px"></label></td>
+                    </tr>
+                    <tr>
+                        <td width="60%"><label id="lblClaimNumber" class="label-tmpl" ng-bind="ClaimNumber" style="width: 270px"></label></td>
+                        <td width="60%"> <label id="lblPolicyNumber" class="label-tmpl" ng-bind="PolicyNumber" style="width: 270px"></label></td>
+                    </tr>
+                    <tr>
+                        <td width="60%"><label id="lblClaimant" class="label-tmpl" ng-bind="Claimant" style="width: 270px"></label></td>
+                        <td width="60%"><label id="lblInsured" class="label-tmpl" ng-bind="Insured" style="width: 270px"></label></td>
+                    </tr>
+                    <tr></tr>
+                </table>
+
+                <div style="width:100%">
+                    <h4>
+                        <label id="lblMALeadAttorneySelectionLASelection" ng-bind="MALeadAttorneySelectionLASelection"></label><span class="requiredSpan">*</span>
+                        
+                    </h4>
+                    <select size="10" id="myselection" ng-multiple="false" ng-model="selectedtimekeeper" ng-init="selectedtimekeeper = timekeepersdata[0]" ng-options="item.Timekeeper for item in timekeepersdata" style="width:60%" name="Lead Attorney"></select>
+                </div>
+            </div>
+            <div>
+                <button id="lblMALeadAttorneySelectionOk" kendo-button style="float:right; margin:20px 10px 10px 20px; width:80px" ng-bind="MALeadAttorneySelectionOk"  ng-click="OkClick()"></button>
+            </div>
+        </div>
+    </div>
+</div>

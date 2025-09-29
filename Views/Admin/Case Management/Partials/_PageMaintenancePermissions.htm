@@ -1,0 +1,25 @@
+﻿<div lss-page pageName="ADPMC">
+    <div ng-controller="PageMaintenancePermissionCtrl" ng-cloak>
+
+        <div class="menubar-panel" style="padding:5px">
+
+            <button id="ReturnBtn1" class="menubar-btn" title="Return to Page Maintenance page" ng-click="PageFunctions()">
+                <i class="mdicolor mdi mdi-undo-variant"></i>
+            </button>
+            <label style="font-weight:500 !important;" class="col-md-offset-7"><span id="SelectedLbl">Selected Page:</span> {{objPageName}}</label>
+            &nbsp;
+        </div>
+
+        <div kendo-grid="pageMaintPermGrid" id="pageMaintPermGrid" k-options="pageMaintPermGridOptions"></div>
+    </div>
+    <style>
+        /* override absolute positioning styles of the validator messages */
+        .k-tooltip,
+        .k-tooltip-validation,
+        .k-invalid-msg
+        {
+            position: static;
+            display: inline-block;
+        }
+    </style>
+</div>

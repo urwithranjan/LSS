@@ -1,0 +1,196 @@
+﻿<script src="Scripts/Controllers/StaffingController.js"></script>
+<div ng-controller="StaffingCtrl" class="panel" lss-page pageName="MATPL">
+    <div class="popup-mpageTitle" ng-cloak ng-bind="Labels.HeaderMsg">{{Clone.HeadingCloneMatter}}</div>
+    
+    <div class="col-lg-12 form-group m-matter-side-margins" style="font-size:12px;">
+        <div class="form-group" ng-show="PageRequired">
+            <button id="btnSave" data-toggle="tooltip" title={{Labels.Save}} ng-show="ShowGlblSavebutton" class="menubar-btn-small" ng-click="GlblSaveStaffingDetails(false)">
+                <!--<span id="lblPLSave">{{Labels.Save}}</span><br>-->
+                <i class="mdi mdi-content-save mdicolor1"></i>
+            </button>
+            <button id="btnSubmit" data-toggle="tooltip" title={{Labels.Submit}} ng-show="ShowSubmitbtn" class="menubar-btn-small" ng-click="SubmitStaffingDetails()">
+                <!--<span id="lblPLSubmit">{{Labels.Submit}}</span><br>-->
+
+                <i class="mdi mdi-arrow-up mdicolor1"></i>
+            </button>
+            <button id="btnNewVersion" data-toggle="tooltip" title={{Labels.New_Version}} ng-show="ShowNewVersionbtn" class="menubar-btn-small" ng-click="AddNewVersion()">
+                <!--<span id="lblPLNewVers">{{Labels.New_Version}}</span><br>-->
+                <i class="mdi mdi-folder-plus mdicolor1"></i>
+            </button>
+            <button id="btnAddNotes" data-toggle="tooltip" title={{Labels.Staff_AddNotes}} ng-click="AddNotes()" class="menubar-btn-small">
+                <i class="mdi mdi-file-plus mdicolor1"></i>
+                
+            </button>
+        </div>
+        <div>
+            <!--<i class="fa fa-list-ul fa-3x"></i>-->
+
+            <div class="menubar-panel"></div>
+            <label id="status" style="float: right; margin:0px 15px 0px 0px;"></label>
+            <label ng-bind="Labels.Status" style="float: right; margin:0px 15px 0px 0px;"></label>
+        </div>
+
+        <div id="divShield" ng-cloak ng-show="hideLoading" ng-hide="!hideLoading">
+            <div class="loaderImg">
+                <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px;">
+                    <img src="Imported/kendo/2017.1.223/BlueOpal/loading-image.gif" />
+                </div>
+            </div>
+        </div>
+        <div ng-show="!PageRequired" class="center-block badge alert-info">
+            <span id="lblStfNotReq" class="h4">
+                {{Labels.Staff_NotReq_Msg}}
+            </span>
+        </div>
+        <div class="center-block" ng-show="PageRequired">
+            <span id="lblStfTitleMsg" class="h5">
+                {{TitleMessage}}
+            </span>
+        </div>
+        <div class="row" ng-show="PageRequired">
+
+            <div style="text-align:right;padding-bottom: 25px;">
+
+                <label id="lblGlblPlanStatus" class="LabelNormal" data-toggle="tooltip" title="{{GlobalPlanStatus}}" ng-show="!ShowPlanStatusbutton" style="float: right; margin:0px 15px 0px 0px; width:170px;">
+                    {{GlobalPlanStatus}}
+                </label>
+                <button id="btnPlanStatus" data-toggle="tooltip" title={{Labels.GlobalPlanStatus}} kendo-button ng-click="ApproveGlobalStatus()" ng-show="ShowPlanStatusbutton" ng-disabled="!IsPlanbtnEnabled" style="float: right; margin:0px 15px 0px 0px;">
+                    {{GlobalPlanStatus}}
+                </button>
+                <label id="lblSubmissionStatus" class="LabelNormal" data-toggle="tooltip" title="{{SubStsToolTip}}" style="float: right; margin:0px 15px 0px 0px;">
+                    {{SubmissionStatus}}
+                </label>
+            </div>
+
+            <div class="container-fluid" style="padding-top:10px;">
+                <ul id="AssignTKpanelbar" kendo-panel-bar>
+                    <li class="k-state-active">
+                        {{Labels.Staff_AsgnTK_Title}}
+                        <div kendo-grid="AssignedTimeKeeperGrid" id="AssignedTimeKeeperGrid" k-options="AssignedTimeKeeperGridOptions" k-rebind="selectedType"></div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="container-fluid" style="padding-top:10px;" ng-show="ShowAvailTKGrid">
+                <ul id="AvailableTKpanelbar" kendo-panel-bar>
+                    <li class="k-state-active">
+                        {{Labels.Staff_AvlbTK_Title}}
+                        <div kendo-grid="AvailableTimeKeeperGrid" id="AvailableTimeKeeperGrid1" k-options="AvailableTimeKeeperGridOptions" k-rebind="selectedType" style="font-size:11px;"></div>
+                    </li>
+                </ul>
+            </div>           
+        </div>
+        <!--<div id="NotesWindow"></div>-->
+        <div kendo-window="NotesWindow" id="NotesWindow" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+        <!--<div id="dlgTimeKeeper"></div>-->
+        <div kendo-window="dlgTimeKeeper" id="dlgTimeKeeper" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+    </div>
+</div>
+<style>
+    .paddingbottam {
+        padding-bottom: 20px;
+    }
+
+    .LabelNormal {
+        font-weight: 500 !important;
+        height: 18px !important;
+        font-size: 9pt !important;
+    }
+</style>
+
+<script id="addtemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="StaffingCtrl"]')).scope();#
+    # if(scope.SubmissionStatus == "Being Prepared") { #
+    <button kendo-button ng-click="AddTimeKeeperToStaff(this)" ng-disabled=false>Add</button>
+    # } else { #
+    <button kendo-button ng-disabled=true>Add</button>
+    # } #
+</script>
+
+<script id="reviewtemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="StaffingCtrl"]')).scope();#
+    # if(scope.CompanyTypeCode == "D" && scope.SubmissionStatus == "Under Review") { #
+    <button kendo-button ng-click="GetReviewStatus(this)" ng-disabled=false data-toggle="tooltip" title="#=Review#">
+        #
+        if((data.Review == "Pending") || (data.Review == "Pending Company Approval"))
+        {#
+        <i class="fa fa-check fa-2x" style="color:darkblue"></i>
+        #} else if(data.Review == "Consult")  {#
+        <i class="fa fa-check fa-2x" style="color:orange"></i>
+        #} else { #
+        <i class="fa fa-check fa-2x" style="color:green"></i>
+        #}# #=Review#
+    </button>
+    # } else { #
+    <button kendo-button ng-disabled=true data-toggle="tooltip" title="#=Review#">
+        #
+        if(data.Review == "Pending")
+        {#
+        <i class="fa fa-check fa-2x" style="color:darkblue"></i>
+        #} else if(data.Review == "Consult")  {#
+        <i class="fa fa-check fa-2x" style="color:orange"></i>
+        #} else { #
+        <i class="fa fa-check fa-2x" style="color:green"></i>
+        #}# #=Review#
+    </button>
+    # } #
+</script>
+
+<script id="leadtemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="StaffingCtrl"]')).scope();#
+    # if(scope.CompanyTypeCode == "L" && scope.SubmissionStatus == "Being Prepared")
+    {
+    if(data.LeadInd == "Y")
+    {#
+    <input type="radio" name="LeadInd" ng-click="UpdateLeadAttorney(this)" ng-disabled=false value="#=LeadInd #" checked="checked">
+    # } else {#
+    <input type="radio" name="LeadInd" ng-click="UpdateLeadAttorney(this)" ng-disabled=false value="#=LeadInd #">
+    # }
+    } else {
+    if(data.LeadInd == "Y")
+    {#
+    <input type="radio" name="LeadInd" ng-disabled=true value="#=LeadInd #" checked="checked">
+    # } else {#
+    <input type="radio" name="LeadInd" ng-disabled=true value="#=LeadInd #">
+    # }
+    } #
+</script>
+
+<script id="commandtemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="StaffingCtrl"]')).scope();#
+    # if((scope.CompanyTypeCode == "L" && scope.SubmissionStatus == "Being Prepared") || (scope.CompanyTypeCode == "D" && scope.SubmissionStatus == "Under Review")){ #
+    <button kendo-button ng-click="SaveStaffDetails(this,false)" ng-disabled=false><i class="mdi mdi-content-save mdicolor2"></i></button>
+    # } else { #
+    <button kendo-button ng-click="SaveStaffDetails(this,false)" ng-disabled=true><i class="mdi mdi-content-save mdicolor2"></i></button>
+    # } #
+    # if(scope.CompanyTypeCode == "L" && scope.SubmissionStatus == "Being Prepared"){ #
+    <button kendo-button ng-click="RemoveTimeKeeperFromStaff(this)" ng-disabled=false><i class="mdi mdi-minus-circle mdicolor2"></i></button>
+    # } else { #
+    <button kendo-button ng-click="RemoveTimeKeeperFromStaff(this)" ng-disabled=true><i class="mdi mdi-minus-circle mdicolor2"></i></button>
+    # } #
+</script>
+<style>
+    .menubar-btn img {
+        width: 26px;
+        height: 23px;
+    }
+
+    .menubar-btn {
+        background-color: white;
+        border-radius: 5px;
+        border-top: 3px solid #0096BB;
+        max-height: 50px;
+        min-width: 50px;
+        font-size: smaller;
+        padding-bottom: 4px;
+        display: inline-block;
+        -webkit-transition: 300ms ease-in-out;
+        -moz-transition: 300ms ease-in-out;
+        -o-transition: 300ms ease-in-out;
+        transition: 300ms ease-in-out;
+    }
+</style>

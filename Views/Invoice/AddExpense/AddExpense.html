@@ -1,0 +1,18 @@
+﻿<div ng-controller="AddExpenseCtrl" k-width="'100%'" k-height="'100%'" style="padding-top: 0px; padding-left: 0px; padding-right: 0px; ">
+    <ng-include src="'Views/Invoice/AddExpense/AddExpenseTemplate.htm'"></ng-include>
+</div>
+
+<div kendo-window="directoryWindow" id="directoryWindow" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true"></div>
+
+<div kendo-window="MatterWindow" id="MatterWindow" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true"></div>
+
+<div kendo-window="DupInvWindow" id="DupInvWindow" k-width="'70%'" k-height="'50%'"
+     k-visible="false" k-resizable="false" k-modal="true"></div>
+
+<script src="Scripts/Controllers/Invoice/AddExpenseController.js"></script>
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<script src="Scripts/Controllers/SearchMatterController.js"></script>
+<script src="Scripts/Controllers/Invoice/DuplicateExpenseController.js"></script>
+

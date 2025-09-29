@@ -1,0 +1,52 @@
+﻿<script src="Scripts/Controllers/CloneMatter.js"></script>
+
+<style>
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+    }
+
+    label {
+        font-weight: 500 !important;
+    }
+</style>
+
+<script type="text/javascript">
+    $('#CloneMat').keyup(function () {
+        if (!this.value.match(/[a-zA-Z0-9]/)) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        }
+    });
+</script>
+
+<div class="panel" ng-cloak lss-page pageName="CMCLM" ng-controller="ClnMatter">
+    <div class="popup-mpageTitle" ng-cloak>{{Clone.HeadingCloneMatter}}</div>
+    <div id="divShield" ng-cloak ng-show="!hideLoading" ng-hide="hideLoading">
+        <div class="loaderImg">
+            <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px; height: 50%;">
+                <img src="Imported/kendo/2017.1.223/BlueOpal/loading-image.gif" />
+            </div>
+        </div>
+    </div>
+    <div class="panel m-matter-side-margins">
+        <div id="Clonematter" style="margin-top:2px; padding:0px 5px; overflow: hidden;">
+            <div>
+                <label id="HeaderName" style="margin-top:12px;">{{Clone.HeaderName}}</label>
+            </div>
+            <br>
+            <div class="form-group">
+                <label id="lblCloneMatterName">{{Clone.LabelCMName}}</label><span class="requiredSpan">*</span>
+                <input id="CloneMat" type="text" class="k-textbox" ng-model="clonedMatterName" name="Clone Matter Name" style="width:40%" required />
+                <input id="rl2ParentCr" name="rl2ParentCr" type="checkbox" ng-model="rl2ParentCr" />
+                <label id="rl2ParentCrLbl" style="width:20%" class="label-tmpl">Recap to Parent Matter's Claim Handler</label>
+                <button data-toggle="tooltip" title={{Clone.lblCloneMatOK}} class="menubar-btn" style="float:right; margin:10px 0px 0px 0px; width:25px" id="btnClonedMatter" ng-click="clonematterforinputs()">
+                    <i class="fa fa-check-circle fa-2x"></i>
+                </button>
+            </div>
+        </div>
+        <div class="col-sm-12 k-block">
+            <div kendo-grid="ClnMatterGrid" id="ClnMatterGrid" k-options="ClnMatterGridOptions"></div>
+        </div>
+    </div>
+</div>

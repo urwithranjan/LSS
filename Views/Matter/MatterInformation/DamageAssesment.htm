@@ -1,0 +1,300 @@
+﻿<script src="Scripts/Controllers/MatterInfo/DamageAssessment.js"></script>
+<div class="container-fluid m-matter-side-margins" lss-page pageName="EVLDA">
+    <div ng-controller="DamageAssessmentCtrl" style="padding-top:2px;">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.DamageAssesmentTitle}}</div>  
+        <div class="form-group"><button id="Save" class="menubar-btn-small" data-toggle="tooltip" title={{Labels.lblDamageAssessSave}} ng-click="SaveDamageAssessment()" tabindex="40" ng-cloak>
+    <!--<span id="lblDamageAssessSave"></span><br>-->
+    <i class="mdi  mdi-content-save mdicolor1"></i>
+</button></div>     
+        <div class="menubar-panel"></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label id="lblClaimantNote" ng-cloak>{{Labels.ClaimantNote}}</label>
+                </div>
+                <div class="form-group">
+                    <label id="lblClaimantLabel" class="label-tmpl " ng-cloak>{{Labels.ClaimantLabel}}</label>
+                    <input id="cmbClaimant" tabindex="1" />
+                </div>
+            </div>
+        </div>
+        <!--START - Damage Assessment panel-->
+        <div class="row">
+            <div class="col-md-12 m-matter-side-margins" style="font-size:12px;">
+                <ul id="DamageAssessmentPanelBar" kendo-panel-bar>
+                    <li class="k-state-active " ng-cloak>
+                        <label class="navajowhite" id="lblDamageAssessmentLabel">
+                            {{Labels.DamageAssessmentLabel}}
+                        </label>
+                        <div class="container-fluid" style="padding: 10px; display: block; text-align: center;">
+                            <div class="col-md-3">
+                                <label class="label-tmpl" id="lblDateOfBirth" ng-cloak>{{Labels.DateOfBirth}}</label>
+                                <input kendo-date-picker id="DateofBirth" name="DateofBirth" ng-model="DAData.DateOfBirth" tabindex="2" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="label-tmpl" id="lblAge" ng-cloak>{{Labels.Age}}</label>
+                                <input id="txtAge" type="text" class="k-textbox" ng-model="DAData.Age" ng-disabled="true">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="label-tmpl" id="lblLifeExpectancy" ng-cloak>{{Labels.LifeExpectancy}}</label>
+                                <input id="txtLifeExpectancy" type="text" class="k-textbox" ng-model="DAData.LifeExpectancy" tabindex="3">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="label-tmpl" id="lblWorkLifeExpectancy" ng-cloak>{{Labels.WorkLifeExpectancy}}</label>
+                                <input id="txtWorkLifeExpectancy" type="text" class="k-textbox" ng-model="DAData.WorkLifeExpectancy" tabindex="4">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <!--START - Pre Accident Earning History-->
+                            <div class="k-content col-md-6" style="padding-top:10px; border-style: solid; border-width: thin; text-align: center;">
+                                <div id="divPreAccEarningHist" class="k-content light" style="padding: 5px; margin-top: -10px; margin-bottom: 5px; text-align:center;" ng-cloak>
+                                    {{Labels.PreAccEarningHist}}
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl">&nbsp;</label>
+                                    <label id="lblGross" class="label-tmpl_dassess" ng-cloak>{{Labels.Gross}}</label>
+                                    <label id="lblNet" class="label-tmpl_dassess" ng-cloak>{{Labels.lblNet}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl_dassess" id="lblYearLbl_0" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[0]}}</label>
+                                    <input id="PreAccHistGrossYear1" name="PreAccHistGrossYear1" type="text" class="k-textbox" placeholder="0.00" tabindex="5" ng-model="DAData.PreAccHistGross[0]" ng-blur="CalculatePreAccGross()">
+                                    <input id="PreAccHistNetYear1" name="PreAccHistNetYear1" type="text" class="k-textbox" placeholder="0.00" tabindex="6" ng-model="DAData.PreAccHistNet[0]">
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl_dassess" id="lblYearLbl_1" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[1]}}</label>
+                                    <input id="PreAccHistGrossYear2" name="PreAccHistGrossYear2" type="text" class="k-textbox" placeholder="0.00" tabindex="7" ng-model="DAData.PreAccHistGross[1]">
+                                    <input id="PreAccHistNetYear2" name="PreAccHistNetYear2" type="text" class="k-textbox" placeholder="0.00" tabindex="8" ng-model="DAData.PreAccHistNet[1]">
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl_dassess" id="lblYearLbl_2" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[2]}}</label>
+                                    <input id="PreAccHistGrossYear3" name="PreAccHistGrossYear3" type="text" class="k-textbox" placeholder="0.00" tabindex="9" ng-model="DAData.PreAccHistGross[2]">
+                                    <input id="PreAccHistNetYear3" name="PreAccHistNetYear3" type="text" class="k-textbox" placeholder="0.00" tabindex="10" ng-model="DAData.PreAccHistNet[2]">
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl_dassess" id="lblYearLbl_3" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[3]}}</label>
+                                    <input id="PreAccHistGrossYear4" name="PreAccHistGrossYear4" type="text" class="k-textbox" placeholder="0.00" tabindex="11" ng-model="DAData.PreAccHistGross[3]">
+                                    <input id="PreAccHistNetYear4" name="PreAccHistNetYear4" type="text" class="k-textbox" placeholder="0.00" tabindex="12" ng-model="DAData.PreAccHistNet[3]">
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl_dassess"id="lblYearLbl_4"  style="width: 70px;" ng-cloak>{{DAData.YearsLabel[4]}}</label>
+                                    <input id="PreAccHistGrossYear5" name="PreAccHistGrossYear5" type="text" class="k-textbox" placeholder="0.00" tabindex="13" ng-model="DAData.PreAccHistGross[4]">
+                                    <input id="PreAccHistNetYear5" name="PreAccHistNetYear5" type="text" class="k-textbox" placeholder="0.00" tabindex="14" ng-model="DAData.PreAccHistNet[4]">
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl_dassess" id="lblAvg1" style="width: 70px;" ng-cloak>{{Labels.Average1}}</label>
+                                    <input id="PreAccHistGrossAverage" name="PreAccHistGrossAverage" type="text" class="k-textbox" ng-disabled="true" ng-model="DAData.PreAccHistGrossAvg">
+                                    <input id="PreAccHistNetAverage" name="PreAccHistNetAverage" type="text" class="k-textbox" ng-disabled="true" ng-model="DAData.PreAccHistNetAvg">
+                                </div>
+                            </div>
+                            <!--END - Pre Accident Earning History-->
+                            <!--START - Post Accident Earning History-->
+                            <div class="k-content col-md-6" style="padding-top:10px; border-style: solid; border-width: thin; text-align: center;">
+                                <div id="divPostAccEarningHist" class="k-content light" style="padding: 5px; margin-top: -10px; margin-bottom: 5px; text-align:center;" ng-cloak>
+                                    {{Labels.PostAccEarningHist}}
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-tmpl" style="width: 70px;">&nbsp;</label>
+                                    <label id="lblGross1" class="label-tmpl_dassess" ng-cloak>{{Labels.Gross}}</label>
+                                    <label id="lblNet1" class="label-tmpl_dassess" ng-cloak>{{Labels.Net}}</label>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblYearLbl_5" class="label-tmpl_dassess" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[5]}}</label>
+                                    <input id="PostAccHistGrossYear1" name="PostAccHistGrossYear1" type="text" class="k-textbox" placeholder="0.00" tabindex="15" ng-model="DAData.PostAccHistGross[0]">
+                                    <input id="PostAccHistNetYear1" name="PostAccHistNetYear1" type="text" class="k-textbox" placeholder="0.00" tabindex="16" ng-model="DAData.PostAccHistNet[0]">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblYearLbl_6" class="label-tmpl_dassess" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[6]}}</label>
+                                    <input id="PostAccHistGrossYear2" name="PostAccHistGrossYear2" type="text" class="k-textbox" placeholder="0.00" tabindex="17" ng-model="DAData.PostAccHistGross[1]">
+                                    <input id="PostAccHistNetYear2" name="PostAccHistNetYear2" type="text" class="k-textbox" placeholder="0.00" tabindex="18" ng-model="DAData.PostAccHistNet[1]">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblYearLbl_7" class="label-tmpl_dassess" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[7]}}</label>
+                                    <input id="PostAccHistGrossYear3" name="PostAccHistGrossYear3" type="text" class="k-textbox" placeholder="0.00" tabindex="19" ng-model="DAData.PostAccHistGross[2]">
+                                    <input id="PostAccHistNetYear3" name="PostAccHistNetYear3" type="text" class="k-textbox" placeholder="0.00" tabindex="20" ng-model="DAData.PostAccHistNet[2]">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblYearLbl_8" class="label-tmpl_dassess" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[8]}}</label>
+                                    <input id="PostAccHistGrossYear4" name="PostAccHistGrossYear4" type="text" class="k-textbox" placeholder="0.00" tabindex="21" ng-model="DAData.PostAccHistGross[3]">
+                                    <input id="PostAccHistNetYear4" name="PostAccHistNetYear4" type="text" class="k-textbox" placeholder="0.00" tabindex="22" ng-model="DAData.PostAccHistNet[3]">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblYearLbl_9" class="label-tmpl_dassess" style="width: 70px;" ng-cloak>{{DAData.YearsLabel[9]}}</label>
+                                    <input id="PostAccHistGrossYear5" name="PostAccHistGrossYear5" type="text" class="k-textbox" placeholder="0.00" tabindex="23" ng-model="DAData.PostAccHistGross[4]">
+                                    <input id="PostAccHistNetYear5" name="PostAccHistNetYear5" type="text" class="k-textbox" placeholder="0.00" tabindex="24" ng-model="DAData.PostAccHistNet[4]">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblAvg2" class="label-tmpl_dassess" style="width: 70px;" ng-cloak>{{Labels.lblAvg2}}</label>
+                                    <input id="PostAccHistGrossAverage" name="PostAccHistGrossAverage" type="text" class="k-textbox" ng-disabled="true" ng-model="DAData.PostAccHistGrossAvg">
+                                    <input id="PostAccHistNetAverage" name="PostAccHistNetAverage" type="text" class="k-textbox" ng-disabled="true" ng-model="DAData.PostAccHistNetAvg">
+                                </div>
+                            </div>
+                            <!--END - Post Accident Earning History-->
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!--END - Damage Assessment panel-->
+        <!--START - Economic Losses panel-->
+        <div class="row" style="font-size:12px;">
+            <div class="col-md-12 economic-losses">
+                <ul id="EconomicLossesPanelBar" kendo-panel-bar>
+                    <li class="k-state-active" ng-cloak>
+                        {{Labels.EconomicLosses}}
+                        <div class="k-content col-md-3" style="padding-top:10px; border-style: solid; border-width: thin; text-align: center;">
+                            <div id="divEarnings"  class="k-content light" style="padding: 5px; margin-top: -10px; margin-bottom: 5px; text-align:center;" ng-cloak>
+                                {{Labels.Earnings}}
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl">&nbsp;</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl-eco" id="lblPast1"  style="width: 80px;" ng-cloak>{{Labels.lblPast1}}</label>
+                                <input id="txtEarningsPast" type="text" class="k-textbox" style="width: 150px;" placeholder="0.00" tabindex="25" ng-model="DAData.ELEarningsPast">
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl-eco" id="lblFuture1" style="width: 80px;" ng-cloak>{{Labels.lblFuture}}</label>
+                                <input id="txtEarningsFuture" type="text" class="k-textbox" style="width: 150px;" placeholder="0.00" tabindex="26" ng-model="DAData.ELEarningsFuture">
+                            </div>
+                        </div>
+                        <div class="k-content col-md-3" style="padding-top:10px; border-style: solid; border-width: thin; text-align: center;">
+                            <div class="k-content light" id="divMedical" style="padding: 5px; margin-top: -10px; margin-bottom: 5px; text-align:center;" ng-cloak>
+                                {{Labels.Medical}}
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl">&nbsp;</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl-eco" id="lblPast2" style="width: 80px;" ng-cloak>{{Labels.Past}}</label>
+                                <input id="txtMedicalPast" type="text" class="k-textbox" style="width: 150px;" placeholder="0.00" tabindex="27" ng-model="DAData.ELMedicalPast">
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl-eco" id="lblFuture2" style="width: 80px;" ng-cloak>{{Labels.Future}}</label>
+                                <input id="txtMedicalFuture" type="text" class="k-textbox" style="width: 150px;" placeholder="0.00" tabindex="28" ng-model="DAData.ELMedicalFuture">
+                            </div>
+                        </div>
+                        <div class="k-content col-md-6" style="padding-top:10px; border-style: solid; border-width: thin; text-align: center;">
+                            <div id="divOther1" class="k-content light" style="padding: 5px; margin-top: -10px; margin-bottom: 5px; text-align:center;" ng-cloak>
+                                {{Labels.divOther1}}
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl-eco">&nbsp;</label>
+                                <label id="divAmount" class="label-tmpl-eco" style="padding-right:100px;" ng-cloak>{{Labels.Amount}}</label>
+                                <label id="divDescription" class="label-tmpl-eco" ng-cloak>{{Labels.Description}}</label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblProperty" class="label-tmpl-non-eco-other" ng-cloak>{{Labels.Property}}</label>
+                                <input id="txtPropertyAmount" type="text" class="k-textbox" placeholder="0.00" tabindex="29" ng-model="DAData.ELPropertyLossAmount">
+                                <input id="txtPropertyDesc" type="text" class="k-textbox amount-desc" tabindex="30" ng-model="DAData.ELPropertyLossDesc">
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl-non-eco-other" id="divOther2" ng-cloak>{{Labels.divOther2}}</label>
+                                <input id="txtOtherAmount" type="text" class="k-textbox" placeholder="0.00" tabindex="31" ng-model="DAData.ELOtherLossAmount">
+                                <input id="txtOtherDesc" type="text" class="k-textbox amount-desc" tabindex="32" ng-model="DAData.ELOtherLossDesc">
+                            </div>
+                        </div>
+                        <div class="k-content col-md-12" style="padding-top:10px; border-style: solid; border-width: thin; text-align: center;">
+                            <div class="col-md-6 col-md-offset-6">
+                                <div class="form-group">
+                                    <label id="lblTotalEconomicLoss" ng-cloak>{{Labels.TotalEconomicLoss}}</label>
+                                    <input id="txtTotalEconomicLoss" type="text" class="k-textbox" ng-disabled="true" ng-model="DAData.TotalEconomicLoss">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!--END - Economic Losses panel-->
+        <!--START - Non-economic Losses panel-->
+        <div class="row" style="font-size:12px;">
+            <div class="col-md-12 non-economic-losses">
+                <ul id="NonEconomicLossesPanelBar" kendo-panel-bar>
+                    <li class="k-state-active" ng-cloak>
+                        <label id="lblNonEconomicLosses" class="label-tmpl navajowhite" ng-cloak>
+                            {{Labels.NonEconomicLosses}}</label>
+                            <div class="container-fluid" style="padding: 10px;">
+                                <div class="col-md-12">
+                                    <div class="form-group col-lg-4">
+                                        <label id="lblPainAndSuffering" class="label-tmpl-non-eco" ng-cloak>{{Labels.PainAndSuffering}}</label>
+                                        <input id="txtPainAndSuffering" type="text" class="k-textbox" placeholder="0.00" tabindex="33" ng-model="DAData.NeLPainAndSuffering">
+                                    </div>
+                                    <div class="form-group col-lg-4">
+                                        <label id="lblPuntitiveDamages" class="label-tmpl-non-eco" ng-cloak>{{Labels.PuntitiveDamages}}</label>
+                                        <input id="txtPuntitiveDamages" type="text" class="k-textbox" placeholder="0.00" tabindex="34" ng-model="DAData.NeLPuntitiveDamages">
+                                    </div>
+                                    <div class="form-group col-lg-4">
+                                        <label id="lblConsortium" class="label-tmpl-non-eco" ng-cloak>{{Labels.Consortium}}</label>
+                                        <input id="txtConsortium" type="text" class="k-textbox" placeholder="0.00" tabindex="35" ng-model="DAData.NeLConsortium">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group col-lg-4">
+                                        <label id="lblCourtImposedFeesNCosts" class="label-tmpl-non-eco" ng-cloak>{{Labels.CourtImposedFeesNCosts}}</label>
+                                        <input id="txtCourtImpFeesCosts" type="text" class="k-textbox" placeholder="0.00" tabindex="36" ng-model="DAData.NeLCourtImpFeesCosts">
+                                    </div>
+                                    <div class="form-group col-lg-4">
+                                        <label id="lblPrejudgmentInterest" class="label-tmpl-non-eco" ng-cloak>{{Labels.PrejudgmentInterest}}</label>
+                                        <input id="txtPrejudgementInt" type="text" class="k-textbox" placeholder="0.00" tabindex="37" ng-model="DAData.NeLPrejudgmentInterest">
+                                    </div>
+                                    <div class="form-group col-lg-4">
+                                        <label class="label-tmpl-non-eco" id="divOther3" ng-cloak>{{Labels.Other}}</label>
+                                        <input id="txtOtherAmt" type="text" class="k-textbox" placeholder="0.00" tabindex="38" ng-model="DAData.NeLOtherAmount">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group col-lg-12">
+                                        <label class="label-tmpl-non-eco" id="divOtherDesc" ng-cloak>{{Labels.OtherDesc}}</label>
+                                        <input id="txtOtherDesc" type="text" class="k-textbox amount-desc" tabindex="39" ng-model="DAData.NeLOtherDesc">
+                                    </div>
+                                </div>
+                            </div>
+</li>
+                </ul>
+            </div>
+        </div>
+        <!--END - Non-economic Losses panel-->
+        <!--<div class="row" style="text-align: center">-->
+           
+    </div>
+</div>
+<style>
+    label{
+        font-weight:500 !important;
+    }
+    .label-tmpl{
+        width: 130px !important;
+    }
+    .label-tmpl_dassess {
+           width: 175px !important;
+        }
+    .label-tmpl-non-eco {
+          width: 175px !important;
+    }
+    .label-tmpl-non-eco {
+            width: 175px !important;
+        }
+    .label-tmpl-non-eco-other {
+            width: 80px !important;
+        }
+ @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .damage-text-align {
+            text-align: left;
+        }
+        .label-tmpl_dassess {
+            width: 45px !important;
+        }
+        .label-tmpl-one-column {
+            width: 120px !important;
+        }
+        .label-tmpl-non-eco {
+            width: 50px !important;
+        }
+        .label-tmpl-non-eco {
+            width: 120px !important;
+        }
+        .label-tmpl-non-eco-other {
+            width: 45px !important;
+        }
+    }
+</style>

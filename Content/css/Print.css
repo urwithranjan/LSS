@@ -1,0 +1,21 @@
+﻿.HeaderSections
+{
+    width: 100%;
+    margin: 5px auto;
+    border-color: black;
+    border-width: thin;
+    border-style:solid
+}
+.labelSummaryCol {
+    font-weight: bold;
+}
+ .text-right
+    {
+       text-align:right
+    }
+.LineItemsSection
+{
+     border-color: black;
+    border-width: thin;
+    border-style:solid
+}

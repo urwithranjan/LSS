@@ -1,0 +1,67 @@
+﻿<div lss-page pageName="ADMPC">
+    <div class="container-fluid k-widget" ng-controller="PageControlMaintenanceCtrl" style="padding: 0px" ng-cloak>
+
+        <ul id="panelbar" kendo-panel-bar ng-enter="loadGrid()" ng-escape="ClearSearch()">
+            <li class="k-state-active" ng-cloak>
+                <span id="HeaderLbl">{{Labels.LblSearch}}</span>
+                <div class="container-fluid" style="padding-top:10px; padding-bottom:10px;">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label id="PageFamilyComboBoxLbl" class="label-tmpl">{{Labels.LblSearchPageFamily}}</label>
+                        </div>
+                        <div>
+                            <select name="PageFamilyComboBox" id="PageFamilyComboBox" kendo-combo-box class="select-tmpl" style="width: 43%"
+                                    k-data-text-field="'PAGE_Family_name'"
+                                    k-data-value-field="'PAGE_family_ID'"
+                                    k-data-source="PageFamilyDataSource"
+                                    k-animation="false"
+                                    k-data-bound="PageFamilyDataBound"
+                                    ng-model="currentPageFamily"
+                                    ng-change="PageFamilyComboBoxOnChange()"></select>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label id="PageComboBoxLbl" class="label-tmpl">{{Labels.LblSearchPageName}}</label>
+                        </div>
+                        <div>
+                            <select name="PageComboBox" id="PageComboBox" kendo-combo-box class="select-tmpl" style="width: 43%"
+                                    k-data-text-field="'PageName'"
+                                    k-data-value-field="'PageID'"
+                                    k-data-source="PageDataSource"
+                                    k-animation="false"
+                                    k-data-bound="PageDataBound"></select>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-2">
+                        <div class="form-group">
+                            <label id="controlIdLbl" class="label-tmpl">{{Labels.LblSearchPageControlID}}</label>
+                        </div>
+                        <div>
+                            <input id="controlId" type="text" class="k-textbox" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-2">
+                        <div class="form-group">
+                            <label id="controlNameLbl" class="label-tmpl">{{Labels.LblSearchPageControlName}}</label>
+                        </div>
+                        <div>
+                            <input id="controlName" type="text" class="k-textbox" />
+                        </div>
+
+                    </div>
+                    <button kendo-button type="reset" ng-click="ClearSearch()" style="float: right;width:50px; margin:35px 10px 10px 0px;"><i class="fa fa-close fa-lg"></i></button>
+                    <button kendo-button type="button" id="submitButton" ng-click="loadGrid()" style="float: right;width:50px; margin:35px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                </div>
+            </li>
+        </ul>
+        <div kendo-grid="PageControlDataGrid" id="PageControlDataGrid"  class="gridMargin" k-options="PageControlDataGridOptions"></div>
+
+    </div>
+</div>
+
+<style>
+    .label-tmpl{
+        font-weight: 500 !important;
+    }
+</style>

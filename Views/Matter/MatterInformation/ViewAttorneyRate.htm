@@ -1,0 +1,99 @@
+﻿<script src="Scripts/Controllers/MatterInfo/ViewAttorneyRateController.js"></script>
+<div class="panel" ng-cloak lss-page pageName="ATTRV">
+    <div ng-controller="ViewAttorneyRateCtrl" style="padding-left:10px; padding-right:10px;">
+        <div>
+            <form name="frmViewAttorneyRate" novalidate ng-key-pressed>
+                <!--Add Matter Attorney Rate Report-->
+                <div class="k-widget k-grid">
+                    <table class="table table-striped table-bordered" style="font-size:11px!important">
+                        <tr>
+                            <th id="thOverallCompositeRating" style="width:30%;">
+                                {{Labels.lblOrerallRating}}
+                            </th>
+                            <th id="thOrerallRating" style="width:70%;">
+                                {{OverallCompRating}}
+                            </th>
+                        </tr>
+                    </table>
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="table table-striped table-bordered" style="font-size:11px!important">
+                                <thead>
+                                    <tr>
+                                        <th style="width:30%;">{{Labels.lblAttorneyName}}</th>
+                                        <th style="width:20%;">{{Labels.lblAttorneyRating}}</th>
+                                        <th style="width:30%;">{{Labels.lblRatedBy}}</th>
+                                        <th style="width:20%;">{{Labels.lblCompositeRating}}</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-content">
+                        <div class="k-virtual-scrollable-wrap">
+                            <table class="table table-bordered" style="font-size:11px!important">
+                                <tbody>
+                                    <tr ng-repeat="AttRating in AttorneysRating">
+                                        <td style="width:30%;">
+                                            {{AttRating.AttorneyName}}
+                                        </td>
+                                        <td style="width:20%;">
+                                            {{AttRating.CompositeRating}}
+                                        </td>
+                                        <td style="width:30%;">
+                                            {{AttRating.RatingSubmittedName}}
+                                        </td>
+                                        <td style="width:20%;" rowspan="{{AttRating.AttorneyFactorCount}}" ng-hide="AttorneysRating[$index-1].AttorneyId == AttRating.AttorneyId">
+                                            {{AttRating.CompositeByRated}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <!--Add Matter Attorney Rate Report-->
+            </form>
+        </div>
+    </div>
+</div>
+    <style>
+        .k-grid tbody tr td {
+            vertical-align: top;
+        }
+
+        .k-grid tbody td:first-child {
+            border-left-width:1px;
+        }
+        .requiredSpan {
+            color: red;
+            font-size: 23px;
+            vertical-align: -webkit-baseline-middle;
+        }
+
+        .label-tmpl {
+            text-align: left !important;
+            width: 180px;
+            display: inline-block;
+            font-weight: 500 !important;
+        }
+
+        .select-tmpl {
+            margin-left: 0px;
+            width: 216px;
+        }
+
+        label {
+            font-weight: 500 !important;
+        }
+
+        .size {
+            width: 215px !important;
+        }
+
+        h4 {
+            margin-top: 0px;
+            margin-bottom: 0px;
+        }
+    </style>

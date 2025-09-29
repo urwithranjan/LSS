@@ -1,0 +1,105 @@
+﻿<div class="panel" style="padding-top:10px; height: auto" id="expenseReservesWindow" lss-page pageName="PLNI">
+    <div ng-controller="ExpenseReserveCtrl" class="container-fluid k-widget" style="padding-top:10px;">
+
+
+        <div class="popup-pageTitle" ng-cloak>{{Labels.ExpR_ExpenseReserve}}</div>
+
+        <h5 style="font-size:12px;">{{Labels.ExpR_Heading}}.</h5>
+
+        <div class="col-sm-12">
+            <h5 style="font-size:12px">{{Labels.ExpR_SubHeading1}}</h5>
+            <table class="standardFont">
+                <tbody>
+                    <tr class="standardFontBold">
+                        <td style="width:15%;">{{Labels.ExpR_ReserveTypelbl}}</td>
+                        <td style="width:15%;">{{Labels.ExpR_Amountlbl}}</td>
+                    </tr>
+
+
+                    <tr class="standardFont9" ng-repeat="record in resAndAmounts" ng-if="record" style="color:#003f59">
+                        <td>{{record.split('~')[0]}}</td>
+                        <td>{{record.split('~')[1]}}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5 style="font-size:12px">{{CurrentReserveShareTxt}}</h5>
+            <table class="standardFont">
+                <tbody>
+                    <tr class="standardFontBold">
+                        <td style="width:15%;">{{Labels.ExpR_ReserveTypelbl}}</td>
+                        <td style="width:15%;">{{Labels.ExpR_Amountlbl}}</td>
+                    </tr>
+
+                    <tr ng-repeat="record in currInvAmounts" ng-if="record" class="standardFont9">
+                        <td>{{record.split('~')[0]}}</td>
+                        <td>{{record.split('~')[1]}}</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <h5 style="font-size:12px">{{Labels.ExpR_SubHeading3}}</h5>
+            <table class="standardFont">
+                <tbody>
+                    <tr class="standardFontBold">
+                        <td style="width:15%;">{{Labels.ExpR_ReserveTypelbl}}</td>
+                        <td style="width:15%;">{{Labels.ExpR_Amountlbl}}</td>
+                    </tr>
+
+                    <tr ng-repeat="record in otherInvAmounts" ng-if="record" class="standardFont9">
+                        <td>{{record.split('~')[0]}}</td>
+                        <td>{{record.split('~')[1]}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-group">
+
+            <button kendo-button id="btnOk" ng-click="OkClick()" style="margin:20px 10px 10px 15px;">OK</button>
+
+        </div>
+
+    </div>
+</div>
+<style>
+    table, th, td {
+        border: 1px solid;
+        border-collapse: collapse;
+        padding: 5px;
+    }
+
+    .headerRow {
+        font-family: Helvetica Neue,Helvetica,Arial,sans-serif;
+        /*color:#003f59;*/
+        /*background-color:#daecf4;*/
+    }
+
+    .tableStyle {
+        border: 1px solid #94c0d2;
+        font-size: 11px;
+        width: 30%;
+        text-align: center;
+    }
+
+    .standardFontBold {
+        font-family: Arial;
+        font-size: 10pt;
+        font-weight: normal;
+    }
+
+    .standardFont9 {
+        font-family: Arial;
+        font-size: 9pt;
+        font-weight: 100;
+    }
+
+    .standardFont {
+        font-family: Arial;
+        font-size: 10pt;
+        font-weight: 100;
+    }
+</style>
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ExpenseReserveController.js"></script>

@@ -1,0 +1,37 @@
+﻿<div lss-page pageName="CLVI">
+    <div class="container-fluid k-widget" ng-controller="ControlLogViewInvoiceCtrl">
+        <i class="mdicolor mdi-48px  mdi mdi-file-plus"></i>
+        <h3 style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;">{{Labels.ControlViewInvTtl}}</h3>
+        <div class="menubar-panel"></div>
+        <div class="form-group col-lg-12" style="padding-left:0px; padding-right:0px; font-size:12px;">
+            <div class="h5 col-lg-6" style="padding-left:0px;">
+                <h5>{{InvoiceDescription}}</h5>
+            </div>
+            <div class="col-lg-6" style="padding-right:0px;">
+                <div class="col-md-offset-8" style="padding-right:0px;">
+                    <button class="menubar-btn" style="opacity:0.5;" data-toggle="tooltip" title={{Labels.lblOrgInvCopy}} id="btnCopy" ng-click="CopyText()" ng-disabled="!isTextSelected" ng-cloak>
+                        <!--<span id="lblOrgInvCopy"></span> <br>--> 
+                        <i class="fa fa-files-o fa-2x"></i>
+                    </button>
+                    <!--<button data-toggle="tooltip" title={{Labels.lblOrgInvClose}} class="menubar-btn" id="btnClose" ng-click="CloseWindow()" ng-cloak>
+                        <span id="lblOrgInvClose"></span> <br> 
+                       <i class="fa fa-close fa-2x"></i>
+                    </button>-->
+                </div>
+            </div>
+        </div>
+                <div class="k-content col-md-12">
+                    <div class="form-group">
+                        <div id="editor" style="height: 650px"></div>
+                        <div id="value" style="width: 99%"></div>
+                    </div>
+                </div>
+            </div>
+
+</div>
+<style>
+    #currentObject{
+        height:95%;
+    }
+</style>
+<script src="Scripts/Controllers/Admin/ControlLogViewInvoiceController.js"></script>

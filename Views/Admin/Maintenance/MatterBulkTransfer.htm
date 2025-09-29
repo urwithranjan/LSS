@@ -1,0 +1,37 @@
+﻿<div lss-page pageName="MBC">
+    <div ng-controller="MatterBulkTransferCtrl" class="col-xs-12">
+        <label id="lblMatterTransferMsg" style="font-weight:500">{{Labels.MatterTransferMsg}}</label>
+
+        <div class="bulk-main-area">
+            <label style="width:90%;" id="bulkDivLabel" class="label-tmpl"></label>
+            <select id="bulkDivision" kendo-combo-box k-data-text-field="'DivisionName'" k-data-value-field="'DivisionID'" tabindex="1" style="width:60%;"></select>
+
+            <label style="width: 90%; margin-top: 20px;" id="bulkDivOfficeLabel" class="label-tmpl"></label>
+            <select id="bulkDivisionOffice" kendo-combo-box k-data-text-field="'DivisionOfficeName'" k-data-value-field="'DivisionOfficeID'" tabindex="2" style="width:60%;"></select>
+
+            <label style="width: 90%; margin-top: 20px;" id="dynLabel" class="label-tmpl"></label>
+
+            <label style="width: 90%; margin-top: 20px;" id="fromLabel" class="label-tmpl"></label>
+        <select id="fromClaim" kendo-combo-box k-data-text-field="'FullName'" k-data-value-field="'EmployeeID'" tabindex="3" style="width:60%;"></select>
+
+            <label style="width: 90%; margin-top: 20px;" id="toLabel" class="label-tmpl"></label>
+        <select id="toClaim" kendo-combo-box k-data-text-field="'FullName'" k-data-value-field="'EmployeeID'" tabindex="4" style="width:60%;"></select>
+        </div>
+
+        <button id="btnBlkCancel" data-toggle="tooltip" tabindex="6" title=Cancel kendo-button style="float: right; margin:0px 15px 0px 0px;"><span id="btnBlkCancelLabel">{{Labels.Cancel}}</span></button>
+        <button id="btnBlkTransfer" tabindex="5" ng-disabled="(fromClaimSelectedItem > 0) && (toClaimSelectedItem > 0)" data-toggle="tooltip" title=Transfer kendo-button style="float: right; margin:0px 15px 0px 0px;"><span id="btnBlkTransferLabel">{{Labels.Transfer}}</span></button>
+    </div>
+</div>
+
+<style>
+    .bulk-main-area {
+        padding: 20px 20px 0 0;
+        height: 380px;
+    }
+       .label-tmpl {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+</style>

@@ -1,0 +1,39 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="IFSO" ng-controller="InvoiceSortCtrl">
+    <div ng-cloak>
+        <div>
+        <kendo-grid  options="InvSortGridOptions" id="InvSortGrid"></kendo-grid>
+            <div class="col-md-12" style="padding-top:10px;">
+                <!--<button id="btnCCCancel" data-toggle="tooltip" title="{{Labels.lblCancel}}" kendo-button ng-click="Cancel()" style="float: right; margin:0px 5px 0px 0px; width:100px">{{Labels.Cancel}}</button>-->
+                <button id="btnCCApply" data-toggle="tooltip" title="{{Labels.lblApply}}" kendo-button ng-click="Apply()" style="float: right; margin:0px 5px 0px 0px; width:100px">{{Labels.Apply}}</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script src="Scripts/Controllers/Invoice/InvoiceSortController.js"></script>
+
+
+
+
+    <style>
+        /*Class for page border*/
+        .bordertree {
+            border: 2px solid #13688c;
+        }
+
+        div.bootbox.modal.fade.in {
+            z-index: 99999 !important;
+        }
+
+        .moveOrder {
+            cursor: move;
+        }
+
+        .placeholder {
+            outline-style: dashed;
+            outline-width: 1px;
+            outline-color: red;
+        }
+        .k-grid td  {
+        padding: .05em .2em !important;
+        }
+    </style>

@@ -1,0 +1,106 @@
+﻿<div lss-page pageName="TDO">
+    <div class="panel" ng-controller="TODOCtrl">
+        <div id="divToDoTitle" class="h3 page-title fixed" style="padding: 0.2% 0% 0.2% 0.5%;">
+            <label style="color:white;font-size: 14px;">{{Labels.ToDoTitle}}</label>
+            <button id="btnMatterSearch" class="menubar-btn-small" title="{{Labels.MatterSearch}}" ng-click="matterSearch()" style="margin-left:30px;">
+                <i class="fa fa-list-alt fa-2x mdicolor"></i>
+                <br />
+            </button>
+        </div>
+        <div class="todoheader" style="margin-top: 2.7%;">
+            <form name="frmTodo" novalidate ng-key-pressed>
+                <div class="col-md-3" style="font-size:11px;width:19%;padding-right: 0px;padding-left: 4px;">
+                    <ul id="todoListPanelBar" kendo-panel-bar>
+                        <li id="liRequiringReview" class="k-state-active">
+                            <span id="liRequiringReviewLbl" class="white">{{Labels.RequiringReview}}</span>
+                            <div class="container-fluid" style="padding-top:5px; padding-bottom:5px;">
+                                <ul class="categories" ng-repeat="item in cats.Review | orderBy: EventTypeId" style="padding-left:14px;padding-right:0px;">
+                                    <li><span ng-click="changeGrid(item)" ng-class="(selItem == item ? 'k-state-selected' : '')">{{removeSpacesAndGetValue(item.Description)}} ({{item.Count}})</span></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li id="liCategories" class="k-state-active">
+                            <span id="liCategoriesLbl" class="white">{{Labels.Categories}}</span>
+                            <div class="container-fluid" style="padding-top:10px; padding-bottom:10px;">
+                                <ul class="categories" ng-repeat="item in cats.Miscellaneous | orderBy: EventTypeId" style="padding-left:14px;padding-right:0px;">
+                                    <li><span ng-click="changeGrid(item)" ng-class="(selItem == item ? 'k-state-selected' : '')">{{item.Description}} ({{item.Count}})</span></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li id="liCalendar" class="k-state-active">
+                            <span id="liCalendarLbl" class="white">{{Labels.Calendar}}</span>
+                            <div class="container-fluid" style="padding-top:10px; padding-bottom:10px;">
+                                <ul class="categories" ng-repeat="item in cats.Calendar | orderBy: EventTypeId" style="padding-left:14px;padding-right:0px;">
+                                    <li><span ng-click="changeGrid(item)" ng-class="(selItem == item ? 'k-state-selected' : '')">{{removeSpacesAndGetValue(item.Description)}} ({{item.Count}})</span></li>
+                                </ul>
+                                <div style="max-width:100%; width:85%;margin-left:20px; margin-top:10px;" id="calendar"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-9" style="padding-top:3px;width:81%;padding-left: 0px;">
+                    <div>
+                        <label class="h5" id="title" style="margin:0px"></label>
+
+                        <button kendo-button type="reset" title="{{LabelsCommon.lblGridClear}}" id="btnClear" style="float: right; width:50px" ng-show="ShowClearButton">
+                            {{LabelsCommon.lblGridClear}}
+                        </button>
+                        <button kendo-button type="button" title="Select All" id="btnSelectAll" style="float: right; width: auto; margin-right: 10px;" ng-show="ShowClearButton">
+                            Select All
+                        </button>
+                    </div>
+                    <div style="margin-top:10px;font-size:10px;" id="todoGrid"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/TODOController.js"></script>
+
+<style>
+    #todoListPanelBar {
+        min-width: 100px;
+    }
+
+    .todoDay {
+        background-color: red;
+    }
+
+    .cats {
+        width: 300px;
+        display: inline-block;
+    }
+
+    .gridPanel {
+        width: -moz-calc(100% - 305px);
+        width: -webkit-calc(100% - 305px);
+        width: calc(100% - 305px);
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    .btn {
+        margin-top: 5px;
+    }
+
+    .grid {
+        margin-right: 10px;
+    }
+
+    .categories li:hover {
+        cursor: pointer;
+    }
+
+    .menubar-btn {
+        min-width: 50px;
+        height: 23px;
+    }
+
+    @@media (max-width: 1000px) {
+        .gridPanel {
+            display: block;
+            width: 100%;
+        }
+    }
+</style>

@@ -1,0 +1,331 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="DEXL">
+    <div ng-controller="DataExchangeLoggingCtrl" class="panel k-widget" style="padding-top:1px;">
+        <form name="frmDELogging" novalidate ng-key-pressed>
+            <div class="page-title h3" ng-cloak>
+                {{Labels.DEHeader}}
+
+                <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                    <i class="mdi mdicolor1 mdi-filter"><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="position:absolute;margin-left: -11px;"></i></i><br />
+                </button>
+            </div>
+            <!--<ul id="DESearchPanel" kendo-panel-bar ng-enter="LoadDEGrid()" ng-escape="ClearSearch()">
+                <li class="k-state-active" ng-cloak>
+                    <span id="lblSearchCriteria">{{Labels.lblSearchCriteria}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12  col-sm-4">
+                            <div class="form-group">
+                                <label id="lblRequestId" class="label-tmpl" ng-cloak>{{Labels.lblRequestId}} &nbsp;&nbsp;&nbsp;</label>
+                                <input id="txtRequestId" ng-key-pressed="Numeric" tabindex="1" type="text" class="k-textbox" style="width:50%;" ng-model="DataExchangeCriteria.REQUEST_ID" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lblPacketType" class="label-tmpl" ng-cloak>{{Labels.lblPacketType}}&nbsp;&nbsp;</label>
+                                <select name="cboPacketType" id="cboPacketType" style="width:50%;" kendo-combo-box class="select-tmpl"
+                                        k-placeholder="'Select One'"
+                                        tabindex="2"
+                                        k-data-text-field="'SUPPORT_DESC'"
+                                        k-data-value-field="'SUPPORT_ID'"
+                                        k-data-source="DESupportInfo.lstPacketType"
+                                        ng-model="DataExchangeCriteria.PACKET_TYPE"></select>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblRequestType" class="label-tmpl" ng-cloak>{{Labels.lblRequestType}}</label>
+                                <select name="cboRequestType" id="cboRequestType" style="width:50%;" kendo-combo-box class="select-tmpl"
+                                        k-placeholder="'Select One'"
+                                        tabindex="3"
+                                        k-data-text-field="'SUPPORT_DESC'"
+                                        k-data-value-field="'SUPPORT_ID'"
+                                        k-data-source="DESupportInfo.lstRequestType"
+                                        ng-model="DataExchangeCriteria.REQUEST_TYPE"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12  col-sm-4">
+                            <div class="form-group">
+                                <label id="lblFrom" class="label-tmpl" ng-cloak>{{Labels.lblFrom}} &nbsp;</label>
+                                <input id="dtFrom" name="dtFrom" tabindex="4" style="width:50%;" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lblTo" class="label-tmpl" style="padding-left:2px;" ng-cloak>{{Labels.lblTo}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <input id="dtTo" name="dtTo" tabindex="5" style="width:50%;" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lblStatus" class="label-tmpl" style="padding-left:1px;" ng-cloak>{{Labels.lblStatus}}</label>
+                                <select name="cboStatus" id="cboStatus" style="width:50%;" kendo-combo-box class="select-tmpl"
+                                        k-placeholder="'Select One'"
+                                        tabindex="6"
+                                        k-data-text-field="'SUPPORT_DESC'"
+                                        k-data-value-field="'SUPPORT_ID'"
+                                        k-data-source="DESupportInfo.lstStatus"
+                                        ng-model="DataExchangeCriteria.STATUS"></select>
+                            </div>
+                        </div>
+                        <div class="col-xs-12  col-sm-4">
+                            <div class="form-group">
+                                <fieldset>
+                                    <legend id="lblSearchBy" style="font-weight:500; font-size:12px" class="labellegend">{{Labels.lblSearchBy}}</legend>
+                                    <input type="radio" value="PushXml" name="rdoSearchBy" tabindex="7" id="rdoPush" ng-model="DataExchangeCriteria.SEARCH_BY" class="k-radio" />
+                                    <label id="lblrdoPushXml" class="k-radio-label" for="rdoPush" style="padding-top:3px;padding-right: 10px">{{Labels.rdoPushXml}}</label>
+                                    <input type="radio" value="ResponseXml" name="rdoSearchBy" id="rdoResponse" tabindex="8" ng-model="DataExchangeCriteria.SEARCH_BY" class="k-radio" />
+                                    <label id="lblrdoResponseXml" class="k-radio-label" for="rdoResponse" tabindex="9" style="padding-top:3px;padding-right: 10px">{{Labels.rdoResponseXml}}</label>
+                                    <input type="radio" value="ResponsePushXml" name="rdoSearchBy" id="rdoPushResponse" tabindex="10" ng-model="DataExchangeCriteria.SEARCH_BY" class="k-radio" />
+                                    <label id="lblrdoResponsePushXml" class="k-radio-label" for="rdoPushResponse" tabindex="11" style="padding-top:3px;">{{Labels.rdoResponsePushXml}}</label>
+                                </fieldset>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblSearchFor" class="label-tmpl" ng-cloak>{{Labels.lblSearchFor}} &nbsp;&nbsp;&nbsp;</label>
+                                <input id="txtSearchFor" name="txtSearchFor" tabindex="12" type="text" class="k-textbox" style="width:77%;" ng-model="DataExchangeCriteria.SEARCH_BY_TEXT" />
+                            </div>
+                            <div class="form-group">
+                                <button kendo-button type="button" title="{{Labels.Search}}" id="btnFind" tabindex="13" ng-click="LoadDEGrid()" style="width:50px; margin-top:10px;"><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button type="reset" title="{{Labels.Clear}}" id="btnClear" tabindex="14" ng-click="ClearSearch()" style="width:50px; margin-top:10px"><i class="fa fa-close fa-lg"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </li>
+            </ul>-->
+           
+             <div class="d-flex" id="wrapper">
+                <div class="border-right" id="sidebar-wrapper">
+                    <div class="sidebar-heading k-link k-header k-state-selected">
+                        <span id="FilterCriteriaLbl">{{Labels.lblSearchCriteria}}</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                    </div>
+                    <div id="style-11" class="list-group">
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <button kendo-button type="button" ng-click="LoadDEGrid()" tabindex="18" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button type="button" ng-click="ClearSearch()" tabindex="19" style="width:50px;height:27px" title={{Labels.Clear}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <label id="lblRequestId" class="col-sm-3" ng-cloak>{{Labels.lblRequestId}} &nbsp;&nbsp;&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="txtRequestId" ng-key-pressed="Numeric" tabindex="1" type="text" class="k-textbox" ng-model="DataExchangeCriteria.REQUEST_ID" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblPacketType" class="col-sm-3" ng-cloak>{{Labels.lblPacketType}}&nbsp;&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <select name="cboPacketType" id="cboPacketType" style="width:100%;" kendo-combo-box class="select-tmpl"
+                                            k-placeholder="'Select One'"
+                                            tabindex="2"
+                                            k-data-text-field="'SUPPORT_DESC'"
+                                            k-data-value-field="'SUPPORT_ID'"
+                                            k-data-source="DESupportInfo.lstPacketType"
+                                            ng-model="DataExchangeCriteria.PACKET_TYPE"></select>
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblRequestType" class="col-sm-3" ng-cloak>{{Labels.lblRequestType}}</label>
+                                <div class="col-sm-9">
+                                    <select name="cboRequestType" id="cboRequestType" style="width:100%;" kendo-combo-box class="select-tmpl"
+                                            k-placeholder="'Select One'"
+                                            tabindex="3"
+                                            k-data-text-field="'SUPPORT_DESC'"
+                                            k-data-value-field="'SUPPORT_ID'"
+                                            k-data-source="DESupportInfo.lstRequestType"
+                                            ng-model="DataExchangeCriteria.REQUEST_TYPE"></select>
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblStatus" class="col-sm-3" style="padding-left:1px;" ng-cloak>{{Labels.lblStatus}}</label>
+                                <div class="col-sm-9">
+                                    <select name="cboStatus" id="cboStatus" style="width:100%;" kendo-combo-box class="select-tmpl"
+                                            k-placeholder="'Select One'"
+                                            tabindex="6"
+                                            k-data-text-field="'SUPPORT_DESC'"
+                                            k-data-value-field="'SUPPORT_ID'"
+                                            k-data-source="DESupportInfo.lstStatus"
+                                            ng-model="DataExchangeCriteria.STATUS"></select>
+                                </div>
+                            </div> 
+                            <div class="row no-gutters">
+                                <label id="lblFrom" class="col-sm-3" ng-cloak>{{Labels.lblFrom}} &nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="dtFrom" name="dtFrom" tabindex="4" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblTo" class="col-sm-3" style="padding-left:2px;" ng-cloak>{{Labels.lblTo}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="dtTo" name="dtTo" tabindex="5" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <fieldset>
+                                    <legend id="lblSearchBy" style="font-weight:500; font-size:12px" class="labellegend">{{Labels.lblSearchBy}}</legend>
+                                    <input type="radio" value="PushXml" name="rdoSearchBy" tabindex="7" id="rdoPush" ng-model="DataExchangeCriteria.SEARCH_BY" class="k-radio" />
+                                    <label id="lblrdoPushXml" class="k-radio-label" for="rdoPush" style="padding-top:3px;padding-right: 10px">{{Labels.rdoPushXml}}</label>
+                                    <input type="radio" value="ResponseXml" name="rdoSearchBy" id="rdoResponse" tabindex="8" ng-model="DataExchangeCriteria.SEARCH_BY" class="k-radio" />
+                                    <label id="lblrdoResponseXml" class="k-radio-label" for="rdoResponse" tabindex="9" style="padding-top:3px;padding-right: 10px">{{Labels.rdoResponseXml}}</label>
+                                    <input type="radio" value="ResponsePushXml" name="rdoSearchBy" id="rdoPushResponse" tabindex="10" ng-model="DataExchangeCriteria.SEARCH_BY" class="k-radio" />
+                                    <label id="lblrdoResponsePushXml" class="k-radio-label" for="rdoPushResponse" tabindex="11" style="padding-top:3px;">{{Labels.rdoResponsePushXml}}</label>
+                                </fieldset>
+                            </div>
+                           
+                            <div class="row no-gutters">
+                                <label id="lblSearchFor" class="col-sm-3" ng-cloak>{{Labels.lblSearchFor}} &nbsp;&nbsp;&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="txtSearchFor" name="txtSearchFor" tabindex="12" type="text" class="k-textbox" ng-model="DataExchangeCriteria.SEARCH_BY_TEXT" />
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--<div ng-show="!ShowDEGrid" class="center-block badge alert-info" ng-cloak>
+                    <span class="h4">
+                        <span class="glyphicon glyphicon-hand-right"></span>
+                        <span id="lblSearchMsg">{{Labels.lblSearchMsg}}</span>
+                        <span class="glyphicon glyphicon-search"></span>
+                    </span>
+                </div>-->
+                <div id="page-content-wrapper">
+                    <div kendo-grid id="DEGrid" k-options="DEGridOptions" ng-show="ShowDEGrid">
+                        <div k-detail-template>
+                            <div kendo-tabstrip class="DEtab-details">
+                                <ul>
+                                    <li id="tbPacket" class="k-state-active">{{Labels.lblPacketDetails}}</li>
+                                    <li id="tbEventHistory">{{Labels.lblEventHistory}}</li>
+                                </ul>
+                                <div>
+                                    <div kendo-listview class="DEPacket-details" id="DEPacket-details" k-template="listViewTemplateDEPacket"></div>
+                                </div>
+                                <div>
+                                    <div kendo-listview id="DEEvent-details" class="DEEvent-details" k-template="listViewTemplateEventHistory"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</form>
+    </div>
+</div>
+<script type="text/x-kendo-tmpl" id="templateDEPacket">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="col-xs-12">
+            <fieldset>
+                <legend id="lblPacketDetails1" class="labellegend">{{Labels.lblPacketDetails1}}</legend>
+                <div class="form-group">
+                    <label id="lblRequestId2" class="label-tmpl">{{Labels.lblRequestId2}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                    <label class="label-tmpl-val">#:PACK_REQUEST_ID#</label>
+                </div>
+                <div class="form-group">
+                    <label id="lblRequestOn" class="label-tmpl">{{Labels.lblRequestOn}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                    <label class="label-tmpl-val">#:PACK_REQUEST_DTM #</label>
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <label id="lblPacket" class="label-tmpl" ng-cloak>{{Labels.lblPacket}} &nbsp;&nbsp;&nbsp;</label>
+                <textarea name="txtDEPacket" id="txtDEPacket" type="text" ng-readonly="true" style="width:100%" class="form-control k-textbox large" spellcheck="true" rows="8"></textarea>
+            </div>
+        </div>
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="DEEventDetails">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="col-xs-12 col-sm-6">
+            <fieldset>
+                <legend id="lblRequestDetails" class="labellegend">{{Labels.lblRequestDetails}}</legend>
+                <div class="form-group">
+                    <label id="lblRequestId1" class="label-tmpl">{{Labels.lblRequestId1}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                    <label class="label-tmpl-val">#:REQUEST_ID#</label>
+                </div>
+                <div class="form-group">
+                    <label id="lblRequestStaus" class="label-tmpl">{{Labels.lblRequestStaus}}&nbsp;</label>
+                    <label class="label-tmpl-val">#:REQUEST_STATUS #</label>
+                </div>
+                <div class="form-group">
+                    <label id="lblRequestOn1" class="label-tmpl">{{Labels.lblRequestOn1}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                    <label class="label-tmpl-val">#:REQUEST_DTM #</label>
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <label id="lblResponse" class="label-tmpl" ng-cloak>{{Labels.lblResponse}} &nbsp;&nbsp;&nbsp;</label>
+                <textarea name="txtDEEventResponseXML" id="txtDEEventResponseXML" type="text" ng-readonly="true" style="width:100%" class="form-control k-textbox large" spellcheck="true" rows="8"></textarea>
+            </div>
+
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <fieldset>
+                <legend id="lblEventDetails" class="labellegend">{{Labels.lblEventDetails}}</legend>
+                <div class="form-group">
+                    <label id="lblEventId" class="label-tmpl">{{Labels.lblEventId}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                    <label class="label-tmpl-val">#:EVENT_ID#</label>
+                </div>
+                <div class="form-group">
+                    <label id="lblEventStaus" class="label-tmpl">{{Labels.lblEventStaus}}&nbsp;</label>
+                    <label class="label-tmpl-val">#:EVENT_STATUS #</label>
+                </div>
+                <div class="form-group">
+                    <label id="lblStarted" class="label-tmpl">{{Labels.lblStarted}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                    <label class="label-tmpl-val">#:EVENT_START_DTM #</label>
+                    <label id="lblCompleted" class="label-tmpl">{{Labels.lblCompleted}}&nbsp;</label>
+                    <label class="label-tmpl-val">#:EVENT_FINISH_DTM #</label>
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <label id="lblPush" class="label-tmpl" ng-cloak>{{Labels.lblPush}} &nbsp;&nbsp;&nbsp;</label>
+                <textarea name="txtDEEventPushXML" id="txtDEEventPushXML" type="text" ng-readonly="true" style="width:100%" class="form-control k-textbox large" spellcheck="true" rows="8"></textarea>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12">
+            <div kendo-grid class="DEEventHistoryGrid" id="DEEventHistoryGrid" k-options="DEEventHistoryGridOptions"></div>
+        </div>
+    </div>
+</script>
+
+<script src="Scripts/Controllers/Admin/DataExchangeLoggingController.js"></script>
+
+<style>
+    .labellegend {
+        text-align: left !important;
+        font-weight: 700;
+        margin-bottom: 5px;
+        max-width: 246px;
+        color: #003f59;
+        font-size: 14px;
+    }
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 2px;
+        margin-bottom: 10px;
+        padding-top: 0.35em;
+        padding-bottom: 0.625em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        /*border: 2px solid #7ec6e3;*/ /*LSS-1997*/
+        border-radius: 10px 10px;
+    }
+
+    .lbl_disabled {
+        color: #909090;
+    }
+
+    .label-tmpl-val {
+        min-width: 160px;
+        color: #337ab7;
+    }
+
+    label {
+        font-weight: 500 !important;
+    }
+
+    span.k-tooltip {
+        position: fixed;
+        display: inline-block;
+        padding: 2px 5px 1px 5px ;
+        margin-left: 25px ;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 380px !important;
+    }
+</style>

@@ -1,0 +1,92 @@
+﻿<div id="dashbord" class="panel" style="overflow:auto" lss-page pageName="SISD">
+    <div ng-controller="SisensedashboardCtrl">
+        <style>
+            .k-grid-content {
+                min-height: 100px;
+                max-height: 300px;
+            }
+
+            .paddingtop {
+                padding-top: 22px;
+            }
+
+            .paddingleft {
+                padding-left: 10px;
+            }
+        </style>
+        <div id="lblScreenTitle" class="page-title h3">Assure Legal Sisense Dashboard</div>
+
+        <div class="content">
+            <div class="container-fluid">
+                <div class="row mt-2">
+                    <div class="col-md-6 float-start"><h4 class="m-0 text-dark text-muted">Assure Legal Dashboard</h4></div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 col-md-6 col-lg-3"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-3"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-3"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-3"></div>
+                </div>
+                <div class="card">
+                     
+
+                    <iframe width="100%" height="500px" ng-src="{{trustedUrl}}"></iframe>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .paddigleft {
+        padding-left: 25px !important;
+    }
+
+    .paddigbottam {
+        padding-bottom: 15px !important;
+        margin-left: 0px !important;
+        margin-right: 0px !important;
+    }
+
+    .spanvaluepadding {
+        padding: 7px !important;
+        color: #4286f4
+    }
+
+    .color {
+        color: blue;
+    }
+
+    .linkgrid {
+        cursor: pointer;
+    }
+</style>
+<script>
+    function setCookie(name, value, days) {
+        var expires = "";
+        if (days) {
+            var date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + (value || "") + expires + "; path=/";
+    }
+
+    function getCookie(name) {
+        var nameEQ = name + "=";
+        var ca = document.cookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+    }
+
+    setCookie('userName', 'rkumar317@dxc.com', 3);
+</script>
+<script src="Scripts/Controllers/Tools/SisenseDashBoardController.js"></script>
+
+
+

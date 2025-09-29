@@ -1,0 +1,95 @@
+﻿<script type="text/x-kendo-tmpl" id="templateLawFirm">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-edit-button" tabindex="24" href=""><span title="Edit" class="k-icon k-edit"></span></a>
+            <a class="k-button k-button-icontext k-delete-button" tabindex="25" href=""><span title="Delete" class="k-icon k-delete"></span></a>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">Law Firm:</label>
+                <label class="label-tmpl-val">#:Lawfirm#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8">
+            <div class="row">
+                <label class="label-tmpl">Address:</label>
+                <label class="label-tmpl-val" style="width:65% !important;">#:(Addr1?Addr1:'')##:(Addr2?', '+Addr2:'')##:(Addr3?', '+Addr3:'')#</label>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">City:</label>
+                <label class="label-tmpl-val">#:City #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Postal Code:</label>
+                <label class="label-tmpl-val">#:PostalCode #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Pay Type:</label>
+                <label class="label-tmpl-val">#:PayType #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Service Area:</label>
+                <label class="label-tmpl-val">#:ServiceArea ? ServiceArea : '-' #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Submit EBills:</label>
+                <label class="label-tmpl-val">#:SubmitEBill === true ? 'Y' : 'N' #</label>
+            </div>
+            <div class="row" ng-hide="disableLawfirm">
+                <label class="label-tmpl">Do Not Use:</label>
+                <label class="label-tmpl-val">#:EBillOnly === true ? 'Y' : 'N' #</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">State Code:</label>
+                <label class="label-tmpl-val">#:StateCode ? StateCode : '-' #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Culture Name:</label>
+                <label class="label-tmpl-val">#:Culture #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Web Site:</label>
+                <label class="label-tmpl-val">#:WebSite #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">M-H Rating:</label>
+                <label class="label-tmpl-val">#:MHRating #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">National Counsel:</label>
+                <label class="label-tmpl-val">#:NationalCounsel === true ? 'Y' : 'N' #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Guidelines Accepted:</label>
+                <label class="label-tmpl-val">#:Guidelinces #</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl">Country Code:</label>
+                <label class="label-tmpl-val">#:CountryCode #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Status:</label>
+                <label class="label-tmpl-val">#:Status == 'A' ? 'Active' : 'Inactive'  #</label>
+            </div>
+            <div class="row" ng-hide="disableLawfirm">
+                <label class="label-tmpl">Law Firm Type:</label>
+                <label class="label-tmpl-val">#:LawfirmTypeDesc #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl">Training Case Manag.:</label>
+                <label class="label-tmpl-val">#:TrainingCaseMngmnt === true ? 'Y' : 'N' #</label>
+            </div>
+            <div class="row" ng-hide="disableLawfirm">
+                <label class="label-tmpl">Bypass Analysis:</label>
+                <label class="label-tmpl-val">#:ByPassAnalysis === true ? 'Y' : 'N' #</label>
+            </div>
+        </div>
+    </div>
+</script>

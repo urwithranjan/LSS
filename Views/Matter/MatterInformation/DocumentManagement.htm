@@ -1,0 +1,400 @@
+﻿<script src="Scripts/Controllers/MatterInfo/DocumentManagement.js"></script>
+<div class="panel" ng-cloak lss-page pageName="DMMN">
+    <div ng-controller="DocumentManagementCtrl" class="panel">
+        <div class="popup-mpageTitle" ng-cloak ng-bind="Labels.DocumentHeader"></div>
+        <div class="panel" style="padding-top:2px;">
+            <div class="menubar-panel"></div>
+            <div class="center-block" ng-show="!ViewFromInvoice">
+                <span id="lblDocumentSubHeader" style="font-weight: 500!important;">All documents display below. To search for a specific document, press the Search button. To View all documents with a specific category, Select the category form the Browse selection.</span>
+            </div>
+            <div id="divShield" ng-cloak ng-show="hideLoading" ng-hide="!hideLoading">
+                <div class="loaderImg">
+                    <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px;">
+                        <img src="Imported/kendo/2017.1.223/BlueOpal/loading-image.gif" />
+                    </div>
+                </div>
+            </div>
+            <div ng-show="!ViewFromInvoice" class="col-md-12 menubar-panel" style="padding-top:1px">
+                <button id="AddFolder" title="{{Labels.AddFolder}}" tabindex="1" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-folder-plus"></i>
+                </button>
+                <button id="RenameFolder" title="{{Labels.RenameFolder}}" tabindex="2" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-folder"></i>
+                </button>
+                <button id="AddDocument" tabindex="3" title="{{Labels.AddDocument}}" ng-click="Add()" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-file-plus"></i>
+                </button>
+                <button id="DeleteDocument" title="{{Labels.DeleteDocument}}" tabindex="4" ng-click="Delete()" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-file-excel-box"></i>
+                </button>
+                <button id="DownloadDocument" tabindex="5" ng-click="Download()" title="{{Labels.DownloadDocument}}" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-file-import"></i>
+                </button>
+                <button id="SearchDocument" tabindex="6" ng-click="Search()" title="{{Labels.SearchDocument}}" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-file-find"></i>
+                </button>
+                <button id="EmailNotificationDetails" tabindex="7" ng-click="EmailNotificationDetails()" title="{{Labels.EmailNotificationDetails}}" class="menubar-btn-small" ng-disabled="DisableEmailNotificationDetailsBtn" ng-show="ShowEmailNotificationDetailsBtn">
+                    <i class="mdi  mdicolor1 mdi-email-variant"></i>
+                </button>
+                <button id="btnCopyDocToClonedMatter" tabindex="7" ng-click="CopyDocToClonedMatterFn()" title="Copy document to cloned matter" class="menubar-btn-small" ng-disabled="DisableCopyDocToClonedMatter" ng-show="ShowCopyDocToClonedMatter">
+                    <i class="mdi  mdicolor1 mdi-content-copy"></i>
+                </button>
+                &nbsp;
+            </div>
+            <div ng-show="ViewFromInvoice" class="col-md-12 menubar-panel" style="padding-top:1px">
+                <button id="DownloadDocument" tabindex="5" ng-click="Download()" title="{{Labels.DownloadDocument}}" class="menubar-btn-small">
+                    <i class="mdi  mdicolor1 mdi-file-import"></i>
+                </button>
+            </div>
+            <div class="row">
+                <div class="col-md-4" style="min-height:416px; font-size:12px;">
+                    <div class="GridNoHeader" id="DocumentTree">
+                        <div id="treelist"></div>
+                    </div>
+                </div>
+                <div ng-show="DocumentList" class="col-md-8" style="min-height:416px;padding-left: 5px; font-size:12px">
+                    <div ng-show="SearchButton" class="row lightborder" style="border:1px solid ;width: 100%;" id="SearchDocumnet">
+                        <div class="lightborder" style="margin-bottom:10px;border:1px solid">
+                            <table style="width:100%">
+                                <tr class="lightborder" style="height:100%">
+                                    <td class="Header" colspan="2">
+                                        <b><label id="lblDocumentSearch">{{Labels.DocumentSearch}}</label></b>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-12" style="padding-right: 15px;padding-left: 10px;">
+                            <div class="form-group col-md-3" style="padding-left:0px">
+                                <label id="lbldocumentname" class="label-tmpl">{{Labels.DocumentName}}&nbsp;</label><input id="documentname" type="text" ng-model="documntName" class="k-textbox" />
+                            </div>
+                            <div class="form-group col-md-3" style="padding-left:0px">
+                                <label id="lblDescription" class="label-tmpl">{{Labels.Description}}&nbsp;</label><input id="description" ng-model="Desc" type="text" class="k-textbox" />
+                            </div>
+                            <div class="form-group col-md-3" style="padding-left:0px">
+                                <label id="lblKeywords" class="label-tmpl">{{Labels.Keywords}}&nbsp;</label><input id="keywords" type="text" ng-model="Keyw" class="k-textbox" />
+                            </div>
+                            <div class="form-group col-md-3" style="padding-left:0px">
+                                <label id="lblAuthoredBy" class="label-tmpl">{{Labels.AuthoredBy}}&nbsp;</label><input id="authoredby" type="text" class="k-textbox" ng-model="AuthBy" />
+                            </div>
+                        </div>
+                        <div class="col-md-12" style="padding-right: 15px; padding-left: 10px; padding-top: 5px;">
+                            <div class="form-group col-md-3" style="padding-left:0px">
+                                <label id="lblSortField" class="label-tmpl">{{Labels.lblSortField}}&nbsp;</label><input style="width:90%;" id="ddlDocumentFields" tabindex="3" />
+                            </div>
+                            <div class="form-group col-md-3" style="padding-left:0px">
+                                <label id="lblSortOrder" class="label-tmpl">{{Labels.lblSortOrder}}&nbsp;</label><br />
+                                <label><input name="rbtSortOrder" id="rbtSortOrder" type="radio" checked="checked" value="ASC" /> ASC</label>&nbsp;&nbsp;
+                                <label><input name="rbtSortOrder" id="rbtSortOrder" type="radio" value="DESC" /> DESC</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12" style="padding-right: 15px; padding-left: 0px; padding-bottom: 5px;">
+                            <div class="form-group col-md-3" style="align-content:flex-end;padding-top: 15px;">
+                                <button id="btnsubmit" kendo-button type="submit" ng-click="SearchRecords()" style="width:100%">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="DocumentListdetails">
+                        <div class="row matter-doc-grid">
+                            <div ng-show="DocumentList" id="DocumentList">
+                                <div style="border:1px solid " class="backcolor lightborder" ng-show="DocumentListdetails">
+                                    <table style="width:100%">
+                                        <tr class="trblue">
+                                            <td align="left" width="3%"><b><label id="checkbok2023"></label></b></td>
+                                            <td align="left" width="25%"><b><label id="lblDocName">{{Labels.lblDocName}}</label></b></td>
+                                            <td align="left" width="25%"><b><label id="lblFileName">{{Labels.FileName}}</label></b></td>
+                                            <td align="left" width="7%"><b><label id="lblVersion">{{Labels.Version}}</label></b></td>
+                                            <td align="left" width="7%"><b><label id="lblfilesize">{{Labels.lblfilesize}}</label></b></td>
+                                            <td align="left" width="10%"><b><label id="lbluploadedby">{{Labels.lbluploadedby}}</label></b></td>
+                                            <td align="left" width="15%"><b><label id="lbluploadeddate">{{Labels.lbluploadeddate}}</label></b></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div id="listView" style="min-height:100px;"></div>
+                                <div id="pager" class="k-pager-wrap"></div>
+                            </div>
+                            <div ng-show="Document" class="k-header lightborder" style="border:1px solid ;height:150px">
+                                <input type="file" name="files" id="files" />
+                            </div>
+                        </div>
+                        <div class="row matter-doc-grid lightborder" ng-show="DocumentDetail">
+                            <div style="padding-top:6px;padding-bottom:10px;border:1px solid ">
+                                <div>
+                                    <table style="width:100%">
+                                        <tr class="trblue lightborder">
+                                            <td class="Header" colspan="2">
+                                                <b>{{Labels.DocumentDetails}}</b>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="container-fluid" style="padding-top:10px;">
+                                        <div class="col-xs-12 col-sm-4" style="width:50%">
+                                            <div class="form-group">
+                                                <label id="lblEditDocumentName" class="label-tmpl">{{Labels.lblEditDocumentName}}&nbsp;</label><input id="documentname" type="text" ng-model="DocumentName" value="{{DocumentName}}" class="k-textbox" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label id="lblEditUploadedBy" class="label-tmpl">{{IsStaffingDocument || IsBudgetDocument?Labels.lblApprovedBy:Labels.UploadedBy}}&nbsp;</label><input id="uploadedby" type="text" class="k-textbox Read" readonly value="{{UploadedBy}}" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label id="lblEditUploadedDate" class="label-tmpl">{{IsStaffingDocument || IsBudgetDocument?Labels.lblApprovedDate:Labels.UploadedDate}}&nbsp;</label><label class="label-tmpl">{{UploadedDate}}</label>
+                                            </div>
+                                            <div class="form-group" ng-show="IsStaffingDocument || IsBudgetDocument">
+                                                <label id="lblEditUploadedBy" class="label-tmpl">{{Labels.lblSubmittedBy}}&nbsp;</label><label class="label-tmpl">{{SubmittedBy}}</label>
+                                            </div>
+                                            <div class="form-group" ng-show="IsStaffingDocument || IsBudgetDocument">
+                                                <label id="lblEditUploadedDate" class="label-tmpl">{{Labels.lblSubmittedDate}}&nbsp;</label><label class="label-tmpl">{{SubmittedDate}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-4" style="width:50%">
+                                            <div class="form-group">
+                                                <label id="lblEditKeywords" class="label-tmpl">{{Labels.lblEditKeywords}}&nbsp;</label><input id="keywords" type="text" ng-model="Keywords" class="k-textbox" value="{{Keywords}}" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label id="lblEditAuthoredBy" class="label-tmpl">{{Labels.lblEditAuthoredBy}}&nbsp;</label><input id="authoredby" type="text" class="k-textbox" ng-model="AuthoredBy" value="{{AuthoredBy}}" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label id="lblEditAuthoredDate" class="label-tmpl">{{Labels.AuthoredDate}}&nbsp</label><input kendo-date-picker id="authoreddate" name="authordate" class="k-textbox" ng-model="AuthoredDate" value="{{AuthoredDate}}" style="color:black" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label id="lblEditDescription" class="label-tmpl">{{Labels.lblEditDescription}}&nbsp;</label><input id="description" ng-model="Description" type="text" class="k-textbox" value="{{Description}}" />
+                                            </div>
+                                            <div class="form-group">
+                                                <button id="btnSaveRecords1" class="menubar-btn" type="submit" title="Save" ng-click="SaveRecords()" style="float:right;margin-right:5px">
+                                                    <i class="mdi mdicolor mdi-content-save"></i>
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div kendo-window="dialogClonedMatters" id="dialogClonedMatters" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+</div>
+<script id="template" type="text/x-kendo-template">
+    <div style="display: inline-block" id="#: id #">
+        <div class='document'
+             style='background-image: url();'></div>
+        # if (data.DocMan_Name) { #
+
+        <div class='document-name'>#: DocMan_Name #</div>
+    </div>
+    # } #
+
+</script>
+
+<script type="text/x-kendo-tmpl" id="Listtemplate">
+    <div class="backcolor">
+        <table border="1" style="width:100%;">
+            <tr class="trblue" !important style="word-break:break-word">
+                <td align="center" width="3%"><input type="checkbox" class="clickCheckBox" /></td>
+                <td align="left" width="25%">#:DocumentName#</td>
+                <td align="left" width="25%">#:FileName#</td>
+                <td align="left" width="7%">#:Version#</td>
+                <td align="left" width="7%">#:FileSize#</td>
+                <td align="left" width="10%">#:UploadedBy#</td>
+                <td align="left" width="15%">#:UploadedDate#</td>
+            </tr>
+        </table>
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="EmailDetails">
+    <div id="ReportHeader" class="row" style="margin:0;">
+        <div class="container-fluid k-widget col-xs-12">
+            <div class="form-group" style="padding-top:1%">
+                <label class="label-letter-title  label-tmpl1" id="lblFromAddrs">{{Labels.lblFromAddrs}} </label>
+                <input class="k-textbox label-letter" type="text" id="fromMail" name="fromMail" disabled />
+            </div>
+            <div class="form-group">
+                <label class="label-letter-title  label-tmpl1" id="lblToAddrs">{{Labels.lblToAddrs}} </label>
+                <input class="k-textbox label-letter wideText" type="text" id="toMail" name="toMail" disabled />
+            </div>
+            <div class="form-group">
+                <label class="label-letter-title label-tmpl1" id="lblCCAddrs">{{Labels.lblCCAddrs}}</label>
+                <input class="k-textbox label-letter wideText" type="text" id="cCMail" name="cCMail" disabled/>
+            </div>
+            <div class="form-group">
+                <label class="label-letter-title label-tmpl1" id="bccMail">{{Labels.lblBcc}}</label>
+                <input class="k-textbox label-letter wideText" type="text" id="BcCMail" name="BcCMail" disabled/>
+            </div>
+            <div class="form-group">
+                <label class="label-letter-title label-tmpl1 " id="lblSubject">{{Labels.lblSubject}}</label>
+                <input type="text" class="k-textbox label-letter wideText" id="subjectMail" name="subjectMail" disabled/>
+            </div>
+            <div class="form-group">
+                <label class="label-letter-title label-tmpl1 " id="lblEmailBody">{{Labels.lblEmailBody}}</label>
+                <textarea class="k-textbox emailText" id="emailBody" name="emailBody" disabled></textarea>
+            </div>
+            <div class="form-group">
+                <label class="label-letter-title label-tmpl1 " id="lblEmailSentOnDtm">{{Labels.lblEmailSentOnDtm}}: </label>
+            </div>
+        </div>
+    </div>
+</script>
+
+<style>
+    .menubar-btn-small {
+        width: 23px;
+        height: 26px;
+        border-top: 2px solid;
+    }
+
+        .menubar-btn-small img {
+            width: 20px;
+            height: 20px;
+        }
+
+    .Processing {
+        opacity: .6;
+        background-color: black;
+    }
+
+    .emailText {
+        min-width: 400px;
+        height: 180px;
+    }
+
+    .wideText {
+        min-width: 400px;
+    }
+
+    .label-letter-title {
+        min-width: 140px;
+    }
+
+    /*   .modal-dialog {
+        width: 80% !important;
+        margin-left: auto !important;
+        margin-top: 100px !important;
+    }*/
+
+    .btn-save-docman {
+        padding-top: 25px;
+        padding-left: 14px;
+    }
+
+    .body {
+        color: #003f59;
+        font-size: 14px;
+    }
+
+    label {
+        font-weight: 500 !important;
+    }
+
+    .Read {
+        background-color: grey;
+    }
+
+    .Header {
+        text-align: center;
+        font: 18px;
+        border: 2px solid #eaf4f9;
+    }
+
+    .k-state-selected {
+        background-color: #13688c;
+    }
+
+    .matter-doc-grid {
+        padding-right: 15px;
+        padding-left: 0px;
+    }
+    /*For mobile devices - Portrait and Landscape*/
+    @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .matter-doc-grid {
+            padding-right: 5px;
+            padding-left: 15px;
+        }
+
+        .vwpanel-header {
+            padding-top: 0px;
+        }
+
+        .btn-save-docman {
+            padding-top: 25px;
+            padding-left: 5px;
+            width: 45%;
+        }
+    }
+
+    /*.modal-dialog {
+        width: 40%;
+    }*/
+
+    @media (min-width: 768px) {
+    }
+
+    @media only screen and (max-width: 1024px) {
+        .k-pager-numbers {
+            left: inherit !important;
+        }
+    }
+
+    .k-grid-header th.k-header, .k-filter-row th {
+        padding: 0px 0px 0px 0px;
+    }
+    /*.modal-dialog{width:400px;margin:30px auto}*/
+    .button {
+        padding-left: 10px;
+    }
+
+    .k-button {
+        min-width: 32px !important;
+        padding: 0 !important;
+    }
+
+    /* .k-grid td {
+        border-width: 0;
+    }*/
+
+    .k-upload .k-upload-status.k-upload-status-total {
+        display: none;
+    }
+
+    .document-name {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 0px;
+        padding-left: 3px;
+    }
+
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    .document {
+        display: inline-block;
+        height: 15px;
+        border-radius: 0%;
+        background-size: 15px 15px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 0px;
+    }
+
+    .GridNoHeader div.k-grid-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .GridNoHeader td div {
+        cursor: pointer;
+    }
+
+    .k-grid-content {
+        overflow-y: auto;
+        background-color: #eaf4f9;
+    }
+</style>

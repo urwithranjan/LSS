@@ -1,0 +1,407 @@
+﻿<style type="text/css">
+    .vwpanel {
+        border: solid 0px #666 !important;
+    }
+
+    .label-tmpl {
+        width: 237px !important;
+    }
+
+    .div-padd {
+        padding-left: 0px;
+    }
+
+    textarea {
+        height: 100px !important;
+    }   
+</style>
+<div lss-page pageName="IRLF">
+
+    <div ng-controller="InvoiceRecapFormatEditNewCtrl" class="k-content">
+        <pg-division-search info="SearchData" showdivisonoffice=true showsearchbutton=false on-Search="Search()"> </pg-division-search>
+        <form id="commonLetterFormatForm">
+            <div class="row" style="margin-left:0px !important;margin-right:0px !important;margin-top:5px">
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd" style="padding-top:5PX">
+                    <div class="form-group col-lg-4">
+                        <label id="LabelInvoiceId" class="label-tmpl col-lg-4 col-md-4 col-sm-6 col-xs-12 " ng-cloak>{{Labels.LabelInvoiceId}}</label>
+                        <input type="text" class="k-textbox" tabindex="3" id="txtInvoiceTitle" ng-model="txtInvoiceTitle" />
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label id="LabelFirmInvoiceId" class="label-tmpl col-lg-5 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelFirmInvoiceId}}</label>
+                        <input type="text" class="k-textbox" tabindex="4" id="txtFirmInvoiceTitle" ng-model="txtFirmInvoiceTitle" />
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label id="LabelMatterId" class="label-tmpl col-lg-4 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelMatterId}}</label>
+                        <input type="text" class="k-textbox" tabindex="5" id="txtMatterIdTitle" ng-model="txtMatterIdTitle" />
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                    <div class="form-group col-lg-4">
+                        <label id="LabelMatterName" class="label-tmpl col-lg-5 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelMatterName}}</label>
+                        <input type="text" class="k-textbox" tabindex="6" id="txtMatterNameTitle" ng-model="txtMatterNameTitle" />
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label id="LabelClaimNumber" class="label-tmpl col-lg-4 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelClaimNumber}}</label>
+                        <input type="text" class="k-textbox" tabindex="7" id="txtClaimNumberTitle" ng-model="txtClaimNumberTitle" />
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label id="LabelClaimRep" class="label-tmpl col-lg-5 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelClaimRep}}</label>
+                        <input type="text" class="k-textbox" tabindex="8" id="txtClaimRepTitle" ng-model="txtClaimRepTitle" />
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelOccNumber" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelOccNumber}}</label>
+                    <input type="text" class="k-textbox" tabindex="9" style="width:80%" id="txtOccurrenceNumberTitle" ng-model="txtOccurrenceNumberTitle" />
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelOccDesc" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelOccDesc}}</label>
+                    <input type="text" class="k-textbox" tabindex="10" style="width:80%" id="txtOccurrenceDescTitle" ng-model="txtOccurrenceDescTitle" />
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group" ng-show="LetterType!=4">
+                    <label id="LabelLOBCd" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>Title For Line of Business Code</label>
+                    <input type="text" class="k-textbox" tabindex="10" style="width:80%" id="txtLOBCdTitle" ng-model="txtLOBCdTitle" />
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group" ng-show="LetterType!=4">
+                    <label id="LabelLOBDesc" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>Title For Line of Business Description</label>
+                    <input type="text" class="k-textbox" tabindex="10" style="width:80%" id="txtLOBDescTitle" ng-model="txtLOBDescTitle" />
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelFeesToDate" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelFeesToDate}}</label>
+                    <input type="text" class="k-textbox" tabindex="11" style="width:80%" id="txtFeesToDateTitle" name="txtFeesToDateTitle" ng-model="txtFeesToDateTitle" />
+                    <span data-for="txtFeesToDateTitle" class="k-txtFeesToDateTitle-msg k-invalid-msg "></span>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelExpToDate" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelExpToDate}}</label>
+                    <input type="text" class="k-textbox" tabindex="12" style="width:80%" name="txtExpensesToDateTitle" id="txtExpensesToDateTitle" ng-model="txtExpensesToDateTitle" />
+                    <span data-for="txtExpensesToDateTitle" class="k-txtExpensesToDateTitle-msg k-invalid-msg"></span>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelTotToDate" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelTotToDate}}</label>
+                    <input type="text" class="k-textbox" tabindex="13" style="width:80%" id="txtTotalsToDateTitle" name="txtTotalsToDateTitle" ng-model="txtTotalsToDateTitle" />
+                    <span data-for="txtTotalsToDateTitle" class="k-txtTotalsToDateTitle-msg k-invalid-msg"></span>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group" ng-show="LetterType!=4">
+                    <label id="LabelBusUnit" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>Title For Business Unit</label>
+                    <input type="text" class="k-textbox" tabindex="10" style="width:80%" id="txtBusUnitTitle" ng-model="txtBusUnitTitle" />
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelPayAmount" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelPayAmount}}</label>
+                    <input type="text" class="k-textbox" tabindex="14" style="width:80%" id="txtPayAmountTitle" name="txtPayAmountTitle" ng-model="txtPayAmountTitle" />
+                    <span data-for="txtPayAmountTitle" class="k-txtPayAmountTitle-msg k-invalid-msg"></span>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelClosingPara" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelClosingPara}}</label>
+                    <textarea class="k-textbox" style="width:80%" id="txtClosing" tabindex="15" ng-model="txtClosing" > </textarea>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                    <div class="col-lg-4 col-md-4 col-sm-12 ">
+                        <div class="form-group">
+                            <label id="LabelInsuredName" class="label-tmpl col-lg-4 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelInsuredName}}</label>
+                            <input type="text" class="k-textbox" id="txtInsuredNameTitle" tabindex="16" ng-model="txtInsuredNameTitle" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12 ">
+                        <div class="form-group">
+                            <label id="LabelFromSender" class="label-tmpl col-lg-5 col-md-4 col-sm-6 col-xs-12" ng-cloak>{{Labels.LabelFromSender}}</label>
+                            <input type="text" class="k-textbox" id="txtFromSenderTitle" tabindex="17" ng-model="txtFromSenderTitle" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelEmailAddress" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelEmailAddress}}</label>
+                    <input type="text" class="k-textbox" style="width:80%" id="txtEmailAddress" tabindex="18" name="txtEmailAddress" ng-model="txtEmailAddress" />
+                    <span data-for="txtEmailAddress" class="k-txtEmailAddress-msg k-invalid-msg"></span>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                    <label id="LabelEmailTextArea" class="label-tmpl col-lg-2 col-md-2 col-sm-12 col-xs-12" ng-cloak>{{Labels.LabelEmailTextArea}}</label>
+                    <textarea class="k-textbox" style="width:80%" id="txtEmailTextArea" tabindex="19" name="txtEmailTextArea" ng-model="txtEmailTextArea" ></textarea>
+                    <span data-for="txtEmailTextArea" class="k-txtEmailTextArea-msg k-invalid-msg"></span>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                    <div class="form-group col-lg-4">
+                        <label id="LabelIncClaimRepCc" style="width:226px !important;" class="label-tmpl col-lg-11 col-md-10 col-sm-4 col-xs-9 " ng-cloak>{{Labels.LabelIncClaimRepCc}}</label>
+                        <input type="checkbox" class="checkbox-inline" id="chkClmRepInd" tabindex="20" ng-model="chkClmRepInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label id="LabelIncTkSummary" style="width:230px !important;" class="label-tmpl col-lg-11 col-md-10 col-sm-9 col-xs-9 " ng-cloak>{{Labels.LabelIncTkSummary}}</label>
+                        <input type="checkbox" class="checkbox-inline" id="chkTKSummaryInd" tabindex="21" ng-model="chkTKSummaryInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                    </div>
+                    <div class="col-lg-4">
+                        <label id="LabelIncAuditor" style="width:230px !important" class="label-tmpl col-lg-11 col-md-9 col-sm-4 col-xs-3" ng-cloak>{{Labels.LabelIncAuditor}}</label>
+                        <input type="checkbox" class="checkbox-inline" id="chkAuditorPhoneInd" ng-model="chkAuditorPhoneInd" tabindex="22" ng-true-value="'Y'" ng-false-value="'N'" />
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                    <div class="form-group col-lg-4 col-md-4 col-sm-12">
+                        <label id="LabelFirstAddCd" class="label-tmpl col-lg-4 col-md-4 col-sm-3 col-xs-12" ng-cloak>{{Labels.LabelFirstAddCd}}</label>
+                        <input id="cb1stAddrCd" value="" tabindex="23" style="width:115px" />
+                    </div>
+                    <div class="form-group col-lg-4 col-md-4 col-sm-12">
+                        <label id="LabelSecondAddCd" class="label-tmpl col-lg-4 col-md-4 col-sm-3 col-xs-12" ng-cloak>{{Labels.LabelSecondAddCd}}</label>
+                        <input id="cb2ndAddrCd" value="" tabindex="24" style="width:115px" />
+                    </div>
+                    <div class="form-group col-lg-4 col-md-4 col-sm-12">
+                        <label id="LabelThirdAddCd" class="label-tmpl col-lg-4 col-md-4 col-sm-3 col-xs-12" ng-cloak>{{Labels.LabelThirdAddCd}}</label>
+                        <input id="cb3rdAddrCd" value="" tabindex="25" style="width:115px" />
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label id="LabelIncLISeq" class="label-tmpl col-lg-8 col-md-6 col-sm-4 col-xs-3 " ng-cloak>{{Labels.LabelIncLISeq}}</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkLiSeqInd" ng-model="chkLiSeqInd" tabindex="26" ng-true-value="'Y'" ng-false-value="'N'" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label id="LabelAuditor" class="label-tmpl col-lg-3 col-md-7 col-sm-3 col-xs-12" ng-cloak>{{Labels.LabelAuditor}}</label>
+                            <input type="text" class="k-textbox" id="txtAuditorTitle" tabindex="27" ng-model="txtAuditorTitle" style="width:115px" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label id="LabelDisExpCdSumm" style="width:242px !important;" class="label-tmpl col-lg-8 col-md-4 col-sm-4 col-xs-3 " ng-cloak>{{Labels.LabelDisExpCdSumm}}</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkExpCdSummary" tabindex="28" ng-model="chkExpCdSummary" ng-true-value="'Y'" ng-false-value="'N'" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 ">
+                        <div class="form-group">
+                            <label id="LabelIncSubFormat" class="label-tmpl col-lg-11 col-md-7 col-sm-3 col-xs-3 " ng-cloak>{{Labels.LabelIncSubFormat}}</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkSubFormatInd" tabindex="29" ng-model="chkSubFormatInd" ng-true-value="'Y'" ng-false-value="'N'" ng-change="ChangeListBoxState()" />
+                        </div>
+
+                    </div>
+                    <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12" style="padding-left:0px">
+                        <div class="col-lg-3 col-md-3 col-sm-12 ">
+                            <div class="form-group">
+                                <label id="LabelItemsForSubFormat" class="label-tmpl col-lg-12 col-md-12 col-sm-8 col-xs-3" ng-cloak>{{Labels.LabelItemsForSubFormat}}</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="form-group col-lg-6 col-md-6 col-sm-6">
+                                <label id="LabelMasterList" class="label-tmpl col-lg-12 col-md-12 col-sm-8 col-xs-3 div-padd" ng-cloak>{{Labels.LabelMasterList}}</label>
+                            </div>
+                            <div class="form-group col-lg-6 col-md-6 col-sm-6" style="left:2%;top:10%">
+                                <label id="LabelSelItems" class="label-tmpl col-lg-12 col-md-12 col-sm-8 col-xs-3" ng-cloak>{{Labels.LabelSelItems}}</label>
+                            </div>
+                            <select multiple class="form-control eItems" id="SelectItem" name="duallistbox_sel[]" tabindex="30"></select>
+                        </div>
+                        <div class="col-lg-1 col-md-3 col-sm-12">
+                            <br />
+                            <br />
+                            <br />
+                            <br />
+                            <br />
+                            <br />
+                            <a id="up" ng-click="upDownFunc('UP')">
+                                <span class="glyphicon glyphicon-arrow-up"></span>
+                            </a>
+                            <a id="up" ng-click="upDownFunc('DOWN')">
+                                <span class="glyphicon glyphicon-arrow-down"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <!--Div for Dual List box-->
+                    <!--Met Claim rep changes-->
+                    <div class="form-group col-lg-4">
+                        <div class="form-group">
+                            <label id="LabelRecapThresholdInd" class="label-tmpl col-lg-3 col-md-4 col-sm-4 col-xs-8 " ng-cloak>Recap Email Threshold IND</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkMetThresholdInd" ng-true-value="'Y'" ng-false-value="'N'" tabindex="29" ng-model="chkRecapThresholdInd" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 div-padd" ng-show="chkRecapThresholdInd == 'Y'">
+                            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                <div class="form-group">
+                                    <label id="LabelClaimRepThreshold" class="label-tmpl col-lg-11 col-md-7 col-sm-3 col-xs-3" ng-cloak>Recap Document Email Threshold</label>
+                                    <input type="text" class="k-textbox" id="txtClaimRepThreshold" tabindex="27" ng-model="txtClaimRepThreshold" style="width:115px" />
+                                </div>
+                            </div>
+                            <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12" style="padding-left:0px">
+                                <!--Dual box for claim rep-->
+                                <div class="col-lg-3 col-md-3 col-sm-12 ">
+                                    <div class="form-group">
+                                        <label id="LabelItemsForSubFormat" class="label-tmpl col-lg-12 col-md-12 col-sm-8 col-xs-3" ng-cloak>Claim rep for recap threshold</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <div class="form-group col-lg-6 col-md-6 col-sm-6">
+                                        <label id="LabelMasterList" class="label-tmpl col-lg-12 col-md-12 col-sm-8 col-xs-3 div-padd" ng-cloak>Master Claim rep</label>
+                                    </div>
+                                    <div class="form-group col-lg-6 col-md-6 col-sm-6" style="left:2%;top:10%">
+                                        <label id="LabelSelItems" class="label-tmpl col-lg-12 col-md-12 col-sm-8 col-xs-3" ng-cloak>Selected Claim rep</label>
+                                    </div>
+                                    <select multiple class="form-control clrep" id="SelectClrep" name="clreplistbox_sel[]" tabindex="30"></select>
+                                </div>
+                                <div class="col-lg-1 col-md-3 col-sm-12">
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <a id="up" ng-click="upDownFunc('UP')">
+                                        <span class="glyphicon glyphicon-arrow-up"></span>
+                                    </a>
+                                    <a id="up" ng-click="upDownFunc('DOWN')">
+                                        <span class="glyphicon glyphicon-arrow-down"></span>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <!--End of claim rep dual list box-->
+                        </div>
+                    </div>
+                    <!--End met claim rep changes-->
+                    <div class="col-lg-12 col-md-12 col-sm-12  form-group">
+                        <label id="LabelDefRecapFormat" class="label-tmpl col-lg-2 col-md-2 col-sm-3 col-xs-12" ng-cloak>{{Labels.LabelDefRecapFormat}}</label>
+                        <input id="ddlDefaultRecapFormat" value="WITHOUT NOTES" tabindex="31" />
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left:0px">
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group">
+                                <label id="LabelIncFirmEmail" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelIncFirmEmail}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkfrmEmailInd" tabindex="32" ng-model="chkfrmEmailInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group">
+                                <label id="LabelIncClaimManagerCc" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelIncClaimManagerCc}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkIncludeClaimManagerAsCC" tabindex="33" ng-model="chkIncludeClaimManagerAsCC" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group">
+                                <label id="LabelHighRedLines" class="label-tmpl col-lg-6 col-md-3 col-sm-3 col-xs-8" ng-cloak>{{Labels.LabelHighRedLines}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkHighlightReducedLines" tabindex="34" ng-model="chkHighlightReducedLines" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 div-padd">
+                        <div class="col-lg-4 col-md-4 col-sm-12 " id="PrevRedDiv">
+                            <div class="form-group">
+                                <label id="LabelDisPrevRed" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelDisPrevRed}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkPreviousReductions" tabindex="35" ng-model="chkPreviousReductions" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group">
+                                <label id="LabelRevOption" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelRevOption}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkReviewingOption" tabindex="36" ng-model="chkReviewingOption" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group">
+                                <label id="LabelIncDivOffice" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelIncDivOffice}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkDOfficeEmailAddress" tabindex="37" ng-model="chkDOfficeEmailAddress" ng-true-value="'Y'" ng-false-value="'N'" ng-change="ChangeClrepListBoxState()" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 div-padd">
+                        <div class="col-lg-4 col-md-4 col-sm-12  ">
+                            <div class="form-group">
+                                <label id="LabelExcCurrency" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelExcCurrency}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkExcludeCurrencyCode" tabindex="38" ng-model="chkExcludeCurrencyCode" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 " id="ServiceFeeDiv">
+                            <div class="form-group">
+                                <label id="LabelIncServiceFee" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelIncServiceFee}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkIncludeServiceFeeRecap" tabindex="39" ng-model="chkIncludeServiceFeeRecap" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-5 col-sm-12 ">
+                        <div class="form-group">
+                            <label id="LabelCalcRemDed" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelCalcRemDed}}</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkCalculateRemDeductible" tabindex="40" ng-model="chkCalculateRemDeductible" ng-true-value="'Y'" ng-false-value="'N'" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 div-padd">
+                        <div class="form-group col-lg-4 col-md-4" ng-show="chkCalculateRemDeductible == 'Y'">
+                            <label id="LabelRemDeductible" class="label-tmpl col-lg-2 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelRemDeductible}}</label>
+                            <input type="text" class="k-textbox" id="txtRemDeductiblesTitle" tabindex="41" name="txtRemDeductiblesTitle" ng-model="txtRemDeductiblesTitle" />
+                            <span data-for="txtRemDeductiblesTitle" class="k-txtRemDeductiblesTitle-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label id="LabelSendToDTU" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelSendToDTU}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkSendToDeductibleUnit" tabindex="42" ng-model="chkSendToDeductibleUnit" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12" id="IncPromptPayReconDiv">
+                            <div class="form-group">
+                                <label id="LabelIncPromptPayReconInd" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelIncPromptPayReconInd}}</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkIncludePromptPayToReconInd" tabindex="43" ng-model="chkIncludePromptPayToReconInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 div-padd">
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group" ng-show="chkCalculateRemDeductible == 'Y'">
+                                <label id="LabelDedAmnt" class="label-tmpl col-lg-4 col-md-4 col-sm-4 col-xs-12" ng-cloak>{{Labels.LabelDedAmnt}}</label>
+                                <input type="text" class="k-textbox" id="txtDedAmountTitle" tabindex="44" name="txtDedAmountTitle" ng-model="txtDedAmountTitle" />
+                                <span data-for="txtDedAmountTitle" class="k-txtDedAmountTitle-msg k-invalid-msg"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 ">
+                            <div class="form-group" ng-show="chkCalculateRemDeductible == 'Y'">
+                                <label id="LabelSchoolToPay" class="label-tmpl col-lg-5 col-md-4 col-sm-4 col-xs-12" ng-cloak>{{Labels.LabelSchoolToPay}}</label>
+                                <input type="text" class="k-textbox" id="txtSchoolToPayTitle" tabindex="45" name="txtSchoolToPayTitle" ng-model="txtSchoolToPayTitle" />
+                                <span data-for="txtSchoolToPayTitle" class="k-txtSchoolToPayTitle-msg k-invalid-msg"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12  form-group" ng-show="chkCalculateRemDeductible == 'Y'">
+                            <label id="LabelSCSToPay" class="label-tmpl col-lg-2 col-md-2 col-sm-4 col-xs-12" ng-cloak>{{Labels.LabelSCSToPay}}</label>
+                            <input type="text" class="k-textbox" id="txtSCSToPayTitle" tabindex="46" name="txtSCSToPayTitle" ng-model="txtSCSToPayTitle" />
+                            <span data-for="txtSCSToPayTitle" class="k-txtSCSToPayTitle-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12  form-group div-padd">
+                        <div class="form-group col-lg-4">
+                            <label id="LabelApplySharePerSIR" class="label-tmpl col-lg-2 col-md-2 col-sm-4 col-xs-12" ng-cloak>{{Labels.LabelApplySharePerSIR}}</label>
+                            <input id="txtApplySharePct" tabindex="47" value="0" style="width:149px" /> <!-- LSS-11770  -->
+                        </div>
+                        <div class="form-group col-lg-4">
+                            <label id="LabelSharePctSplit" class="label-tmpl col-lg-3 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelSharePctSplit}}</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkSharePctSplitInd" tabindex="48" ng-model="chkSharePctSplitInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12  form-group div-padd">
+                        <div class="form-group col-lg-4">
+                            <label id="LabelIncClaimRepEmailInd" class="label-tmpl col-lg-3 col-md-4 col-sm-4 col-xs-8" ng-cloak>{{Labels.LabelIncClaimRepEmailInd}}</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkIncludeClaimRepEmailInd" tabindex="49" ng-model="chkIncludeClaimRepEmailInd" ng-true-value="'Y'" ng-false-value="'N'" ng-change="ChangeClrepListBoxState()" />
+                        </div>
+                        <div class="form-group col-lg-4">
+                            <label id="lblEmailToAuxClaimRepInd" class="label-tmpl col-lg-3 col-md-4 col-sm-4 col-xs-8" ng-cloak>Send Email To Secondary Claim Rep</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkEmailToAuxClaimRepInd" tabindex="49" ng-model="chkEmailToAuxClaimRepInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                        </div>
+                        <div class="form-group col-lg-4" id="ClaimSupervisorEmail">
+                            <label id="lblEmailToClaimSupInd" class="label-tmpl col-lg-6 col-md-4 col-sm-4 col-xs-8" ng-cloak>Send Email To Claim Supervisor</label>
+                            <input type="checkbox" class="checkbox-inline" id="chkEmailToClaimSupInd" tabindex="53" ng-model="chkEmailToClaimSupInd" ng-true-value="'Y'" ng-false-value="'N'" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12  form-group div-padd"> <!-- LSS-13100 starts -->
+                            <div class="form-group col-lg-4">
+                                <label id="lblHideFeeExpenseTotalonRecap"  class="label-tmpl col-lg-4 col-md-4 col-sm-4 col-xs-12" title="Hides invoice amounts if parent and child matters are associated with different\Multiple firms" ng-cloak>Hide Submitted Fees/Expenses/Totals To Date</label>
+                                <input type="checkbox" class="checkbox-inline" id="chkHideFeeExpenseTotalonRecap" tabindex="49" ng-model="chkHideFeeExpenseTotalonRecap" ng-true-value="'Y'" ng-false-value="'N'"/>
+                            </div>
+                        </div><!-- LSS-13100 ends -->
+                </div>
+                <div class="col-md-12" style="border:1px solid #94c0d2;text-align:left;padding-top:5px;padding-bottom:5px;padding-left:2%">
+                    <button id="SaveLetter" ng-click="Save()" ACCESSKEY="s" class="k-button menubar-btn" tabindex="50" title="Save">
+                        <i class="mdi mdicolor mdi-content-save"></i>
+                    </button>
+                    <button id="Default" ng-click="Default()" class="k-button menubar-btn" tabindex="51" title="Default">
+                        <i class="mdi mdicolor mdi-backup-restore"></i>
+                    </button>
+                    <button id="CancelLetterFormat" ng-click="Cancel()" class="k-button menubar-btn" tabindex="52" title="Cancel">
+                        <i class="mdi mdicolor mdi-close-box-outline"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

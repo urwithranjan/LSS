@@ -1,0 +1,27 @@
+﻿<div class="container-fluid k-widget" style="padding-top:10px;" lss-page pageName="PLIIS">
+    <div ng-controller="InvoiceSelectionCtrl">
+        <div class="popup-pageTitle" ng-cloak>{{Labels.ScreenTitle}} </div>
+         <div id="InvoiceSelection">
+            <h3 style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;" id="lblISTitle">{{Labels.ScreenTitle}}</h3>
+        </div>
+        <div class="menubar-panel"></div>
+        <div><label id="lblISHeader">{{Labels.ScreenHeaderLable}}</label></div>
+         <div>&nbsp;</div>
+       <div id="listView" class="k-listview" style="width:25%">
+        </div>
+        <div>&nbsp;</div>
+        <div class="container-fluid" style="padding-left:0px;">
+            <button id="btnSave" data-toggle="tooltip" title="{{Labels.btnSave}}" kendo-button ng-click="InvoiceSelectionSave()" style="width:50px">
+                <i class="mdi saveclass mdi-24px mdi-content-save"></i>
+            </button>&nbsp;
+        </div>
+        <div>&nbsp;</div>
+    </div>    
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceSelectionController.js"></script>
+
+<script type="text/x-kendo-tmpl" id="lwTemplate">
+    <div class="item click" data="${InvoiceId}" style="padding-left: 10px; padding-top: 2px;">
+        <label><input type="checkbox" class="click" checked="checked" />&nbsp;#:InvoiceId#</label>
+    </div>
+</script>

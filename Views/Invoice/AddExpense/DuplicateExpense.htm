@@ -1,0 +1,32 @@
+﻿<div ng-cloak lss-page pageName="DTPE">
+    <div class="col-xs-12" ng-controller="DuplicateExpenseCtrl">
+        <div id="TPEDuplicate" class="container-fluid k-widget" ng-cloak style="padding-top:10px;">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label id="lblHeaderDuplicateMsg">{{Labels.DuplicateHeadMsg}}:</label>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div kendo-grid="DupInvDetails" id="DupInvDetails" k-options="DupInvDetailsOptions">
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="form-group">
+                        <label id="lblInvoiceDupMsg">{{Labels.InvoiceDupMsg}}:</label>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="form-group">
+                        <label ng-class="{true:'requiredFieldLabel'}[RequiredFields.tpeDuplidateNote]" id="lblNotes">{{Labels.Notes}}:&nbsp;</label>
+                        <textarea id="dupNotes" name="dupNotes" type="text" class="k-textbox" style="width:40%;" tabindex="1"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl">&nbsp;</label>
+                        <button id="btnDupSave" data-toggle="tooltip" title="{{Labels.LISave}}" kendo-button>{{Labels.LISave}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

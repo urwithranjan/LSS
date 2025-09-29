@@ -1,0 +1,18 @@
+﻿[
+    {
+        "UserRole": "Admin",
+        "BannerInfo": [
+            { "Title": "Attention LSS User", "ID": "1" },
+            { "Title": "Training Videos", "ID": "2" },
+            { "Title": "Latest product updates", "ID": "3" }
+         ]
+    },
+    {
+        "UserRole": "NonAdmin",
+        "BannerInfo": [
+            { "Title": "Attention LSS User", "ID": "1" },
+            { "Title": "Training Videos", "ID": "2" },
+            { "Title": "Latest product updates", "ID": "3" }
+        ]
+    }
+]

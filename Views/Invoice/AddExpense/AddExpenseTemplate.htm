@@ -1,0 +1,321 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="ATPE">
+    <div class="col-xs-12" ng-controller="AddExpenseCtrl">
+        <div>
+            <label id="lblHeaderContent" style="text-align: left !important;display: inline-block;font-weight: 500 !important;">{{HeaderContent}}</label>
+        </div>
+        <br />
+        <div id="tabAddExpense" kendo-tabstrip class="tab-details" k-options="AddExpenseOptions">
+            <ul>
+                <li id="BasicInformation" ng-click="getselectedtab(Labels.BasicInformation)" class="k-state-active">{{Labels.BasicInformation}}</li>
+                <li id="LineItems" ng-click="getselectedtab(Labels.LineItems)">{{Labels.LineItems}}</li>
+                <li id="DocumentUpload" ng-click="getselectedtab(Labels.DocumentUpload)">{{Labels.DocumentUpload}}</li>
+                <li id="Verify" ng-click="getselectedtab(Labels.Verify)">{{Labels.Verify}}</li>
+            </ul>
+            <div id="BasicInfo" class="container-fluid k-widget" style="padding-top:10px;">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <label id="lblMatter" style="width:160px !important;" class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabBIMatter]">{{Labels.Matter}}</label>
+                        <input name="MatterName" id="MatterName" type="text" required onkeydown="return false;" class="k-textbox" ng-model="TPEBasicInfo.MatterName" tabindex="1" style="width:210px !important" />
+                        <button id="btnMatterSelect" kendo-button class="directoryBtn" title="{{Labels.Search_Matter}}" ng-click="SearchMatter('TPEBasicInfo.MatterId','TPEBasicInfo.MatterName')" tabindex="1" style="height:30px;width:30px;"><span class="mdi saveclass mdi-18px mdi-file-find"></span></button>
+                        <span data-for="MatterName" class="k-MatterName-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblInvoiceDate1" style="width:160px !important" class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabBIInvoiceDate]">{{Labels.InvoiceDate1}}</label>
+                        <input id="InvoiceDate" name="InvoiceDate" required kendo-date-picker ng-change="InvoiceDtChange()" style="width:210px !important" ng-model="TPEBasicInfo.InvoiceDate" ng-disabled="DisableAllControls" tabindex="3" />
+                        <span data-for="InvoiceDate" class="k-InvoiceDate-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl" style="width:160px !important" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabBIInvoiceAmount]" id="lblInvoiceAmount">{{Labels.InvoiceAmount1}}</label>
+                        <input id="InvoiceAmount" name="InvoiceAmount" required type="text" style="width:210px" kendo-numeric-text-box ng-model="TPEBasicInfo.InvoiceAmount" ng-disabled="DisableAllControls" tabindex="5" />
+                        <span data-for="InvoiceAmount" class="k-InvoiceAmount-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl" id="lblDescription1" style="width:160px !important">{{Labels.Description1}}</label>
+                        <textarea id="Description" name="Description" style="width:210px" type="text" class="k-textbox" ng-model="TPEBasicInfo.Description" style="width:33%;" tabindex="7"></textarea>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabBIVendor]" style="width:31% !important" id="lblVendor2">{{Labels.Vendor2}}</label>
+                        <input id="Vendor" name="Vendor" type="text" required class="k-textbox" ng-model="TPEBasicInfo.VendorName" style="width:210px" tabindex="2" />
+                        <button id="btnVendorSelect" title="{{Labels.Assign}}" kendo-button class="directoryBtn" ng-click="SearchDirectory('','3RD','TPEBasicInfo.VendorId','TPEBasicInfo.VendorName')" tabindex="2"><span class="glyphicon glyphicon-user"></span></button>
+                        <span data-for="Vendor" class="k-Vendor-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl" style="width:31% !important" id="lblVendorInvoiceNumber1"></label>
+                        <input id="VendorInvoiceNumber" name="VendorInvoiceNumber" ng-disabled="DisableAllControls" type="text" class="k-textbox" style="width:210px" ng-model="TPEBasicInfo.VendorInvoiceNumber" tabindex="4" />
+                    </div>
+                    <div class="form-group">
+                        <label class="label-tmpl" id="lblNotes" style="width:31% !important">{{Labels.Notes}}</label>
+                        <textarea id="Notes" name="Notes" type="text" class="k-textbox" ng-model="TPEBasicInfo.Notes" style="width:210px" tabindex="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        &nbsp;
+                    </div>
+                </div>
+            </div>
+
+            <div id="myTPELineItem" class="container-fluid k-widget" style="padding-top:10px;">
+                <div class="col-xs-12 col-sm-6">
+                    <div kendo-grid id="LineItemsGrid" class="LineItemsGrid" k-options="LineItemsGridOptions(dataItem)">
+                    </div>
+                </div>
+                <div class="lineItemDetailPanel col-xs-12 col-sm-6">
+                    <div class="lineItemDetailPanel k-widget" style="padding:10px;">
+                        <input id="hidLineItemId" name="hidLineItemId" type="hidden" ng-model="TPELineItem.LineItemId">
+                        <input id="hidLISeq" name="hidLISeq" type="hidden" ng-model="TPELineItem.LISEQ">
+                        <div class="form-group">
+                            <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabLITaskDate]" id="lblChangeDate">{{Labels.ChangeDate}}</label>
+                            <input id="ChangeDate" name="ChangeDate" kendo-date-picker tabindex="1" style="width:200px;" ng-disabled="DisableAllControls" />
+                            <span data-for="ChangeDate" class="k-ChangeDate-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabLIUTBMSCode]" id="lblUtbmsCode">{{Labels.UTBMSCode}}</label>
+                            &nbsp;<select name="UTBMSCodeComboBox" id="UTBMSCodeComboBox" kendo-combo-box class="select-tmpl" style="width:200px;" tabindex="2" ng-disabled="DisableAllControls"
+                                          k-placeholder="'All'"
+                                          k-data-text-field="'UTASK_DESC'"
+                                          k-data-value-field="'UTASK_ID'"
+                                          k-min-length="3"
+                                          k-data-source="UTBMSCodeDataSource"></select>
+                            <span data-for="UTBMSCodeComboBox" class="k-UTBMSCodeComboBox-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabLIAmount]" id="lblAmount">{{Labels.Amount}}</label>
+                            <input id="Amount" name="Amount" kendo-numeric-text-box ng-model="TPELineItem.ItemAmount" style="width:200px;" tabindex="3" ng-disabled="DisableAllControls" />
+                            <span data-for="Amount" class="k-Amount-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabLIDescription]" id="lblDescription2">{{Labels.Description2}}</label>
+                            <textarea id="ItemDescription" name="ItemDescription" type="text" class="k-textbox" ng-model="TPELineItem.Description" style="width:36%;" tabindex="4" ng-disabled="DisableAllControls"></textarea>
+                            <span data-for="ItemDescription" class="k-ItemDescription-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <button id="btnReset1" data-toggle="tooltip" tabindex="9" title="{{Labels.LIReset}}" kendo-button ng-disabled="DisableAllControls" ng-click="ResetChanges()" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="mdi mdi-restart mdi-24px"></i>
+                            </button>
+                            <button id="btnDelete1" data-toggle="tooltip" tabindex="8" title="{{Labels.LIDelete}}" kendo-button ng-disabled="DisableAllControls" ng-click="DeleteData()" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="mdi mdi-delete mdi-24px"></i>
+                            </button>
+                            <button id="btnSave1" data-toggle="tooltip" tabindex="7" title="Add to Grid" kendo-button ng-disabled="DisableAllControls" ng-click="SaveChanges()" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="mdi mdi-playlist-plus mdi-24px"></i>
+                            </button>
+                        </div>
+                        <div>&nbsp;</div>
+                        <div>&nbsp;</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="DocUpload1" class="container-fluid k-widget" style="padding-top:10px;">
+                <div class="col-xs-12 col-sm-6">
+                    <div kendo-grid id="DocItemsGrid" class="DocItemsGrid" k-options="DocItemsGridOptions(dataItem)">
+                    </div>
+                </div>
+                <div class="docItemDetailPanel col-xs-12 col-sm-6">
+                    <input id="hidDocmanFileDetailsId" name="hidDocmanFileDetailsId" type="hidden" ng-model="TPEDocDetail.docman_file_details_id">
+                    <input id="hidVersionNum" name="hidVersionNum" type="hidden" ng-model="TPEDocDetail.version_num">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="form-group" style="padding-left: 10px; padding-top: 10px;">
+                            <label id="lblInstructions">{{Labels.Instructions}}:&nbsp;</label><span id="spnInstructionMsg">{{Labels.InstructionsMsg}}</span>
+                        </div>
+                        <div class="form-group" style="padding-top:-20px;">
+                            <input type="file" name="files" id="files" kendo-upload
+                                   tabindex="1" k-async="{ removeUrl: 'remove', autoUpload: false, withCredentials: false }"
+                                   k-multiple="false" k-localization="{dropFilesHere: 'DropFileHere'}"
+                                   k-template="uploadButtonTemplate"
+                                   k-select="onSelect" k-remove="onRemove" k-upload="onUpload" k-progress="onProgress"
+                                   k-success="onSuccess" k-cancel="onCancel" k-error="onError" k-complete="onComplete"
+                                   ng-disabled="DisableAllControls" onchange="angular.element(this).scope().setFiles(this)" />
+                        </div>
+                    </div>
+                    <div style="padding-left: 10px;">
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabDocTitle]" id="lblTitle1">{{Labels.Title1}}</label>
+                                <input id="Title" name="Title" type="text" class="k-input" ng-disabled="DisableAllControls" ng-model="TPEDocDetail.docman_name" tabindex="1" />
+                                <span data-for="Title" class="k-Title-msg k-invalid-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabDocAuthorBy]" id="lblAuthorBy">{{Labels.AuthorBy}}</label>
+                                <input id="AuthorBy" name="AuthorBy" type="text" class="k-input" ng-disabled="DisableAllControls" ng-model="TPEDocDetail.authored_by" tabindex="3" />
+                                <span data-for="AuthorBy" class="k-AuthorBy-msg k-invalid-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabDocAuthorDate]" id="lblAuthorDate">{{Labels.AuthorDate}}</label>
+                                <input kendo-date-picker id="AuthorDate" ng-disabled="DisableAllControls" name="AuthorDate" ng-model="TPEDocDetail.authored_dt" tabindex="4" />
+                                <span data-for="AuthorDate" class="k-AuthorDate-msg k-invalid-msg"></span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabDocKeywords]" id="lblKeywords">{{Labels.Keywords}}</label>
+                                <input id="Keywords" name="Keywords" type="text" class="k-input" ng-disabled="DisableAllControls" ng-model="TPEDocDetail.Keywords" tabindex="2" />
+                                <span data-for="Keywords" class="k-Keywords-msg k-invalid-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.tabDocFileDesc]" id="lblFileDescription">{{Labels.FileDescription}}</label>
+                                <textarea id="FileDescription" name="FileDescription" type="text" class="k-textbox" ng-model="TPEDocDetail.file_description" style="height:60px" tabindex="5"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button id="btnDocReset" data-toggle="tooltip" tabindex="9" title="{{Labels.LIReset}}" kendo-button ng-disabled="DisableAllControls" ng-click="ResetDocChanges()" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="mdi mdi-restart mdi-24px"></i>
+                            </button>
+                            <button id="btnDocdelete" data-toggle="tooltip" tabindex="8" title="{{Labels.LIDelete}}" kendo-button ng-disabled="DisableAllControls" ng-click="DeleteDocData()" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="mdi mdi-delete mdi-24px"></i>
+                            </button>
+                            <button id="btnDocsave" data-toggle="tooltip" tabindex="7" title="Add To Grid" kendo-button ng-disabled="DisableAllControls" ng-click="SaveDocChanges()" style="float: right; margin:0px 5px 0px 0px;">
+                                <i class="mdi mdi-playlist-plus mdi-24px"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="Verify" class="container-fluid k-widget" style="padding-top:5px;">
+                <div class="col-xs-12 col-sm-12">
+                    <div>
+                        <button id="btnPrint" ng-click="Print()" title="{{Labels.AddPrint}}" kendo-button style="float: right;">
+                            {{Labels.btnPrint}}&nbsp;<i class="mdi mdi-printer mdicolor2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12" style="padding-top:5px;">
+                    <ul id="InvoiceSummarypanelbar" kendo-panel-bar k-auto-bind="true">
+                        <li class="k-state-active">
+                            <label id="lblTPEInvoiceSummary"> {{Labels.TPEInvoiceSummary}}</label>
+                            <div class="container-fluid" style="padding-top:10px;">
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTpeMatterId">{{Labels.TPEMatterId}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.MatterId"></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTpeInvoiceNo">{{Labels.TPEInvNo}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.VendorInvoiceNumber"></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTpeInvoiceDate">{{Labels.TPEInvDate}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.InvoiceDate"></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTpeVendor">{{Labels.Vendor}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.VendorName"></label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTpeMatterName">{{Labels.TPEMatterName}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.MatterName"></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTPESharedPct">{{Labels.TPESharedPct}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.SharedPct"></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTPEInvAmount">{{Labels.TPEInvAmount}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.InvoiceAmount"></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl" id="lblTPEPayableAmt">{{Labels.TPEPayableAmt}}</label>
+                                        <label class="label-textVal" ng-bind="TPEBasicInfo.PayableAmount"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <br />
+                    <ul id="Docpanelbar" kendo-panel-bar>
+                        <li class="k-state-active">
+                            <label id="lblTpeDocDetails">{{Labels.TPEDocDetails}}</label>
+                            <div kendo-grid="verifyDocGrid" id="verifyDocGrid" k-options="verifyDocGridOptions"></div>
+                        </li>
+                    </ul>
+                    <br />
+                    <ul id="LineItemspanelbar" kendo-panel-bar>
+                        <li class="k-state-active">
+                            <label id="lblTpeLiDetails">{{Labels.TPELIDetails}}</label>
+                            <div kendo-grid="verifyLineItemGrid" id="verifyLineItemGrid" k-options="verifyLineItemGridOptions"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <a id="btnVWExpRsrv" ng-show="ShowExpenseReserve" ng-click="DisplayReserveInfo()" class="k-button" href="" style="float: left; margin:0px 15px 5px 5px; position:initial">View Expense Reserve</a>
+            <a id="btnBack1" ng-click="btnBack_Click()" title="Back" tabindex="100" href="" class="mdi mdicolor2 mdi-arrow-left-bold-box mdi-24px" style="float: right; margin:0px 15px 5px 5px; position:initial"></a>
+            <a id="btnSaveForLater" ng-click="btnSaveForLater_Click()" title="Save and Close" tabindex="101" href="" class="mdi mdicolor2 mdi-content-save-edit mdi-24px" style="float: right; margin: 0px 15px 5px 5px; position:initial"></a>
+            <a id="btnFinish1" ng-click="btnFinish_Click()" title={{Labels.Finish}} tabindex="102" href="" class="mdi mdicolor2 mdi-content-save-all mdi-24px" style="float: right; margin: 0px 15px 5px 5px; position:initial"></a>
+            <a id="btnContinue1" ng-click="btnContinue_Click()" title="{{Labels.Continue}}" tabindex="103" class="mdi mdicolor2 mdi-arrow-right-bold-box mdi-24px" style="float: right; margin: 0px 15px 5px 5px; position:initial"></a>
+
+        </div>
+        <div id="DupDialog"></div>
+        <div kendo-window="ReserveDialog" id="ReserveDialog" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+        <div kendo-window="Approverdialog" id="Approverdialog" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+    </div>
+</div>
+
+<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 113px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-textVal {
+        text-align: left !important;
+        width: 250px;
+        display: inline-block !important;
+        font-weight: normal;
+    }
+
+    .label-tmplVal {
+        text-align: left !important;
+        width: 250px;
+        display: inline-block;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+        width: 220px;
+    }
+
+    .assignedInvoice1 {
+        font-size: 7px !important;
+        position: relative;
+        top: 3px;
+        color: #606060;
+        right: 14px;
+    }
+</style>
+
+<script id="addLineItemTemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="AddExpenseCtrl"]')).scope();#
+    # if(scope.Mode === "V") { #
+    <button kendo-button ng-disabled=true><span class="k-icon k-i-plus" id="lblAddNew"></span>{{Labels.AddNew}}</button>
+    # } else { #
+    <button kendo-button ng-click="addLineItem($event)"><span class="k-icon k-i-plus" id="lblAddNew"></span>{{Labels.AddNew}}</button>
+    # } #
+</script>
+
+<script id="addDocItemTemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="AddExpenseCtrl"]')).scope();#
+    # if(scope.Mode === "V") { #
+    <button id="btnDocAddNew" kendo-button ng-disabled=true><span class="k-icon k-i-plus" id="lblAddNew"></span>{{Labels.AddNew}}</button>
+    # } else { #
+    <button id="btnDocAddNew" kendo-button ng-click="addDocItem($event)"><span class="k-icon k-i-plus" id="lblAddNew"></span>{{Labels.AddNew}}</button>
+    # } #
+
+</script>
+
+<script type="text/x-kendo-tmpl" id="templateUploadBtn">
+    <div class='file-wrapper'>
+        File Name: #=name#
+        <br>File Size: #=size#
+        <button type='button' class='k-upload-action' style='position: absolute; top: 0; right: 0;'></button>
+    </div>
+</script>

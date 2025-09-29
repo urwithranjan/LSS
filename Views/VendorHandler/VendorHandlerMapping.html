@@ -1,0 +1,13 @@
+﻿<div class="panel k-widget" lss-page pageName="AVHMI">
+    <div ng-controller="VendorHandlerMappingCtrl">
+        <!--<div id="LabelScreenTitle" class="h3" style="font-size: 13px !important;margin-top:13px !important;margin-bottom:7px !important;background: #175782;color: #fff;padding: 0.8% 0% 0.8% 0.5%;font-weight: 700;" ng-cloak>{{Labels.LabelScreenTitle}}</div>-->
+        <div class="page-title h3">
+            <span>{{Labels.LabelScreenTitle}}</span>
+        </div>
+        <div style="overflow-x:auto">
+            <div kendo-grid id="VendorHandlerGrid" k-options="VendorHandlerGridOptions"></div>
+        </div>
+    </div>
+</div>
+
+    <script src="Scripts/Controllers/VendorHandlerMappingController.js"></script>

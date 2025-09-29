@@ -1,0 +1,31 @@
+﻿
+<div id="ChildMatters" class="panel" lss-page pageName="CMDC">
+    <div ng-controller="ClonedMatterDeductible" class="panel" style="padding-top:2px;font-size:12px; height: auto" id="SharePctWindow">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.CloneMatterConf_ScreenLabel}}</div>
+        <h5 ng-if="ClonedMattersList != '' && ShowScreenData == 'Y'">{{Labels.lblClonedMatterDesc}}</h5>
+        <div ng-if="ClonedMattersList != '' && ShowScreenData == 'Y'">
+            <ul id="MattersData">
+                <li ng-repeat="item in ClonedMattersList">
+                    <input id="{{item.MatterID}}" type="checkbox" ng-disabled="!item.EnabledInd" ng-click="UpdateFlag(item.MatterID)" ng-checked="item.UseParentDeductible == 'Y'" />&nbsp;<label ng-bind="item.MatterID"></label>
+                </li>
+            </ul>
+            <div class="container-fluid" style="padding-left:0px;">
+                <button id="btnSave" data-toggle="tooltip" title="{{Labels.btnSave}}" ng-disabled="btnSaveDisabled" kendo-button ng-click="SelectionSave()" style="width:50px">
+                    <i class="mdi saveclass mdi-24px mdi-content-save"></i>
+                </button>&nbsp;
+            </div>
+        </div>
+        <h5 ng-if="ShowScreenData == 'N'">{{Labels.msgParentDedNotUsed}}</h5>
+        <h5 ng-if="ShowScreenData == null">{{Labels.msgOldMatters}}</h5>
+        <h5 ng-if="ClonedMattersList == ''">{{Labels.msgNoClonedMatters}}</h5>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/MatterInfo/ClonedMatterDeductible.js"></script>
+<style>
+    #MattersData {
+        list-style-type: none;
+        border-style: groove;
+        width: 25%;
+    }
+</style>

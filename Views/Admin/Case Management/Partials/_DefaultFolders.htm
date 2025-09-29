@@ -1,0 +1,38 @@
+﻿<div lss-page pageName="DEFFL">
+    <div ng-controller="DefaultFoldersCtrl">
+        <div style="padding-left:0px; padding-right:0px;" class="container-fluid">
+            <h4 style="margin-left:15px;font-weight:bold;">{{Labels.SaveUpdate}}</h4>           
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="form-group">
+                            <label class="label-tmpl">{{Labels.DivisionId}}</label>
+                            <input id="DivisionDropDown" style="white-space:nowrap" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="form-group">
+                            <label class="label-tmpl">{{Labels.LineOfBusiness}}</label>
+                            <input id="LobDropDown" style="white-space:nowrap" />
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <button kendo-button type="button" id="submitButton" title="Search" ng-click="loadGrid()" tabindex="8" style="float: left;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                    </div>
+                </div>            
+            <div kendo-grid="DefaultFoldersGrid" id="DefaultFoldersGrid" class="gridMargin" k-options="DefaultFoldersGridOptions"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .label-tmpl{
+        font-weight: 500 !important;
+        width:138px !important;
+    }
+
+    label{
+        font-weight: 500 !important;
+    }
+
+</style>

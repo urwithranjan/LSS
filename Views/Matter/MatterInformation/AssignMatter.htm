@@ -1,0 +1,166 @@
+﻿<div ng-controller="AsnMatter" class="panel" style="padding-top: 3px;height:auto;" lss-page pageName="ASNLT">
+    <div id="divAssignMatter" class="rptPnl container-fluid">
+        <div class="popup-mpageTitle" ng-cloak ng-bind="MAMailHeader"></div>
+
+        <div id="MAForm" class="row">
+            <input class="k-textbox label-letter" tabindex="1" type="text" id="MailFrom" name="MailFrom" style="display:none !important;" />
+            <span data-for="MailFrom" class="k-mailTo-msg k-invalid-msg"></span>
+            <div class="col-xs-12 col-sm-1">
+                <div class="form-group row">
+                    <div class="col-md-6">
+                        <button id="btnSend1" ng-disabled="isAssignClicked" class="menubar-btn" title="Send Email" ng-click="SendEmailtoAssign()">
+                            <i class="mdi mdi-email-outline mdicolor1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-6">
+                        <button id="btnAddFiles" title="Attach Files" class="menubar-btn" ng-click="AddFiles()">
+                            <i class="mdicolor mdi mdi-file-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group row">
+                    <label class="col-md-2 label-normal requiredFieldLabel" id="lblAMTo" ng-bind="MAMailTo"></label>
+                    <div class="col-md-10">
+                        <input class="form-control k-textbox label-letter" tabindex="1" type="text" ng-model="ToMail" id="MailTo" name="MailTo" />
+                        <span data-for="MailTo" class="k-mailTo-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 label-normal" id="lblAMCC" ng-bind="MAMailCC"></label>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control k-textbox label-letter" tabindex="3" ng-model="CCMail" id="MailCC" name="MailCC" />
+                        <span data-for="MailCC" class="k-mailCC-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 label-normal" id="MAMailBCC" ng-bind="MAMailBCC"></label>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control k-textbox label-letter" tabindex="3" ng-model="BCCMail" id="MailBCC" name="MailBCC" />
+                        <span data-for="MailBCC" class="k-mailBCC-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 label-normal requiredFieldLabel" id="lblAMSubject" ng-bind="MAMailSubject"></label>
+                    <div class="col-md-10">
+                        <input type="text" ng-disabled="SubEditable && !nonPanelDivInd" class="form-control  k-textbox label-letter" ng-model="SubjectMail" id="Subject" tabindex="4" name="Subject" />
+                        <span data-for="Subject" class="k-subject-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-5">
+                <div class="form-group row">
+                    <div class="col-md-9" ng-show="Document" style="font-size:.9em; padding-top:1px;">
+                        <input type="file" name="files" id="files" tabindex="6" onchange="angular.element(this).scope().setFiles(this)" />
+                        <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contentbody" ng-switch="nonPanelDivInd" class="fullsize k-widget container-fluid" style="overflow:auto;padding-top:5px;">
+            <div ng-switch-when="false">
+
+                <label class="label-tmpl" ng-bind="Header" style="width:100%"></label>
+
+                <br />
+                <br />
+
+                <label class="label-tmpl" ng-repeat="Name in ElementName" style="width:100%">{{Name}}</label>
+                <br />
+                <br />
+                <div ng-show="ShowOtherClaimant">
+                    <label class="label-tmpl" ng-bind="OtherClaimants" style="width:115px"></label>
+                    <textarea ng-model="OthClaimnts" cols="15" rows="2" style="width:20%" spellcheck="true" disabled="disabled"></textarea>
+                </div>
+
+                <br />
+                <br />
+                <label class="label-tmpl" ng-repeat="Name in ElementName1" style="width:100%">{{Name}}</label>
+                <br />
+                <br />
+                <div ng-show="isFreeForm">
+                    <label class="label-tmpl" ng-bind="lblAddInfo" style="width:100%"></label>
+                    <textarea ng-model="acc.addInfo" spellcheck="true" style="width:50%; height: 60px;"></textarea>
+                </div>
+                <br />
+                <label ng-bind-html="trustedHtml" class="label-tmpl" style="width:100%"></label>
+                <br />
+                <br />
+
+                <label class="label-tmpl" style="text-align:left">{{saluationTitle}}</label><br />
+                <label class="label-tmpl" style="text-align:left">{{Salutation}}</label>
+            </div>
+            <div ng-switch-when="true">
+                <label class="label-tmpl" style="width:100%">{{lblAlAuditorFirstName}}</label>
+                <label class="label-tmpl" style="width:100%">{{lblAlVerbiage}}</label>
+                <br />
+                <br />
+                <label class="label-tmpl" ng-repeat="x in arr" style="width:100%">{{x}}</label>
+                <br />
+                <br />
+                <label class="label-tmpl" ng-bind="lblAddInfo" style="width:100%"></label>
+                <textarea ng-model="acc.addInfo" spellcheck="true" style="width:50%; height: 60px;"></textarea>
+                <br />
+                <br />
+                <label ng-bind="lblAlThanks" class="label-tmpl" style="width:100%"></label>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .k-upload {
+        border-radius: 0px;
+    }
+
+    .k-upload-files {
+        line-height: 1;
+    }
+
+    .k-file {
+        padding: .2em;
+    }
+
+    .label-normal {
+        font-weight:400 !important;
+    }
+
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .vwpanel {
+        height: auto;
+    }
+</style>
+
+<script src="Scripts/Controllers/MatterInfo/MatterAssignment/AssignMController.js"></script>

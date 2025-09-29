@@ -1,0 +1,34 @@
+﻿<script src="Scripts/Controllers/TimekeeperSummary.js"></script>
+<div ng-cloak lss-page pageName="TKS" id="TKS">
+    <div ng-controller="TimekeeperSummaryCtrl">
+        <div class="container-fluid" style="padding-top:10px;font-size:12px;">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="col-sm-4">
+                    <div class="form-group">
+
+                        <label style="width:100px">Law Firm : </label>
+
+                        {{FirmName}}
+
+                    </div>
+                   
+
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group divPreSuite">
+
+                        <label style="width:100px">Office :</label>
+
+                        {{FirmOfficeName}}
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="popup-mpageTitle ng-binding standardFont8Bold" style="font-weight:800;" ng-cloak>{{Labels.lblTimekeeperSummaryHeader}}</div>
+
+                <div class="form-group">
+                    <div id="TimekeeperSummaryGrid"></div>
+                </div>
+
+            </div>
+        </div>

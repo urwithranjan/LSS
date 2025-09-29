@@ -1,0 +1,46 @@
+﻿<div lss-page pageName="LITRK">
+    <div ng-controller="LineItemTrackCodeCtrl" class="container-fluid k-widget" style="border:0px;padding:0px;">
+        <form name="frmTrackCode" novalidate ng-key-pressed>
+            <div class="col-lg-12" style="text-align:left;padding-top:5px;padding-bottom:5px">
+                <button id="btnPrint" ng-click="Print()" title="{{Labels.PrintTrackCd}}" class="k-button" style="margin:0px 15px 0px 0px;">
+                    {{Labels.PrintTrackCd}}
+                </button>
+                <button id="btnNew" ng-click="New()" title="{{Labels.NewTrackCd}}" class="k-button" style="margin:0px 15px 0px 0px;">
+                    {{Labels.NewTrackCd}}
+                </button>
+                <button id="btnApply" data-toggle="tooltip" ng-click="Savetrackcode()" title="{{Labels.ApplyTrackCd}}" class="k-button" style="margin:0px 15px 0px 0px;">
+                    <i class="fa fa-check-circle fa-lg"></i>
+                </button>
+            </div>
+            <div class="col-lg-12 form-group">
+                <div kendo-grid="trackcodegrid" k-options="mainGridOptions" id="trackcodegrid" style="font-size:11px;">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/LineItemTrackCodeController.js"></script>
+
+<script type="text/x-kendo-tmpl" id="trackCodeItemTemplate">
+    <div class="container-fluid">
+        #if(data.TrackLevel == "M")
+        {#
+        <div class="trackCodeClass">
+            <a id="#= TrackId #" onclick="showAddNewTrackCode('#= TrackId #', '#= TrackCd #', '#= TrackCdDesc #')">#:TrackCdDesc#</a>
+        </div>
+        #}
+        else
+        {#
+        <span class="col-sm-12"> #:TrackCdDesc#</span>
+        #}#
+    </div>
+</script>
+
+<style>
+    .k-grid td  {
+        padding: .05em .2em !important;
+    }
+</style>
+
+
+

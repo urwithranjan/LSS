@@ -1,0 +1,9 @@
+﻿<script src="Scripts/Controllers/LssEmailController.js"></script>
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<div ng-controller="LssEmailCtrl" class="col-xs-12">
+    <ng-include src="'Views/Common/LssEmail/LssEmailTemplate.htm'"></ng-include>
+</div>
+<div kendo-window="directoryWindow" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false"
+     k-content="{ url: 'Views/Common/SearchDirectory/SearchDirectoryTemplate.htm' }">
+</div>

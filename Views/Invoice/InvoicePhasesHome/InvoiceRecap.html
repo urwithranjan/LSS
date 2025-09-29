@@ -1,0 +1,53 @@
+﻿<div id="InvoiceRecapDiv" lss-page pageName="INREC" k-width="'100%'" k-height="'100%'" style="padding-top: 0px; padding-left: 90px; padding-right: 0px; margin-left:100px; ">
+    <div ng-controller="InvoiceRecapCtrl">
+        <form name="frmInvoiceRecap" novalidate ng-key-pressed>
+            <div id="DivReport" ng-model="DivReport" class="form-group" style="padding-top:50px; width:850px;" ng-show="ShowReportDiv">
+                <div class="menubar-panel">
+                    <button class="menubar-btn" id="sendEmail" ng-model="sendEmail" ng-click="SendEmailMatterSummaryReport()">
+                        <!--<span id="btnSendEmailLbl">{{Labels.Email}}</span><br />-->
+                        <i class="fa fa-mail-reply fa-2x"></i>
+                    </button>
+                    <button class="menubar-btn" id="btnPrint" ng-click="PrintReport(this)" hidden="hidden" data-toggle="tooltip">
+                        <!--<span id="btnPrintLbl">{{Labels.PrintInvoice}}</span><br />-->
+                        <i class="fa fa-print fa-2x"></i>
+                    </button>
+                </div>
+                <div id="ReportHeader" ng-model="ReportHeader" class="container-fluid k-widget" style="padding-top:50px;">
+                    <div>
+                        <label id="lblEmailTo" class="label-tmpl" style="width:100px">{{Labels.EmailTo}}</label><span class="requiredSpan">*</span>
+                        <input class="form-control k-textbox" type="email" required ng-model="ToMail" id="toMail" style="width:50%" />
+                        <br /><br />
+                        <label id="lblEmailCc" class="label-tmpl" style="width:100px">{{Labels.EmailCc}}</label>
+                        <input type="email" class="form-control k-textbox" ng-model="CCMail" id="cCMail" style="width:50%;margin-left:9px;" /><label class="label-tmpl" style="width:100px;margin-left:40px;"></label>
+                        <br /><br />
+                        <label id="lblEmailSubject" class="label-tmpl" style="width:100px">{{Labels.EmailSubject}}</label><span class="requiredSpan">*</span>
+                        <input type="text" class="k-textbox" ng-model="SubjectMail" id="SubjectMail" style="width:50%" required />
+                        <br /><br />
+                    </div>
+                </div>
+                <div id="ReportBody" ng-model="ReportBody" class="container-fluid k-widget" style="padding-top:20px;">
+                    <div>
+                        <label id="lblEmailBody" class="label-tmpl">{{Labels.EmailBody}}</label><br />
+                        <textarea ng-model="EmailText" id="emailText" name="EmailText" spellcheck="true" rows="5" cols="94" style="margin-left:40px;"></textarea>
+                    </div><br /><br />
+                    <div id="ReportContent" ng-model="ReportContent" class="form-group" style="padding-top:50px;overflow:scroll;height:300px;">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <script src="Scripts/Controllers/Invoice/InvoiceRecapController.js"></script>
+
+
+
+<style>
+
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }
+</style>

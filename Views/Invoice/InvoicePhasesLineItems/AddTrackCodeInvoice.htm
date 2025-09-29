@@ -1,0 +1,19 @@
+﻿
+<div ng-cloak  lss-page pageName="TRKCS">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="closePopup()">&times;</button>
+            <h4 class="modal-title" id="lblTrackcodetitle"></h4>
+        </div>
+        <div class="modal-body">
+
+            <div kendo-grid="trackcodegrid" id="trackcodegrid" k-options="trackcodegridOptions" style="font-size:11px;"></div>
+        </div>
+
+        <div class="modal-footer">
+            <button id="btnPrint" class="btn btn-primary showSelection" ng-click="Print()">Print</button>
+            <button id="btnNew" class="btn btn-primary showSelection"  onclick="showAddNewTrackCode('','','')"></button>
+            <button id="btnApply" class="btn btn-primary showSelection" ng-click="Savetrackcode()"></button>
+            <!--<button id="btnCancel" class="btn btn-primary showSelection" ng-click="closePopup()"></button>-->          
+
+        </div>
+</div>

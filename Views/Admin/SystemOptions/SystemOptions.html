@@ -1,0 +1,82 @@
+﻿<div lss-page pageName="ADMSM">
+    <div class="container-fluid" style="overflow:auto">
+        <label></label>
+        <div ng-controller="SystemOptionsCtrl" ng-cloak class="row">
+            <form name="frmSystemOptions" novalidate ng-key-pressed>
+                <div class="col-md-12">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">{{Labels.SysOptTitle}}</div>
+                        <div class="panel-body">
+                            <div class="row" style="margin-left:0px !important">
+                                <ul class="list-group col-md-6">
+                                    <li class="list-group-item list-group-item-sysops" ng-if="$even" ng-repeat="SysOptionName in SysData"><a ng-click="SystemOption(SysOptionName.Name,SysOptionName.Text)" href="">{{SysOptionName.Text}}</a><br /></li>
+                                </ul>
+                                <ul class="list-group col-md-6">
+                                    <li class="list-group-item list-group-item-sysops" ng-if="$odd" ng-repeat="SysOptionName in SysData"><a ng-click="SystemOption(SysOptionName.Name,SysOptionName.Text)" href="">{{SysOptionName.Text}}</a><br /></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row vwpanel animated hidden">
+                    <div class="vwpanel-header" ng-cloak>{{SysText}}<i class="fa fa-close fa-1x vwpanel-close"></i></div>
+                    <div style="height: inherit;"><ng-include src="navigateToContentTemplate()"></ng-include></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Admin/System Options/SystemOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/IntakeProcessingOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/DivisionLOBMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/DivPracticeAreaMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/EvalSpecialFactorCodesController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/UserGroupOptionController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/AttorneyRatingFactorController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/MatterProcessingOptionController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/EventTypeController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/SystemProcessingOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/MatterProcessingOptionLawFirmController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/EventTypeDependencyController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/ParentCompanyOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/FilterCriteriaConfig.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/EmailTypesController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/DocumentPermissionController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/AttorneyRatingFactorScaleController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/UcodeSetsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/InsignificantController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/AppealRuleController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/MatterEmailOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/PayeeEntitiesController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/BillingCycleRulesController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/DocProcessingOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/HeaderFieldsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/UcodeSetsPhasesController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/UcodeSetsActivityController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/UcodeSetsPhaseTaskController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/LocaleController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/InvoiceProcessingOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/SystemProcessingParentCompanyOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/TKRateApprovalRulesController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/BannerOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/HelpMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/HelpMaintPermissionController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/EditBannerOptionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/AddressVerificationConfigController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/QuickLinksMaintController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/InvoiceOptionCloseMatterController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/SecQuestionsController.js"></script>
+<script src="Scripts/Controllers/Admin/System Options/AutomaticInitialBudgetApproval.js"></script>
+
+<style>
+    .vwpanel {
+        top: 43px !important;
+        height: auto;
+        min-height: 80%;
+    }
+
+    .vwpanel-header {
+        margin-top: 0%;
+    }
+</style>

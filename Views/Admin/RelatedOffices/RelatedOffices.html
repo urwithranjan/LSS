@@ -1,0 +1,60 @@
+﻿<div lss-page pageName="ADMRO">
+    <div class="panel" ng-controller="RelatedOfficesCtrl" ng-cloak>
+        <div class="page-title h3" ng-cloak>{{Labels.LabelScreenTitle}}</div>
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <label id="lblScreenTitle1"> {{Labels.LabelScreenTitle1}} </label>
+                <div class="container-fluid" style="overflow-x:auto">
+
+                    <div kendo-grid="OfficeGrid" id="OfficeGrid" k-options="OfficeGridOptions" style="min-width:1000px"></div>
+
+                </div>
+
+            </li>
+        </ul>
+
+       
+        <ul id="panelbar" kendo-panel-bar ">
+            <li class="k-state-active">
+                <label id="lblRelations"> {{Labels.LabelRelations}} </label>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="row">
+                        <div class="col-xs-12  col-lg-5">
+                            <div class="form-group">
+                                <label class="label-tmpl" style="padding-left:3%" id="lblRelatedOffice">{{Labels.LabelRelatedOffice}}</label>
+                                <input id="ddlRelOfc" name="ddlRelOfc" style="width:250px;" class="select-tmpl" />
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12  col-lg-5">
+                            <div class="form-group">
+                                <label class="label-tmpl" style="padding-left:3%" id="lblDivDivOffice">{{Labels.LabelDivDivOffice}}</label>
+                                <input id="ddlDivDivOfc" name="ddlDivDivOfc" style="width:250px;" class="select-tmpl"/>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-lg-2">
+                            <div class="form-group" style="padding-left:3%">
+                                <button kendo-button type="button" id="submitButton" title="{{Labels.Search}}" ng-click="SearchHome()" style="width:50px; margin:0px 10px 10px 0px;">
+                                    <i class="fa fa-search fa-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Row" style="overflow-x:auto; padding-top:10px; padding-bottom: 20px;">
+                        <div kendo-grid="RelationsGrid" id="RelationsGrid" k-options="RelationsGridOptions" style="min-width:1000px"></div>
+                    </div>
+                </div>
+
+            </li>
+        </ul>
+    </div>
+    </div>
+
+<style>
+    label{
+        font-weight: 500 !important;
+    }
+    .row {margin:0;}
+</style>
+    <script src="Scripts/Controllers/Admin/Related Offices/RelatedOfficesController.js"></script>

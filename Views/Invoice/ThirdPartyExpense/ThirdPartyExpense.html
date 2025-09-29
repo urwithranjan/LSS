@@ -1,0 +1,210 @@
+﻿<div class="panel" id="myTPEWindow" lss-page pageName="TPE">
+    <div ng-controller="ThirdPartyExpenseCtrl">
+        <div class="page-title h3 fixed" ng-cloak style="padding-top:2px;padding-bottom:2px;">
+            <span id="lblTPETitle" style="margin-right:25px;"></span>
+            <button class="menubar-btn-small" title="{{Labels.AddExpense}}" ng-click="AddExpense()">
+                <i class="mdicolor1 mdi mdi-file-document-box-plus"></i>
+                <br />
+            </button>
+        </div>
+        <form name="frmThirdPartyExpense" novalidate style="margin-top:36px;">
+            <ul id="panelbar" kendo-panel-bar ng-enter="loadInvoiceGrid()" ng-escape="clearFilter()" style="font-size:12px;">
+                <li class="k-state-active">
+                    <span id="SearchCriteriaLbl" ng-bind="Labels.SearchCriteria"></span>
+                    <div class="container-fluid" style="padding-top:4px;">
+                        <div class="col-lg-4 col-xs-12 col-sm-6 col-md-6">
+                            <div class="form-group col-lg-12">
+                                <label id="lblTPEVendorTtl" class="label-tmpl">{{Labels.lblTPEVendorTtl}}</label>
+                                <select name="VendorComboBox" id="VendorComboBox" kendo-combo-box class="select-tmpl" tabindex="1"
+                                        k-placeholder="'All'"
+                                        k-data-text-field="'DisplayName'"
+                                        k-data-value-field="'Id'"
+                                        k-min-length="3"
+                                        k-data-source="SearchVendorDataSource"></select>
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <label id="lblTPEStatusTtl" class="label-tmpl">{{Labels.lblTPEStatus}}</label>
+                                <select name="StatusComboBox" id="StatusComboBox" kendo-combo-box class="select-tmpl" tabindex="4"
+                                        k-placeholder="'All'"
+                                        k-data-text-field="'DisplayName'"
+                                        k-data-value-field="'Id'"
+                                        k-min-length="3"
+                                        k-data-source="SearchStatusDataSource"></select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-xs-12 col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label id="lblTPEFromTtl" class="label-tmpl">{{Labels.lblTPEFromTtl}}</label>
+                                <input kendo-date-picker id="FromDate" name="FromDate" tabindex="2" class="select-tmpl" k-options="tpeFromOptions" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lblTPEToTtl" class="label-tmpl">{{Labels.lblTPEToTtl}}&nbsp;</label>
+                                <input kendo-date-picker id="ToDate" name="ToDate" tabindex="3" class="select-tmpl" k-options="tpeToOptions" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-xs-12 col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label id="lblTPESearchByTtl" class="label-tmpl">{{Labels.lblTPESearchByTtl}}</label>
+                                <select name="SearchByComboBox" id="SearchByComboBox" kendo-combo-box class="select-tmpl" tabindex="5">
+                                    <option value="4">Expense ID</option>
+                                    <option value="1">Matter ID</option>
+                                    <option value="2">Matter Name</option>
+                                    <option value="3">Claim Number</option>
+                                    <option value="5">Vendor Invoice Number</option>
+                                </select>
+                            </div>
+                            <div class="form-group" ng-form="myForm">
+                                <label id="SearchLbl" class="label-tmpl">{{Labels.Search}}&nbsp;</label>&nbsp;<input id="SearchText" name="SearchText" type="text" class="k-textbox select-tmpl" tabindex="6" />
+
+                            </div>
+                            <div class="form-group" style="padding:5px 0px 2px;">
+                                <button kendo-button type="button" ng-click="loadInvoiceGrid()" title="{{Labels.lblSearch}}" tabindex="7" style="width:50px;  height:27px"><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button type="reset" ng-click="clearFilter()" title="{{Labels.lblClear}}" tabindex="8" style="width:50px;  height:27px"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </li>
+            </ul>
+
+            <div ng-show="showMessage" class="center-block badge alert-info" style="margin-top:20px">
+                <span class="h4">
+                    <span class="glyphicon glyphicon-hand-right"></span>
+                    <span id="DetermineSearchCriteriaLbl">{{Labels.DetermineSearchCriteria}}</span>
+                    <span class="glyphicon glyphicon-search"></span>
+                </span>
+            </div>
+            <div kendo-grid="tpeInvoiceGrid" id="tpeInvoiceGrid" k-options="InvoiceGridOptions" ng-show="showInvoiceGrid && !showMessage" style="font-size:11px;">
+                <div k-detail-template>
+                    <div kendo-tabstrip class="tab-details">
+                        <ul>
+                            <li class="k-state-active"><span id="liNotesLbl">{{Labels.Notes}}</span></li>
+                            <li><span id="liDocumentsLbl">{{Labels.Documents}}</span></li>
+                        </ul>
+                        <div>
+                            <div kendo-grid id="NotesGrid" class="NotesGrid" k-options="NotesGridOptions">
+                            </div>
+                        </div>
+                        <div>
+                            <div kendo-grid id="DocumentsGrid" class="DocumentsGrid" k-options="DocumentsGridOptions(dataItem)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+        </form>
+    </div>
+
+    <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+
+</div>
+
+<style>
+    .k-grid .k-auto-scrollable {
+        overflow-y: visible !important;
+    }
+
+    #tpeInvoiceGrid .k-grid-header {
+        padding-right: 0 !important;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 80px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-textVal {
+        text-align: left !important;
+        width: 250px;
+        display: inline-block !important;
+        font-weight: normal;
+    }
+
+    .label-tmplVal {
+        text-align: left !important;
+        width: 250px;
+        display: inline-block;
+    }
+
+    .menubar-panel {
+        padding: 0px 2px !important;
+        margin: 4px;
+    }
+
+    .menubar-btn {
+        padding-bottom: 3px !important;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+        width: 220px;
+    }
+
+    .assignedInvoice1 {
+        font-size: 7px !important;
+        position: relative;
+        top: 3px;
+        color: #606060;
+        right: 14px;
+    }
+</style>
+
+<script src="Scripts/Controllers/Invoice/ThirdPartyExpenseController.js"></script>
+
+<script id="addLineItemTemplate" type="text/x-kendo-template">
+    <a class="k-button" href="\#" ng-click="addLineItem($event)"><span class="k-icon k-i-plus"></span>Add New</a>
+</script>
+
+<script id="command-template" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="ThirdPartyExpenseCtrl"]')).scope();#
+    # if((scope.CompanyTypeCode === "D" && Status === "SUBMITTED") || (scope.CompanyTypeCode === "L" && Status === "PENDING")) { #
+    <button kendo-button type="button" ng-disabled=false ng-click="EditTPEData(this.dataItem)" title="{{Labels.TPEedit}}"><span class="k-icon k-i-edit"></span></button>
+    # } else { #
+    <button kendo-button ng-disabled=true title="{{Labels.TPEedit}}">
+        <span class="k-icon k-i-edit"></span>
+    </button>
+    # } #
+
+
+    # if(scope.CompanyTypeCode === "D") { #
+    # if((scope.UserGroupCode === "ADMINISTRATOR" && Status === "APPROVED") || Status === "SUBMITTED" || Status === "PENDING") { #
+    <button kendo-button type="button" ng-click="DeleteTPEData(this.dataItem)" ng-disabled=false ng-cloak title="{{Labels.TPEdel}}">
+        <span id="btnDeleteLbl" title="{{Labels.TPEdel}}"></span>
+        <span class="k-icon k-delete"></span>
+    </button>
+    # } else { #
+    <button kendo-button type="button" ng-click="DeleteTPEData(this.dataItem)" ng-disabled=true ng-cloak title="{{Labels.TPEdel}}">
+        <span id="btnDeleteLbl" title="{{Labels.TPEdel}}"></span>
+        <span class="k-icon k-delete"></span>
+    </button>
+    # } #
+
+    # } else { #
+    # if(Status === "PENDING") { #
+    <button kendo-button type="button" ng-click="DeleteTPEData(this.dataItem)" ng-disabled=false ng-cloak title="{{Labels.TPEdel}}">
+        <span id="btnDeleteLbl" title="{{Labels.TPEdel}}"></span>
+        <span class="k-icon k-delete"></span>
+    </button>
+    # } else { #
+    <button kendo-button type="button" ng-click="DeleteTPEData(this.dataItem)" ng-disabled=true ng-cloak title="{{Labels.TPEdel}}">
+        <span id="btnDeleteLbl" title="{{Labels.TPEdel}}"></span>
+        <span class="k-icon k-delete"></span>
+    </button>
+    # } #
+    # } #
+
+    # if((scope.CompanyTypeCode === "D" && Status !== "SUBMITTED") || (scope.CompanyTypeCode === "L" && Status !== "PENDING")) { #
+    <button kendo-button type="button" ng-disabled=false ng-cloak title="{{Labels.TPEview}}" ng-click="ViewTPEData(this.dataItem)">
+        <span id="btnView" title="{{Labels.TPEview}}"></span>
+        <i class="fa fa fa-eye 2px"></i>
+    </button>
+    # } else { #
+    <button kendo-button ng-disabled=true><i class="fa fa fa-eye 2px"></i></button>
+    # } #
+</script>
+

@@ -1,0 +1,129 @@
+﻿@{
+    //Set variable to the current user culture information
+    // var culture = System.Globalization.CultureInfo.CurrentCulture.ToString();
+    ViewBag.Title = "LegalSolutionsSuite";
+    if (ViewBag.HeaderTitle != null && ViewBag.HeaderTitle != "")
+    { 
+        ViewBag.Title = "LegalSolutionsSuite - " + ViewBag.HeaderTitle; 
+    }
+}
+<!DOCTYPE html>
+<html ng-app="lssMvc">
+<head ng-controller="layoutHeadController">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+    <base target="_self">
+    <script language="JavaScript" type="text/javascript">
+    var vDir = '@System.Configuration.ConfigurationManager.AppSettings["VDirectory"]';
+    var apiUrl = '@System.Configuration.ConfigurationManager.AppSettings["apiUrl"]';
+    var invoiceReportEmailUrl = '@System.Configuration.ConfigurationManager.AppSettings["InvoiceReportsFolderPath"]';
+    </script>
+
+    @*Render cascading style sheet bundles*@
+
+    @Styles.Render("~/StyleSheets/bootstrap")
+    @Styles.Render("~/StyleSheets/kendo")
+    @Styles.Render("~/StyleSheets/common")
+
+    @*Render javascript bundles*@
+    @Scripts.Render("~/JSfiles/jquery")
+    @Scripts.Render("~/JSfiles/angular")
+    @Scripts.Render("~/JSfiles/kendo")
+    @Scripts.Render("~/JSfiles/bootstrap")
+    @Scripts.Render("~/JSfiles/common")
+
+    <script src="@Url.Content("~//UX/Scripts/Controllers/LayoutController.js")"></script>
+    <link id="cssSwitcher" rel="stylesheet" type="text/css" href="{{cssUrl}}" />
+
+    <style>
+        .k-pdf-export .k-grid-toolbar, .k-pdf-export .k-grouping-header, .k-pdf-export .k-grid-pager {
+            display: none;
+        }
+    </style>
+    @RenderSection("Styles", required: false)
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="@Url.Content("~//UX/Scripts/Custom/others/html5shiv.min.js")"></script>
+        <script src="@Url.Content("~//UX/Scripts/Custom/others/respond.min.js")"></script>
+    <![endif]-->
+    @*<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">*@
+    @*<link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />*@
+</head>
+<body>
+    <div data-languages="@Json.Encode(HttpContext.Current.Request.UserLanguages)"></div>
+    <!--Header Area Start here-->
+    <header/>
+    <!--Header Area End here-->
+    
+    <script type="text/javascript">
+        
+        var config = {
+            contextPath: '@Url.Content("~")'
+        };
+       
+    </script>
+
+    <section>
+        @RenderSection("featured", required: false)
+        @RenderBody()
+    </section>
+
+    <footer/>
+    <a href="#"><span class="back-to-top noselect"><span class="glyphicon glyphicon-circle-arrow-up">&nbsp;</span>Back to top</span></a>
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    @*<script src="~/Content/bootstrap/js/bootstrap-notify.min.js"></script>
+        <script src="~/Content/bootstrap/js/bootstrap.min.js"></script>*@
+
+    <!-- Just to make our placeholder images work. Don't actually copy the next line! -->
+
+
+
+
+
+    <script src="@Url.Content("~//UX/Scripts/Custom/tflayout.js")"></script>
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <script src="@Url.Content("~//UX/Scripts/Custom/ie-fix/ie10-viewport-bug-workaround.js")"></script>
+
+    @RenderSection("JSScripts", required: false)
+
+    @*<script>
+            //Set the kendo culture (must be set after the javascript file above)
+        </script>*@
+    <a href="#" id="go" style="display:none;"></a>
+    @*<p>
+              @Html.AntiForgeryToken()
+        </p>*@
+
+    <ul kendo-context-menu k-filter="'.exportMenuTargetNull'" id="context-menu">
+        <li>
+            <span class="k-i-excel k-icon">Export</span> to excel
+            <ul>
+                <li>
+                    <span class="lssExcelCurrent"></span>Current page
+                </li>
+                <li>
+                    <span class="lssExcelAll"></span>All pages
+                </li>
+            </ul>
+        </li>
+        <li>
+            <span class="k-i-pdf k-icon">Export</span> to pdf
+            <ul>
+                <li>
+                    <span class="lssPdfCurrent"></span>Current page
+                </li>
+                <li>
+                    <span class="lssPdfAll"></span>All pages
+                </li>
+            </ul>
+        </li>
+    </ul>
+</body>
+</html>

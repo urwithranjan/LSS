@@ -1,0 +1,18 @@
+﻿<div class="panel" style="height: inherit;" lss-page pageName="NOTRP">
+    <div ng-controller="NotificationLetterReportCtrl">
+        <div id="NotificatioLetterReport" class="form-group rptPnl container-fluid">
+            <div class="popup-pageTitle" ng-cloak>{{Labels.NotificationTitle}}</div>
+            <div>
+                <button class="menubar-btn-small" title="Print" ng-click="print()">
+                    <i class="mdi mdi-printer mdicolor1"></i>
+                </button>
+            </div>
+            <div id="PdfParentContainer" class="fullsize" style="overflow:auto;border:1px solid black;">
+                <div class="fullsize" id="pdfContainer">
+                    <div id="ReportContent" ng-model="ReportContent" style="margin:5px auto;width:95%;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/NotificationLetterReportController.js"></script>

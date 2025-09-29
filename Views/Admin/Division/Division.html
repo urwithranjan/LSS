@@ -1,0 +1,1316 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div class="panel">
+    <div lss-page pageName="ADDIV" id="ADDIV">
+        <div ng-controller="DivisionCtrl">
+            <div id="DivMaintTitle1" class="page-title h3 fixed" style="padding-bottom: 2px;padding-top: 4px;">
+                <span style="margin-right:25px;">{{Labels.DivMaintTitle}}</span>
+                <button class="menubar-btn-small" id="addLawfirmBtn" ng-click="addDivision()" title="Add Division" ng-show="showDivision" ng-disabled="isArchDivAdmin">
+                    <span style="display:none" id="SpanAddLawfirmBtn" title="Division"></span><i class="fa fa-balance-scale fa-2x mdicolor"></i><br />
+                    <i class="fa fa-plus-square plus-sign "></i>
+                </button>
+                <button class="menubar-btn-small" id="addOfficeBtn" ng-click="addOffice()" title="Add Office" ng-show="showOffice">
+                    <span style="display:none" id="SpanAddOfficeBtn" title="Add Office"></span><i class="fa fa-building fa-2x mdicolor"></i><br />
+                    <i class="fa fa-plus-square plus-sign"></i>
+                </button>
+                <button class="menubar-btn-small" id="addEmployeeBtn" ng-click="addEmployee()" title="Add Employee" ng-show="showEmployee">
+                    <span style="display:none" id="SpanAddEmployeeBtn" title="Add Employee"></span><i class="fa fa-user fa-2x mdicolor"></i><br />
+                    <i class="fa fa-plus-square plus-sign"></i>
+                </button>
+                <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="{{Labels.FilterCriteria}}" ng-click="toggleFilter()" prevent-enter-fireing>
+                    <i class="mdi mdicolor1 mdi-filter"></i><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="margin-left: -11px;"></i><br />
+                </button>
+            </div>
+            <div name="frmDivision" style="margin-top: 38px;">
+                <!--<ul id="panelbar" kendo-panel-bar ng-enter="loadGrid()" ng-escape="clearFilter()">
+                    <li class="k-state-active">
+                        <span id="DivMaintSearch"></span>
+                        <div class="container-fluid" style="padding-top:10px;">
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group">
+                                    <label id="lblDivision" class="label-tmpl lbl-weight">Division</label>
+                                    <select name="DivisionComboBox" id="DivisionComboBox" kendo-combo-box class="select-tmpl" tabindex="1"
+                                            k-placeholder="'{{searchDivPlaceholder}}'"
+                                            k-data-text-field="'Division'"
+                                            k-data-value-field="'DivisionID'"
+                                            k-data-bound="'DivisionComboBoxDataBound()'"
+                                            k-min-length="3"
+                                            k-data-source="SearchDivisionDataSource"
+                                            k-animation="false"
+                                            ng-model="currentDivision"
+                                            ng-change="DivisionComboBoxOnChange()"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblFirstName" class="label-tmpl lbl-weight">First Name&nbsp;</label><input id="firstname" type="text" class="k-textbox" tabindex="4" />
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblUserId" class="label-tmpl lbl-weight">User ID&nbsp;</label><input id="userid" type="text" class="k-textbox" tabindex="7" />
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group">
+                                    <label id="lblOffice" class="label-tmpl lbl-weight">Office&nbsp;</label>
+                                    <select name="OfficeComboBox" id="OfficeComboBox" kendo-combo-box class="select-tmpl" tabindex="2"
+                                            k-placeholder="'Must Select Division First'"
+                                            k-data-text-field="'Office'"
+                                            k-data-value-field="'OfficeID'"
+                                            k-data-bound="'OfficeComboBoxDataBound()'"
+                                            k-min-length="1"
+                                            k-filter="'startswith'"
+                                            k-auto-bind="false"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblLastName" class="label-tmpl lbl-weight">Last Name&nbsp;</label><input id="lastname" type="text" class="k-textbox" tabindex="5" />
+                                </div>
+                                <div class="form-group">
+                                    <label id="empStatusComboBoxLbl" class="label-tmpl"></label>
+                                    <select name="empStatusComboBox" id="empStatusComboBox" kendo-combo-box class="select-tmpl" tabindex="3"
+                                            k-placeholder="'All'"
+                                            k-data-text-field="'EmpStatus'"
+                                            k-data-value-field="'EmpStatusID'"
+                                            k-data-source="SearchEmpStatusDataSource"
+                                            k-data-bound="SearchEmpStatusDataBound"></select>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group">
+                                    <label id="lblUserGroup" class="label-tmpl lbl-weight">User Group&nbsp;</label>
+                                    <select name="subgroupComboBox" id="subgroupComboBox" kendo-combo-box class="select-tmpl" tabindex="3"
+                                            k-placeholder="'All'"
+                                            k-data-text-field="'UserGroupID'"
+                                            k-data-value-field="'UserGroupID'"
+                                            k-min-length="3"
+                                            k-data-source="SearchUserGroupDataSource"
+                                            k-data-bound="SearchUserGroupDataBound"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblEmpCode" class="label-tmpl lbl-weight">Employee Code&nbsp;</label><input id="employeeCd" type="text" class="k-textbox" tabindex="6" />
+                                </div>
+                                <button kendo-button type="reset" ng-click="clearFilter()" title="{{Labels.Clear}}" tabindex="9" style="float: right;width:50px; margin:0px 105px 10px 0px;"><i class="fa fa-ban fa-lg"></i></button>
+                                <button kendo-button type="button" id="submitButton" title="{{Labels.Search}}" ng-click="loadGrid()" tabindex="8" style="float: right;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>-->
+                <!--<div ng-show="showMessage && !(showNewLawFirm || showNewOffice || showNewEmployee || showNewRate)" class="center-block badge alert-info">
+                    <span class="h4">
+                        <span class="glyphicon glyphicon-hand-right"></span>
+                        <label id="lblCriteria"> Determine the search criteria then press the Find button</label>
+                        <span class="glyphicon glyphicon-search"></span>
+                    </span>
+                </div>-->
+                <div class="d-flex" id="wrapper">
+                    <div class="border-right" id="sidebar-wrapper">
+                        <div class="sidebar-heading k-link k-header k-state-selected">
+                            <span id="FilterCriteriaLbl">Search Criteria</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                        </div>
+                        <div id="style-11" class="list-group">
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <button kendo-button type="submit" ng-click="loadGrid()" tabindex="9" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                                    <button kendo-button type="button" ng-click="clearFilter()" tabindex="10" style="width:50px;height:27px" title={{Labels.Clear}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblDivision" class="col-sm-3">Division</label>
+                                    <div class="col-sm-9">
+                                        <select name="DivisionComboBox" id="DivisionComboBox" kendo-combo-box class="select-tmpl" style="width:100%" tabindex="1"
+                                                k-placeholder="'{{searchDivPlaceholder}}'"
+                                                k-data-text-field="'Division'"
+                                                k-data-value-field="'DivisionID'"
+                                                k-data-bound="'DivisionComboBoxDataBound()'"
+                                                k-min-length="3"
+                                                k-data-source="SearchDivisionDataSource"
+                                                k-animation="false"
+                                                ng-model="currentDivision"
+                                                ng-change="DivisionComboBoxOnChange()"></select>
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblOffice" class="col-sm-3">Office&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <select name="OfficeComboBox" id="OfficeComboBox" kendo-combo-box class="select-tmpl" tabindex="2" style="width:100%"
+                                                k-placeholder="'Must Select Division First'"
+                                                k-data-text-field="'Office'"
+                                                k-data-value-field="'OfficeID'"
+                                                k-data-bound="'OfficeComboBoxDataBound()'"
+                                                k-min-length="1"
+                                                k-filter="'startswith'"
+                                                k-auto-bind="false"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label id="lblLastName" class="col-sm-3">Last Name&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <input id="lastname" type="text" class="k-textbox" tabindex="3" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblFirstName" class="col-sm-3">First Name&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <input id="firstname" type="text" class="k-textbox" tabindex="4" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblUserId" class="col-sm-3">User ID&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <input id="userid" type="text" class="k-textbox" tabindex="5" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblEmpCode" class="col-sm-3">Employee Code&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <input id="employeeCd" type="text" class="k-textbox" tabindex="6" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="empStatusComboBoxLbl" class="col-sm-3"></label>
+                                    <div class="col-sm-9">
+                                        <select name="empStatusComboBox" id="empStatusComboBox" kendo-combo-box class="select-tmpl" tabindex="7" style="width:100%"
+                                                k-placeholder="'All'"
+                                                k-data-text-field="'EmpStatus'"
+                                                k-data-value-field="'EmpStatusID'"
+                                                k-data-source="SearchEmpStatusDataSource"
+                                                k-data-bound="SearchEmpStatusDataBound"></select>
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblUserGroup" class="col-sm-3">User Group&nbsp;</label>
+                                    <div class="col-sm-9">
+                                        <select name="subgroupComboBox" id="subgroupComboBox" kendo-combo-box class="select-tmpl" tabindex="8" style="width:100%"
+                                                k-placeholder="'All'"
+                                                k-data-text-field="'UserGroupID'"
+                                                k-data-value-field="'UserGroupID'"
+                                                k-min-length="3"
+                                                k-data-source="SearchUserGroupDataSource"
+                                                k-data-bound="SearchUserGroupDataBound"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div id="page-content-wrapper">
+                        <div id="addLawfirmListView" ng-show="showNewLawFirm" kendo-list-view="addLawfirmListView" k-data-source="lawfirmDetailCompanySourceNew" k-template="listViewTemplateDivision" k-edit-template="listViewEditTemplateDivision"></div>
+                        <div id="addOfficeListView" ng-show="showNewOffice" kendo-list-view="addOfficeListView" k-data-source="officeDetailCompanySourceNew" k-template="listViewTemplateOffice" k-edit-template="listViewEditTemplateOffice"></div>
+                        <div id="addEmployeeListView" ng-show="showNewEmployee" kendo-list-view="addEmployeeListView" k-data-source="employeeDetailCompanySourceNew" k-template="listViewTemplateEmployee" k-edit-template="listViewEditTemplateEmployee"></div>
+
+                        <div kendo-grid="theGrid" id="theGrid" k-options="DivisionGridOptions" ng-show="showGrid && !showMessage">
+                            <div k-detail-template>
+                                <div kendo-tabstrip class="tab-details">
+                                    <ul>
+                                        <li class="k-state-active" id="lblDivDetails">{{Labels.lblDivDetails}}</li>
+                                        <li id="lblOfficeDetail">{{Labels.lblOfficeDetail}} </li>
+                                        <li id="lblEmpDetail">{{Labels.lblEmpDetail}} </li>
+                                    </ul>
+                                    <div>
+                                        <div kendo-listview class="division-details" k-template="listViewTemplateDivision" k-edit-template="listViewEditTemplateDivision"></div>
+                                    </div>
+                                    <div>
+                                        <div kendo-listview class="office-details" k-template="listViewTemplateOffice" k-edit-template="listViewEditTemplateOffice"></div>
+                                        <div ng-show="emptyOffice">
+                                            <h3 id="lblNoOffice">No office has been assigned to this office</h3>
+                                            <button class="menubar-btn add-office">
+                                                <span id="lblAddOffice">Add Office</span> <br /><i class="fa fa-building fa-2x"></i><br />
+                                                <i class="fa fa-plus-square plus-sign"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div kendo-listview class="employee-details" k-template="listViewTemplateEmployee" k-edit-template="listViewEditTemplateEmployee"></div>
+                                        <div ng-show="emptyEmployee">
+                                            <h3 id="lblNoEmp">No employee has been assigned to this office</h3>
+                                            <button class="menubar-btn add-employee" ng-hide="emptyOffice">
+                                                <span id="lblAddEmp">
+                                                    Add Employee
+                                                </span><br /><i class="fa fa-user fa-2x"></i><br />
+                                                <i class="fa fa-plus-square plus-sign"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                </div>
+            </div>
+        </div>
+        <div id="addressDialog" style="padding-top: 10px;">
+            <span style="font-weight: bold;">Given Address:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul>
+                            <li ng-click="SelectGivenAddress(GivenFormattedAddressModel,controlObj,ExistingAddressList)" id="liGivenFormattedAddress">{{GivenFormattedAddressModel.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <span id="spnTitle" style="font-weight: bold;">Address Suggestions:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul ng-repeat="addressLine in responseAddress.Records">
+                            <li title="{{addressLine.RecordStatusToolTip}}" ng-click="SelectMelissaAddress(addressLine,controlObj,ExistingAddressList)">{{addressLine.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="hdnAddressVerifiedByMelissa" />
+        <input type="hidden" id="hdnMelissaOriginalAddress" />
+    </div>
+</div>
+
+<style>
+    /*Button disabled - CSS color class*/
+    .btn-disable {
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+        .btn-disable > span {
+            color: #c0c0c0 !important;
+        }
+
+    .k-autocomplete.k-state-hover > .k-i-close {
+        top: 80% !important;
+    }
+
+    .k-autocomplete > .k-icon {
+        top: 80% !important;
+    }
+
+    .addr-font-capitalize {
+        text-transform: lowercase;
+    }
+
+        .addr-font-capitalize::first-line {
+            text-transform: capitalize;
+        }
+
+    @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+        .plus-sign {
+            margin-left: 39px;
+            margin-top: -19px;
+        }
+    }
+
+    .menubar-panel {
+        padding: 0px !important;
+        margin-bottom: 1px;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .lbl-weight {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl1 {
+        text-align: left !important;
+        width: 140px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .checkboxLabel-tmpl {
+        text-align: left !important;
+        width: 250px;
+        display: inline-block !important;
+        font-weight: 500 !important;
+    }
+    /*.lawfirmImg {
+            cursor: pointer;
+            border: outset;
+            padding: 5px;
+            opacity: 0.7;
+            filter: alpha(opacity=70);
+            max-width: 24%;
+            border-radius: 10%;
+        }*/
+    .initMessage {
+        text-align: center;
+        text-decoration: underline;
+        opacity: 0.7;
+    }
+
+    .tableStyle {
+        border: 1px solid #94c0d2;
+        font-size: 11px;
+    }
+
+    .label-tmpl-val {
+        text-align: left !important;
+        /*width: 160px;*/
+        color: #337ab7;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-radio {
+        text-align: left !important;
+        width: 174px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    /*.select-tmpl {
+        margin-left: -4px;
+    }*/
+
+    .edit-btns-margin {
+        margin-top: 40px;
+    }
+
+    .edit-buttons {
+        position: absolute;
+        right: 0;
+        min-height: 80px;
+        padding: 2px 2px 0 3px;
+        z-index: 1;
+    }
+
+        .edit-buttons .k-button {
+            display: block;
+            clear: both;
+            margin-bottom: 2px;
+        }
+
+    /*.row {
+        padding-left: 15px;
+        padding-right: 25px;
+    }*/
+
+    .footerbuttons {
+        float: right;
+    }
+
+    .custpos label {
+        text-align: right;
+        font-weight: normal;
+        /*background-color: yellow !important;*/
+    }
+
+    .val {
+        text-align: left !important;
+    }
+
+    .division-details {
+        width: 100%;
+        overflow: auto;
+    }
+
+    .details_header {
+        /*background-color: grey;*/
+    }
+</style>
+
+<script src="Scripts/Controllers/AdminDivisionController.js"></script>
+
+<!--Law Firm Templates --------------------------------------------------------->
+<script type="text/x-kendo-tmpl" id="templateDivision">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-edit-button" tabindex="18" href="\\#"><span title="Edit" class="k-icon k-edit"></span></a>
+            <a class="k-button k-button-icontext k-delete-button" tabindex="19" href="\\#"><span title="Delete" class="k-icon k-delete"></span></a>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label id="lblDDiv" class="label-tmpl">Division</label>
+                <label class="label-tmpl-val">#:Lawfirm#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8">
+            <div class="row">
+                <label id="lblDAddr" class="label-tmpl">Address</label>
+                <label class="label-tmpl-val" style="width:65% !important;">#:(Addr1?Addr1:'')##:(Addr2?', '+Addr2:'')##:(Addr3?', '+Addr3:'')#</label>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label id="lblDCity" class="label-tmpl">City</label>
+                <label class="label-tmpl-val">#:City #</label>
+            </div>
+            <div class="row">
+                <label id="lblDPostal" class="label-tmpl">Postal Code</label>
+                <label class="label-tmpl-val">#:PostalCode #</label>
+            </div>
+            <div class="row">
+                <label id="lblDDivtype" class="label-tmpl">Division Type</label>
+                <label class="label-tmpl-val">#:LawfirmTypeDesc #</label>
+            </div>
+            <div class="row">
+                <label id="lblDCurr" class="label-tmpl">Currency</label>
+                <label class="label-tmpl-val">#:CurrencyCode #</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label id="lblDState" class="label-tmpl">State Code</label>
+                <label class="label-tmpl-val">#:StateCode ? StateCode : '-' #</label>
+            </div>
+            <div class="row">
+                <label id="lblDCulture" class="label-tmpl">Culture Name</label>
+                <label class="label-tmpl-val">#:Culture #</label>
+            </div>
+            <div class="row">
+                <label id="lblDWeb" class="label-tmpl">Web Site</label>
+                <label class="label-tmpl-val">#:WebSite #</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label id="lblDCountry" class="label-tmpl">Country Code</label>
+                <label class="label-tmpl-val">#:CountryCode #</label>
+            </div>
+            <div class="row">
+                <label id="lblDStatus" class="label-tmpl">Status</label>
+                <label class="label-tmpl-val">#:Status == 'A' ? 'Active' : 'Inactive'  #</label>
+            </div>
+            <div class="row">
+                <label id="lblDEmail" class="label-tmpl">Email Image Loc</label>
+                <label class="label-tmpl-val">#:EmailImageLoc #</label>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="editTemplateDivision">
+    <div class="container-fluid k-widget" style="padding-top:10px;" ng-enter="SaveDivisionFormOnenter('DivisionUpdate')">
+        <div class="k-widget light" ng-show="showNewLawFirm" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px;">
+            {{editTemplatesTitles.LawFirmTemplate}}
+        </div>
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" id="DivisionUpdate" title="{{Labels.Save}}" href="\\#" tabindex="39"><span class="mdi saveclass mdi-18px mdi-content-save"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" href="\\#" tabindex="40"><span title="Cancel" class="mdi saveclass mdi-18px mdi-cancel"></span></a>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label id="lblEDDiv" class="col-sm-5" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFLawFirm]">Division:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:Lawfirm" id="LawFirmName" name="Lawfirm" required="required"
+                               validationmessage="Division is required" maxlength="80" tabindex="22" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDAddr1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFAddr1]">Address 1:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox melissaAddress" data-bind="value:Addr1" name="Addr1" required="required" id="divAddr1"
+                               validationmessage="Address 1 is required" tabindex="23" ng-blur="EnableVerAddressBtn('DIVISION')" />
+                        <span data-for='Addr1' class='k-invalid-msg'></span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDAddr2">Address 2:</label>
+                    <div class="col-sm-6">
+                        <input id="divAddr2" type="text" class="k-textbox melissaAddress" data-bind="value:Addr2" name="Addr2" tabindex="24" ng-blur="EnableVerAddressBtn('DIVISION')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDAddr3">Address 3:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:Addr3" id="Addr3" name="Addr3" tabindex="25" ng-blur="EnableVerAddressBtn('DIVISION')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDCity" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFCity]">City:</label>
+                    <div class="col-sm-6">
+                        <input id="divCity" type="text" class="k-textbox" data-bind="value:City" name="City" required="required"
+                               validationmessage="City is required" tabindex="26" ng-blur="EnableVerAddressBtn('DIVISION')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDCountry" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFCountry]">Country:</label>
+                    <div class="col-sm-6">
+                        <select class="country" id="country" name="country"
+                                kendo-combo-box
+                                k-placeholder="'Selection Required'"
+                                k-data-text-field="'Country'"
+                                k-data-value-field="'CountryID'"
+                                k-data-source="sourceCountry"
+                                required="required"
+                                validationmessage="Selection required"
+                                tabindex="27" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDState" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFState]">State:</label>
+                    <div class="col-sm-6">
+                        <select class="state" name="stateCtrl" id="stateCtrl"
+                                kendo-combo-box
+                                k-on-change="EnableVerAddressBtn()"
+                                k-placeholder="'Must Select Country First'"
+                                k-data-text-field="'State'"
+                                k-data-value-field="'StateId'"
+                                required="required"
+                                validationmessage="Selection required"
+                                tabindex="28" style="width:100%"></select>
+                        <span data-for="stateCtrl" class="k-statevalidation-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFPost]" id="lblEDPostal">Postal Code:</label>
+                    <div class="col-sm-6">
+                        <input type="text"
+                               class="k-textbox" data-bind="value:PostalCode" name="PostalCode" required="required"
+                               validationmessage="Postal Code is required" tabindex="29" maxlength="12" id="PostalCode" ng-blur="EnableVerAddressBtn('DIVISION')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFPost]" id="lblEDCulture">Culture Name:</label>
+                    <div class="col-sm-6">
+                        <select class="culture" name="culture"
+                                kendo-combo-box
+                                k-data-text-field="'Culture'"
+                                k-data-value-field="'CultureID'"
+                                k-data-source="sourceCulture"
+                                required="required"
+                                validationmessage="Selection required" tabindex="30" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" ng-init="Status='A'">
+                    <label class="col-sm-5" id="lblEDStatus">Status:</label>
+                    <div class="col-sm-6">
+                        <label class="label-tmpl-radio">
+                            <label style="font-weight: 500 !important;"><input name="Status" id="StatusA" type="radio" ng-model="Status" ng-disabled="disableLawfirm && !showNewLawFirm" value="A" tabindex="31" /> Active</label>
+                            <label style="font-weight: 500 !important;"><input name="Status" id="StatusI" type="radio" ng-model="Status" ng-disabled="disableLawfirm && !showNewLawFirm" value="I" tabindex="32" /> Inactive</label>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDCurr" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFCurrency]">Currency:</label>
+                    <div class="col-sm-6">
+                        <select class="currencyCode" name="currencyCode"
+                                kendo-combo-box
+                                k-data-text-field="'CurrencyCode'"
+                                k-data-value-field="'CurrencyCode'"
+                                k-data-source="sourceCurrencyCode"
+                                required="required"
+                                validationmessage="Selection required" tabindex="33" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDWebsite">Web Site:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:WebSite" name="WebSite" tabindex="34" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDDivType">Division Type:</label>
+                    <div class="col-sm-6">
+                        <select class="lawfirmType" kendo-combo-box k-data-text-field="'Desc'" k-data-value-field="'Id'" k-data-source="sourceLawfirmType" tabindex="35" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEDEmail" ng-class="{true:'requiredFieldLabel'}[IsProgressive != 'Y' && RequiredFields.TemplateDFEmail]">Email Image Loc:</label>
+                    <div class="col-sm-6">
+            <!--JIRA-LSS-8954 EmailImageLoc not getting saved when new division was added.-->
+                        <input type="text" id="EmailImageLoc" class="k-textbox" data-bind="value:EmailImageLoc" ng-if="IsProgressive == 'Y'" name="EmailImageLoc" tabindex="36" />
+                        <input type="text" id="EmailImageLoc" class="k-textbox" data-bind="value:EmailImageLoc" ng-if="IsProgressive != 'Y'" required="required" validationmessage="Email Image Loc is required" name="EmailImageLoc" tabindex="36" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" ng-show="showNewLawFirm">
+                    <label class="checkboxLabel-tmpl">
+                        <span id="lblEDAddDiv">Add another Division: </span>
+                        <input name="AddAnotherLawFirm" id="AddAnotherLawFirm" type="checkbox" ng-model="checkboxModel.AddAnotherLawFirm" ng-change="CheckboxChange('AddAnotherLawFirm')" tabindex="37" />
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" ng-show="showNewLawFirm">
+                    <label class="checkboxLabel-tmpl">
+                        <span id="lblEDAddOffice">Add division Office: </span>
+                        <input name="AddLawFirmOffice" id="AddLawFirmOffice" type="checkbox" ng-model="checkboxModel.AddLawFirmOffice" ng-change="CheckboxChange('AddLawFirmOffice')" tabindex="38" />
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+<!--End of Law Firm Templates -------------------------------------------------->
+<!--Office Templates ----------------------------------------------------------->
+<script type="text/x-kendo-tmpl" id="templateOffice">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-edit-button" tabindex="49" href="\\#"><span title="Edit" class="k-icon k-edit"></span></a>
+            <a class="k-button k-button-icontext k-delete-button" tabindex="50" href="\\#"><span title="Delete" class="k-icon k-delete"></span></a>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblOOffice">Office:</label>
+                <label class="label-tmpl-val">#:Office#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8">
+            <div class="row">
+                <label class="label-tmpl" id="lblOAddr">Address:</label>
+                <label class="label-tmpl-val" style="width:65% !important;">#:(Addr1?Addr1:'')##:(Addr2?', '+Addr2:'')##:(Addr3?', '+Addr3:'')#</label>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblOCity">City:</label>
+                <label class="label-tmpl-val">#:City#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOPostal">Postal Code:</label>
+                <label class="label-tmpl-val">#:PostalCode#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOToll">Toll Free:</label>
+                <label class="label-tmpl-val">#:Tollfree#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOStatus">Status Code:</label>
+                <label class="label-tmpl-val">#:StatusOffice#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblOState">State Code:</label>
+                <label class="label-tmpl-val">#:StateCode ? StateCode : '-' #</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOEmail">Email Address:</label>
+                <label class="label-tmpl-val">#:Email#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOFax">Fax:</label>
+                <label class="label-tmpl-val">#:Fax#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOPrimary">Primary Contact:</label>
+                <label class="label-tmpl-val">#:PrimaryContact#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblOCountry">Country:</label>
+                <label class="label-tmpl-val">#:CountryCode#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOPhone">Phone:</label>
+                <label class="label-tmpl-val">#:Phone#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblOOfficeCode">Office Code:</label>
+                <label class="label-tmpl-val">#:OfficeCode#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblORelated">Related Office:</label>
+                <label class="label-tmpl-val">#:RelatedOfficeName#</label>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="editTemplateOffice">
+    <div class="container-fluid k-widget" style="padding-top:10px;" ng-enter="SaveDivisionFormOnenter('officeUpdate')">
+        <div class="k-widget light" ng-show="showNewOffice" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; ">
+            {{editTemplatesTitles.OfficeTemplate}}
+        </div>
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" id="officeUpdate" title="{{Labels.Save}}" href="\\#" tabindex="73"><span class="mdi saveclass mdi-18px mdi-content-save"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" href="\\#" tabindex="74"><span title="Cancel" class="mdi saveclass mdi-18px mdi-cancel"></span></a>
+        </div>
+        <div class="row" ng-hide="showGrid">
+            <div class="col-xs-12 col-sm-12">
+                <div class="row no-gutters">
+                    <label class="col-sm-2" style="width:13.4%" id="lblOEDiv" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFLawFirm]">Division:</label>
+                    <div class="col-sm-6">
+                        <select name="officeLawFirmComboBox" id="officeLawFirmComboBox" kendo-combo-box k-data-text-field="'Division'" k-data-value-field="'DivisionID'"
+                                k-placeholder="'Selection required'" k-min-length="3" validationmessage="Selection required" k-data-source="addLawFirmDataSource" tabindex="53" style="width:100%"
+                                ng-disabled="disableLawfirm || showGrid"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFLawFirm]" id="lblOEOffice">Office:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:Office" id="OfficeName" name="Office"
+                               validationmessage="Office is required" maxlength="80" tabindex="54" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEAddr1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFAddr1]">Address 1:</label>
+                    <div class="col-sm-6">
+                        <input id="officeAddr1" type="text" class="k-textbox" data-bind="value:Addr1" name="Addr1"
+                               validationmessage="Address 1 is required" tabindex="55" ng-blur="EnableVerAddressBtn('DIVISION_OFFICE')" />
+                        <span data-for='Addr1' class='k-invalid-msg'></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEAddr2">Address 2:</label>
+                    <div class="col-sm-6">
+                        <input id="officeAddr2" type="text" class="k-textbox" data-bind="value:Addr2" name="Addr2" tabindex="56" ng-blur="EnableVerAddressBtn('DIVISION_OFFICE')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEAddr3">Address 3:</label>
+                    <div class="col-sm-6">
+                        <input id="officeAddr3" type="text" class="k-textbox" data-bind="value:Addr3" name="Addr3" tabindex="57" ng-blur="EnableVerAddressBtn('DIVISION_OFFICE')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOECity" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFCity]">City:</label>
+                    <div class="col-sm-6">
+                        <input id="officeCity" type="text" class="k-textbox" data-bind="value:City" name="City"
+                               validationmessage="City is required" tabindex="58" ng-blur="EnableVerAddressBtn('DIVISION_OFFICE')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOECountry" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFCountry]">Country:</label>
+                    <div class="col-sm-6">
+                        <select id="officeCountry" class="country" name="country" kendo-combo-box k-placeholder="'Selection Required'" k-data-text-field="'Country'" k-data-value-field="'CountryID'" k-data-source="sourceCountry"
+                                validationmessage="Selection required" tabindex="59" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEState" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFState]">State:</label>
+                    <div class="col-sm-6">
+                        <select id="officeState" class="state" name="state" kendo-combo-box k-placeholder="'Must Select Country First'" k-data-text-field="'State'" k-data-value-field="'StateId'"
+                                validationmessage="Selection required" tabindex="60" style="width:100%"></select>
+                        <span data-for="state" class="k-statevalidation-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEPostal" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateDFPost]">Postal Code:</label>
+                    <div class="col-sm-6">
+                        <input id="officePostalCode" type="text"
+                               class="k-textbox" data-bind="value:PostalCode" name="PostalCode"
+                               validationmessage="Postal Code is required" tabindex="61" maxlength="12" ng-blur="EnableVerAddressBtn('DIVISION_OFFICE')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEEmail" ng-class="{true:'requiredFieldLabel'}[IsProgressive != 'Y' && RequiredFields.TemplateDFEmail]">Email Address:</label>
+                    <div class="col-sm-6">
+                        <input type="email" class="k-textbox" data-bind="value:Email" name="Email"
+                               validationmessage="Email is required" data-email-msg="Email format is not valid" tabindex="62" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEPhone">Phone:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:Phone" id="OfficePhone" data-phonevalidation-msg="{{Labels.ValidationMsg1}}" name="Phone" tabindex="63" />
+                        <span data-for='Phone' class='k-invalid-msg'></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEToll">Toll Free:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:Tollfree" id="OfficeToll" data-tollvalidation-msg="{{Labels.ValidationMsg4}}" name="Tollfree" tabindex="64" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEFax">Fax:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:Fax" name="Fax" id="OfficeFax" data-faxvalidation-msg="{{Labels.ValidationMsg3}}" tabindex="65" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" id="lblOEOffcode">
+                    <label class="col-sm-5" id="lblOEOfficeCode">Office Code:</label>
+                    <div class="col-sm-6">
+                        <select class="OfficeCode" kendo-combo-box k-data-text-field="'OfficeCode'" k-data-value-field="'OfficeCode'"
+                                ng-model="officeCodeValue" k-data-source="sourceOfficeCodes" tabindex="66" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" ng-init="StatusOffice='A'">
+                    <label class="col-sm-5" id="lblOEStatus">Status:</label>
+                    <div class="col-sm-6">
+                        <label class="label-tmpl-radio">
+                            <label style="font-weight: 500 !important;"><input name="StatusOffice" id="StatusOfficeA" type="radio" ng-model="StatusOffice" value="A" tabindex="67" /> Active</label>
+                            <label style="font-weight: 500 !important;"><input name="StatusOffice" id="StatusOfficeI" type="radio" ng-model="StatusOffice" value="I" tabindex="68" /> Inactive</label>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOEPrimary">Primary Contact:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:PrimaryContact" disabled="disabled" name="PrimaryContacts" tabindex="69" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblOERelated">Related Office:</label>
+                    <div class="col-sm-6">
+                        <select class="RelatedOffice" kendo-combo-box k-data-text-field="'RelatedOfficeName'" k-data-value-field="'RelatedOfficeID'"
+                                ng-model="relatedOfficeValue" k-data-source="sourceRelatedOffices" tabindex="70" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" ng-show="showNewOffice">
+                    <label class="checkboxLabel-tmpl">
+                        <span id="lblOEAddOffice">Add another Office</span>
+                        &nbsp;<input name="AddAnotherOffice" id="AddAnotherOffice" type="checkbox" ng-model="checkboxModel.AddAnotherOffice" ng-change="CheckboxChange('AddAnotherOffice')" tabindex="71" />
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters" ng-show="showNewOffice">
+                    <label class="checkboxLabel-tmpl">
+                        <span id="lblOEAddEmp">Add division office employees </span>
+                        &nbsp;<input name="AddLawFirmOfficeEmployees" id="AddLawFirmOfficeEmployees" type="checkbox" ng-model="checkboxModel.AddLawFirmOfficeEmployees" ng-change="CheckboxChange('AddLawFirmOfficeEmployees')" tabindex="72" />
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+<!--End of Office Templates ---------------------------------------------------->
+<!--Employee Templates --------------------------------------------------------->
+<script type="text/x-kendo-tmpl" id="templateEmployee">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-edit-button" tabindex="73" href="\\#"><span title="Edit" class="k-icon k-edit"></span></a>
+            <a class="k-button k-button-icontext k-delete-button" tabindex="74" href="\\#"><span title="Delete" class="k-icon k-delete"></span></a>
+        </div>
+        <div class="col-xs-12 col-sm-12">
+            <div class="row">
+                <label class="label-tmpl" id="lblEName">Name:</label>
+                <label class="label-tmpl-val">#:FirstName# #:MidInitial# #:LastName#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblEUsergroup">User Group Code:</label>
+                <label class="label-tmpl-val">#:UserGroupCode#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEEmpCode">Employee Code:</label>
+                <label class="label-tmpl-val">#:TimekeeperInit#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEStatus">Employee Status:</label>
+                <label class="label-tmpl-val">#:EmpStatus#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblECell">Cell Phone:</label>
+                <label class="label-tmpl-val">#:CellPhone#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEContact">Primary Contact:</label>
+                <label class="label-tmpl-val">#:PrimaryContact#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblELogon">Logon Status:</label>
+                <label class="label-tmpl-val">#:LoginStatusCode == 'A' ? 'Active' : LoginStatusCode == 'I' ? 'Inactive' : LoginStatusCode == 'L' ? 'Locked' : 'None'#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblECulture">Culture Name:</label>
+                <label class="label-tmpl-val">#:Culture#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEEmail">Email Address:</label>
+                <label class="label-tmpl-val">#:Email#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEFax">Fax:</label>
+                <label class="label-tmpl-val">#:Fax#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEManager">Manager:</label>
+                <label class="label-tmpl-val">#:EmpManagerDesc#</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row">
+                <label class="label-tmpl" id="lblEUserId">User ID:</label>
+                <label class="label-tmpl-val">#:UserID#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblETitle">Position/Title:</label>
+                <label class="label-tmpl-val">#:Title#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblEPhone">Phone:</label>
+                <label class="label-tmpl-val">#:Phone#</label>
+            </div>
+            <div class="row">
+                <label class="label-tmpl" id="lblECategory">Category Code:</label>
+                <label class="label-tmpl-val">#:CatgCodeDesc#</label>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="editTemplateEmployee">
+    <div class="container-fluid k-widget" style="padding-top:10px;" ng-enter="SaveDivisionFormOnenter('employeeupdate')">
+        <div class="k-widget light" ng-show="showNewEmployee" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px;">
+            {{editTemplatesTitles.EmployeeTemplate}}
+        </div>
+
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" id="employeeupdate" title="{{Labels.Save}}" href="\\#" tabindex="104"><span class="mdi saveclass mdi-18px mdi-content-save"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" href="\\#" tabindex="105"><span title="Cancel" class="mdi saveclass mdi-18px mdi-cancel"></span></a>
+
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-12" ng-hide="showGrid">
+                <div class="row no-gutters">
+                    <label class="col-sm-2" style="width:13.4%" id="lblEEDiv" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplDFFirm]">Division:</label>
+                    <div class="col-sm-6">
+                        <select id="employeeLawFirmComboBox" name="employeeLawFirmComboBox" kendo-combo-box k-data-text-field="'Division'" k-data-value-field="'DivisionID'"
+                                k-placeholder="'Selection required'" k-min-length="3" k-data-source="addLawFirmDataSource" ng-disabled="disableLawfirm || showGrid"
+                                validationmessage="Selection required" tabindex="76" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+             <div class="col-xs-12 col-sm-12" ng-hide="showGrid">
+                <div class="row no-gutters">
+                    <label class="col-sm-2" style="width:13.4%" id="lblEEOffice" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmpDoffice]">Office:&nbsp;</label>
+                    <div class="col-sm-6">
+                        <select id="employeeOfficeComboBox" name="employeeOfficeComboBox" kendo-combo-box
+                                k-placeholder="'Must Select Division First'"
+                                k-data-text-field="'Office'"
+                                k-data-value-field="'OfficeID'"
+                                k-min-length="3"
+                                k-auto-bind="false"
+                                ng-disabled="showGrid"
+                                validationmessage="Selection required" tabindex="77" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEEFirst" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplFirstName]">First Name:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:FirstName" name="FirstName" validationmessage="First Name is required" tabindex="78" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEEMiddle">Middle Name:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:MidInitial" name="MidInitial" tabindex="79" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEELast" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplLastName]">Last Name:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:LastName" id="EmployeeLastName" name="LastName" validationmessage="Last Name is required" tabindex="80" />
+                        <span data-for="LastName" class="k-invalid-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEEUserGroup" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplUserGroupCd]">User Group Code:</label>
+                    <div class="col-sm-6">
+                        <select class="UserGroupCode" id="UserGroupCode" name="UserGroupCode" kendo-combo-box k-data-text-field="'UserGroupCombo'"
+                                k-placeholder="'Selection required'" k-data-value-field="'UserGroupID'" validationmessage="Selection required" tabindex="81" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEELogon">Logon Status:</label>
+                    <div class="col-sm-6">
+                        <select class="LoginStatusCode" name="LoginStatusCode" id="LoginStatusCode" kendo-combo-box k-data-text-field="'LogonStatusName'" k-data-value-field="'LogonStatusID'"
+                                ng-disabled="disableLawfirm || ISLoginDetails" k-data-source="sourceLogOnStatus" required="required" validationmessage="Selection required" tabindex="82" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="userIdLabel">User ID:</label>
+                    <div class="col-sm-6">
+                        <input type="text" class="k-textbox" data-bind="value:UserID" name="UserID" id="UserID" ng-disabled="ISLoginDetails" required="required" validationmessage="User ID is required" tabindex="83" />
+                        <span id="UserID_validationMessage" data-for="UserID" class="k-invalid-msg"></span>
+                        <!--<label class="label-tmpl1 pull-right" id="userIdDomainLabel">{{domain}}</label>-->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row no-gutters">
+                    <label class="col-sm-5" id="lblEECate" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateCategoryCode]">Category Codes:</label>
+                    <div class="col-sm-6">
+                        <select class="categoryCode" name="categoryCode" kendo-combo-box
+                                k-data-text-field="'CategoryDesc'"
+                                k-data-value-field="'CategoryCode'"
+                                k-data-source="categoryCodeDataSource"
+                                validationmessage="Selection required" tabindex="84" style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEEmpCode" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmpCode]">Employee Code:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:TimekeeperInit" name="TimekeeperInit" maxlength="{{timekeeperInitialsSize}}" validationmessage="Employee Code is required" tabindex="85" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEECulture" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateCultureCode]">Culture Name:</label>
+                <div class="col-sm-6">
+                    <select class="culture" id="ctrlEECulture" name="culture"
+                            kendo-combo-box
+                            k-data-text-field="'Culture'"
+                            k-data-value-field="'CultureID'"
+                            k-data-source="sourceCulture"
+                            validationmessage="Selection required" tabindex="86" style="width:100%"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEETitle" ng-class="{true:'requiredFieldLabel'}[IsProgressive == 'Y' && RequiredFields.TemplateCultureCode]">Position/Title:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:Title" validationmessage="Position/Title is required" name="Title" tabindex="87" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters" ng-init="EmpStatus='A'">
+                <label class="col-sm-5" id="lblEEStatus">Employee Status:</label>
+                <div class="col-sm-6">
+                    <label class="label-tmpl1-radio">
+                        <label style="font-weight: 500 !important;"><input name="EmpStatus" id="EmpStatusA" type="radio" ng-model="EmpStatus" ng-value="'A'" ng-disabled="disableEmployeeStatus" tabindex="88" /> Active</label>
+                        <label style="font-weight: 500 !important;"><input name="EmpStatus" id="EmpStatusI" type="radio" ng-model="EmpStatus" ng-value="'I'" ng-disabled="disableEmployeeStatus" tabindex="89" /> Inactive</label>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEEmail"ng-class="{true:'requiredFieldLabel'}[IsStillwater != 'N' && RequiredFields.TemplateDFEmail]">Email Address:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:Email" name="Email" ng-if="IsStillwater != 'Y' || !RequiredFields.TemplateDFEmail" data-emailvalidation-msg="Email address is not valid" name="Email" tabindex="90" maxlength="255"/>
+                    <input type="text" class="k-textbox" data-bind="value:Email" name="Email" ng-if="IsStillwater == 'Y' && RequiredFields.TemplateDFEmail" required="required" validationmessage="Email is required" data-emailvalidation-msg="Email address is not valid" tabindex="90" maxlength="255"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEPhone">Phone:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:Phone" name="Phone" id="EmployeePhone" data-phonevalidation-msg="{{Labels.ValidationMsg1}}" tabindex="91" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEECell">Cell Phone:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:CellPhone" name="CellPhone" id="EmployeeCellPhone" data-cellphonevalidation-msg="{{Labels.ValidationMsg2}}" tabindex="92" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEFax">Fax:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:Fax" name="Fax" id="EmployeeFax" data-faxvalidation-msg="{{Labels.ValidationMsg3}}" tabindex="93" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters" ng-init="PrimaryContact='N'">
+                <label class="col-sm-5" id="lblEEPrimary">Primary Contact:</label>
+                <div class="col-sm-6">
+                    <label class="label-tmpl1-radio">
+                        <label style="font-weight: 500 !important;" ng-click="primaryContactChange($event)"><input id="PrimaryContactYes" name="PrimaryContact" type="radio" ng-model="PrimaryContact" value="Y" tabindex="94" /> Yes</label>
+                        <label style="font-weight: 500 !important;"><input id="PrimaryContactNo" name="PrimaryContact" type="radio" ng-model="PrimaryContact" value="N" tabindex="95" /> No</label>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters" ng-show="showGrid">
+                <label class="col-sm-5" id="lblEEDiv1">Division:</label>
+                <div class="col-sm-6">
+                    <select class="DivisionID" name="Division" kendo-combo-box k-data-text-field="'Division'" k-data-value-field="'DivisionID'"
+                            ng-model="employeeDivisionModel" ng-change="EmployeeDivisionComboBoxOnChange()" ng-disabled="!(disableLawfirm || showGrid)" tabindex="96" style="width:100%"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters" ng-show="showGrid">
+                <label class="col-sm-5" id="lblEEOffice1">Office:</label>
+                <div class="col-sm-6">
+                    <select class="OfficeID" id="OfficeID" name="Office" kendo-combo-box k-data-text-field="'Office'" ng-disabled="!showGrid" k-data-value-field="'OfficeID'" required="required" validationmessage="Selection required" tabindex="97" style="width:100%"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters" ng-init="ResetPWD='N'">
+                <label class="col-sm-5" id="lblEEReset">Reset Password:</label>
+                <div class="col-sm-6">
+                    <label class="label-tmpl1-radio">
+                        <label style="font-weight: 500 !important;"><input name="ResetPWD" type="radio" ng-model="ResetPWD" ng-value="'Y'" ng-disabled="disableLawfirm || ISLoginDetails" tabindex="98" /> Yes</label>
+                        <label style="font-weight: 500 !important;"><input name="ResetPWD" type="radio" ng-model="ResetPWD" ng-value="'N'" ng-disabled="disableLawfirm || ISLoginDetails" tabindex="99" /> No</label>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEManager">Manager:</label>
+                <div class="col-sm-6">
+                    <select name="EmpManagerID" id="EmpManagerID" class="manager"
+                            kendo-combo-box
+                            k-data-text-field="'EmployeeName'"
+                            k-data-value-field="'EmployeeID'"
+                            k-data-source="managerSource"
+                            tabindex="100" style="width:100%"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4" ng-show="showBOFields">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEBO">BO User Id:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="k-textbox" data-bind="value:UserIDBO" name="UserIDBO" id="EmployeeUserIDBO" tabindex="101" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4" ng-show="showBOFields">
+            <div class="row no-gutters">
+                <label class="col-sm-5" id="lblEEBOPwd">BO Password:</label>
+                <div class="col-sm-6">
+                    <input type="password" autocomplete="new-password" class="k-textbox" data-bind="value:PasswordBO" name="PasswordBO" id="EmployeePasswordBO" tabindex="102" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="row no-gutters" ng-show="showNewEmployee">
+                <label class="checkboxLabel-tmpl">
+                    <span id="lblEEAddEmp">Add another Employee</span>
+                    &nbsp; <input name="AddAnotherEmployee" id="AddAnotherEmployee" type="checkbox" ng-model="checkboxModel.AddAnotherEmployee" ng-change="CheckboxChange('AddAnotherEmployee')" tabindex="103" />
+                </label>
+            </div>
+        </div>
+    </div>
+    </div>
+</script>
+<!--End of Employee Templates -------------------------------------------------->

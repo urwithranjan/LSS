@@ -1,0 +1,623 @@
+﻿<div id="PrevRecapMatter" class="container-fluid k-widget" style="padding-top: 3px; height: inherit;" lss-page pageName="PLIPR">
+    <div ng-controller="PrevRecapMatterCtrl" style="padding-top: 3px; height: inherit;">
+        <!--<div class="pageTitle" ng-cloak>Previous Recap Letter(s)</div>-->
+        <div class="popup-pageTitle ng-binding" ng-cloak>Previous Recap Letter(s)</div>
+        <div id="RecapReport" class="reportArea">
+
+            <div>
+                <button class="menubar-btn-small" id="btnMail" title="{{Labels.Email}}" tabindex="1" ng-hide="showMailPanel" ng-show="!showMailPanel" ng-click="showMail()">
+                    <i class="mdi mdi-email-outline mdicolor1"></i>
+                </button>
+            </div>
+            <br />
+
+            <div class="row" ng-show="showMailPanel" ng-hide="!showMailPanel" style="margin:0;" id="divemailsinfo">
+                <div class="container-fluid k-widget col-xs-12">
+                    <div class="form-group" style="padding-top:1%">
+                        <input class="k-textbox label-letter" tabindex="1" type="text"
+                               id="fromMail" name="fromMail" style="display:none !important;" />
+                        <span data-for="fromMail" class="k-mailTo-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group" style="padding-top:1%">
+                        <label id="lblmailTo" class="requiredFieldLabel label-letter-title label-tmpl1">To</label>
+                        <input id="mailTo" type="text" name="mailTo" ng-model="MailTo"
+                               class="k-textbox label-letter" tabindex="2" />
+                        <span data-for="mailTo" class="k-mailTo-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblmailCC" class="label-letter-title label-tmpl1">Cc</label>
+                        <input id="mailCC" type="text" name="mailCC" ng-model="MailCC"
+                               class="k-textbox label-letter" tabindex="3" />
+                        <span data-for="mailCC" class="k-mailCC-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="label-letter-title label-tmpl1" id="lblmailBCC"></label>
+                        <input id="mailBCC" type="text" name="mailBCC" ng-model="BCCMail" class="k-textbox  label-letter" tabindex="3" />
+                        <span data-for="mailBCC" class="k-mailBCC-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblsubject" class="requiredFieldLabel label-letter-title label-tmpl1">{{Labels.Subject}}</label>
+                        <input id="subject" type="text" name="subject" ng-model="SubjectMail" class="k-textbox label-letter" tabindex="4" />
+                        <span data-for="subject" class="k-subject-msg k-invalid-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblmailNotes" class="label-letter-title label-tmpl1">{{Labels.EmailTextentryarea}}</label>
+                        <textarea id="mailNotes" ng-model="EmailNotes" maxlength="2000" tabindex="5" style="height:99px; width:91.3%;" class="k-textbox label-letter" spellcheck="true"></textarea>
+                    </div>
+                    <div class="form-group pull-right">
+                        <button id="btnSendMails1" title="Send" class="menubar-btn" tabindex="6" ng-click="SendEmailMatterSummaryReport()">
+                            <i class="mdi mdi-send mdicolor1"> </i>
+                        </button>
+                        <button id="btnCancelMails1" title="Cancel" class="menubar-btn" tabindex="7" ng-click="cancelEmail()">
+                            <i class="mdi mdi-cancel mdicolor1"></i>
+                        </button>
+                        
+
+                    </div>
+                </div>
+            </div>
+            <div class="fullsize">
+                <div id="pdfContainer" class="fullsize"></div>
+            </div>
+
+            <div id="ReportBody" ng-model="ReportBody" class="container-fluid k-widget ng-pristine ng-untouched ng-valid ng-empty" style="background-color: gray; padding-top: 20px; min-width: 520px;">
+                <div id="ReportContentDiv" ng-model="ReportContent" class="container-fluid k-widget ng-pristine ng-untouched ng-valid ng-empty" style="padding-top:20px;">
+                    <style>
+                        .label-tmpl-vals {
+                            text-align: left !important;
+                            color: #337ab7;
+                            display: inline-block;
+                        }
+
+                        #ReportContentDiv table, #ReportContentDiv fieldset, #ReportContentDiv label {
+                            font-size: 10pt;
+                            font-family: Arial;
+                        }
+                    </style>
+                    <div id="divTab" style="margin:1;BACKGROUND-COLOR:#FFFFFF;PADDING-RIGHT:10px;PADDING-LEFT:10px;PADDING-BOTTOM:10px;WIDTH:755px;PADDING-TOP:2px;POSITION:relative;border:solid #ADADAD 1px;">
+                        <table width="100%" style="position:relative;">
+                            <tbody>
+                                <tr>
+                                    <td id="xDivisonLogoImage" style="background-repeat:no-repeat;background-position:left center;background-image:url({{ReportData.Header.DivisionAddress.EmailImageLocation}});width:30%;height:100px"></td>
+                                    <td id="PLIPR_HeaderMatter" valign="middle" class="standardFont" lkey="Invoice Recap" style="font-size:20px;color:#315aad;width:70%;text-align:right;">{{Labels.HeaderMatter}}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" width="100%">
+                                        <span class="standardFont8" style="text-align:right;border-top:#3b6186 1px solid;width:100%;padding-left:85%;">
+                                            <nobr>{{currentDate}}</nobr>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="label-tmpl-vals" style="position:relative;width:90%"><span>{{ReportData.Header.DivisionAddress.Division}}</span> - {{ReportData.Header.DivisionAddress.DivisionOffice}}&nbsp;<span id="lblRROffice" lkey="Office">{{Labels.Office}}</span><br>{{ReportData.Header.DivisionAddress.AddressLine1}}<br>{{ReportData.Header.DivisionAddress.CityStatePostLine}}<br><span id="lblRRPhone" lkey="Phone">{{Labels.Phone}}</span>: {{ReportData.Header.DivisionAddress.PhoneNo}}<br><span id="lblRRFax" lkey="FAX">{{Labels.Fax}}</span>: {{ReportData.Header.DivisionAddress.FaxNo}}<br><br><br></p>
+                        <p></p>
+                        <table class="standardFont12" style="position:relative;width:90%">
+                            <tbody>
+                                <tr>
+                                    <td><span class="standardFont12Bold" lkey="Pay To Firm:"><span id="lblRRPaytoFirm">{{Labels.PayToFirm}}</span></span><span style="width:6px"></span><span class="label-tmpl-vals">{{ReportData.Header.FirmAddress.Division}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="standardFont12Bold" style="visibility:hidden" lkey="Pay To Firm:">Pay To Firm:</span><span style="width:6px"></span><span class="label-tmpl-vals">{{ReportData.Header.FirmAddress.AddressLine1}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="standardFont12Bold" style="visibility:hidden" lkey="Pay To Firm:">Pay To Firm:</span><span style="width:6px"></span><span class="label-tmpl-vals">{{ReportData.Header.FirmAddress.AddressLine2}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="standardFont12Bold" style="visibility:hidden" lkey="Pay To Firm:">Pay To Firm:</span><span style="width:6px"></span><span class="label-tmpl-vals">{{ReportData.Header.FirmAddress.AddressLine3}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="standardFont12Bold" style="visibility:hidden" lkey="Pay To Firm:">Pay To Firm:</span><span style="width:6px"></span><span class="label-tmpl-vals">{{ReportData.Header.FirmAddress.CityStatePostLine}}</spanclass="label-tmpl-vals"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p></p>
+                        <table style="position:relative;width:100%;font-size:10pt;padding-bottom:1cm">
+                            <tbody>
+                                <tr>
+                                    <td id="lblRRRecDate" class="standardFontBold" style="width:85%;text-align:right" lkey="Receipt Date:">{{Labels.ReceiptDate}}</td>
+                                    <td class="label-tmpl-vals" style="width:15%">
+                                        <nobr>{{ReportData.Header.ReconsiderationLetterMatterData.ReceiptDate}}</nobr>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRInvDate" class="standardFontBold" style="width:85%;text-align:right" lkey="Invoice Date:">{{Labels.InvoiceDate}}</td>
+                                    <td class="label-tmpl-vals" style="width:10%">
+                                        <nobr>{{ReportData.Header.ReconsiderationLetterMatterData.InvoiceDate}}</nobr>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRFinDate" class="standardFontBold" style="width:85%;text-align:right" lkey="Finalized Date:">{{Labels.FinalizedDate}}</td>
+                                    <td class="label-tmpl-vals" style="width:10%">
+                                        <nobr>{{ReportData.Header.ReconsiderationLetterMatterData.FinalizedDate}}</nobr>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table style="position:relative;width:100%;font-size:10pt">
+                            <tbody>
+                                <tr>
+                                    <td id="lblRRInvFirmId" class="standardFontBold" style="width:25%" lkey="Invoice Firm ID:">{{Labels.InvoiceFirmID}}</td>
+                                    <td class="label-tmpl-vals" style="width:75%;text-align:left">{{ReportData.Header.ReconsiderationLetterMatterData.FirmInvoiceId}}</td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRMatName" class="standardFontBold" lkey="Matter Name:">{{Labels.MatterName}}</td>
+                                    <td class="label-tmpl-vals" style="text-align:left">{{ReportData.Header.ReconsiderationLetterMatterData.MatterName}}</td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRMatId" class="standardFontBold" lkey="Matter ID:">{{Labels.MatterID}}</td>
+                                    <td class="label-tmpl-vals" style="text-align:left">{{ReportData.Header.ReconsiderationLetterMatterData.MatterId}}</td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRInvId" class="standardFontBold" lkey="Invoice ID:">{{Labels.InvoiceID}}</td>
+                                    <td class="label-tmpl-vals" style="text-align:left">{{ReportData.Header.ReconsiderationLetterMatterData.InvoiceId}}</td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRInvSeq" class="standardFontBold" lkey="Invoice Sequence:">{{Labels.InvoiceSequence}}</td>
+                                    <td class="label-tmpl-vals" style="text-align:left">{{ReportData.Header.ReconsiderationLetterMatterData.InvoiceSequence}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table style="position:relative;width:100%;font-size:10pt">
+                            <tbody>
+                                <tr>
+                                    <td id="lblRRClaimNO" class="standardFontBold" style="width:25%;" lkey="Claim Number:">{{Labels.ClaimNumber}}</td>
+                                    <td class="label-tmpl-vals" style="width:20%">{{ReportData.Header.ReconsiderationLetterMatterData.ClaimNumber}}</td>
+                                    <td id="lblClaimRep" class="standardFontBold" style="width:30%;text-align:right" lkey="Claim Rep:">{{Labels.ClaimRep}}</td>
+                                    <td class="label-tmpl-vals" width="*">{{ReportData.Header.ReconsiderationLetterMatterData.ClaimRep}}</td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRROccrNo" class="standardFontBold" style="width:25%;" lkey="Occurrence Number:">{{Labels.OccurrenceNumber}}</td>
+                                    <td class="label-tmpl-vals" style="width:20%">{{ReportData.Header.ReconsiderationLetterMatterData.OccurenceId}}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td id="lblRRAuditor" class="standardFontBold" style="width:30%;text-align:right" lkey="Auditor:">{{Labels.Auditor}}</td>
+                                    <td class="label-tmpl-vals">{{ReportData.Header.ReconsiderationLetterMatterData.FromSender}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table style="position:relative;width:100%;font-size:10pt" ng-if="ReportData.Header.ReconsiderationLetterMatterData.lblLineOfBusiness != '' || ReportData.Header.ReconsiderationLetterMatterData.lblBusinessUnit != ''">
+                            <tbody>
+                                <tr ng-if="ReportData.Header.ReconsiderationLetterMatterData.lblLineOfBusiness != ''">
+                                    <td id="lblLineOfBusiness" class="standardFontBold" style="width:25%;" lkey="LineOfBusiness:">{{ReportData.Header.ReconsiderationLetterMatterData.lblLineOfBusiness}}</td>
+                                    <td class="label-tmpl-vals" style="width:75%">{{ReportData.Header.ReconsiderationLetterMatterData.LineOfBusiness}}</td>
+                                </tr>
+                                <tr ng-if="ReportData.Header.ReconsiderationLetterMatterData.lblBusinessUnit != ''">
+                                    <td id="lblBusinessUnit" class="standardFontBold" style="width:25%;" lkey="BusUnit:">{{ReportData.Header.ReconsiderationLetterMatterData.lblBusinessUnit}}</td>
+                                    <td class="label-tmpl-vals" style="width:75%">{{ReportData.Header.ReconsiderationLetterMatterData.BusinessUnit}}</td>
+                                </tr>
+                                <tr ng-if="ReportData.Header.ReconsiderationLetterMatterData.lblLineOfBusinessCd != ''">
+                                    <td id="lblLineOfBusinessCd" class="standardFontBold" style="width:25%;" lkey="LOBCd:">{{ReportData.Header.ReconsiderationLetterMatterData.lblLineOfBusinessCd}}</td>
+                                    <td class="label-tmpl-vals" style="width:75%">{{ReportData.Header.ReconsiderationLetterMatterData.LineOfBusinessCd}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br><br>
+                        <fieldset style="background-color:transparent;padding:2px;position:relative;width:98%">
+                            <table style="position:relative;width:100%;padding-bottom:1cm">
+                                <tbody>
+                                    <tr>
+                                        <td id="lblRRFees" class="standardFontBold" style="text-align:right" lkey="Fees:">{{Labels.Fees}}</td>
+                                        <td class="standardFont" style="text-align:right">{{ReportData.Header.ReconsiderationLetterMatterData.InvoiceFees}}</td>
+                                        <td id="lblRRFeetoDate" class="standardFontBold" style="text-align:right" lkey="Fees to Date:">{{Labels.FeesToDate}}</td>
+                                        <td class="standardFont" style="text-align:right">{{ReportData.Header.ReconsiderationLetterMatterData.MatterFees}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td id="lblRRExpenses" class="standardFontBold" style="text-align:right" lkey="Expenses:">{{Labels.Expenses}}</td>
+                                        <td class="standardFont" style="text-align:right">{{ReportData.Header.ReconsiderationLetterMatterData.InvoiceExpenses}}</td>
+                                        <td id="lblRRExptoDate" class="standardFontBold" style="text-align:right" lkey="Expenses to Date:">{{Labels.ExpensesToDate}}</td>
+                                        <td class="standardFont" style="text-align:right">{{ReportData.Header.ReconsiderationLetterMatterData.MatterExpenses}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td id="lblRRTotal" class="standardFontBold" style="text-align:right">{{Labels.Total}}</td>
+                                        <td class="standardFont" style="text-align:right">{{ReportData.Header.ReconsiderationLetterMatterData.InvoiceTotal}}</td>
+                                        <td id="lblRRTottoDate" class="standardFontBold" style="text-align:right">{{Labels.TotalsToDate}}</td>
+                                        <td class="standardFont" style="text-align:right">{{ReportData.Header.ReconsiderationLetterMatterData.MatterTotal}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </fieldset>
+                        <br><br>
+                        <div style="page-break-after:always"></div>
+                        <fieldset class="standardFont" style="background-color:transparent;position:relative;width:97%">
+                            <div id="fieldSetBackGround" style="background-color:#EEEFF7;margin:1px;position:relative;width:100%">
+                                <table style="position:relative;width:100%;paddingBottom:1cm">
+                                    <tbody>
+                                        <tr class="standardFontBold" style="text-align:right">
+                                            <td style="width:58%"></td>
+                                            <td id="lblRRSubmitted" align="center" style="width:12%" lkey="Submitted">{{Labels.Submitted}}</td>
+                                            <td id="lblRRReduction" align="center" style="width:12%" lkey="Original Payable">{{Labels.Reduction}}</td>
+                                            <td id="lblRRPayable" align="center" style="width:12%" lkey="Total Payable">{{Labels.Payable}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>&nbsp;</td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                        </tr>
+                                        <tr ng-show="showFeesSummary">
+                                            <td id="lblRRFee" colspan="4" class="standardFont12Bold" style="color:#008000">{{Labels.Fee}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody ng-show="showFeesSummary" ng-repeat="lineItem in ReportData.Summary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='F'" ng-switch on="lineItem.ReductionType">
+                                        <tr>
+                                            <td ng-switch-when="ZZZ" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRNotAtIssue" lkey="nai">{{Labels.NotAtIssue}}</span>
+                                            </td>
+                                            <td ng-switch-when="FR" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRFR" lkey="nai">{{Labels.FurtherReview}}</span>
+                                            </td>
+                                            <td ng-switch-when="GNC" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRGNC" lkey="nai">{{Labels.GuidelineNonCompliant}}</span>
+                                            </td>
+                                            <td ng-switch-when="RR" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRReR" lkey="nai">{{Labels.RecommendedReduction}}</span>
+                                            </td>
+                                            <td ng-switch-when="SA" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRSAR" lkey="nai">{{Labels.SuggestedAreaReview}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="standardFont">
+                                            <td style="color:#004CCC;padding-left:40px">{{lineItem.ComplianceDesc}}</td>
+                                            <td style="text-align:right">{{lineItem.SubmittedAmount}}</td>
+                                            <td style="text-align:right">{{lineItem.FinalAmount}}</td>
+                                            <td style="text-align:right">{{lineItem.PayableAmount}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody ng-show="showFeesSummary">
+                                        <tr>
+                                            <td></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                        </tr>
+                                        <tr class="standardFontBold" style="text-align:right">
+                                            <td id="lblRRFeesTotal" style="color:#D14836">{{Labels.FeesTotal}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.TotalFees.SubmittedAmount}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.TotalFees.FinalAmount}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.TotalFees.PayableAmount}}</td>
+                                        </tr>
+                                        <tr></tr>
+                                        <tr>
+                                            <td></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr ng-show="showExpensesSummary">
+                                            <td id="lblRRExpense" colspan="4" class="standardFont12Bold" style="color:#008000">{{Labels.Expense}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody ng-show="showExpensesSummary" ng-repeat="lineItem in ReportData.Summary.SummaryLineItems" ng-if="lineItem.LineItemTypeCd =='E'" ng-switch on="lineItem.ReductionType">
+                                        <tr>
+                                            <td ng-switch-when="ZZZ" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRNotAtIssue1" lkey="nai">{{Labels.NotAtIssue1}}</span>
+                                            </td>
+                                            <td ng-switch-when="FR" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRFR1" lkey="nai">{{Labels.FurtherReview1}}</span>
+                                            </td>
+                                            <td ng-switch-when="GNC" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRGNC1" lkey="nai">{{Labels.GuidelineNonCompliant1}}</span>
+                                            </td>
+                                            <td ng-switch-when="RR" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRReR1" lkey="nai">{{Labels.RecommendedReduction1}}</span>
+                                            </td>
+                                            <td ng-switch-when="SA" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                                <span id="lblRRSAR1" lkey="nai">{{Labels.SuggestedAreaReview1}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="standardFont">
+                                            <td style="color:#004CCC;padding-left:40px">{{lineItem.ComplianceDesc}}</td>
+                                            <td style="text-align:right">{{lineItem.SubmittedAmount}}</td>
+                                            <td style="text-align:right">{{lineItem.FinalAmount}}</td>
+                                            <td style="text-align:right">{{lineItem.PayableAmount}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody ng-show="showExpensesSummary">
+                                        <tr>
+                                            <td></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                        </tr>
+                                        <tr class="standardFontBold" style="text-align:right">
+                                            <td id="lblRRExpensesTot" style="color:#D14836">{{Labels.ExpensesTotal}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.TotalExpenses.SubmittedAmount}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.TotalExpenses.FinalAmount}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.TotalExpenses.PayableAmount}}</td>
+                                        </tr>
+                                        <tr></tr>
+                                        <tr>
+                                            <td></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                            <td><hr></td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr class="standardFontBold" style="text-align:right">
+                                            <td id="lblRRGrandTot" style="color:#D14836">{{Labels.GrandTotal}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.GrandTotal.SubmittedAmount}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.GrandTotal.FinalAmount}}</td>
+                                            <td class="standardFont">{{ReportData.Summary.GrandTotal.PayableAmount}}</td>
+                                        </tr>
+                                        <tr></tr>
+                                        <tr></tr>
+                                        <tr></tr>
+                                        <tr style="text-align:right">
+                                            <td id="lblRRShare" class="standardFont" colspan="3">{{Labels.Share}}</td>
+                                            <td class="standardFont" colspan="2">{{ReportData.Summary.SharePct}}</td>
+                                        </tr>
+                                        <tr valign="middle" class="standardFont12Bold" style="height:30px;color:#008000;text-align:right">
+                                            <td id="lblRRPayAmt" colspan="3" style="text-align:right">{{Labels.PayAmount}}</td>
+                                            <td colspan="2" style="text-align:right">{{ReportData.Summary.CurrentPayAmount}}</td>
+                                        </tr>
+                                        <tr class="standardFont" style="text-align:right">
+                                            <td id="lblRRLawfirmTaxId" colspan="3">{{Labels.LawFirmTaxID}}</td>
+                                            <td colspan="2">{{ReportData.Summary.LawFirmTaxID}}</td>
+                                        </tr>
+                                        <tr class="StandardFont" style="height:36px;text-align:right">
+                                            <td id="lblRRTaskPerfFrom" valign="top" colspan="2">{{Labels.TasksPerformedFrom}}</td>
+                                            <td valign="top">
+                                                <nobr>{{ReportData.Summary.InvoiceFirstDate}}</nobr>
+                                            </td>
+                                            <td valign="top" class="standardFont12" style="text-align:center"> ~ </td>
+                                            <td valign="top">
+                                                <nobr>{{ReportData.Summary.InvoiceLastDate}}</nobr>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </fieldset>
+                        <br><br>
+
+                        <table ng-show="lineItem.ComplianceCode != 'x'" class="standardFont" style="position:relative;width:100%;paddingBottom:1cm">
+                            <tbody>
+                                <tr>
+                                    <td id="lblRRFlagLis" colspan="7" class="standardFont12Bold" style="padding-bottom:3px;color:#000000;text-decoration:underline" lkey="Flagged Line Items">{{Labels.FlaggedLineItems}}</td>
+                                </tr>
+                                <tr class="standardFontBold">
+                                    <td id="lblRRSeq" lkey="Sequence" style="width:5%">{{Labels.Seq}}</td>
+                                    <td id="lblRRDate" align="center" lkey="Date" style="width:12%">{{Labels.Date}}</td>
+                                    <td id="lblRRInitial" align="center" lkey="Initials" style="width:5%">{{Labels.Initial}}</td>
+                                    <td id="lblRRDescription" align="center" lkey="Description" style="width:49%">{{Labels.Description}}</td>
+                                    <td style="width:8%">&nbsp;</td>
+                                    <td id="lblRRRate" align="center" lkey="Rate" style="width:6%;text-align:right">{{Labels.Rate}}</td>
+                                    <td id="lblRRTime" align="center" lkey="Time" style="width:6%;text-align:right">{{Labels.Time}}</td>
+                                    <td id="lblRRAmount" align="center" lkey="Amount" style="width:9%;text-align:right">{{Labels.Amount}}</td>
+                                </tr>
+                                <tr height="10px">
+                                    <td colspan="4"></td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="lineItem in ReportData.Summary.DetailLineItems" ng-switch on="lineItem.ReductionType">
+                                <tr>
+                                    <td ng-switch-when="ZZZ" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                        <span id="lblRRNotAtIssue2" lkey="nai">{{Labels.NotAtIssue2}}</span>
+                                    </td>
+                                    <td ng-switch-when="FR" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                        <span id="lblRRFR2" lkey="nai">{{Labels.FurtherReview2}}</span>
+                                    </td>
+                                    <td ng-switch-when="GNC" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                        <span id="lblRRGNC2" lkey="nai">{{Labels.GuidelineNonCompliant2}}</span>
+                                    </td>
+                                    <td ng-switch-when="RR" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                        <span id="lblRRReR2" lkey="nai">{{Labels.RecommendedReduction2}}</span>
+                                    </td>
+                                    <td ng-switch-when="SA" colspan="4" class="standardFont11Bold" style="padding-left:20px">
+                                        <span id="lblRRSAR2" lkey="nai">{{Labels.SuggestedAreaReview2}}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="standardFont" style="color:#004CCC;padding-left:30px;text-decoration:underline">{{lineItem.ComplianceDesc}}</td>
+                                </tr>
+                                <tr height="5px">
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr class="standardFont9">
+                                    <td rowspan="4" style="width:5%;vertical-align:top">{{lineItem.Sequence}}</td>
+                                    <td rowspan="4" style="width:12%;vertical-align:top">
+                                        <nobr>{{lineItem.TaskPerformedDate}}</nobr>
+                                    </td>
+                                    <td rowspan="4" style="width:5%;vertical-align:top">{{lineItem.TimekeeperInitials}}</td>
+                                    <td rowspan="4" style="width:49%;vertical-align:top">{{lineItem.Narrative}}</td>
+                                    <td id="lblRRSubmit" class="standardFont9Bold" style="width:8%;text-align:right" lkey="Submitted:">{{Labels.Submit}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.Rate}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.Units}}</td>
+                                    <td style="width:9%;text-align:right">{{lineItem.OriginalAmount}}</td>
+                                </tr>
+                                <tr class="standardFont9">
+                                    <td id="lblRRAudit" class="standardFont9Bold" style="width:10%;text-align:right" lkey="Audited:">{{Labels.Audit}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.AuditedRate}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.AuditedUnits}}</td>
+                                    <td style="width:9%;text-align:right">{{lineItem.AuditedAmount}}</td>
+                                </tr>
+                                <tr class="standardFont9">
+                                    <td id="lblRRResolut" class="standardFont9Bold" style="width:10%;text-align:right" lkey="Resolution:">{{Labels.Resolut}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.FinalRate}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.FinalUnits}}</td>
+                                    <td style="width:9%;text-align:right">{{lineItem.FinalAmount}}</td>
+                                </tr>
+                                <tr class="standardFont9Bold">
+                                    <td id="lblRRReduct" colspan="6" style="text-align:right" lkey="Payable:">{{Labels.Reduct}}</td>
+                                    <td style="border-top:1px solid #000000;width:9%;text-align:right">{{lineItem.Reduction}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="standardFont" style="position:relative;width:100%;paddingBottom:1cm">
+                            <tbody>
+                                <tr>
+                                    <td id="lblRRAllLis" colspan="7" class="standardFont12Bold" style="padding-bottom:3px;color:#000000;text-decoration:underline" lkey="All Line Items">{{Labels.AllLineItems}}</td>
+                                </tr>
+                                <tr class="standardFontBold">
+                                    <td id="lblRRSeq1" lkey="Sequence" style="width:5%">{{Labels.Seq1}}</td>
+                                    <td id="lblRRDate1" align="center" lkey="Date" style="width:12%">{{Labels.Date1}}</td>
+                                    <td id="lblRRInitial1" align="center" lkey="Initials" style="width:5%">{{Labels.Initial1}}</td>
+                                    <td id="lblRRDescription1" align="center" lkey="Description" style="width:49%">{{Labels.Description1}}</td>
+                                    <td style="width:8%">&nbsp;</td>
+                                    <td id="lblRRRate1" align="center" lkey="Rate" style="width:6%;text-align:right">{{Labels.Rate1}}</td>
+                                    <td id="lblRRTime1" align="center" lkey="Time" style="width:6%;text-align:right">{{Labels.Time1}}</td>
+                                    <td id="lblRRAmount1" align="center" lkey="Amount" style="width:9%;text-align:right">{{Labels.Amount1}}</td>
+                                </tr>
+                                <tr height="10px">
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr>
+                                    <td id="lblRRFee1" ng-show="showFeesSummary" colspan="4" class="standardFont12Bold" style="color:#008000">{{Labels.Fee1}}</td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="lineItem in ReportData.Summary.DetailLineItems" ng-if="lineItem.LineItemTypeCd =='F'" ng-switch on="lineItem.ReductionType">
+                                <tr height="5px">
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr class="standardFont9">
+                                    <td rowspan="4" style="width:5%;vertical-align:top">{{lineItem.Sequence}}</td>
+                                    <td rowspan="4" style="width:12%;vertical-align:top">
+                                        <nobr>{{lineItem.TaskPerformedDate}}</nobr>
+                                    </td>
+                                    <td rowspan="4" style="width:5%;vertical-align:top">{{lineItem.TimekeeperInitials}}</td>
+                                    <td rowspan="4" style="width:49%;vertical-align:top">{{lineItem.Narrative}}</td>
+                                    <td class="standardFont9Bold" style="width:8%;text-align:right" lkey="Submitted:">{{Labels.Submit}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.Rate}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.Units}}</td>
+                                    <td style="width:9%;text-align:right">{{lineItem.OriginalAmount}}</td>
+                                </tr>
+                                <tr ng-show="lineItem.ComplianceCode != 'x'" class="standardFont9" style="background-color:#DBDEEC">
+                                    <td style="width:5%;vertical-align:top">&nbsp;</td>
+                                    <td id="lblRRPayable1" colspan="3" width="*" class="standardFont9Bold " style="text-align:right;vertical-align:top;padding-bottom:10px" lkey="Payable:">{{Labels.Payable1}}</td>
+                                    <td style="width:8%;text-align:right;vertical-align:top">{{lineItem.FinalRate}}</td>
+                                    <td class="standardFont9" style="width:6%;text-align:right;vertical-align:top">@</td>
+                                    <td style="width:6%;text-align:right;vertical-align:top">{{lineItem.FinalUnits}}</td>
+                                    <td style="width:9%;text-align:right;vertical-align:top;padding-right:4px">{{lineItem.FinalAmount}}</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr ng-show="showExpensesSummary">
+                                    <td id="lblRRExpense1" colspan="4" class="standardFont12Bold" style="color:#008000">{{Labels.Expense1}}</td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="lineItem in ReportData.Summary.DetailLineItems" ng-if="lineItem.LineItemTypeCd =='E'" ng-switch on="lineItem.ReductionType">
+                                <tr height="5px">
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr class="standardFont9">
+                                    <td rowspan="4" style="width:5%;vertical-align:top">{{lineItem.Sequence}}</td>
+                                    <td rowspan="4" style="width:12%;vertical-align:top">
+                                        <nobr>{{lineItem.TaskPerformedDate}}</nobr>
+                                    </td>
+                                    <td rowspan="4" style="width:5%;vertical-align:top">{{lineItem.TimekeeperInitials}}</td>
+                                    <td rowspan="4" style="width:49%;vertical-align:top">{{lineItem.Narrative}}</td>
+                                    <td class="standardFont9Bold" style="width:8%;text-align:right" lkey="Submitted:">{{Labels.Submit}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.Rate}}</td>
+                                    <td style="width:6%;text-align:right">{{lineItem.Units}}</td>
+                                    <td style="width:9%;text-align:right">{{lineItem.OriginalAmount}}</td>
+                                </tr>
+                                <tr ng-show="lineItem.ComplianceCode != 'x'" class="standardFont9" style="background-color:#DBDEEC">
+                                    <td style="width:5%;vertical-align:top">&nbsp;</td>
+                                    <td id="lblRRPayable2" colspan="3" width="*" class="standardFont9Bold " style="text-align:right;vertical-align:top;padding-bottom:10px" lkey="Payable:">{{Labels.Payable2}}</td>
+                                    <td style="width:8%;text-align:right;vertical-align:top">{{lineItem.FinalRate}}</td>
+                                    <td class="standardFont9" style="width:6%;text-align:right;vertical-align:top">@</td>
+                                    <td style="width:6%;text-align:right;vertical-align:top">{{lineItem.FinalUnits}}</td>
+                                    <td style="width:9%;text-align:right;vertical-align:top;padding-right:4px">{{lineItem.FinalAmount}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br><br>
+                        <table style="position:relative;width:100%;paddingBottom:1cm">
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="standardFont12Bold" style="color:#008000;text-decoration:underline" lkey="Timekeeper Summary">Timekeeper Summary</td>
+                                </tr>
+                                <tr class="standardFontBold">
+                                    <td id="lblRRTkInitial" style="text-align:left" lkey="Timekeeper Initials">{{Labels.TimekeeperInitial}}</td>
+                                    <td id="lblRRTkName" style="text-align:left" lkey="Timekeeper Name">{{Labels.TimekeeperName}}</td>
+                                    <td id="lblRRRate2" style="text-align:left" lkey="Rate">{{Labels.Rate2}}</td>
+                                    <td id="lblRRHours" style="text-align:left" lkey="Hours">{{Labels.Hours}}</td>
+                                </tr>
+                            </tbody>
+                            <tbody ng-repeat="lineItemTK in ReportData.Summary.TimekeeperData">
+                                <tr height="5px">
+                                    <td colspan="4"></td>
+                                </tr>
+                                <TR class='standardFont'>
+                                    <TD STYLE='vertical-align:top'>{{lineItemTK.EmployeeCode}}</TD>
+                                    <TD STYLE='vertical-align:top;padding-bottom:10px'>{{lineItemTK.TimekeeperName}}</TD>
+                                    <TD STYLE='text-align:left;vertical-align:top'>{{lineItemTK.Rate}}</TD>
+                                    <TD STYLE='text-align:left;vertical-align:top'>{{lineItemTK.TotalHours}}</TD>
+                                </TR>"
+                            </tbody>
+                        </table>
+                        <br><br>
+                        <p ng-show="ReportData.Summary.ClosingComments != ''" class="standardFont" style="width:96%">{{eportData.Summary.ClosingComments}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+    
+ .pageTitle{
+   top: -33px;
+   position: relative;
+   z-index: 99;
+   width: 30%;
+   color: white;
+   }
+</style>

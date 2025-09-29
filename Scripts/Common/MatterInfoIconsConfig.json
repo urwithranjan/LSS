@@ -1,0 +1,154 @@
+﻿[
+    {
+        "CompanyType": "L",
+        "Icons": [
+            { "Title": "SaveMatter", "Visible": true },
+            { "Title": "CloneMatter", "Visible": false },
+            { "Title": "AssignMatter", "Visible": false },
+            { "Title": "ReopenMatter", "Visible": false },
+            { "Title": "CloseMatter", "Visible": false },
+            { "Title": "ClaimSplit", "Visible": false },
+            { "Title": "AddClaimant", "Visible": false },
+            { "Title": "Notes", "Visible": true },
+            { "Title": "Calendar", "Visible": true },
+            { "Title": "DocumentManagement", "Visible": true },
+            { "Title": "MatterDirectory", "Visible": true },
+            { "Title": "CaseAssesment", "Visible": true },
+            { "Title": "Staffing", "Visible": true },
+            { "Title": "Budget", "Visible": true },
+            { "Title": "BudgetByCompany", "Visible": false },
+            { "Title": "ClaimDepartment", "Visible": false },
+            { "Title": "DamageAssesment", "Visible": true },
+            { "Title": "ApproachTrailRpt", "Visible": true },
+            { "Title": "InterimRpt", "Visible": true },
+            { "Title": "SettlementStatus", "Visible": true },
+            { "Title": "Disposition", "Visible": false },
+            { "Title": "AttorneyRating", "Visible": false },
+            { "Title": "Reports", "Visible": false },
+            { "Title": "MatterSummary", "Visible": true },
+            { "Title": "Return", "Visible": true },
+            { "Title": "Deposition", "Visible": false }
+        ]
+    },
+    {
+        "CompanyType": "D",
+      "Icons": [
+        {
+          "Title": "SaveMatter",
+          "Visible": true
+        },
+        {
+          "Title": "CloneMatter",
+          "Visible": true
+        },
+        {
+          "Title": "AssignMatter",
+          "Visible": true
+        },
+        {
+          "Title": "ReopenMatter",
+          "Visible": true
+        },
+        {
+          "Title": "CloseMatter",
+          "Visible": true
+        },
+        {
+          "Title": "ClaimSplit",
+          "Visible": true
+        },
+        {
+          "Title": "AddClaimant",
+          "Visible": false
+        },
+        {
+          "Title": "Notes",
+          "Visible": true
+        },
+        {
+          "Title": "Calendar",
+          "Visible": true
+        },
+        {
+          "Title": "DocumentManagement",
+          "Visible": true
+        },
+        {
+          "Title": "MatterDirectory",
+          "Visible": true
+        },
+        {
+          "Title": "CaseAssesment",
+          "Visible": true
+        },
+        {
+          "Title": "Staffing",
+          "Visible": true
+        },
+        {
+          "Title": "Budget",
+          "Visible": true
+        },
+        {
+          "Title": "BudgetByCompany",
+          "Visible": true
+        },
+        {
+          "Title": "ClaimDepartment",
+          "Visible": true
+        },
+        {
+          "Title": "DamageAssesment",
+          "Visible": true
+        },
+        {
+          "Title": "ApproachTrailRpt",
+          "Visible": true
+        },
+        {
+          "Title": "InterimRpt",
+          "Visible": true
+        },
+        {
+          "Title": "SettlementStatus",
+          "Visible": true
+        },
+        {
+          "Title": "Disposition",
+          "Visible": true
+        },
+        {
+          "Title": "AttorneyRating",
+          "Visible": true
+        },
+        {
+          "Title": "Reports",
+          "Visible": false
+        },
+        {
+          "Title": "MatterSummary",
+          "Visible": true
+        },
+        {
+          "Title": "Return",
+          "Visible": true
+        },
+        {
+          "Title": "SharePctHistory",
+          "Visible": true
+        },
+        {
+          "Title": "LitigationScan",
+          "Visible": true
+        },
+        {
+          "Title": "TimekeeperSummary",
+          "Visible": true
+        },
+        {
+          "Title": "Deposition",
+          "Visible": true
+        }
+      ]
+    }
+]

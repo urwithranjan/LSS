@@ -1,0 +1,8 @@
+﻿<div lss-page pageName="UCDPH">
+    <div ng-controller="UcodeSetsPhasesCtrl">
+        <button id="btnBack" class="menubar-btn" ng-click="btnBackEvent()" title="{{Labels.UcodeSetPhasesBack}}"  style="margin:4px;">
+            <span title="{{Labels.UcodeSetPhasesBack}}" class="mdi mdicolor mdi-18px mdi-keyboard-return"></span>
+        </button>
+        <div kendo-grid="uCodeSetsPhasesGrid" id="uCodeSetsPhasesGrid" k-options="uCodeSetsPhasesGridOptions"></div>
+    </div>
+</div>

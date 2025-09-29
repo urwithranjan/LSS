@@ -1,0 +1,9 @@
+﻿<div lss-page pageName="LET">
+    <div ng-controller="MatterManagerViewParaCtrl">
+        <div style="padding-top:5px;padding-bottom:5px">
+            <button kendo-button ng-click="addeditelement()" class="k-button" ng-disabled=false><span id="spAddEdit">{{Labels.AddEditElements}}</span></button>
+            <button kendo-button ng-click="returnMatterManagement()" class="k-button" ng-disabled=false ng-cloak title="{{Labels.Return}}"><span title="Return" class="mdi saveclass mdi-18px mdi-keyboard-return"></span></button>
+        </div>
+        <div kendo-grid="ParaListGrid" id="ParaListGrid" k-options="ParaListGridOptions"></div>
+    </div>
+</div>

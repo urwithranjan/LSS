@@ -1,0 +1,107 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="LFGA">
+    <div id="GuidelineAuditDiv" class="panel k-widget" ng-controller="LawFirmGuidelineAuditCtrl" ng-cloak>
+        <div class="page-title h3 fixed" ng-cloak style="padding-bottom: 2px;padding-top: 4px;">
+            <span style="margin-right:25px;">{{Labels.lfGAHeaderMsg}}</span>
+            <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                <i class="mdi mdicolor1 mdi-filter"><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="position:absolute;margin-left: -11px;"></i></i><br />
+            </button>
+        </div>
+
+        <form name="frmLFGuidelineAudit" novalidate ng-key-pressed style="margin-top: 38px;">
+            <div class="d-flex" id="wrapper">
+                <div class="border-right" id="sidebar-wrapper">
+                    <div class="sidebar-heading k-link k-header k-state-selected">
+                        <span id="FilterCriteriaLbl">{{Labels.SrchCriteria}}</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                    </div>
+                    <div id="style-11" class="list-group">
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <button kendo-button type="submit" ng-click="LoadGuidelineAudit()" tabindex="18" style="width:50px;height:27px" title={{Labels.SearchButtonText}}><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button type="button" ng-click="ClearSearch()" tabindex="19" style="width:50px;height:27px" title={{Labels.ClearButtonText}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <label id="lblLawFirm" class="col-sm-3">Law Firm:</label>
+                                <div class="col-sm-9">
+                                    <select name="LawFirmComboBox" id="LawFirmComboBox" kendo-combo-box class="select-tmpl" tabindex="1" style="width:100%"
+                                            k-placeholder="'All Law Firm'"
+                                            k-data-text-field="'LawFirm'"
+                                            k-data-value-field="'LawFirmID'"
+                                            k-data-bound="'LawFirmComboBoxDataBound()'"
+                                            k-min-length="1"
+                                            k-data-source="SearchFillterLawFirmDataSource"
+                                            k-filter="'startswith'"
+                                            ng-disabled="disableLawfirm"></select>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters">
+                                <label id="lblOffice" class="col-sm-3">Office:&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <select name="OfficeComboBox" id="OfficeComboBox" kendo-combo-box class="select-tmpl" tabindex="2" style="width:100%"
+                                            k-placeholder="'Must Select Law Firm First'"
+                                            k-data-text-field="'Office'"
+                                            k-data-value-field="'OfficeID'"
+                                            k-min-length="1"
+                                            k-filter="'startswith'"
+                                            k-auto-bind="false"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <label class="col-sm-3" id='lblFirstName'>First Name:&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="firstname" name="firstname" type="text" class="k-textbox" tabindex="3" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblLastName" class="col-sm-3">Last Name:&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="lastname" type="text" class="k-textbox" tabindex="4" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblUserId" class="col-sm-3">User ID:&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="userid" type="text" class="k-textbox" tabindex="5" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <label id="lblIsAccepted" class="col-sm-3">Is Accepted:&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="IsAcceptedComboBox" style="width:100%" value="" tabindex="2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div id="page-content-wrapper">
+                    <div kendo-grid="grdLFGuidelineAudit" id="grdLFGuidelineAudit" k-options="grdLFGuidelineAuditOptions" ng-show="ShowGrid"></div>
+                </div>
+            </div>
+        </form>
+        <div kendo-window="dialogAddDocs" id="dialogAddDocs" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+
+    </div>
+</div>
+
+
+<style>
+    .span-weight {
+        font-weight: 500 !important;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 390px !important;
+    }
+</style>
+
+<script src="Scripts/Controllers/Admin/LawfirmGuidelineAuditController.js"></script>

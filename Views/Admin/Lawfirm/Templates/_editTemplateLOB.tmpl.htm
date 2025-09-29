@@ -1,0 +1,38 @@
+﻿<script type="text/x-kendo-tmpl" id="editTemplateLOB">
+    <div class="container-fluid k-widget" style="padding-top: 10px; min-height: 67px;">
+        <div class=" k-widget" ng-show="showNewRate" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; background-color: rgb(218, 236, 244); ">
+            {{editTemplatesTitles.RateTemplate}}
+        </div>
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" tabindex="4" href=""><span title="Update" class="k-icon k-update"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" tabindex="5" href=""><span title="Cancel" class="k-icon k-cancel"></span></a>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="label-tmpl">Division:</label>
+                <select id="LOBDivisionComboBox" name="LOBDivisionComboBox" kendo-combo-box
+                        k-data-text-field="'LawFirm'" k-data-value-field="'LawFirmID'" k-min-length="3" k-data-source="sourceLOBDivisionCodes"
+                        k-placeholder="'No Selection'" tabindex="1"></select>
+                <span data-for="LOBDivisionComboBox" class="k-invalid-msg k-lobdivisionvalidation-msg"></span>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="label-tmpl">LOB Desc:</label>
+                <select id="LOBDescComboBox" name="LOBDescComboBox" kendo-combo-box
+                        k-data-text-field="'LineOfBusinessDesc'" k-data-value-field="'LineOfBusinessCode'" k-min-length="3" k-data-source="sourceLOBDescCodes"
+                        k-placeholder="'No Selection'" tabindex="2"></select>
+                <span data-for="LOBDescComboBox" class="k-invalid-msg k-lobdescvalidation-msg"></span>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="label-tmpl">LOB Type:</label>
+                <select id="LOBTypeComboBox" name="LOBTypeComboBox" kendo-combo-box
+                        k-data-text-field="'LawFirmLOBTypeDesc'" k-data-value-field="'LawFirmLOBTypeId'" k-min-length="3" k-data-source="sourceLOBTypeCodes"
+                        k-placeholder="'No Selection'" tabindex="3"></select>
+                <span data-for="LOBTypeComboBox" class="k-invalid-msg k-lobtypevalidation-msg"></span>
+            </div>
+        </div>
+    </div>
+</script>

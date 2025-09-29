@@ -1,0 +1,48 @@
+﻿<div id="NotificationLetter" class="panel" style="height:auto;" lss-page pageName="NOTP">
+    <div ng-controller="NotificationLetterCtrl">
+        <div id="NotificationLetterBody" ng-model="NotificationLetterBody" class="form-group rptPnl container-fluid">
+            <div class="popup-pageTitle">{{Labels.lblHomeNotPTtl}}</div>
+            <email-template-directive email-object="emailObject" send-email="SendEmailMatterSummaryReport()" print-report="print()"></email-template-directive>
+            <div id="PdfParentContainer" class="fullsize" style="overflow:auto;border:1px solid black;">
+                <div class="fullsize" id="pdfContainer">
+                    <div id="ReportContent" ng-model="ReportContent" style="margin:5px auto;width:95%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+        font-weight:normal;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .vwpanel{
+        height:auto;
+    }
+</style>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/NotificationLetterController.js"></script>

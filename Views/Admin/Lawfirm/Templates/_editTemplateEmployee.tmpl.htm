@@ -1,0 +1,193 @@
+﻿<script type="text/x-kendo-tmpl" id="editTemplateEmployee">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class=" k-widget" ng-show="showNewEmployee" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; background-color: rgb(218, 236, 244); ">
+            {{editTemplatesTitles.EmployeeTemplate}}
+        </div>
+
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" tabindex="28" href=""><span title="Update" class="k-icon k-update"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" tabindex="29" href=""><span title="Cancel" class="k-icon k-cancel"></span></a>
+
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-4" ng-hide="showGrid">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplLawFirm]">{{LabelsTK.LawFirm}}:</label>
+                    <input id="employeeLawFirmComboBox" required="required" validationmessage="Selection required" k-data-source="addLawFirmDataSource" ng-disabled="disableLawfirm || showGrid" ng-class="disableclass" tabindex="1" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4" ng-hide="showGrid">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplOffice]">{{LabelsTK.Office}}:&nbsp;</label>
+                    <select id="employeeOfficeComboBox" name="employeeOfficeComboBox" kendo-combo-box
+                            k-placeholder="'Must Select Law Firm First'"
+                            k-data-text-field="'Office'"
+                            k-data-value-field="'OfficeID'"
+                            k-min-length="3"
+                            k-auto-bind="false"
+                            ng-disabled="showGrid"
+                            validationmessage="Selection required" tabindex="2"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplFirstName]">{{LabelsTK.FirstName}}:</label>
+                    <input type="text" class="k-textbox" data-bind="value:FirstName" name="FirstName" required="required" validationmessage="First Name is required" tabindex="3" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplMiddleName]">{{LabelsTK.TemplateEmplMiddleName}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:MidInitial" name="MidInitial" tabindex="4" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplLastName]">{{LabelsTK.LastName}}:</label>
+                    <input type="text" class="k-textbox" data-bind="value:LastName" id="LastName" name="LastName" required="required" validationmessage="Last Name is required" tabindex="5" />
+                    <span data-for="LastName" class="k-invalid-msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplUserGroupCd]">{{LabelsTK.TemplateEmplUserGroupCd}}</label>
+                    <select style="width: 80%; max-width: none;" class="UserGroupCode" id="UserGroupCode" name="UserGroupCode" kendo-combo-box k-data-text-field="'UserGroupCombo'"
+                            k-data-value-field="'UserGroupID'" required="required" validationmessage="Selection required" tabindex="6"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplLogonStatus]">{{LabelsTK.TemplateEmplLogonStatus}}</label>
+                    <select class="LoginStatusCode" ng-model="LoginStatusCode" name="LoginStatusCode" id="LoginStatusCode" kendo-combo-box k-data-text-field="'LogonStatusName'" k-data-value-field="'LogonStatusID'"
+                            ng-disabled="disableLawfirm" k-data-source="sourceLogOnStatus" required="required" validationmessage="Selection required" tabindex="7"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplUserId && LoginStatusCode=='A']">{{LabelsTK.TemplateEmplUserId}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:UserID" id="UserID" name="UserID" required="required" validationmessage="User ID is required" tabindex="8" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplTkInitials]">{{LabelsTK.TKInitials}}:</label>
+                    <input type="text" class="k-textbox" data-bind="value:TimekeeperInit" name="TimekeeperInit" maxlength="{{timekeeperInitialsSize}}" required="required" validationmessage="Timekeeper is required" tabindex="9" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplCulture]">{{LabelsTK.TemplateLFCulture}}</label>
+                    <select class="culture" name="culture"
+                            kendo-combo-box
+                            k-data-text-field="'Culture'"
+                            k-data-value-field="'CultureID'"
+                            k-data-source="sourceCulture"
+                            required="required"
+                            validationmessage="Selection required" tabindex="10"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplPositionTitle]">{{LabelsTK.TemplateEmplPositionTitle}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:Title" name="Title" tabindex="11" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-init="EmpStatus='A'">
+                    <label class="label-tmpl1">{{LabelsTK.TemplateEmplStatus}}</label>
+                    <label class="label-tmpl1-radio">
+                        <label><input name="EmpStatus" id="EmpStatusA" type="radio" ng-model="EmpStatus" ng-value="'A'" ng-disabled="disableEmployeeStatus" tabindex="12" /> {{LabelsTK.TemplateLFStatusActive}}</label>
+                        <label><input name="EmpStatus" id="EmpStatusI" type="radio" ng-model="EmpStatus" ng-value="'I'" ng-disabled="disableEmployeeStatus" tabindex="13" /> {{LabelsTK.TemplateLFStatusInactive}}</label>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplEmail]">{{LabelsTK.TemplateOfficeEmail}}</label>
+                    <input type="email" class="k-textbox" data-bind="value:Email" name="Email" data-email-msg="Email format is not valid" tabindex="14" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplPhone]">{{LabelsTK.TemplateOfficePhone}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:Phone" name="Phone" id="EmployeePhone" data-phonevalidation-msg="{{Labels.ValidationMsg1}}" tabindex="15" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplCellPhone]">{{LabelsTK.TemplateEmplCellPhone}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:CellPhone" name="CellPhone" id="EmployeeCellPhone" data-cellphonevalidation-msg="{{Labels.ValidationMsg2}}" tabindex="16" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplFax]">{{LabelsTK.TemplateOfficeFax}}</label>
+                    <input type="text" class="k-textbox" data-bind="value:Fax" name="Fax" id="EmployeeFax" data-faxvalidation-msg="{{Labels.ValidationMsg3}}" tabindex="17" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-show="showGrid">
+                    <label class="label-tmpl1" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateEmplOffice2]">{{LabelsTK.Office}}:</label>
+                    <select class="OfficeID" name="Office" kendo-combo-box k-data-text-field="'Office'" k-data-value-field="'OfficeID'" required="required" validationmessage="Selection required" tabindex="18"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-init="PrimaryContact='N'">
+                    <label class="label-tmpl1">{{LabelsTK.TemplateOfficePContact}}</label>
+                    <label class="label-tmpl1-radio">
+                        <label><input name="PrimaryContact" type="radio" ng-model="PrimaryContact" value="Y" tabindex="19" /> {{LabelsTK.Yes}}</label>
+                        <label><input name="PrimaryContact" type="radio" ng-model="PrimaryContact" value="N" tabindex="20" /> {{LabelsTK.No}}</label>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-init="BillingContact='N'">
+                    <label class="label-tmpl1">{{LabelsTK.TemplateOfficeBContact}}</label>
+                    <label class="label-tmpl1-radio">
+                        <label><input name="BillingContact" type="radio" ng-model="BillingContact" value="Y" tabindex="21" /> {{LabelsTK.Yes}}</label>
+                        <label><input name="BillingContact" type="radio" ng-model="BillingContact" value="N" tabindex="22" /> {{LabelsTK.No}}</label>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-init="ResetPWD='N'">
+                    <label class="label-tmpl1">{{LabelsTK.TemplateEmplResetPass}}</label>
+                    <label class="label-tmpl1-radio">
+                        <label><input name="ResetPWD" type="radio" ng-model="ResetPWD" ng-value="'Y'" ng-disabled="disableLawfirm" tabindex="23" /> {{LabelsTK.Yes}}</label>
+                        <label><input name="ResetPWD" type="radio" ng-model="ResetPWD" ng-value="'N'" ng-disabled="disableLawfirm" tabindex="24" /> {{LabelsTK.No}}</label>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-show="showNewEmployee">
+                    <label class="checkboxLabel-tmpl">{{LabelsTK.TemplateAddAnotherEmpl}} <input name="AddAnotherEmployee" id="AddAnotherEmployee" type="checkbox" ng-model="checkboxModel.AddAnotherEmployee" ng-change="CheckboxChange('AddAnotherEmployee')" tabindex="25" /></label>
+                </div>
+                <div class="form-group" ng-hide="showNewEmployee">
+                    <label class="checkboxLabel-tmpl">{{LabelsTK.TemplateAddTKRates}} <input name="AddTkRates" id="AddTkRates" type="checkbox" ng-model="checkboxModel.AddTkRates" ng-change="CheckboxChange('AddTkRates')" tabindex="26" /></label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-show="showNewEmployee">
+                    <label class="checkboxLabel-tmpl">{{LabelsTK.TemplateAddTKRates}} <input name="AddTkRates" id="AddTkRates" type="checkbox" ng-model="checkboxModel.AddTkRates" ng-change="CheckboxChange('AddTkRates')" tabindex="27" /></label>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>

@@ -1,0 +1,162 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="CTRLG">
+    <div class="panel" ng-controller="ControlLogMaintCtrl">
+        <div class="">
+            <div class="page-title h3 fixed" style="padding-top:2px;padding-bottom:2px;">
+                <span style="margin-right:25px;">{{Labels.PageTitle}}</span>
+                <button class="menubar-btn-small" id="CheckHiddenInvoicedetails" data-toggle="tooltip" style="display:none"></button>
+                <button class="menubar-btn-small" id="WithdrawPreInvoice" data-toggle="tooltip" title={{Labels.MenuWithdrawPreInvoiceSubmission}} ng-click="WithdrawPreInvoice()" ng-disabled="DisableWithdrawPreInvoice">
+                    <!--<span id="spnWithdrawPreInvoice">   {{Labels.MenuWithdrawPreInvoiceSubmission}}</span><br />-->
+                    <i class="mdi mdi-delete mdicolor1" aria-hidden="true"></i><br />
+                </button>
+                <button class="menubar-btn-small" id="CheckHiddenInvoice" data-toggle="tooltip" title={{Labels.MenuCheckHiddenInvoice}} ng-click="CheckControlLog()" ng-disabled="DisableCheckHiddenInvoice">
+                    <!--<span id="spnMenuCheckHiddenInvoice"> {{Labels.MenuCheckHiddenInvoice}}</span><br />-->
+                    <i class="mdi mdi-binoculars mdicolor1" aria-hidden="true"></i><br />
+                </button>
+                <button class="menubar-btn-small" id="ViewOriginalInvoice" data-toggle="tooltip" title={{Labels.MenuViewInvoice}} ng-click="ControlLogViewInvoice()" ng-disabled="DisableViewOriginalInvoice">
+                    <!--<span id="spnMenuViewInvoice"> {{Labels.MenuViewInvoice}}</span><br />-->
+                    <i class="mdi mdi-magnify mdicolor1"></i><br />
+                </button>
+                <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                    <i class="mdi mdicolor1 mdi-filter"></i><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="margin-left: -11px;"></i><br />
+                </button>
+            </div>
+            <!--
+            <button class="menubar-btn" id="ViewOriginalInvoice" data-toggle="tooltip" title={{Labels.MenuViewOriginalInvoice}} ng-disabled="DisableViewOriginalInvoice">
+                {{Labels.MenuViewOriginalInvoice}}<br /><img class="menuImg" src="Content/images/appicons/WithdrawPreInvoiceSubmissionMenuButton30.png"><br />
+            </button>
+            -->
+        </div>
+        <form name="frmControlLogMaint" novalidate ng-key-pressed style="margin-top: 38px;">
+            <div class="d-flex" id="wrapper">
+                <!--<ul id="panelbar" kendo-panel-bar style="margin-top:44px;">
+                    n-
+                    li
+                    <li class="k-state-active">
+                        <b id="lblFilterCriteria" style="font-weight: 500 !important;">{{Labels.FilterCriteria}}</b>
+                        <div id="FilterDiv" class="container-fluid" style="padding-top:10px;">
+                            <div class="col-xs-12 col-sm-6 col-lg-2">
+                                <div class="form-group">
+                                    <label class="label-tmpl" id="lblControlLogId">{{Labels.LabelControlLogID}}</label>
+                                    <input type="text" class="k-textbox" id="txtControlLog" ng-change="ControlLogIDChange()" ng-key-pressed="Numeric" ng-model="txtControlLogID" name="txtControlLog" tabindex="1" />
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-lg-6 ">
+                                <div class="form-group " style="margin-bottom:0px;">
+                                    <label class="label-tmpl" id="lblSubmittedDate">{{Labels.LabelSubmittedDate}}</label>
+                                </div>
+                                <div class="form-group col-xs-12 col-sm-12 col-lg-6">
+                                    <label class="label-tmpl1" id="lblDateFrom">{{Labels.LabelDateFrom}}</label>
+                                    <input id="SubmitDTFrom" name="SubmitDTFrom" tabindex="2" />
+                                    <span data-for="SubmitDTFrom" class="k-InvoiceDate-msg k-invalid-msg"></span>
+                                </div>
+                                <div class="form-group col-xs-12 col-sm-12 col-lg-6" style="float:left">
+                                    <label class="label-tmpl1" id="lblDateTo">{{Labels.LabelDateTo}}</label>
+                                    <input id="SubmitDTTo" name="SubmitDTTo" tabindex="4" />
+                                    <span data-for="SubmitDTTo" class="k-InvoiceDate-msg k-invalid-msg"></span>
+                                </div>
+                            </div>
+                            <div class="form-group col-xs-12 col-sm-12 col-lg-2 ">
+                                <label class="label-tmpl" id="lblSubmitterName">{{Labels.LabelSubmitterName}}</label>
+                                <input type="text" class="k-textbox" id="txtSubmitter" ng-change="SubmitterValChange()" ng-model="txtSubmitterName" name="txtSubmitter" tabindex="3" />
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-lg-2">
+                                <div class="form-group" style="padding-top:15px;">
+                                    <button kendo-button type="reset" ng-click="ClearSerachFilter()" tabindex="6" style="float: right;width:50px; margin:0px 10px 10px 0px;" title="Clear"><i class="fa fa-close fa-lg"></i></button>
+                                    <button kendo-button type="submit" ng-click="SearchControlLog()" tabindex="5" style="float: right;width:50px; margin:0px 10px 10px 0px;" title="Search"><i class="fa fa-search fa-lg"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>-->
+                <div class="border-right" id="sidebar-wrapper">
+                    <div class="sidebar-heading k-link k-header k-state-selected">
+                        <span id="FilterCriteriaLbl">Search Criteria</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                    </div>
+                    <div id="FilterDiv">
+                        <div id="style-11" class="list-group">
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <button kendo-button type="button" ng-click="SearchControlLog()" tabindex="5" style="width:50px;height:27px" title="Search"><i class="fa fa-search fa-lg"></i></button>
+                                    <button kendo-button ng-click="ClearSerachFilter()" tabindex="6" style="width:50px;height:27px" title="Clear"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <label class="col-sm-3" id="lblControlLogId">{{Labels.LabelControlLogID}}</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="k-textbox" id="txtControlLog" ng-change="ControlLogIDChange()" ng-key-pressed="Numeric" ng-model="txtControlLogID" name="txtControlLog" tabindex="1" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label class="col-sm-3" id="lblSubmitterName">{{Labels.LabelSubmitterName}}</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="k-textbox" id="txtSubmitter" ng-change="SubmitterValChange()" ng-model="txtSubmitterName" name="txtSubmitter" tabindex="2" />
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label id="lblSubmittedDate">{{Labels.LabelSubmittedDate}}</label>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label class="col-sm-3" id="lblDateFrom">{{Labels.LabelDateFrom}}</label>
+                                    <div class="col-sm-9">
+                                        <input id="SubmitDTFrom" name="SubmitDTFrom" tabindex="3" /><span data-for="SubmitDTFrom" class="k-InvoiceDate-msg k-invalid-msg"></span>
+                                    </div>
+                                </div>
+                                <div class="row no-gutters">
+                                    <label class="col-sm-3" id="lblDateTo">{{Labels.LabelDateTo}}</label>
+                                    <div class="col-sm-9">
+                                        <input id="SubmitDTTo" name="SubmitDTTo" tabindex="4" /><span data-for="SubmitDTTo" class="k-InvoiceDate-msg k-invalid-msg"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-content-wrapper">
+                    <div kendo-grid="ControlLogMaint" id="ControlLogMaintGrid" class="gridFont" k-options="ControlLogMaintGridOptions" k-on-change="onSelectControlLog()"></div>
+                </div>
+            </div>
+        </form>
+        <!--<div id="dialogViewInvoice"></div>-->
+        <div kendo-window="dialogViewInvoice" id="dialogViewInvoice" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Admin/ControlLogMaintenanace.js"></script>
+<style>
+    .gridFont {
+        font-size: small;
+    }
+
+    .menubar-panel {
+        padding: 1px !important;
+    }
+
+    .label-tmpl {
+        font-weight: 500 !important;
+        text-align: left !important;
+        width: 100px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+        text-align: left !important;
+        width: 85px;
+        display: inline-block;
+    }
+
+    .highlight {
+        color: #fff;
+        background-color: #13688c;
+        border-color: #13688c;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 390px !important;
+    }
+</style>

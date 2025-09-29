@@ -1,0 +1,28 @@
+﻿[
+    {
+        "UserRole": "Admin",
+        "MenuInfo": [
+            { "Title": "Administration", "Links": "COMPL,DEXL,CLLST,MNTN,ADMNT,ADMNL,ADMEA,LFOC,TKR,SESS,XPY,SUP,LET,ADMSM,ADMMM,CHMI,AVHMI,TRKCD,ADASM,CTRLG,TRSD,ATDLA,PMPAY,ANFOS,ADMRO,BRTKR,APV,LFC,LFGA"},
+            { "Title": "Administrateur", "Links": "COMPL,DEXL,CLLST,MNTN,ADMNT,ADMNL,LFOC,TKR,SESS,XPY,SUP,LET,ADMSM,ADMMM,CHMI,AVHMI,TRKCD,ADASM,CTRLG,TRSD,ATDLA,PMPAY,ANFOS,ADMRO,BRTKR,APV,LFC,LFGA"},
+            { "Title": "Invoice", "Links": "INVHM,HOM,INTN,TPE,INAPL,FIN,ANA,RVW,RES,IRE"},
+            { "Title": "Facture d'achat", "Links": "INVHM,HOM,INTN,TPE,INAPL,FIN,ANA,RVW,RES,IRE"},
+            { "Title": "Matter", "Links": "SMT,NMT" },
+            { "Title": "Sujet", "Links": "SMT,NMT" },
+            { "Title": "Tools", "Links": "DIR,LFL,TDO,CLFC,GCA2L,LFP,INSE,DASH,TOO,EPTWS,LDA,LSR,SISE,SISD,LINS,ALIR" },
+            { "Title": "Outils", "Links": "DIR,LFL,TDO,CLFC,GCA2L,LFP,INSE,DASH,TOO,EPTWS,LDA,LSR,SISE,SISD" }
+        ]
+    },
+    {
+        "UserRole": "NonAdmin",
+        "MenuInfo": [
+            { "Title": "Administration", "Links": "COMPL,DEXL,CLLST,MNTN,ADMNT,ADMNL,LFOC,TKR,SESS,XPY,SUP,LET,ADMSM,ADMMM,CHMI,AVHMI,TRKCD,ADASM,CTRLG,TRSD,ATDLA,PMPAY,ANFOS,ADMRO,BRTKR,APV"},
+            { "Title": "Administrateur", "Links": "COMPL,DEXL,CLLST,MNTN,ADMNT,ADMNL,LFOC,TKR,SESS,XPY,SUP,LET,ADMSM,ADMMM,CHMI,AVHMI,TRKCD,ADASM,CTRLG,TRSD,ATDLA,PMPAY,ANFOS,ADMRO,BRTKR,APV"},
+            { "Title": "Invoice", "Links": "INVHM,HOM,INTN,TPE,INAPL,FIN,ANA,RVW,RES,IRE" },
+            { "Title": "Facture d'achat", "Links": "INVHM,HOM,INTN,TPE,INAPL,FIN,ANA,RVW,RES,IRE" },
+            { "Title": "Matter", "Links": "SMT,NMT" },
+            { "Title": "Sujet", "Links": "SMT,NMT" },
+            { "Title": "Tools", "Links": "DIR,LFL,TDO,CLFC,GCA2L,LFP,INSE,TOO,LDA,LSR" },
+            { "Title": "Outils", "Links": "DIR,LFL,TDO,CLFC,GCA2L,LFP,INSE,TOO,LDA,LSR" }
+        ]
+    }
+]

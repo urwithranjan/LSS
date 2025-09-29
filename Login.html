@@ -1,0 +1,967 @@
+﻿
+<!DOCTYPE html>
+<html ng-app="lssMvc" class="no-js">
+<head>
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="favicon.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="Imported/bootstrap/v3.4.1/css/bootstrap.min.css">
+    <!--<link rel="stylesheet" type="text/css" href="Imported/bootstrap/v4.4.0/css/bootstrap.min.css">-->
+    <link rel="stylesheet" type="text/css" href="Imported/bootstrap/v4.4.0/css/bootstrap-notify.css">
+    <link rel="stylesheet" type="text/css" href="Imported/bootstrap/v4.4.0/css/bootstrap-submenu.css">
+    <link href="Content/css/login.css" type="text/css" rel="stylesheet" />
+    <script src="Imported/jquery/v3.6.0/jquery-3.6.0.min.js"></script>
+    <script src="Imported/jquery/v3.6.0/jquery.cookie.js"></script>
+
+    <script src="Imported/angular/v1.5.3/angular.js"></script>
+    <script src="Imported/angular/v1.5.3/angular-route.js"></script>
+    <script src="Imported/angular/v1.5.3/angular-ui-router.js"></script>
+    <script src="Imported/angular/v1.5.3/ocLazyLoad.min.js"></script>
+
+    <script src="Imported/kendo/2017.1.223/kendo.all.min.js"></script>
+    <script src="Imported/kendo/2017.1.223/jszip.min.js"></script>
+
+    <script src="Scripts/Custom/others/modernizr-2.6.2.js"></script>
+
+    <script src="Imported/bootstrap/v3.4.1/js/bootstrap.min.js"></script>
+    <script src="Imported/bootstrap/v4.4.0/js/bootbox.min.js"></script>
+    <script src="Imported/bootstrap/v4.4.0/js/bootstrap-notify.min.js"></script>
+    <!--<script src="Imported/bootstrap/v4.4.0/js/bootstrap.min.js"></script>-->
+    <script src="Imported/bootstrap/v4.4.0/js/ui-bootstrap-tpls-2.5.0.min.js"></script>
+
+    <script src="Scripts/Common/LssConfig.js"></script>
+    <script src="Scripts/Common/LssSystem.js"></script>
+    <script src="Scripts/Common/LssCommon.js"></script>
+    <script src="Scripts/Common/LssTimeout.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.common.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.blueopal.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.dataviz.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.dataviz.blueopal.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.mobile.all.min.css">
+
+    <!--<link rel="stylesheet" type="text/css" href="Content/css/layout-base.css">-->
+    <link rel="stylesheet" type="text/css" href="Content/css/materialdesignicons.min.css">
+    <link rel="stylesheet" type="text/css" href="Content/css/font-awesome.min.css">
+
+    <script src="Scripts/Controllers/SecurityController.js"></script>
+
+
+</head>
+<body>
+    <div class="login-bg">
+        <div class="login-view"><img src="Content/images/csc_logo/dxc-logo-new.png" class="login-wdh"></div>
+        <div class="container" style="margin-top: 50px;" ng-controller="loginController">
+
+            <div class="card card-container" id="dvIsIEBrowserPanel" ng-cloak ng-show="showOBBrowserPanel" ng-hide="!showOBBrowserPanel">
+                <form class="form-signin" id="envForm" method="post" autocomplete="off">
+                    <img src="Content/images/csc_logo/csc-logo-scaled.png" />
+                    <span class="h4">Information</span>
+                    <br /><br />
+                    <div style="background:white;padding: 5px;">
+                        <span class="env-panel text-wrap">
+                            Onebeacon LSS site URL has been changed to <strong>https://intactinsurance-lss.com/UX/Login</strong> Please update this URL to your favorites. Click <a href="https://intactinsurance-lss.com/UX/Login"> Here</a> to redirect new URL.
+                            <br />
+                        </span>
+                    </div>
+                </form>
+            </div>
+
+            <!--End IsIEBrowser Panel-->
+            <!--Law Firm Guideline Acceptance Panel-->
+            <div id="Guidelinesbox" class="mainbox col-md-12 col-md-offset-3 col-sm-6 col-sm-offset-2" ng-show="!loginBox" aria-hidden="false">
+                <div class="card-container panel panel-info login-panel-info pnl-gradient" id="divLFGuidelineAcceptance" ng-cloak ng-show="showGuidelineAcceptance" ng-hide="!showGuidelineAcceptance">
+                    <form class="" name="frmGuidelines" method="post" autocomplete="off">
+                        <div id="divlfGuidelines">
+                            <div class="col-xs-12 col-sm-12 vwpanel-header">
+                                &nbsp;{{Labels.lblGuidelineTitle}}
+                            </div>
+                            <iframe id="pdfViewer" style="width: 100%; height: 77vh; border-bottom: 2px solid black;" frameborder="0"></iframe>
+                        </div>
+                        <div class="row" style="width: 100%; height: 40px; padding-top: 3px;" ng-show="GuidelineValidKey=='SHOW_GUIDLINES_ONLY'">
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="row no-gutters">
+                                    <span class="text-nowrap" style="margin-left:20%">
+                                        <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                                            {{Labels.lblChgBackLogin}}
+                                        </a>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-7">
+                                <div class="row no-gutters" style="float: right; padding-right: 0px;">
+                                    <label class="label-tmpl-blue"><input name="chkGuidelineAccept" type="checkbox" ng-model="GuidelineAccept" tabindex="2" />&nbsp;&nbsp;<span id="GuidelineAcceptLbl">{{Labels.lblGuidelineAccept}}</span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="row no-gutters" style="float: right; padding-right: 0px;">
+                                    <button id="btnLFGuidelines" name="btnLFGuidelines" class="btn btn-info-login btn-sm ng-binding" type="submit" ng-click="GuidelineAccepted()">I Agree</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="height: 40px; width: 100%; padding-top: 3px;" ng-show="GuidelineValidKey=='SHOW_GUIDLINES_ADDITIONAL'">
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="row no-gutters">
+                                    <span class="text-nowrap" style="margin-left:20%">
+                                        <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                                            {{Labels.lblChgBackLogin}}
+                                        </a>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-8">
+                                <div class="row no-gutters" style="float: right; padding-right: 0px;">
+                                    <label class="label-tmpl-blue"><span id="GuidelineAcceptLbl">{{Labels.lblAddDocsPending}}</span>&nbsp;&nbsp;</label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="row no-gutters" style="float: right; padding-right: 0px;">
+                                    <button id="btnLFAddDocsPending" name="btnLFAddDocsPending" class="btn btn-info-login btn-sm ng-binding" type="submit" ng-click="GuidelineAccepted()">Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-container panel panel-info login-panel-info pnl-gradient" id="divLFAdditionalDocuments" ng-cloak ng-show="showAdditionalDocuments" ng-hide="!showAdditionalDocuments">
+                    <form class="" name="frmAdditionalDocs" method="post" autocomplete="off">
+                        <div id="divlfAdditionalDocs">
+                            <div class="col-xs-12 col-sm-12 vwpanel-header">
+                                &nbsp;{{Labels.lblAddDocumentsTitle}}
+                            </div>
+                            <div id="lfAdditionalDocsFram" style="padding:10px; overflow-y: scroll; overflow-x: hidden; height: 77vh;">
+
+                                <div class="row AdditionalDocType" ng-repeat="addDocLst in AdditionalDocTypeLst" style="padding-left: 25px; padding-right: 25px;">
+                                    <div id="lfAdditionalDocs_{{addDocLst.Additional_Doc_Id}}">
+                                        <div class="row">
+                                            <div>&nbsp;</div>
+                                            <div class="col-xs-12 col-sm-12">
+                                                <div class="form-group">
+                                                    <label id="lblDocumentName" class="label-tmpl" style="width:100%">{{Labels.lblDocumentName}}<span class="requiredFieldLbl"></span></label>
+                                                    <input id="DocumentName_{{addDocLst.Additional_Doc_Id}}" name="DocumentName_{{addDocLst.Additional_Doc_Id}}" type="text" ng-model="addDocLst.Additional_Doc_Desc" disabled="disabled" class="form-control k-textbox" style="width:100%" tabindex="1" />
+                                                    <span data-for="DocumentName" class="k-DocumentName-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label id="lblAuthorBy" class="label-tmpl" style="width:100%">{{Labels.lblAuthorBy}}</label>
+                                                    <input id="AuthorBy_{{addDocLst.Additional_Doc_Id}}" name="AuthorBy_{{addDocLst.Additional_Doc_Id}}" type="text" class="form-control k-textbox" style="width:100%" tabindex="2" />
+                                                    <span data-for="AuthorBy" class="k-AuthorBy-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-3">
+                                                <div class="form-group">
+                                                    <label id="lblAuthoredDate" class="label-tmpl" style="width:100%">{{Labels.lblAuthoredDate}}<span class="requiredFieldLbl"></span></label>
+                                                    <input kendo-date-picker id="AuthoredDate_{{addDocLst.Additional_Doc_Id}}" name="AuthoredDate_{{addDocLst.Additional_Doc_Id}}" tabindex="3" style="width:50%" />
+                                                    <span data-for="AuthoredDate_{{addDocLst.Additional_Doc_Id}}" class="k-AuthoredDate-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-3">
+                                                <div class="form-group">
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-show="false">
+                                            <div class="col-xs-12 col-sm-3">
+                                                <div class="form-group" ng-show="false">
+                                                    <label id="lblActivationDate" class="label-tmpl" style="width:100%">{{Labels.lblActivationDate}}<span class="requiredFieldLbl"></span></label>
+                                                    <input kendo-date-picker id="ActivationDate_{{addDocLst.Additional_Doc_Id}}" name="ActivationDate_{{addDocLst.Additional_Doc_Id}}" tabindex="3" style="width:50%" />
+                                                    <span data-for="ActivationDate_{{addDocLst.Additional_Doc_Id}}" class="k-ActivationDate-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-3">
+                                                <div class="form-group" ng-show="false">
+                                                    <label id="lblExpirationDate" class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqExpirationDate]">{{Labels.lblExpirationDate}}</label>
+                                                    <input kendo-date-picker id="ExpirationDate_{{addDocLst.Additional_Doc_Id}}" name="ExpirationDate_{{addDocLst.Additional_Doc_Id}}" tabindex="3" style="width:50%" />
+                                                    <span data-for="ExpirationDate" class="k-ExpirationDate-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    &nbsp;
+                                                    /div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label id="lblDescription" class="label-tmpl" style="width:100%">{{Labels.lblDescription}}<span class="requiredFieldLbl"></span></label>
+                                                    <textarea name="Description_{{addDocLst.Additional_Doc_Id}}" id="Description_{{addDocLst.Additional_Doc_Id}}" type="text" class="form-control large" rows="2" tabindex="4"></textarea>
+                                                    <span data-for="Description" class="k-Description-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label id="lblKeywords" class="label-tmpl" style="width:100%">{{Labels.lblKeywords}}</label>
+                                                    <textarea name="Keywords_{{addDocLst.Additional_Doc_Id}}" id="Keywords_{{addDocLst.Additional_Doc_Id}}" type="text" class="form-control large" rows="2" tabindex="5"></textarea>
+                                                    <span data-for="Keywords" class="k-Keywords-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" height:100px">
+                                            <div class="col-xs-12 col-sm-12">
+                                                <div class="form-group">
+                                                    <label id="lblFileName" class="label-tmpl" style="width:100%">{{Labels.lblFileName}}<span class="requiredFieldLbl"></span></label>
+                                                    <input type="file" name="filesAdditionalDoc_{{addDocLst.Additional_Doc_Id}}" id="filesAdditionalDoc_{{addDocLst.Additional_Doc_Id}}" tabindex="6" onchange="angular.element(this).scope().setFiles(this)" validationMessage="{{Labels.TitleFile}}" />
+                                                    <span data-for="filesfiles" class="k-files-msg k-invalid-msg"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="height:40px;">
+                            <div class="col-xs-12 col-sm-12">
+                                <div class="row no-gutters">
+                                    <span class="text-nowrap" style="margin-left:5%">
+                                        <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                                            {{Labels.lblChgBackLogin}}
+                                        </a>
+                                    </span>
+                                    <div class="container-fluid" style="float: right; padding-right: 40px;">
+                                        <button id="btnADocSave" data-toggle="tooltip" title="{{Labels.btnSave}}" tabindex="7" ng-click="AdditionalDocsSave()" kendo-button>
+                                            <i class="mdi mdi-content-save mdicolor2"></i>
+                                        </button>
+                                        <button id="btnADocCancel" data-toggle="tooltip" title="{{Labels.btnCancel}}" tabindex="8" ng-click="AdditionalDocsCancel($event)" kendo-button>
+                                            <i class="mdi mdi-cancel mdicolor2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <small ng-show="showGuidelineAcceptance || showAdditionalDocuments">
+                    <div class="site-footer-Login">
+                        <center>
+                            {{Labels.lblCpyrght}}
+                        </center>
+                    </div>
+                </small>
+            </div>
+            <!--Ends Law Firm Additional Acceptance Panel-->
+            <!--Login Panel-->
+            <div id="loginbox" class="login-box-p-4 mainbox col-md-5 col-md-offset-3 col-sm-6 col-sm-offset-2 containerTop" ng-show="showLoginPanel" ng-hide="!showLoginPanel" aria-hidden="false">
+                <div class="login-inner card-container panel panel-info login-panel-info pnl-gradient" id="dvLoginPanel" ng-show="showLoginPanel" ng-hide="!showLoginPanel">
+                    <form class="" name="loginForm" style="padding: 30px; background-color: white;" method="post" autocomplete="off">
+                        <span id="reauth-email" class="reauth-email"></span>
+                        <div class="login-gap-flow">
+                            <div class="w-75">
+                                <span class="sign-account">Sign in to your account</span>
+                            </div>
+                        </div>
+                        <div class="user-name-outer input-group-l fieldMargin">
+                            <label for="input-07c94adc-49c4-495c-8ace-6ea4021ceda9"
+                                   class="input-outer user-name-label">Username </label>
+                            <input type="text" id="inputEmail" name="inputEmail" class="form-control" onkeydown="inputPassword.removeAttribute('readonly');"
+                                   autocomplete="off" ng-model="loginEmail" placeholder="{{Labels.lblUserId}}" ng-required="showLoginPanel" autofocus
+                                   oninvalid="this.setCustomValidity('Please enter UserID/Email Address')" oninput="setCustomValidity('')" pattern="\S+"
+                                   title="{{Labels.lblUserId}}">
+                        </div>
+
+                        <div class="user-name-outer input-group-l fieldMargin">
+                            <label for="input-591aeaa0-e695-4ab9-9a09-4bd8f066b3e9"
+                                   class="user-name-label">Password </label>
+                            <input type="password" id="inputPassword" name="inputPassword" autocomplete="off" readonly ng-model="loginPwd" class="form-control"
+                                   placeholder="{{Labels.lblPass}}" ng-required="showLoginPanel" onfocus="this.removeAttribute('readonly');" style="background-color:white"
+                                   oninvalid="this.setCustomValidity('Please enter password')" oninput="setCustomValidity('')">
+                        </div>
+                        <div class="fieldMargin input-group-l">
+                            <span style="font-weight:normal;">{{Labels.lblChngLang}}</span>
+                            <select ng-model="selectedName" ng-options="x.text for x in names" ng-change="changeLang();" style="margin: 4px 5px 0 !important;"></select>
+                            <label style="float: right; padding-left: 20px;">
+                                <input id="rememberme" name="rememberme" type="checkbox" value="remember-me" style="margin: 4px 5px 0 !important;"><span style="font-weight:normal;">{{Labels.lblrmbrMe}}</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-push-8 controls">
+                                <button id="signIn" name="signIn" class="btn btn-info-login btn-sm ng-binding" type="submit" ng-click="showEnvironments()">{{Labels.lblSignIn}}</button>
+
+
+                            </div>
+                        </div>
+                        <div class="form-group" ng-show="showSSOOption">
+                            <div class="col-sm-push-8 controls">
+                                <button id="ssoRedir" name="ssoRedir" class="btn btn-info-login btn-sm ng-binding" type="button" ng-click="ssoRedirect()">Sign In With SSO</button>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 13px;BORDER-BOTTOM: 1px solid #808080;PADDING-BOTTOM: 10PX; font-size: 13px;">
+                            <span Lkey="FAQLink1">{{Labels.FAQLink1}}</span><br /> <span Lkey="FAQLink2">{{Labels.FAQLink2}}</span>
+                            <a href="#" style="text-decoration:underline" ng-click="showPanel('FAQ')"><span Lkey="FAQLink3">{{Labels.FAQLink3}}</span></a>
+                            <span Lkey="FAQLink4">{{Labels.FAQLink4}}</span>
+                        </div>
+                        <span class="text-nowrap">
+                            <span id="remember" class="checkbox">
+
+                            </span>
+                            <a href="#" class="forgot-password" ng-click="showPanel('ChangePassword')">{{Labels.lblChngPass}}</a>
+                            <a href="#" class="forgot-password" style="float:right" ng-click="showPanel('ResetPassword')">{{Labels.lblRstPass}}</a>
+                        </span>
+                    </form>
+                </div>
+                <small ng-show="showLoginPanel" ng-hide="!showLoginPanel">
+                    <div class="site-footer-Login">
+                        <center>
+                            {{Labels.lblCpyrght}}
+                        </center>
+                    </div>
+                </small>
+            </div>
+            <!--End Login Panel-->
+            <!--Environment Panel-->
+            <div id="dvEnvPanel1" class="mainbox col-md-5 col-md-offset-3 col-sm-6 col-sm-offset-2 containerTop" ng-show="showEnvPanel" ng-hide="!showEnvPanel">
+                <div class="card card-container" id="dvEnvPanel" ng-cloak ng-show="showEnvPanel" ng-hide="!showEnvPanel">
+                    <form class="form-signin" id="envForm" method="post" autocomplete="off">
+
+                        <img src="Content/images/csc_logo/csc-logo-scaled.png" />
+                        <span class="h4">{{Labels.lblChooseEnvTtl}}</span>
+                        <br /><br />
+                        <div class="text-center">
+                            <select class="env-panel" name="environments" id="environments" ng-model="environments" ng-change="getSelectedEnv()" multiple="multiple">
+                                <option ng-selected="e.selected" ng-repeat="e in environments" value="{{e.EnvID}}" href="{{e.EnvUrl}}">
+                                    {{e.EnvDisplayName}}
+                                </option>
+                            </select>
+                        </div>
+                        <span class="text-nowrap">
+                            <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                                {{Labels.lblChgBackLogin}}
+                            </a>
+                        </span>
+                    </form>
+
+                </div>
+                <small ng-show="showEnvPanel" ng-hide="!showEnvPanel">
+                    <div class="site-footer-Login">
+                        <center>
+                            {{Labels.lblCpyrght}}
+                        </center>
+                    </div>
+                </small>
+            </div>
+            <!--End Environment Panel-->
+            <!--ResetPassword Panel-->
+            <!--<div class="card-container panel panel-info login-panel-info pnl-gradient" id="dvResetPwdPanel" ng-cloak ng-show="showResetPwdPanel" ng-hide="!showResetPwdPanel">-->
+            <div id="dvResetPwdPanel" class="mainbox col-md-5 col-md-offset-3 col-sm-6 col-sm-offset-2 containerTop" ng-show="showResetPwdPanel" ng-hide="!showResetPwdPanel">
+                <div class="card-container panel panel-info login-panel-info pnl-gradient" ng-class="{expand: isQuestionDataLoaded}" id="dvResetPwdPanel" ng-cloak ng-show="showResetPwdPanel" ng-hide="!showResetPwdPanel">
+                    <!--<div class="panel-title dxcLogin">
+                <img style="width:22%" src="Content/images/dxc_logo/dxclogo.png" />
+            </div>-->
+                    <form class="panel-body" name="resetForm" method="post" style="padding: 10px; background-color: white;" autocomplete="off">
+
+                        <!--<img src="Content/images/csc_logo/csc-logo-scaled.png" />-->
+                        <!--<span class="h4"> &nbsp;Reset Password</span>-->
+                        <!--<br /><br />
+                <div class="text-center">-->
+                        <span id="reauth-email" class="reauth-email"></span>
+
+                        <div class="w-75">
+                            <span class="sign-account">Reset Password</span>
+                        </div>
+                        <div class="input-group fieldMargin">
+                            <label for="input-07c94adc-49c4-495c-8ace-6ea4021ceda9"
+                                   class="input-outer user-name-label">Username </label>
+                            <input type="text" id="resetEmail" name="resetEmail" class="form-control"
+                                   ng-model="userEmail" placeholder="UserID" ng-required="showResetPwdPanel"
+                                   autofocus oninvalid="this.setCustomValidity('Please enter UserID')"
+                                   oninput="onInput(this);" title="UserID">
+                        </div>
+                        <p ng-show="!isQuestionDataLoaded">Please submit the above info in order to retrieve security questions.</p>
+                        <div class="row resetQuestion" ng-repeat="question in secretquestions" ng-show="isQuestionDataLoaded" style="margin-left: 4px; margin-right: 4px">
+                            <div class="col-xs-12 col-sm-6 col-md-4 form-group secLabel">
+                                <label class="label-tmpl">{{question.Question}}</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-8 form-group secQuestion">
+                                <input type="text" class="k-textbox input-width" ng-model="question.Answer" ng-required="showResetPwdPanel && isQuestionDataLoaded"
+                                       oninvalid="this.setCustomValidity('Please enter answers for all questions')" oninput="setCustomValidity('')" style="width:100%" />
+                            </div>
+                        </div>
+                        <p ng-show="isQuestionDataLoaded">Answers are not case sensetive.  After submitting, a temporary password will be sent to your e-mail address that must be changed within 24 hours.</p>
+
+                        <!--<div class="input-group fieldMargin">
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                    <input type="text" id="resetFirstName" name="resetFirstName" autocomplete="off" ng-model="firstName" class="form-control"
+                           placeholder="{{Labels.lblResetFirstName}}" ng-required="showResetPwdPanel" style="background-color:white"
+                           oninvalid="this.setCustomValidity('Please enter first name')" oninput="setCustomValidity('')">
+                </div>
+
+
+
+                <div class="input-group fieldMargin">
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                    <input type="text" id="resetLastName" name="resetLastName" ng-model="lastName" class="form-control"
+                           placeholder="{{Labels.lblResetLastName}}" ng-required="showResetPwdPanel" style="background-color:white"
+                           oninvalid="this.setCustomValidity('Please enter last name')" oninput="setCustomValidity('')">
+                </div>-->
+                        <!--<input type="email" id="resetEmail" name="resetEmail" class="form-control" ng-model="userEmail" placeholder="Email Address" ng-required="showResetPwdPanel" autofocus
+                oninvalid="this.setCustomValidity('Please enter Email Address')" oninput="onInput(this);" title="Email Address">-->
+                        <!--<input type="text" id="resetFirstName" name="resetFirstName" ng-model="firstName" class="form-control" placeholder="First Name" ng-required="showResetPwdPanel"
+                oninvalid="this.setCustomValidity('Please enter first name')" oninput="setCustomValidity('')">-->
+                        <!--<input type="text" id="resetLastName" name="resetLastName" ng-model="lastName" class="form-control" placeholder="Last Name" ng-required="showResetPwdPanel"
+                oninvalid="this.setCustomValidity('Please enter last name')" oninput="setCustomValidity('')">-->
+
+                        <div class="form-group">
+                            <div class="col-sm-push-8 controls">
+                                <button id="btnResetPwd" name="btnResetPwd" class="btn btn-info-login" type="submit" ng-click="resetForm.$valid && resetPassword()">{{Labels.lblResetRPass}}</button>
+                            </div>
+                        </div>
+                        <!--<button id="btnResetPwd" name="btnResetPwd" class="btn btn-lg btn-primary btn-block btn-signin" type="submit" ng-click="resetForm.$valid && resetPassword()">Reset Password</button>-->
+
+                        <div style="padding-top: 1px;BORDER-BOTTOM: 1px solid #808080;PADDING-BOTTOM: 1PX; font-size: 13px;">
+
+                        </div>
+
+                        <span class="text-nowrap">
+
+                            <a href="" tabindex="4" ng-click="showPanel('Login')" style="float:right;padding-top:5px" class="text-small thin ng-binding pull-right">{{Labels.lblChgBackLogin}}</a>
+                        </span>
+                        <!--<div class="form-group">
+                    <div class="col-md-12 control">
+                        <div class="fwdDetails">
+                            <a href="" tabindex="4" ng-click="showPanel('Login')" class="text-small thin ng-binding pull-right">Back to Login?</a>
+                        </div>
+                    </div>
+                </div>-->
+                        <!--<span class="text-nowrap">
+                    <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                        Back to Login
+                    </a>
+                </span>-->
+                    </form>
+                </div>
+                <small ng-show="showResetPwdPanel" ng-hide="!showResetPwdPanel">
+                    <div class="site-footer-Login">
+                        <center>
+                            {{Labels.lblCpyrght}}
+                        </center>
+                    </div>
+                </small>
+            </div>
+            <!--FAQ Panel-->
+            <div id="changebox" class="mainbox col-md-12 col-md-offset-3 col-sm-6 col-sm-offset-2 " ng-show="showFAQPanel" ng-hide="!showFAQPanel" aria-hidden="false">
+                <div class="card-container panel panel-info login-panel-info pnl-gradient" id="dvChangePwdPanel" ng-cloak ng-show="showFAQPanel" ng-hide="!showFAQPanel">
+                    <div class="col-xs-12 col-sm-12 vwpanel-header">
+                        &nbsp;{{Labels.lblFAQTtl}}
+                    </div>
+                    <div id="divFAQ">
+                        <iframe src="Content/helpfiles/FAQ_UXNew.pdf" style="width:100%;height:550px" frameborder="0"></iframe>
+
+                    </div>
+                    <span class="text-nowrap" style="margin-left:10%">
+                        <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                            {{Labels.lblChgBackLogin}}
+                        </a>
+                    </span>
+                </div>
+                <small ng-show="showFAQPanel" ng-hide="!showFAQPanel">
+                    <div class="site-footer-Login">
+                        <center>
+                            {{Labels.lblCpyrght}}
+                        </center>
+                    </div>
+                </small>
+            </div>
+            <!--End FAQ Panel-->
+            <!--End ResetPassword Panel-->
+            <!--ChangePassword Panel-->
+            <!--<div class="card card-container" id="dvChangePwdPanel" ng-cloak ng-show="showChangePwdPanel" ng-hide="!showChangePwdPanel">-->
+            <div id="changebox" class="mainbox col-md-5 col-md-offset-3 col-sm-6 col-sm-offset-2 containerTop" ng-show="showChangePwdPanel" ng-hide="!showChangePwdPanel" aria-hidden="false">
+                <div class="card-container panel panel-info login-panel-info pnl-gradient" id="dvChangePwdPanel" ng-cloak ng-show="showChangePwdPanel" ng-hide="!showChangePwdPanel">
+                    <!--<div class="card-container panel panel-info login-panel-info pnl-gradient" id="dvChangePwdPanel" ng-cloak ng-show="showChangePwdPanel" ng-hide="!showChangePwdPanel">-->
+
+                    <form style="background-color: white;" class="panel-body" name="changeForm" autocomplete="off">
+                        <!--<img src="Content/images/csc_logo/csc-logo-scaled.png" />-->
+                        <!--<span class="h4"> &nbsp;Change Password</span>-->
+                        <div class="text-center" style="padding-left:37px;">
+                            <span id="reauth-email" class="reauth-email"></span>
+                            <div class="w-75">
+                                <span class="sign-account">Reset Password</span>
+                            </div>
+                            <div class="input-group fieldMargin">
+                                <!--<input type="text" id="chgInputEmail" name="chgInputEmail" class="form-control" ng-model="userEmail" placeholder="User Id" ng-required="showChangePwdPanel" autofocus
+                        oninvalid="this.setCustomValidity('Please enter User Id')" oninput="onInput(this);" title="User Id">-->
+                                <label for="input-07c94adc-49c4-495c-8ace-6ea4021ceda9"
+                                       class="input-outer user-name-label">Username </label>
+                                <input type="text" id="chgInputEmail" name="chgInputEmail" class="form-control"
+                                       ng-model="userEmail" placeholder="{{Labels.lblChgUserId}}" ng-required="showChangePwdPanel" autofocs oninvalid="this.setCustomValidity('Please enter User Id')" oninput="onInput(this);" title="{{Labels.lblChgUserId}}">
+                            </div>
+                            <div class="input-group fieldMargin">
+                                <!--<input type="password" id="chgCurrPassword" name="chgCurrPassword" ng-model="currPassword" class="form-control" placeholder="Current Password" ng-required="showChangePwdPanel"
+                        oninvalid="this.setCustomValidity('Please enter current password')" oninput="setCustomValidity('')">-->
+                                <label for="input-07c94adc-49c4-495c-8ace-6ea4021ceda9"
+                                       class="input-outer user-name-label">Current Password </label>
+                                <input type="password" id="chgCurrPassword" name="chgCurrPassword" class="form-control"
+                                       ng-model="currPassword" placeholder="{{Labels.lblChgCurrPass}}" ng-required="showChangePwdPanel"
+                                       oninvalid="this.setCustomValidity('Please enter current password')" oninput="setCustomValidity('')">
+                            </div>
+                            <div class="input-group fieldMargin">
+                                <!--<input type="password" id="chgNewPassword" name="chgNewPassword" ng-model="newPassword" class="form-control" placeholder="New Password" ng-required="showChangePwdPanel"
+                        oninvalid="this.setCustomValidity('Please enter new password')" oninput="setCustomValidity('')">-->
+                                <label for="input-07c94adc-49c4-495c-8ace-6ea4021ceda9"
+                                       class="input-outer user-name-label">New Password </label>
+                                <input type="password" id="chgNewPassword" name="chgNewPassword" class="form-control"
+                                       ng-model="newPassword" placeholder="{{Labels.lblChgNewPass}}" ng-required="showChangePwdPanel"
+                                       oninvalid="this.setCustomValidity('Please enter new password')" oninput="setCustomValidity('')">
+                            </div>
+                            <div class="input-group fieldMargin">
+                                <!--<input type="password" id="chgConfirmPassword" name="chgConfirmPassword" ng-model="confirmPassword" class="form-control" placeholder="Confirm New Password" ng-required="showChangePwdPanel"
+                        oninvalid="this.setCustomValidity('Please enter new password again')" oninput="setCustomValidity('')">-->
+                                <label for="input-07c94adc-49c4-495c-8ace-6ea4021ceda9"
+                                       class="input-outer user-name-label">Confirm New Password </label>
+                                <input type="password" id="chgConfirmPassword" name="chgConfirmPassword" class="form-control"
+                                       ng-model="confirmPassword" placeholder="{{Labels.lblChgCnfrmNewPass}}" ng-required="showLoginPanel"
+                                       oninvalid="this.setCustomValidity('Please enter new password again')" oninput="setCustomValidity('')">
+                            </div>
+
+
+
+
+
+                        </div>
+
+                        <div class="form-group" style="padding-left:30px;">
+                            <div class="col-sm-push-8 controls">
+                                <button id="btnChangePwd" name="btnChangePwd" class="btn btn-info-login btn-sm ng-binding" type="submit" ng-click="changeForm.$valid &amp;&amp; changePassword()">{{Labels.lblChgChangePass}}</button>
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12 control">
+                                <div class="fwdDetails">
+                                    <a href="" tabindex="4" ng-click="showPanel('Login')" class="text-small thin ng-binding pull-right">{{Labels.lblChgBackLogin}}</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!--<span class="text-nowrap">
+                    <a href="#" class="forgot-password" ng-click="showPanel('Login')">
+                        Back to Login
+                    </a>
+                </span>-->
+                    </form>
+
+                </div>
+                <small ng-show="showChangePwdPanel" ng-hide="!showChangePwdPanel">
+                    <div class="site-footer-Login">
+                        <center>
+                            {{Labels.lblCpyrght}}
+                        </center>
+                    </div>
+                </small>
+                <!--End ChangePassword Panel-->
+
+            </div>
+            <!-- /container -->
+            <div id="divShield" class="divShield modal-backdrop" ng-cloak ng-show="hideLoading" ng-hide="!hideLoading" ng-init="hideLoading=true">
+                <div class="loaderImg">
+                    <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px;">
+                        <img src="Content/css/themes/loading-image-purple-50x50.gif" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<style>
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-family: sans-serif;
+        margin: 0;
+    }
+
+    .login-bg {
+        background-image: url(Content/images/csc_logo/login-bg.jpg);
+        background-size: cover;
+        height: 100vh;
+        position: relative;
+        display: flex;
+        -webkit-box-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        align-items: center;
+        background-position-y: 8%;
+        background-repeat: no-repeat;
+    }
+
+    .login-view {
+        position: absolute;
+        top: 31px;
+        left: 45px;
+    }
+
+    .login-wdh {
+        width: 350px;
+    }
+
+    .login-box-wdh {
+        max-width: 480px;
+        width: 100%;
+    }
+
+    .login-box-p-4 {
+        padding: 4rem !important;
+    }
+
+    .login-inner {
+        display: flex;
+        flex-flow: column;
+        -webkit-box-pack: start;
+        place-content: normal flex-start;
+        -webkit-box-align: stretch;
+        align-items: stretch;
+        align-self: auto;
+        gap: 0px;
+        order: 0;
+        -webkit-box-flex: 0;
+        flex: 0 1 auto;
+    }
+
+    .login-gap-flow {
+        flex-flow: row;
+        gap: 1rem;
+        display: flex;
+        -webkit-box-pack: start;
+        place-content: normal flex-start;
+        -webkit-box-align: stretch;
+        align-items: stretch;
+    }
+
+    .sign-account {
+        display: inline;
+        color: rgb(0, 0, 0);
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 2rem !important;
+        font-style: normal !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.025rem;
+        line-height: 2rem;
+        text-align: left;
+        text-decoration: none;
+        text-overflow: unset;
+        white-space: normal;
+        overflow: visible;
+        margin: 0px;
+    }
+
+    .user-name-outer {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        width: calc((100% - 0px) - 0px);
+        margin: 0px;
+    }
+
+    .user-name-label {
+        color: rgb(0, 0, 0);
+        font-family: "Open Sans", sans-serif;
+        font-size: 1.2rem;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.715em;
+        margin-bottom: 0.25rem;
+    }
+
+    .input-outer {
+        display: flex;
+        position: relative;
+        -webkit-box-align: center;
+        align-items: center;
+        height: calc(2.5rem - 2px);
+        padding: 0px 0.5rem;
+        box-shadow: transparent 0px 0px 0px 2px;
+        border-radius: 4px;
+    }
+
+    .input-section {
+        height: calc(2.5rem - 2px);
+        width: 100%;
+        background: none;
+        border: none;
+        outline: none;
+        padding: 0px 0.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: rgb(0, 0, 0);
+        font-family: "Open Sans", sans-serif;
+        font-size: 1rem;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.5em;
+    }
+
+    /*old css*/
+    *input:required:invalid {
+        outline: none;
+    }
+
+    body {
+        background-color: rgba(0, 0, 0, 0.39);
+    }
+
+    .login-panel-info {
+        border-color: #3f51b5;
+        box-shadow: 0 0 20px 1px #696767;
+    }
+
+    /*    .pnl-gradient {
+        background: rgb(234,234,234);
+        background: -moz-linear-gradient(top, rgba(234,234,234,1) 1%, rgba(255,255,255,1) 52%, rgba(255,255,255,1) 100%);
+        background: -webkit-linear-gradient(top, rgba(234,234,234,1) 1%,rgba(255,255,255,1) 52%,rgba(255,255,255,1) 100%);
+        background: linear-gradient(to bottom, rgba(234,234,234,1) 1%,rgba(255,255,255,1) 52%,rgba(255,255,255,1) 100%);
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eaeaea', endColorstr='#ffffff',GradientType=0 );
+    }*/
+
+    .panel {
+        margin-bottom: 20px;
+        background-color: #fff;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        -webkit-box-shadow: 0 1px 1px rgba(0,0,0,.05);
+        box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .panel-info {
+        border: none;
+    }
+
+    .panel {
+        border-radius: 0px;
+    }
+
+    .panel-info {
+        border-color: #dadde1 !important;
+        box-shadow: 0 0 20px 1px #696767;
+    }
+
+    .panel-title {
+        font-family: 'Open Sans Condensed',sans-serif;
+    }
+
+        .panel-title, .panel-title > .small, .panel-title > .small > a, .panel-title > a, .panel-title > small, .panel-title > small > a {
+            color: inherit;
+        }
+
+
+    .panel-title {
+        margin-top: 0;
+        margin-bottom: 0;
+        font-size: 16px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    /*#loginbox {
+            padding: 20px;
+        }*/
+
+    /*#changebox {
+            padding: 20px;
+        }*/
+    #dvResetPwdPanel {
+        padding: 20px;
+    }
+
+
+
+    .mainbox {
+        float: none;
+        margin: 0px auto !important;
+    }
+
+    .fieldMargin {
+        margin-bottom: 25px;
+    }
+
+    .input-group, #btn_selectUsr {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        /* padding: 10px 12px; */
+    }
+
+    .input-group {
+        position: relative;
+        display: table;
+        border-collapse: separate;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    /*.input-group-addon {
+        padding: 4px 12px;
+    }*/
+
+    .input-group-addon {
+        padding: 6px 12px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1;
+        color: #555;
+        text-align: center;
+        background-color: #eee;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .input-group-addon, .input-group-btn {
+        width: 1%;
+        vertical-align: middle;
+    }
+
+    .input-group-addon {
+        white-space: nowrap;
+    }
+
+    .input-group .form-control, .input-group-addon, .input-group-btn {
+        display: table-cell;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    * {
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+    .input-group-l {
+        width: 100%;
+        margin-top: 15px;
+        position: relative;
+        display: table;
+        border-collapse: separate;
+    }
+
+    .input-group {
+        width: 90%;
+        margin-top: 15px;
+        position: relative;
+        display: table;
+        border-collapse: separate;
+    }
+
+    .glyphicon {
+        position: relative;
+        top: -1px;
+        display: inline-block;
+        font-family: 'Glyphicons Halflings';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 12px;
+    }
+
+    #Guidelinesbox .btn-info-login {
+        background-color: #5f249f;
+        border: 1px solid #5f249f;
+        color: #fff;
+        height: 30px;
+        min-width: 150px;
+        margin-bottom: 7px;
+    }
+
+    #loginbox .btn-info-login {
+        background-color: #5f249f;
+        border: 1px solid #5f249f;
+        color: #fff;
+        height: 30px;
+        min-width: 333px;
+        margin-bottom: 7px;
+    }
+
+    #btnResetPwd .btn-info-login {
+        background-color: #5f249f;
+        border: 1px solid #5f249f;
+        color: #fff;
+        height: 30px;
+        min-width: 333px;
+        margin-bottom: 7px;
+    }
+
+    #btnChangePwd .btn-info-login {
+        background-color: #5f249f;
+        border: 1px solid #5f249f;
+        color: #fff;
+        height: 30px;
+        min-width: 100px;
+    }
+
+    #changebox .btn-info-login {
+        background-color: #5f249f;
+        border: 1px solid #5f249f;
+        color: #fff;
+        height: 30px;
+        min-width: 353px;
+        margin-bottom: 7px;
+    }
+
+    #dvResetPwdPanel .btn-info-login {
+        background-color: #5f249f;
+        border: 1px solid #5f249f;
+        color: #fff;
+        height: 30px;
+        min-width: 353px;
+        margin-left: 0px;
+        margin-bottom: 7px;
+    }
+
+    .vwpanel-header {
+        background-color: #5f249f;
+        color: #fff;
+        height: 25px;
+        padding-left: 0px;
+        border-radius: 0px;
+        padding: 0.5% 0% 0.5% 0.5%;
+        font-weight: 700;
+    }
+
+    .requiredFieldLbl::after {
+        content: '*';
+        color: red;
+    }
+
+    .requiredFieldLabel::after {
+        content: '*';
+        color: red;
+    }
+
+    .label-tmpl-blue {
+        text-align: left !important;
+        color: royalblue;
+    }
+
+    .input-footer-border {
+        padding: 2px;
+        border-color: black;
+    }
+
+    body {
+        height: 100%;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 12px;
+        color: #55585e;
+    }
+</style>

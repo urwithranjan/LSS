@@ -1,0 +1,64 @@
+﻿<div class="panel" lss-page pageName="INTN">
+    <!--<div class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;">Invoice Submission Status</div>-->
+
+    <div ng-controller="InvoiceSubmissionStatusCtrl">
+        <div class="page-title h3 fixed" style="padding-top:2px;padding-bottom:2px;">
+            <span id="TitleLbl" style="margin-right:25px;">{{Labels.lblInvSubTitle}}</span>
+            <button id="btnInv" class="menubar-btn-small" title={{Labels.lblInvSubInvTooltip}} ng-click="redirectToISM()" style="padding-right: 5px;padding-left:5px" ng-disabled="DiversityUpdated">
+                <i class="mdi mdi-file-plus mdicolor"></i>
+                <br />
+            </button>
+        </div>
+        <form name="frmInvoiceSubmissionStatus" novalidate ng-key-pressed style="margin-top:20px">
+
+            <!--<p ng-init="index=InvoiceData()"></p>-->
+            <!--<div ng-model="InvoiceData"></div>-->
+            <div class="k-block" style="font-size:12px;display: initial;">
+                <div>
+                    <ul kendo-panel-bar k-options="panelBarOptions" ng-repeat="x in ReasonRejectedCode" id="ulPnl{{x.key}}">
+                        <li id="pnl{{x.key}}" ng-hide="getRowCount('{{x.key}}')==0">
+                            <span ng-bind="x.value | uppercase"> </span> (<span ng-bind="getRowCount('{{x.key}}')"></span>)
+                            <div class="border-solid-1 IntakeInvoiceDataGrid" id={{x.key}} kendo-grid k-options="IntakeInvoiceDataGrid('{{x.key}}')" k-selectable="true"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="dialog"></div>
+            <style scoped>
+                ul {
+                    list-style-type: none;
+                }
+
+                div .k-grid-content {
+                    height: auto !important;
+                    width: auto !important;
+                }
+
+                .k-state-selected a {
+                    color: white;
+                }
+            </style>
+        </form>
+    </div>
+</div>
+
+<style>
+    .k-widget {
+        border-width: 0px;
+    }
+
+    /*.k-state-selected > .k-link, .k-panelbar > li > .k-state-selected, .k-panelbar > li.k-state-default > .k-state-selected.k-link {
+        background-color: #daecf4;
+        color: #003f59;
+        box-shadow: none;
+    }*/
+
+    div .Select {
+        cursor: pointer !important;
+    }
+</style>
+
+<script src="Scripts/Controllers/InvoiceSubmissionStatusController.js"></script>
+<!--<script src="Scripts/Common/ReasonRejectedCode.js"></script>-->
+

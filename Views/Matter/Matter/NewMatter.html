@@ -1,0 +1,241 @@
+﻿<div class="m-matter-side-margins" ng-controller="NewMatterCtrl" id="NewMatWindow" lss-page pageName="NMT">
+    <!--<div class="h3" style="font-size:19px !important; margin-top:0px !important; margin-bottom:3px !important;" id="lblTitleNewMatterSetup">
+        {{Labels.lblTitleNewMatterSetup}}
+    </div>-->
+    <div class="page-title h3" id="menuBarPanelDesktop1">
+        <span id="TitleLbl">{{Labels.lblTitleNewMatterSetup}}</span>
+    </div>
+    <div class="container-fluid">
+        <form name="frmNewMatter" novalidate ng-key-pressed style="margin-top:10px;">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <div class="form-group row">
+                        <label id="lblMatName" class="col-md-3 col-form-label requiredFieldLabel" ng-cloak>{{Labels.lblMatter}}</label>
+                        <div class="col-md-9">
+                            <input name="mattername" id="MatterName" type="text" class="form-control k-textbox" onkeyup="ValidateSpclChars('MatterName');" required validationmessage="Matter name must be entered." tabindex="1" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group row">
+                        <label id="lblDivision" class="col-md-3 col-form-label requiredFieldLabel">{{Labels.lblDivision}}</label>
+                        <div class="col-md-9">
+                            <input name="DivisionAndOffice" id="DivisionAndOffice" kendo-combo-box class="select-tmpl new-matter-control-div" style="width:100%"
+                                   k-data-text-field="'DivAndOfficeName'"
+                                   k-data-value-field="'DivAndOfficeId'"
+                                   k-data-source="sourceDivisionAndOffice"
+                                   k-on-change="divisionChange(this)"
+                                   tabindex="2"
+                                   required
+                                   validationmessage="A Division - Division Office must be selected."
+                                   k-placeholder="'Division / Division Office'" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group row">
+                        <label id="lblDivLineOfBusinessCd" class="col-md-3 col-form-label"> {{Labels.lblDivLineOfBusinessCd}}</label>
+                        <div class="col-md-9">
+                            <input name="DivLineOfBusiness" id="DivLineOfBusiness" class="select-tmpl new-matter-control-div" style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group row">
+                        <label id="lblClaimant" class="col-md-4 col-form-label">{{Labels.lblClaimant}}</label>
+                        <div class="col-md-8">
+                            <button id="btnSearchPanel" data-toggle="tooltip" title="{{Labels.lblClmntSearch}}" class="menubar-btn-small" ng-click="ShowSearchPanel()"
+                                    tabindex="3">
+                                <i class="mdi mdi-notebook mdicolor"></i>
+                            </button>
+                            <button id="btnContinue1" ng-click="CreateNewMatter()" class="menubar-btn-small" title="{{Labels.lblClmntCont}}" tabindex="4">
+                                <i class="mdi mdi-plex mdicolor"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ng-show="bShowSearchPanel" ng-init="rdoCLMCLMNT = 'CLM'">
+                <hr style="margin-top: 5px; margin-bottom: 5px;" />
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-7">
+                        <div class="form-group">
+                            <fieldset>
+                                <legend id="lblChooseOptions" class="labellegend" style="font-weight:500 !important;">{{Labels.lblChooseOptions}}</legend>
+                                <div class="col-xs-12 col-sm-4">
+                                    <input name="rdoCLMCLMNT" id="rdoClaim" type="radio" value="CLM" ng-model="rdoCLMCLMNT">
+                                    &nbsp;
+                                    <label id="lblrdoClaim" style="font-weight:500 !important;">{{Labels.rdClaim}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+                                    <input name="rdoCLMCLMNT" id="rdoClaimant" type="radio" value="CLMNT" ng-model="rdoCLMCLMNT">
+                                    &nbsp;
+                                    <label id="lblrdoClaimant" style="font-weight:500 !important;">{{Labels.rdClaimant}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+                                    <input name="rdoCLMCLMNT" id="rdoRep" type="radio" value="REP" ng-model="rdoCLMCLMNT">
+                                    &nbsp;
+                                    <label id="lblrdoRep" style="font-weight:500 !important;">{{Labels.rdREP}}</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group row">
+                            <label id="lblSearchValue" class="col-md-3 col-form-label">{{Labels.lblSearchValue}}</label>
+                            <div class="col-md-9">
+                                <input id="searchvalue" type="text" class="form-control k-textbox" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-2">
+                        <div class="form-group row">
+                            <label class="col-md-4 col-form-label"></label>
+                            <div class="col-md-8">
+                                <button id="btnSearchClaimants" type="submit" class="menubar-btn-small" ng-click="SearchClaimants()" title="Search">
+                                    <i class="fa fa-search mdicolor1"></i>
+                                </button>
+                                <button id="btnClearSearch" class="menubar-btn-small" ng-click="ClearSearch()" title="Clear">
+                                    <i class="mdi mdi-filter-remove mdicolor1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:3px;">
+                <div class="col-xs-12 col-sm-12">
+                    <div id="claimantGrid"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="row vwpanel animated hidden">
+        <div class="vwpanel-header" ng-cloak>
+            Duplicate Matter Candidates
+            <i class="fa fa-close fa-1x vwpanel-close"></i>
+            <!--<button aria-hidden="true" class="vwpanel-close" type="button" title="Close">×</button>-->
+        </div>
+        <div>
+            <ng-include src="navigateToContentTemplate()"></ng-include>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .col-form-label {
+        padding-right: 2px;
+    }
+
+    .form-control {
+        width: 100%;
+    }
+    /*.clearable {
+        position: relative;
+        display: inline-block;
+    }
+
+        .clearable input[type=text] {
+            padding-right: 24px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    .clearable__clear {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 0;
+        padding: 0 8px;
+        font-style: normal;
+        font-size: 1.2em;
+        user-select: none;
+        cursor: pointer;
+    }*/
+
+    .clearable input::-ms-clear { /* Remove IE default X */
+        display: none;
+    }
+
+    .labellegend {
+        text-align: left !important;
+        font-weight: 700;
+        margin-bottom: 5px;
+        max-width: 246px;
+        color: #003f59;
+        font-size: 14px;
+    }
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 2px;
+        margin-bottom: 10px;
+        padding-top: 0.35em;
+        padding-bottom: 0.625em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        /*border: 2px solid #7ec6e3;*/
+        border-radius: 10px 10px;
+        width: 80%;
+    }
+
+    /*.label-tmpl {
+        font-weight: 500 !important;
+    }
+
+    .new-matter-control-mname {
+        width: 220px;
+    }
+
+    .new-matter-control-div {
+        width: 250px;
+    }*/
+
+    .vwpanel {
+        top: 43px !important;
+        height: auto;
+        min-height: 100%;
+    }
+    /*For mobile*/
+    @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .m-matter-side-margins {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        /*.new-matter-control-mname {
+            width: 275px;
+        }
+
+        .new-matter-control-div {
+            width: 315px;
+        }*/
+
+        fieldset {
+            padding-left: 0em;
+            padding-right: 0em;
+            width: 100%;
+        }
+    }
+</style>
+
+
+
+<script id="selecttemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="NewMatterCtrl"]')).scope();#
+    # if(scope.ClaimantId === 0) { #
+    <input class="checkbox" type="checkbox" />
+    # } else { #
+    <input class="checkbox" type="checkbox" checked="checked" />
+    # } #
+</script>
+
+<script src="Scripts/Controllers/NewMatterController.js"></script>
+
+
+
+
+

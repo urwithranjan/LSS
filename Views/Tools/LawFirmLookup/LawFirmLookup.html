@@ -1,0 +1,1091 @@
+﻿<script src="Scripts/Controllers/LawFirmLookupController.js"></script>
+<script src="Scripts/Controllers/LssEmailController.js"></script>
+<script src="Scripts/Controllers/LawFirmLookupTimekeeperController.js"></script>
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<div lss-page pageName="LFL">
+    <div ng-controller="LawFirmLookupCtrl" class="panel">
+        <form name="frmLawfirmLookup" novalidate ng-key-pressed>
+            <div class="panel">
+                <div id="lblScreenTitle" class="page-title h3">{{Labels.LawFirmLookup}}</div>
+
+                <!--<i class="fa fa-id-badge fa-3x"></i>-->
+                <div style="margin-top:3px;">
+                    <label id="lblLfSubTitle" style="font-weight: 500 !important;"></label>
+                </div>
+                <div class="menubar-panel"></div>
+
+                <ul id="panelbarLF" kendo-panel-bar ng-enter="loadGrid()" ng-escape="clearFilter()">
+                    <li class="k-state-active">
+                        <span id="spnSearchCriteria" ng-bind="Labels.SearchCriteria"></span>
+                        <div class="container-fluid" style="padding-top:10px;">
+                            <!--<div class="col-xs-12 col-sm-4">
+                        <div class="form-group">
+                            <label id="lblSearchFor" class="label-tmpl">{{Labels.SearchFor}}:&nbsp;</label>
+                            <label class="label-tmpl-radio">
+                                <label><input name="SearchType" type="radio" ng-model="SearchType" value="F" tabindex="1" ng-disabled="disableLawfirm" ng-change="DisbaleControl();" />&nbsp;<span id="lblFirmSearch" class="span-weight">{{Labels.Firm}}</span>&nbsp;</label>
+                                <label><input name="SearchType" type="radio" ng-model="SearchType" value="L" tabindex="2" ng-disabled="disableLawfirm" ng-change="DisbaleControl();" />&nbsp;<span id="lblLawyer" class="span-weight">{{Labels.Lawyer}}</span></label>
+                            </label>
+                        </div>
+                    </div>-->
+                            <!--<div class="col-xs-12 col-sm-8">
+                        <div class="form-group">
+                            <label id="lblDisplayIf" class="label-tmpl">{{Labels.DisplayIf}}:&nbsp;</label>
+                            <label class="label-tmpl-radio" style="width:350px">
+                                <label><input name="DisplayType" type="radio" ng-model="DisplayType" value="E" tabindex="3" ng-disabled="disableLawfirm" />&nbsp;<span id="lblExactMatch" class="span-weight">{{Labels.ExactMatch}}</span>&nbsp;</label>
+                                <label><input name="DisplayType" type="radio" ng-model="DisplayType" value="B" tabindex="4" ng-disabled="disableLawfirm" />&nbsp;<span id="lblBeginsWith" class="span-weight">{{Labels.Beginswith}}</span>&nbsp;</label>
+                                <label><input name="DisplayType" type="radio" ng-model="DisplayType" value="C" tabindex="5" ng-disabled="disableLawfirm" />&nbsp;<span id="lblContains" class="span-weight">{{Labels.Contains}}</span></label>
+                            </label>
+                        </div>
+                    </div>-->
+                            <div class="col-lg-8">
+                                <fieldset>
+                                    <legend class="label-legend" style="padding-left:10px">{{Labels.lblToolsLawyerFrm}}</legend>
+                                    <div class="col-xs-12 col-sm-6 col-md-6">
+                                        <div class="form-group col-lg-12" style="padding-left:0px;">
+                                            <div class="col-lg-12" style="padding-left:0px;"><label id="lblSearchFor" class="label-tmpl">{{Labels.SearchFor}}&nbsp;</label></div>
+                                            <label class="label-tmpl-radio">
+                                                <label><input name="SearchType" type="radio" ng-model="SearchType" value="F" tabindex="1" ng-disabled="disableLawfirm" ng-change="DisbaleControl();" />&nbsp;<span id="lblFirmSearch" class="span-weight">{{Labels.lblFirmSearch}}</span>&nbsp;</label>
+                                                <label><input name="SearchType" type="radio" ng-model="SearchType" value="L" tabindex="2" ng-disabled="disableLawfirm" ng-change="DisbaleControl();" />&nbsp;<span id="lblLawyer" class="span-weight">{{Labels.Lawyer}}</span></label>
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label id="lblFirmName" class="label-tmpl">{{Labels.FirmName}}&nbsp;</label>
+                                            <select name="FirmNameCombobox" id="FirmNameCombobox" kendo-combo-box class="select-tmpl" tabindex="6"
+                                                    k-placeholder="'All '"
+                                                    k-data-text-field="'LawFirm'"
+                                                    k-data-value-field="'LawFirm'"
+                                                    k-min-length="1"
+                                                    k-data-source="LawFirmDataSource"
+                                                    k-data-bound="'LawFirmComboBoxDataBound()'"
+                                                    k-animation="false" ng-disabled="disableLawfirm"></select>
+                                            <!--<input id="FirmName" class="k-textbox" tabindex="6" ng-disabled="disableLawfirm" />-->
+                                        </div>
+                                        <div class="form-group">
+                                            <label id="lblLawFirmType" class="label-tmpl">{{Labels.LawFirmType}}&nbsp;</label>
+                                            <select name="LawFirmTypeComboBox" id="LawFirmTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="12"
+                                                    k-placeholder="'All'"
+                                                    k-data-text-field="'LawFirm'"
+                                                    k-data-value-field="'LawFirmID'"
+                                                    k-min-length="3"
+                                                    k-data-source="SearchLawFirmTypeDataSource"
+                                                    k-data-bound="SearchLawFirmTypeDataBound"></select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label id="lblLawyerLastName" class="label-tmpl">{{Labels.LawyerLastName}}&nbsp;</label><input id="LawyerLastName" style="margin-left:-3px;" type="text" class="k-textbox" tabindex="7" />
+                                        </div>
+                                        <div class="form-group" style="display:none" id="divLineofBusines">
+                                            <label id="lblLineofBusiness" class="label-tmpl">{{Labels.LineofBusiness}}&nbsp;</label>
+                                            <select name="LineofBusiness" id="LineofBusiness" kendo-combo-box class="select-tmpl" tabindex="13"
+                                                    k-placeholder="'All'"
+                                                    k-data-text-field="'Description'"
+                                                    k-data-value-field="'Code'"
+                                                    k-min-length="2"
+                                                    k-data-source="SearchLineofBusinessDataSource"
+                                                    k-data-bound="SearchLineofBusinessDataBound"></select>
+                                        </div>
+                                        <div class="form-group" style="display:none" id="divNationalCounselComboBox">
+                                            <label id="lblNationalCounsel" class="label-tmpl">{{Labels.NationalCounsel}}&nbsp;</label>
+                                            <select name="NationalCounselComboBox" id="NationalCounselComboBox" kendo-combo-box class="select-tmpl" tabindex="20"
+                                                    k-data-text-field="'text'"
+                                                    k-data-value-field="'value'"
+                                                    k-min-length="3"
+                                                    k-data-source="comboboxModel"></select>
+                                        </div>
+                                        <div class="form-group" style="display:none" id="divLawPracticeTypeComboBox">
+                                            <label id="lblTypeofLawPractice" class="label-tmpl">{{Labels.TypeofLawPractice}}&nbsp;</label>
+                                            <select name="LawPracticeTypeComboBox" id="LawPracticeTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="19"
+                                                    k-placeholder="'All'"
+                                                    k-data-text-field="'Description'"
+                                                    k-data-value-field="'Id'"
+                                                    k-min-length="3"
+                                                    k-data-source="SearchLawPracticeTypeDataSource"
+                                                    k-data-bound="SearchLawPracticeTypeDataBound"></select>
+                                        </div>
+
+                                        <div class="form-group" style="display:none" id="divPracticeArea">
+                                            <label id="lblPracticeArea" class="label-tmpl">
+                                                {{Labels.PracticeArea}}&nbsp;
+                                            </label>
+                                            <select name="PracticeArea" id="PracticeArea" kendo-combo-box class="select-tmpl" tabindex="11"
+                                                    k-placeholder="'All'"
+                                                    k-data-text-field="'Description'"
+                                                    k-data-value-field="'Id'"
+                                                    k-data-source="PracticeAreaDataSource"></select>
+                                            <!--<span data-for="cityCtrl" class="k-statevalidation-msg"></span>-->
+                                        </div>
+
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label id="lblDisplayIf" class="label-tmpl">{{Labels.DisplayIf}}&nbsp;</label>
+                                            <label class="label-tmpl-radio" style="width:350px">
+                                                <label><input name="DisplayType" type="radio" ng-model="DisplayType" value="E" tabindex="3" ng-disabled="disableLawfirm" />&nbsp;<span id="lblExactMatch" class="span-weight">{{Labels.ExactMatch}}</span>&nbsp;</label>
+                                                <label><input name="DisplayType" type="radio" ng-model="DisplayType" value="B" tabindex="4" ng-disabled="disableLawfirm" />&nbsp;<span id="lblBeginsWith" class="span-weight">{{Labels.Beginswith}}</span>&nbsp;</label>
+                                                <label><input name="DisplayType" type="radio" ng-model="DisplayType" value="C" tabindex="5" ng-disabled="disableLawfirm" />&nbsp;<span id="lblContains" class="span-weight">{{Labels.Contains}}</span></label>
+                                            </label>
+                                        </div>
+                                        <fieldset>
+                                            <legend id="divCaseManagementActivity" class="label-legend" style="padding-left:10px">{{Labels.CaseManagementActivity}}</legend>
+                                            <div class="form-group">
+                                                <label id="lblCaseType" class="label-tmpl">{{Labels.CaseType}}&nbsp;</label>
+                                                <select name="CaseTypeComboBox" id="CaseTypeComboBox" kendo-combo-box class="select-tmpl" tabindex="8"
+                                                        k-placeholder="'All'"
+                                                        k-data-text-field="'Description'"
+                                                        k-data-value-field="'Id'"
+                                                        k-min-length="3"
+                                                        k-data-source="SearchCaseTypeDataSource"
+                                                        k-data-bound="SearchCaseTypeDataBound"></select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label id="lblMinCaseTypeRating" class="label-tmpl">{{Labels.MinCaseTypeRating}}&nbsp;</label><input id="MinCaseTypeRating" type="text" class="k-textbox" tabindex="14" style="margin-left:3px;" />
+                                            </div>
+                                        </fieldset>
+                                        <div class="form-group" style="display:none" id="divdivisionComboBox">
+                                            <label id="lblDivision" class="label-tmpl">{{Labels.lblDivision}}&nbsp;</label>
+                                            <select name="divisionComboBox" id="divisionComboBox" kendo-combo-box class="select-tmpl" tabindex="18"
+                                                    k-placeholder="'All'"
+                                                    k-data-text-field="'DivisionName'"
+                                                    k-data-value-field="'DivisionID'"
+                                                    k-min-length="3"
+                                                    k-data-source="SearchDivisionDataSource"
+                                                    k-data-bound="SearchDivisionDataBound"></select>
+                                        </div>
+                                        <div class="form-group" style="display:none" id="divReginalCounselComboBox">
+                                            <label id="lblRegionalCounsel" class="label-tmpl">{{Labels.ReginalCounsel}}&nbsp;</label>
+                                            <select name="ReginalCounselComboBox" id="ReginalCounselComboBox" kendo-combo-box class="select-tmpl" tabindex="9"
+                                                    k-data-text-field="'text'"
+                                                    k-data-value-field="'value'"
+                                                    k-min-length="3"
+                                                    k-data-source="comboboxModel"></select>
+                                        </div>
+
+                                        <div class="form-group" id="divEmpPracticeArea">
+                                            <label id="lblEmpPracticeArea" class="label-tmpl">{{Labels.EmpPracticeArea}}&nbsp;</label>
+                                            <select name="EmpPracticeArea" id="EmpPracticeArea" kendo-combo-box class="select-tmpl" tabindex="17"
+                                                    k-placeholder="'All'"
+                                                    k-data-text-field="'Description'"
+                                                    k-data-value-field="'Id'"
+                                                    k-min-length="3"
+                                                    k-data-source="EmpPracticeAreaDataSource"></select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <fieldset>
+                                    <legend style="padding-left:10px" class="label-legend">{{JurisLic}}</legend>
+                                    <div class="form-group">
+                                        <label id="lblCountry" class="label-tmpl">{{Labels.Country}}&nbsp;</label>
+                                        <select name="CountryComboBox" id="CountryComboBox" kendo-combo-box class="select-tmpl" tabindex="15"
+                                                k-data-text-field="'Country'"
+                                                k-data-value-field="'CountryID'"
+                                                k-min-length="3"
+                                                k-data-source="SearchCountryDataSource"
+                                                k-data-bound="searchCountryDataBound"></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label id="lblState" class="label-tmpl">{{Labels.State}}&nbsp;</label>
+                                        <select class="select-tmpl" name="stateComboBox" id="stateComboBox"
+                                                kendo-combo-box
+                                                k-data-text-field="'State'"
+                                                k-data-value-field="'StateId'"
+                                                required="required"
+                                                validationmessage="Selection required"
+                                                tabindex="21"></select>
+                                        <span data-for="stateCtrl" class="k-statevalidation-msg"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label id="lblCity" class="label-tmpl">
+                                            {{Labels.City}}&nbsp;
+                                        </label>
+                                        <select class="select-tmpl" name="cityComboBox" id="cityComboBox"
+                                                kendo-combo-box
+                                                k-data-text-field="'City'"
+                                                required="required"
+                                                validationmessage="Selection required"
+                                                tabindex="10" ng-disabled="CityEnabled()"></select>
+                                        <span data-for="cityCtrl" class="k-statevalidation-msg"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label id="lblCourt" class="label-tmpl">{{Labels.Court}}&nbsp;</label>
+                                        <select name="CourtComboBox" id="CourtComboBox" kendo-combo-box class="select-tmpl" tabindex="16"
+                                                k-placeholder="'All'"
+                                                k-data-text-field="'Name'"
+                                                k-data-value-field="'Code'"
+                                                k-min-length="3"
+                                                k-data-source="SearchCourtDataSource"
+                                                k-data-bound="searchCourtDataBound"></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label id="lblFedDistrict" class="label-tmpl">
+                                            {{Labels.FedDistrict}}&nbsp;
+                                        </label>
+                                        <select class="select-tmpl" name="FedDistrictComboBox" id="FedDistrictComboBox"
+                                                kendo-combo-box
+                                                k-data-text-field="'DISTRICT_NAME'"
+                                                k-data-value-field="'DISTRICT_ID'"
+                                                required="required"
+                                                validationmessage="Selection required"
+                                                tabindex="22" ng-disabled="FedDistrict()"></select>
+                                        <span data-for="cityCtrl" class="k-statevalidation-msg"></span>
+                                    </div>
+                                </fieldset>
+                                <button kendo-button type="reset" ng-click="clearFilter()" title="Clear" tabindex="24" style="float: right;width:50px; margin:0px 10px 10px 0px; height:27px"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                <button kendo-button type="submit" ng-click="loadGrid()" title="Search" tabindex="23" style="float: right;width:50px; margin:0px 10px 10px 0px;height:27px"><i class="fa fa-search fa-lg"></i></button>
+                            </div>
+
+                        </div>
+                    </li>
+                </ul>
+                <div ng-show="showMessage" class="center-block badge alert-info">
+                    <span class="h4">
+                        <span class="glyphicon glyphicon-hand-right"></span>
+                        <span id="spnDetermineSearchCriteria">{{Labels.DetermineSearchCriteria}}</span>
+                        <span class="glyphicon glyphicon-search"></span>
+                    </span>
+                </div>
+
+                <div style="margin-top:3px;" ng-show="showDndLabel">
+                    <label id="lblDNUMessage" style="font-weight: 500 !important; color:red">All the firms displayed in 'Red' are tagged as 'Do No Use'</label>
+                </div>
+
+                <div kendo-grid="theLawGrid" id="theLawGrid" class="theLawGrid" k-options="LawLkupGridOptions" ng-show="showLawGrid && !showMessage">
+                    <div k-detail-template>
+                        <div kendo-tabstrip class="Lawyertab-details">
+                            <ul>
+                                <li id="tInformation" class="k-state-active" ng-click="onSelectInformation($event)"><span id="tInformationLabel">{{Labels.Information}}</span></li>
+                                <li id="tApprovedRates" ng-click="onSelectApprovedRates($event)"><span id="tApprovedRatesLabel">{{Labels.ApprovedRates}}</span></li>
+                                <li id="tCredentials" ng-click="onSelectCredentials($event)"><span id="tCredentialsLabel">{{Labels.Credentials}}</span></li>
+                                <li id="tPerfRating" ng-click="onSelectPerfRating($event)"><span id="tPerfRatingLabel">{{Labels.PerformanceRating01}}</span></li>
+                            </ul>
+                            <div>
+                                <div kendo-listview class="lawyerInfo-details" k-template="listViewTemplateLawyerInfo"></div>
+                            </div>
+                            <div>
+                                <div kendo-tabstrip class="Approvedtab-details">
+                                    <ul>
+                                        <li id="liGlobal" class="k-state-active"><span id="liGlobalLabel">{{Labels.Global}}</span></li>
+                                        <li id="liDivision"><span id="liDivisionLabel">{{Labels.Division}}</span></li>
+                                        <li id="liDivisionOffice"><span id="liDivisionOfficeLabel">{{Labels.DivisionOffice}}</span></li>
+                                        <li id="liMatter"><span id="liMatterLabel">{{Labels.Matter}}</span></li>
+                                        <li id="liLOB"><span id="liLOBLabel">{{Labels.LineofBusiness}}</span></li>
+                                    </ul>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerGlobalRatingGrid" class="lawyerGlobalRatingGrid" k-options="lawyerGlobalRatingGridOptions">
+                                        </div>
+                                        <br />
+                                    </div>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerDivisionRatingGrid" class="lawyerDivisionRatingGrid" k-options="lawyerDivisionRatingGridOptions(dataItem)">
+                                        </div>
+                                        <br />
+                                    </div>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerDivisionOffRatingGrid" class="lawyerDivisionOffRatingGrid" k-options="lawyerDivisionOffRatingGridOptions(dataItem)">
+                                        </div>
+                                        <br />
+                                    </div>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerMatterRatingGrid" class="lawyerMatterRatingGrid" k-options="lawyerMatterRatingGridOptions(dataItem)">
+                                        </div>
+                                        <br />
+                                    </div>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerLOBRatingGrid" class="lawyerLOBRatingGrid" k-options="lawyerLOBRatingGridOptions(dataItem)">
+                                        </div>
+                                        <br />
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div>
+                                <div kendo-tabstrip class="credentialstab-details">
+                                    <ul>
+                                        <li id="tEducation" class="k-state-active" ng-click="onSelectEducation($event)"><span id="tEducationLabel">{{Labels.Education}}</span></li>
+                                        <li id="tLicensing" ng-click="onSelectLicensing($event)"><span id="tLicensingLabel">{{Labels.tLicensingLabel}}</span></li>
+                                        <li id="tPracticeArea" ng-click="onSelectPracticeArea($event)"><span id="tPracticeAreaLabel">{{Labels.PracticeAreas}}</span></li>
+                                        <li id="tOther" ng-click="onSelectOther($event)"><span id="tOtherLabel">{{Labels.Other}}</span></li>
+                                    </ul>
+                                    <div kendo-listview class="education-details" k-template="listViewTemplateEducation"></div>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerLicensingGrid" class="lawyerLicensingGrid" k-options="lawyerLicensingGridOptions"></div>
+                                        <br />
+                                    </div>
+                                    <div>
+                                        <br />
+                                        <div kendo-grid id="lawyerPracticeGrid" class="lawyerPracticeGrid" k-options="lawyerPracticeGridOptions"></div>
+                                        <br />
+                                    </div>
+                                    <div kendo-listview class="Other-details" k-template="listViewTemplateOther" data-pull-to-refresh="true"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <br />
+                                <div kendo-grid id="lawyerPerRatingGrid" class="lawyerPerRatingGrid" k-options="lawyerPerRatingGridOptions(dataItem)">
+                                </div>
+                                <br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div kendo-grid="theFirmGrid" id="theFirmGrid" k-options="FirmLkupGridOptions" ng-show="showFirmGrid && !showMessage">
+                    <div k-detail-template>
+                        <div kendo-tabstrip class="tab-details">
+                            <ul>
+                                <li id="lblFirmInformation" class="k-state-active"><span id="lblFirmInformationLabel">{{Labels.FirmInformation}}</span></li>
+                                <li id="lblOfficeInformation"><span id="lblOfficeInformationLabel">{{Labels.OfficeInformation}}</span></li>
+                                <li id="lblFirmPracticeArea"><span id="lblFirmPracticeAreaLabel">{{Labels.FirmPracticeArea}}</span></li>
+                                <li id="lblPerformanceRating"><span id="lblPerformanceRatingLabel">{{Labels.PerformanceRating}}</span></li>
+                                <li id="lblCaseRatingNotes"><span id="lblCaseRatingNotesLabel">{{Labels.CaseRatingNotes}}</span></li>
+                                <li id="lblClientReference"><span id="lblClientReferenceLabel">{{Labels.ClientReference}}</span></li>
+                                <li id="lblTKRate"><span id="lblTKRateLabel">{{Labels.TKRate}}</span></li>
+                            </ul>
+                            <div>
+                                <div kendo-listview class="firmInfo-details" k-template="listViewTemplateFirmInfo"></div>
+                            </div>
+                            <div>
+                                <br />
+                                <div kendo-grid id="{{ 'OffInfoGrid' + dataItem.OfficeId }}" class="OffInfoGrid" k-options="OfficeGridOptions(dataItem)">
+                                    <div k-detail-template>
+                                        <div kendo-tabstrip class="tab-adddetails">
+                                            <ul>
+                                                <li id="liOfficeAddress" class="k-state-active"><span id="liOfficeAddressLabel">{{Labels.OfficeAddress}}</span></li>
+                                            </ul>
+                                            <div>
+                                                <div kendo-listview class="offAddress-details" k-template="listViewTemplateOffAddress">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                            </div>
+                            <div>
+                                <div class="container-fluid k-widget" style="border:none">
+                                    <div class="col-xs-5 col-sm-5">
+                                        <div kendo-listview class="FirmPracticeArea" k-template="listViewTemplateFirmPracticeArea" style="border:none"></div>
+                                    </div>
+                                    <div class="col-xs-7 col-sm-7" style="padding-top:3px;">
+                                        <div class="row">
+                                            <div class="firmPracticeGrid" kendo-grid="firmPracticeGrid" id="firmPracticeGrid" k-options="FirmPracticeGridOptions"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="container-fluid k-widget" style="border:none">
+                                    <div kendo-listview class="performance-details" k-template="listViewTemplatePerformance" style="border:none"></div>
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div kendo-grid id="{{ 'PerRatingGrid' + dataItem.OfficeId}}" class="PerRatingGrid" k-options="PerRatingGridOptions(dataItem)">
+                                                <div k-detail-template>
+                                                    <div kendo-grid id="{{ 'PerRatingGridDetails' +dataItem.OfficeId}}}" class="PerRatingGridDetails" k-options="PerRatingGridDetailsOptions">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">&nbsp;</div>
+                                </div>
+                            </div>
+                            <div>
+                                <br />
+                                <div kendo-grid id="{{ 'CaseRatingGrid' + dataItem.OfficeId }}" class="CaseRatingGrid" k-options="CaseRatingGridOptions(dataItem)">
+                                </div>
+                                <br />
+                            </div>
+                            <div>
+                                <br />
+                                <div kendo-grid id="{{'ClientReferenceGrid'+ dataItem.OfficeId }}" class="ClientReferenceGrid" k-options="ClientReferenceGridOptions(dataItem)">
+                                </div>
+                                <br />
+                                <input kendo-button type="submit" class="menubar-btn light" value="{{Labels.btnAddLabel}}" ng-click="AddContact();" id="btnAdd" style="display:none" />
+                                <br />
+
+                                <div id="divaddclientRefrences" style="display:none">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <label class="label-tmpl requiredFieldLabel" id="lblCompanyName">Client/Company</label>
+                                                <input id="txtCompanyName" type="text" class="k-textbox" name="txtCompanyName"
+                                                       validationmessage="Law firm is required" style="width:20%" maxlength="80" tabindex="1" />
+
+
+                                                <span style="display:none;width:170px" class="k-widget k-tooltip k-tooltip-validation k-invalid-msg field-validation-error" data-for="Lawfirm" data-valmsg-for="Lawfirm" id="spanCompanyName" role="alert"><span class="k-icon k-warning"> </span> Client is required</span>
+                                            </td>
+                                            <td>
+                                                <label class="label-tmpl requiredFieldLabel" id="lblWorks">Types Of Works</label>
+                                                <select name="WorksComboBox" id="WorksComboBox" kendo-combo-box class="select-tmpl" tabindex="2"
+                                                        k-data-text-field="'TYPE_OF_LAW_DESC'"
+                                                        k-data-value-field="'TYPE_OF_LAW_ID'"
+                                                        k-min-length="1"
+                                                        k-filter="'startswith'"
+                                                        k-auto-bind="false"
+                                                        k-data-source="workdataSource"></select>
+                                                <span style="display:none;width:170px" class="k-widget k-tooltip k-tooltip-validation k-invalid-msg field-validation-error" data-for="Lawfirm" data-valmsg-for="Lawfirm" id="spanWorks" role="alert"><span class="k-icon k-warning"> </span>Work is required </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <input type="submit" kendo-button class="menubar-btn light" value="{{Labels.btnsubmit}}" ng-click="SubmitContact()" id="btnsubmit">
+                                                <input type="submit" kendo-button class="menubar-btn light" value="{{Labels.btnCancel}}" ng-click="CancelContact()" id="btnCancel">
+
+                                            </td>
+                                            <td>
+
+                                                <label class="label-tmpl requiredFieldLabel" id="lblContact">Contact</label>
+                                                <input name="Contact" type="text" class="form-control k-textbox" ng-model="MatterStatusInfo.Contact" disabled="disabled" id="txtcontact" />
+                                                <button kendo-button class="directoryBtn k-button" ng-click="SearchDirectory('LFA','txtcontact','');" data-role="button" role="button" aria-disabled="false" tabindex="0">
+                                                    <span class="glyphicon glyphicon-user"></span>
+                                                </button>
+                                                <span style="display:none;width:170px" class="k-widget k-tooltip k-tooltip-validation k-invalid-msg field-validation-error" data-for="Lawfirm" data-valmsg-for="Lawfirm" id="spancontact" role="alert"><span class="k-icon k-warning"> </span>Contact is required </span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <div kendo-listview class="TKrate-details" k-template="listViewTemplateTKRates"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+            </div>
+            <!--<div id="dialog"></div>-->
+            <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+            <div id="dialogTemp"></div>
+            <!--<div id="dlgCollege"></div>-->
+            <div kendo-window="dlgCollege" id="dlgCollege" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+            <div kendo-window="dlgVPApproval" id="dlgVPApproval" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+
+            <div kendo-window="timekeeperDetailWindow" k-width="'60%'" k-height="'50%'"
+                 k-visible="false" k-resizable="false"></div>
+            <div kendo-window="directoryWindow" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false"></div>
+
+            <div kendo-window="viewReportlog" id="viewReportlog" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+            <script id="contactTemplate" type="text/x-kendo-template">
+                <input type="submit" kendo-button value="Delete" ng-bind=dataItem.Company ng-click="DeleteContact(this);">
+            </script>
+            <style>
+                .k-grid #TimeKeepersGrid tr td {
+                    border-bottom: 1px solid #94c0d2;
+                }
+
+                .k-grid #CurrentYearGrid tr td {
+                    border-bottom: 1px solid #94c0d2;
+                }
+
+                .k-grid #PriorYearGrid tr td {
+                    border-bottom: 1px solid #94c0d2;
+                }
+
+                /*.label-legend{
+                font-size:15px !important;
+                color:#003f59 !important;
+                }*/
+
+                .labellegend {
+                    text-align: left !important;
+                    font-weight: 500;
+                    margin-bottom: 5px;
+                    max-width: 246px;
+                    color: #003f59;
+                    font-size: 14px;
+                }
+
+                fieldset {
+                    display: block;
+                    margin-left: -0.75em;
+                    margin-right: 2px;
+                    margin-bottom: 2px;
+                    padding-top: 0.05em;
+                    padding-bottom: 0.025em;
+                    padding-left: 0.75em;
+                    padding-right: 0.75em;
+                    border-radius: 10px 10px;
+                }
+
+                .label-tmpl {
+                    min-width: 160px;
+                    font-weight: 500 !important;
+                }
+
+                .label-tmpl-val {
+                    min-width: 160px;
+                    font-weight: 500 !important;
+                }
+
+                .val {
+                    text-align: left !important;
+                }
+
+                .lawfirm-details {
+                    width: 100%;
+                    overflow: auto;
+                }
+
+                .details_header {
+                    /*background-color: grey;*/
+                }
+
+                .ram {
+                    width: 250% !important;
+                }
+
+                .k-state-selected a {
+                    color: white;
+                }
+
+                .span-weight {
+                    font-weight: 500 !important;
+                }
+
+                .lfred {
+                    color: red;
+                }
+
+                .lfblue {
+                    color: blue;
+                }
+            </style>
+
+
+            <!--*Firm Information Templates -------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateFirmInfo">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="row">
+                            <label id="lblName01" class="label-tmpl">{{Labels.Name01}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:FirmName#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblLawFirmType01" class="label-tmpl">{{Labels.LawFirmType01}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:LawFirmType #</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblServiceArea" class="label-tmpl">{{Labels.ServiceArea}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:ServArea #</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblEBilling01" class="label-tmpl">{{Labels.EBilling01}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:EBilling #</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblWebsite" class="label-tmpl">{{Labels.Website}}:&nbsp;</label>
+                            <a id="hrefLink" class="k-link" ng-click="NewWindow()">#:Website #</a>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="row">
+                            <label id="lblMHRating" class="label-tmpl">{{Labels.MHRating}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:MHRating #</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblCaseManagement01" class="label-tmpl">{{Labels.CaseManagement01}}&nbsp;</label>
+                            <label class="label-tmpl-val">#:CaseMgmt #</label>
+                        </div>
+                        <div class="row" ng-hide="disableLawfirm">
+                            <label id="lblNationalCounsel01" class="label-tmpl">{{Labels.NationalCounsel01}}&nbsp;</label>
+                            <label class="label-tmpl-val">#:NationalCounsel #</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblMHURL" class="label-tmpl">{{Labels.MHURL}}&nbsp;</label>
+                            <label class="label-tmpl-val">#:MH_URL #</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblRegionalCounsel01" class="label-tmpl">{{Labels.RegionalCounsel01}}&nbsp;</label>
+                            <label class="label-tmpl-val">#:RegionalCounsel #</label>
+                        </div>
+                    </div>
+                </div>
+            </script>
+            <!--*End of Firm Information Templates ------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templatePracticeArea">
+                <fieldset>
+                    <legend class="labellegend">{{Labels.lblProfCat}}</legend>
+                    <div class="col-xs-12">
+                        <div class="form-group">
+                            <label id="lblFirmPracPartners" class="label-tmpl">{{Labels.FirmPracPartners}}</label>
+                            <input kendo-numeric-text-box id="txtPartners" name="Partners_NBR" value="#:Partners_NBR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblFirmPracCounsel" class="label-tmpl">{{Labels.FirmPracCounsel}}</label>
+                            <input kendo-numeric-text-box id="txtCounsel" name="Counsel_NBR" value="#:Counsel_NBR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblFirmPracAssociates" class="label-tmpl">{{Labels.FirmPracAssociates}}</label>
+                            <input kendo-numeric-text-box id="txtAssociates" name="Associates_NBR" value="#:Associates_NBR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblFirmPracParalegals" class="label-tmpl">{{Labels.FirmPracParalegals}}</label>
+                            <input kendo-numeric-text-box id="txtParaLegals" name="ParaLegals_NBR" value="#:ParaLegals_NBR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblFirmPracTotal" class="label-tmpl">{{Labels.FirmPracTotal}}</label>
+                            <input kendo-numeric-text-box id="txtTotal" name="Total_Prof_NBR" value="#:Total_Prof_NBR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                        </div>
+                    </div>
+                </fieldset>
+            </script>
+
+            <!--*Performance Rating Templates ---------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templatePerformance">
+                <div class="container-fluid k-widget" style="border:none">
+                    <fieldset>
+                        <legend id="lgndCumulativeRatingforlast" class="labellegend">{{Labels.CumulativeRatingforlast}}&nbsp;50&nbsp;Years</legend>
+                        <div class="col-sm-6 col-md-6">
+                            <label id="lblRating02" class="label-tmpl">{{Labels.Rating02}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:CumRating #</label>
+                            <!--<label id="label-tmpl-valCumRating" class="label-tmpl-valCumRating"></label>-->
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <label id="lblNoofCases" class="label-tmpl">{{Labels.NoofCases}}:&nbsp;</label>
+                            <label class="label-tmpl-val">#:TotalMatterCount #</label>
+                            <!--<label id="label-tmpl-valNoOf" class="label-tmpl-valNoOf"></label>-->
+                        </div>
+                    </fieldset>
+                </div>
+            </script>
+            <!--*End of Performance Rating Templates --------------------------------------------------*-->
+            <!--*Case Rating Templates -------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateCaseRating">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div kendo-grid id="CaseRatingGrid" class="CaseRatingGrid" k-options="CaseRatingGridOptions(dataItem)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">&nbsp;</div>
+                </div>
+            </script>
+            <!--*End of Case Rating Templates --------------------------------------------------*-->
+            <!--*Case Rating Templates -------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateClientReference">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div kendo-grid id="ClientReferenceGrid" class="clientreferencegrid" k-options="ClientReferenceGridOptions(dataItem)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">&nbsp;</div>
+                </div>
+            </script>
+            <!--*End of Case Rating Templates --------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateoffCompRateInfo">
+                <div class="row">
+                    <label class="label-tmpl">Composite Rate:</label>
+                    <label class="label-tmpl-val">#:CompositeRate#</label>
+                </div>
+            </script>
+            <!--*Office Address Templates ---------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateOffAddress">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="row">
+                            <label id="lblOfficeAddress1" class="label-tmpl">{{Labels.Address1}}:</label>
+                            <label class="label-tmpl-val">#:ADDRESS1#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeCity01" class="label-tmpl">{{Labels.City01}}:</label>
+                            <label class="label-tmpl-val">#:City#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficePostalCode" class="label-tmpl">{{Labels.PostalCode}}:</label>
+                            <label class="label-tmpl-val">#:PostalCd#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeEmailAddress" class="label-tmpl">{{Labels.EmailAddress}}:</label>
+                            <!--<label class="label-tmpl-val">#:EmailAddress#</label>-->
+                            <a id="hrefEALink" class="k-link" ng-click="SendEmail()">#:EmailAddress#</a>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficePrimaryContact" class="label-tmpl">{{Labels.PrimaryContact}}:</label>
+                            <label class="label-tmpl-val">#:(FirstName?FirstName:'')##:(MiddleInitial?', '+MiddleInitial:'')##:(LastName?', '+LastName:'')#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeAdditionalContact" class="label-tmpl">{{Labels.AdditionalContact}}:</label>
+                            <label class="label-tmpl-val">#:(AddnlFirstName?AddnlFirstName:'')##:(AddnlMiddleInitial?', '+AddnlMiddleInitial:'')##:(AddnlLastName?', '+AddnlLastName:'')#</label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="row">
+                            <label id="lblOfficeAddress2" class="label-tmpl">{{Labels.Address2}}:</label>
+                            <label class="label-tmpl-val">#:ADDRESS2#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeStateCode" class="label-tmpl">{{Labels.StateCode}}:</label>
+                            <label class="label-tmpl-val">#:StateCd#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficePhone" class="label-tmpl">{{Labels.Phone}}:</label>
+                            <label class="label-tmpl-val">#:PhoneNO#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeTaxId" class="label-tmpl">{{Labels.TaxId}}:</label>
+                            <label class="label-tmpl-val">#:TaxIDField#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficePrimaryContEmail" class="label-tmpl">{{Labels.PrimaryContEmail}}:</label>
+                            <!--<label class="label-tmpl-val">#:EmpEmail#</label>-->
+                            <a id="hrefPCELink" class="k-link" ng-click="SendEmail()">#:EmpEmail#</a>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeAdditionalContEmail" class="label-tmpl">{{Labels.AdditionalContEmail}}:</label>
+                            <!--<label class="label-tmpl-val">#:AddnlEmpEmail#</label>-->
+                            <a id="hrefACELink" class="k-link" ng-click="SendEmail()">#:AddnlEmpEmail#</a>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="row">
+                            <label id="lblOfficeAddress3" class="label-tmpl">{{Labels.Address3}}:</label>
+                            <label class="label-tmpl-val">#:ADDRESS3#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeCountryCode" class="label-tmpl">{{Labels.CountryCode}}:</label>
+                            <label class="label-tmpl-val">#:CountryCd#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeFax" class="label-tmpl">{{Labels.Fax}}:</label>
+                            <label class="label-tmpl-val">#:FaxNo#</label>
+                        </div>
+                        <div class="row">
+                            <label id="lblOfficeCurrentRate" class="label-tmpl">{{Labels.CurrentRate}}:</label>
+                            <label class="label-tmpl-val">#:CurrentRate#</label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div kendo-listview class="offCompRateInfo" k-template="listViewTemplateoffCompRateInfo" style="border:none"></div>
+                    </div>
+                    <div class="col-xs-12">&nbsp;</div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div kendo-grid id="DivisionDetailsGrid" class="DivisionDetailsGrid" k-options="DivisionDetailsGridOptions" style="display:none">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">&nbsp;</div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div style="padding:5px;">
+                            <div class="row">
+                                <label id="lblOfficeTimeKeepers" class="label-tmpl">Timekeeper</label>
+                            </div>
+                            <div class="row">
+                                <div kendo-grid id="TimeKeepersGrid" class="TimeKeepersGrid" k-options="TimeKeepersGridOptions">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div style="padding:5px;">
+                            <div class="row" id="lblCurrentYearGrid" style="display:none">
+                                <label id="lblOfficeCurrentYear" class="label-tmpl">{{Labels.CurrentYear}}:</label>
+                            </div>
+                            <div class="row">
+                                <div kendo-grid id="CurrentYearGrid" class="CurrentYearGrid" k-options="CurrentYearGridOptions" style="display:none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div style="padding:5px;">
+                            <div class="row" id="lblPriorYearGrid" style="display:none">
+                                <label id="lblOfficePriorYear" class="label-tmpl">{{Labels.PriorYear}}:</label>
+                            </div>
+                            <div class="row">
+                                <div kendo-grid id="PriorYearGrid" class="PriorYearGrid" k-options="PriorYearGridOptions" style="display:none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row clearfix">&nbsp;</div>
+                    <div class="row clearfix">&nbsp;</div>
+                </div>
+            </script>
+            <!--*End of Office Address Templates --------------------------------------------------*-->
+            <!--*Lawyer Information Templates -------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateLawyerInfo">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <fieldset>
+                        <legend id="lgndLawyerInformation" class="labellegend">{{Labels.LawyerInformation}}</legend>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="row">
+                                <label id="lblLawyer01" class="label-tmpl">{{Labels.Lawyer01}}:</label>
+                                <label class="label-tmpl-val">#:(FirstName?FirstName:'')##:(MiddleInitial?', '+MiddleInitial:'')##:(LastName?', '+LastName:'')#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblBillingId" class="label-tmpl">{{Labels.BillingId}}:</label>
+                                <label class="label-tmpl-val">#:EmployeeCd#</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-8">
+                            <div class="row">
+                                <label id="lblLawyerFirm" class="label-tmpl">{{Labels.Firm}}:</label>
+                                <label class="label-tmpl-val">#:CompanyName#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblProfessionalCategory" class="label-tmpl">{{Labels.ProfessionalCategory}}:</label>
+                                <label class="label-tmpl-val">#:TimekeeperCategoryDesc #</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend id="lgndLawyerContact" class="labellegend">{{Labels.LawyerContact}}</legend>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="row">
+                                <label id="lblLawyerAddress1" class="label-tmpl">{{Labels.Address1}}:</label>
+                                <label class="label-tmpl-val">#:ADDRESS1#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerAddress2" class="label-tmpl">{{Labels.Address2}}:</label>
+                                <label class="label-tmpl-val">#:ADDRESS2#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerAddress3" class="label-tmpl">{{Labels.Address3}}:</label>
+                                <label class="label-tmpl-val">#:ADDRESS3#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerCity01" class="label-tmpl">{{Labels.City01}}:</label>
+                                <label class="label-tmpl-val">#:City#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerStateProvince" class="label-tmpl">{{Labels.StateProvince}}:</label>
+                                <label class="label-tmpl-val">#:StateCd#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerPostalCode" class="label-tmpl">{{Labels.PostalCode}}:</label>
+                                <label class="label-tmpl-val">#:PostalCd#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerCountry01" class="label-tmpl">{{Labels.Country01}}:</label>
+                                <label class="label-tmpl-val">#:CountryCd#</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-8">
+                            <div class="row">
+                                <label id="lblLawyerPhone" class="label-tmpl">{{Labels.Phone}}:</label>
+                                <label class="label-tmpl-val">#:PhoneNo#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerFax" class="label-tmpl">{{Labels.Fax}}:</label>
+                                <label class="label-tmpl-val">#:FaxNo#</label>
+                            </div>
+                            <div class="row">
+                                <label id="lblLawyerEmailAddress" class="label-tmpl">{{Labels.EmailAddress}}:</label>
+                                <a id="hrefLEALink" class="k-link" ng-click="SendEmail()">#:EmailAddress#</a>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </script>
+            <!--*End of Lawyer Information Templates ------------------------------------------------*-->
+            <!--*Firm Education Templates -------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateEducationInfo">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12 form-group" style="padding-top:10px;">
+                        <button id="btnEduSave" class="k-button" data-toggle="tooltip" ng-show="disableLawfirm" ng-click="btnEduSave($event)" title="Save" kendo-button style="float: left; margin:0px 15px 0px 0px;">
+                            Save
+                        </button>
+                    </div>
+                    <div class="container-fluid k-widget">
+                        <fieldset>
+                            <legend id="lgndUndergraduate" class="labellegend">{{Labels.Undergraduate}}</legend>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblUgSchool" class="label-tmpl">{{Labels.UgSchool}}:</label>
+                                    <input type="text" class="k-textbox" id="txtUGSchool" name="UNDERGRADUATE_SCHOOL" value="#:UNDERGRADUATE_SCHOOL#" ng-disabled="true" style="width:50%;">
+                                    <button kendo-button id="btnUG" ng-click="SearchCollege($event,'OTHER','UG')" ng-show="disableLawfirm" style="width:50px;"><i class="fa fa-search fa-lg"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblUgYear" class="label-tmpl">{{Labels.UgYear}}:</label>
+                                    <input kendo-numeric-text-box id="txtUGYear" name="UNDERGRADUATE_YEAR" value="#:UNDERGRADUATE_YEAR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblUgDegree" class="label-tmpl">{{Labels.UgDegree}}:</label>
+                                    <input type="text" class="k-textbox" id="txtUGDegree" name="UNDERGRADUATE_DEGREE" value="#:UNDERGRADUATE_DEGREE#" ng-disabled="!disableLawfirm">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblUgMajorHonors" class="label-tmpl">{{Labels.UgMajorHonors}}:</label>
+                                    <input type="text" class="k-textbox" id="txtUGDesc" name="UNDERGRADUATE_ADDITIONAL_DESC" value="#:UNDERGRADUATE_ADDITIONAL_DESC#" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend id="lgndLaw" class="labellegend">{{Labels.Law}}</legend>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblLawSchool" class="label-tmpl">{{Labels.LawSchool}}:</label>
+                                    <input type="text" class="k-textbox" id="txtLawSchool" name="LAW_SCHOOL" value="#:LAW_SCHOOL#" ng-disabled="true" style="width:50%;">
+                                    <button kendo-button id="btnLaw" ng-click="SearchCollege($event,'LAW','')" ng-show="disableLawfirm" style="width:50px;"><i class="fa fa-search fa-lg"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblLawYear" class="label-tmpl">{{Labels.LawYear}}:</label>
+                                    <input kendo-numeric-text-box id="txtLawYear" name="LAW_YEAR" value="#:LAW_YEAR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblLawDegree" class="label-tmpl">{{Labels.LawDegree}}:</label>
+                                    <input type="text" class="k-textbox" id="txtLawDegree" name="LAW_DEGREE" value="#:LAW_DEGREE#" ng-disabled="!disableLawfirm">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblLawMajorHonors" class="label-tmpl">{{Labels.LawMajorHonors}}:</label>
+                                    <input type="text" class="k-textbox" id="txtLawDesc" name="LAW_ADDITIONAL_DESC" value="#:LAW_ADDITIONAL_DESC#" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend id="lgndGraduate" class="labellegend">{{Labels.Graduate}}</legend>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblG1School" class="label-tmpl">{{Labels.G1School}}:</label>
+                                    <input type="text" class="k-textbox" id="txtGrad1School" name="GRADUATE1_SCHOOL" value="#:GRADUATE1_SCHOOL#" ng-disabled="true" style="width:50%;">
+                                    <button kendo-button id="btnGrad1" ng-click="SearchCollege($event,'OTHER','GRAD1')" ng-show="disableLawfirm" style="width:50px;"><i class="fa fa-search fa-lg"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblG1Year" class="label-tmpl">{{Labels.G1Year}}:</label>
+                                    <input kendo-numeric-text-box id="txtGrad1Year" name="GRADUATE1_YEAR" value="#:GRADUATE1_YEAR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblG1Degree" class="label-tmpl">{{Labels.G1Degree}}:</label>
+                                    <input type="text" class="k-textbox" id="txtGrad1Degree" name="GRADUATE1_DEGREE" value="#:GRADUATE1_DEGREE#" ng-disabled="!disableLawfirm">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblG1MajorHonors" class="label-tmpl">{{Labels.G1MajorHonors}}:</label>
+                                    <input type="text" class="k-textbox" id="txtGrad1Desc" name="GRADUATE1_ADDITIONAL_DESC" value="#:GRADUATE1_ADDITIONAL_DESC#" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend id="lgndGraduate2" class="labellegend">{{Labels.Graduate2}}</legend>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblG2School" class="label-tmpl">{{Labels.G2School}}:</label>
+                                    <input type="text" class="k-textbox" id="txtGrad2School" name="GRADUATE2_SCHOOL" value="#:GRADUATE2_SCHOOL#" ng-disabled="true" style="width:50%;">
+                                    <button kendo-button id="btnGrad2" ng-click="SearchCollege($event,'OTHER','GRAD2')" ng-show="disableLawfirm" style="width:50px;"><i class="fa fa-search fa-lg"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblG2Year" class="label-tmpl">{{Labels.G2Year}}:</label>
+                                    <input kendo-numeric-text-box id="txtGrad2Year" name="GRADUATE2_YEAR" value="#:GRADUATE2_YEAR#" k-min="0" k-max="10000" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label id="lblG2Degree" class="label-tmpl">{{Labels.G2Degree}}:</label>
+                                    <input type="text" class="k-textbox" id="txtGrad2Degree" name="GRADUATE2_DEGREE" value="#:GRADUATE2_DEGREE#" ng-disabled="!disableLawfirm">
+                                </div>
+                                <div class="form-group">
+                                    <label id="lblG2MajorHonors" class="label-tmpl">{{Labels.G2MajorHonors}}:</label>
+                                    <input type="text" class="k-textbox" id="txtGrad2Desc" name="GRADUATE2_ADDITIONAL_DESC" value="#:GRADUATE2_ADDITIONAL_DESC#" ng-disabled="!disableLawfirm">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </script>
+            <!--*End of Education Information Templates ------------------------------------------------*-->
+            <!--*End of Lawyer Other Templates ------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templaterOtherInfo">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <button id="btnOthersSave" class="k-button" data-toggle="tooltip" ng-show="disableLawfirm" ng-click="btnOthersSave($event)" title="Save" kendo-button style="float: left; margin:0px 15px 0px 0px;">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <label id="lblHonorsPublicationsOfficesHeld" class="label-tmpl">{{Labels.HonorsPublicationsOfficesHeld}}:</label>
+                            <textarea name="txtHonors" id="txtHonors" ng-model="attorney_additional_data" type="text" style="width:80%" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4" ng-disabled="!disableLawfirm"></textarea>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <label id="lblComments" class="label-tmpl">{{Labels.Comments}}:</label>
+                            <textarea name="txtAttComments" id="txtAttComments" ng-model="attorney_additional_dataComments" type="text" style="width:80%" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4" ng-disabled="!disableLawfirm"></textarea>
+                        </div>
+                        <br />
+                    </div>
+                </div>
+            </script>
+            <!--*End of Lawyer Other Templates ------------------------------------------------*-->
+            <!--*Firm TK Rate Templates -------------------------------------------------------*-->
+            <script type="text/x-kendo-tmpl" id="templateTKRates">
+                <div class="container-fluid k-widget" style="padding-top:10px;">
+                    <div class="col-xs-12 col-sm-1">
+                    </div>
+                    <div class="col-xs-12 col-sm-5">
+                        <div style="padding:5px;">
+                            <div class="row">
+                                <label id="lblFirmOffice" class="label-tmpl">Firm Office</label>
+                                <select name="LawFirmOfficeComboBox" id="LawFirmOfficeComboBox" kendo-combo-box class="select-tmpl" tabindex="1"
+                                        k-data-text-field="'OfficeName'"
+                                        k-data-value-field="'OfficeId'"
+                                        k-min-length="3"
+                                        k-data-source="FirmOfficeSource"
+                                        ></select>
+                            </div>
+                            <div class="row">&nbsp;</div>
+                            <div class="row">
+                                <label id="lblCompositeRate" class="label-tmpl">Composite Rate</label>
+                                <input id="tkCompositeRate" type="text" name="tkCompositeRate" ng-disabled="true"  class="k-textbox" tabindex="14" style="margin-left:0px;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-5">
+                        <div style="padding:5px;">
+                            <div class="row">
+                                <div kendo-grid id="TKRateGrid" class="TKRateGrid" k-options="TKRateGridOptions(dataItem.OfficeId)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-1">
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div kendo-grid id="TKDetailsGrid" class="TKDetailsGrid" k-options="TKDetailsGridOptions(dataItem.OfficeId)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">&nbsp;</div>
+                </div>
+            </script>
+            <!--*End of Firm TK Rate Templates --------------------------------------------------*-->
+
+        </form>
+    </div>
+</div>
+<script type="text/x-kendo-tmpl" id="templatePrimaryContact">
+    <div class="form-group">
+        <label ng-hide="true" id="lblContact"></label>
+        <input name="Contact" type="text" class="form-control k-textbox" disabled="disabled" id="txtcontact" />
+        <button kendo-button class="directoryBtn k-button" ng-click="SearchDirectory('LFA','txtcontact','');" data-role="button" role="button" aria-disabled="false" tabindex="0">
+            <span class="glyphicon glyphicon-user"></span>
+        </button>
+        <button kendo-button id="ContactRmBtn" class="directoryBtn" ng-click="UnAssignContact()" title="Un-assign contact" tabindex="22">
+            <span class="glyphicon glyphicon-remove"></span>
+        </button>
+    </div>
+</script>

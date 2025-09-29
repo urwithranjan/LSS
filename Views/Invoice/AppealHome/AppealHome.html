@@ -1,0 +1,97 @@
+﻿<div class="panel" ng-cloak lss-page pageName="APHOM">
+    <div class="panel">
+        <div ng-controller="AppealHomeCtrl">
+            <!--<div class="h3 form-group col-md-12" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;"><label id="lblAppealHomeTitle">{{Labels.AppealHomeTitle}}</label></div>-->
+
+            <div id="lblScreenTitle" class="page-title h3 fixed" style="padding-top:2px;padding-bottom:2px;">
+                <span style="margin-right:25px;float: left;margin-top: 8px;">{{Labels.AppealHomeTitle}}</span>
+                <ul class="nav menu-scroll">
+                    <li>
+                        <button id="btnAppealText12" class="menubar-btn-small" ng-click="AppealInvoice()" title="{{Labels.lblAppeal}}" ng-disabled="!IsInvoiceSelected" tabindex="1" ng-cloak>
+                            <i class="mdi mdi-flip-h mdi-gavel mdicolor"></i>
+                        </button>
+                        <button id="btnCancelAppealText12" class="menubar-btn-small" ng-click="CancelAppeal()" title="{{Labels.lblCancelAppeal}}" tabindex="2" ng-disabled="!IsInvoiceSelected" ng-cloak>
+                            <i class="mdi mdi-cancel mdi-flip-h mdicolor"></i>
+                            <!--<i class="mdicolor fa fa-gavel appealdoc "></i>-->
+                        </button>
+                        <button id="btnReleaseLock12" ng-click="ReleaseLock()" class="menubar-btn-small" tabindex="3" ng-disabled="!IsInvoiceSelected" ng-cloak title="{{Labels.lblAppealRelease}}">
+                            <i class="mdi mdi-flip-h mdi-lock-open mdicolor"></i>
+                        </button>
+                        <button id="lblSearchInvoiceText12" class="menubar-btn-small" ng-disabled="IsInvoiceSearch" title="{{Labels.lblAppealSearInv}}" ng-click="ShowSearchPanel()" tabindex="4" ng-cloak>
+                            <!--<span class="k-icon k-i-search"></span>{{Labels.SearchInvoiceText}}-->
+                            <i class="mdi mdi-magnify mdicolor"></i>
+                            <!--<i class="mdicolor mdi mdi-file-document"></i>-->
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <form name="frmAppealHome" novalidate ng-key-pressed style="margin-top: 37px;">
+                <!--<div class="menubar-panel" id="menuBarPanelDesktop1" style="margin-top: -3px;margin-bottom: 0px;">
+                    <nav class="clearfix menu-scroll-wrapper" style="height:35px;overflow:hidden;">
+                        
+                    </nav>
+                </div>-->
+
+                <div class="form-group col-md-12" style="padding-right:0px;padding-left:0px;margin-bottom:5px;" ng-show="ShowSearchIndicator">
+                    <ul id="searchCriteriaPanelBar" kendo-panel-bar>
+                        <li id="SearchPanel" class="k-state-active" ng-cloak>
+                            <label id="lblSearchCriteria" style="margin-bottom:0px;">{{Labels.SearchCriteria}}</label>
+                            <div class="container-fluid">
+                                <div class="form-group" style="padding-left:20px;margin-top: -10px;">
+                                    <div class="row">&nbsp;</div>
+                                    <div class="row">
+                                        <select id="SearchCriteria" name="SearchCriteria" kendo-combo-box k-data-source="SearchCriteriaDataSource"
+                                                k-data-text-field="'InvoiceSearchCriteriaDesc'" k-data-value-field="'InvoiceSearchCriteriaID'" ng-model="SearchCriteria"
+                                                k-min-length="3" k-placeholder="'Select'" tabindex="5" ng-cloak ng-change="Criteria_OnChange()"></select>
+                                        <input id="SearchValue" type="text" class="k-textbox" tabindex="6" ng-cloak ng-model="SearchValue" ng-change="SearchValue_OnChange()" />&nbsp;&nbsp;&nbsp;
+                                        <button id="btnSearchButtonText" title="Search" kendo-button style="width:50px; margin:10px 10px 10px 0px; height:27px" ng-click="SearchInvoice()" tabindex="7" ng-cloak ng-disabled="DisableSearchButton">
+                                            <i class="fa fa-search fa-lg"></i>
+                                        </button>
+                                        <button id="btnClearButtonText" title="Clear" style="width:50px; margin:10px 10px 10px 0px; height:27px" kendo-button ng-click="ClearSearchCriteria()" tabindex="8" ng-cloak>
+                                            <i class="mdi mdi-18px saveclass mdi-filter-remove"></i>
+                                        </button>
+                                        <label class="label-validation-error" ng-show="showErrorMsg">Only Numeric values are allowed for Invoice Id & Matter Id</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="form-group col-md-12" style="padding-right:0px;padding-left:0px;">
+                    <div>
+                        <div class="form-group" ng-init="chkProcess = 'A'">
+                            <input type="radio" value="A" name="chkProcess" id="chkSubmission" ng-model="chkProcess" class="k-radio" />
+                            <label class="k-radio-label" for="chkSubmission" style="padding-top:3px; padding-right:20px; font-weight: 500 !important;">{{Labels.lblApplReviewPending}}</label>
+                            <input type="radio" value="R" name="chkProcess" id="chkApproval" ng-model="chkProcess" class="k-radio" />
+                            <label class="k-radio-label" for="chkApproval" style="padding-top:3px; font-weight: 500 !important;">{{Labels.lblApplReviewProcess}}</label>
+                        </div>
+                        <div kendo-grid="AppealHomeGrid" id="appealGrid" k-options="AppealGridOptions" ng-show="ShowAppealHomeGrid"></div>
+                        <div kendo-grid="AppealReviewGrid" id="appealReviewGrid" k-options="AppealReviewGridOptions" ng-show="!ShowAppealHomeGrid"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!--<div id="dialog"></div>-->
+        <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+             k-visible="false" k-resizable="false" k-modal="true">
+        </div>
+
+    </div>
+</div>
+<style>
+    .label-validation-error {
+        text-align: left;
+        color: red;
+    }
+
+    .k-state-selected a {
+        color: white;
+    }
+    /*.menubar-btn-small {
+        padding-bottom: 4px !important;
+    }*/
+</style>
+
+<script src="Scripts/Controllers/AppealHomeController.js"></script>
+

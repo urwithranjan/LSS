@@ -1,0 +1,17 @@
+﻿<div class="container-fluid k-widget" style="padding-top:10px;" ng-cloak lss-page pageName="PLITH">
+    <div ng-controller="SelectClonesCtrl" style="font-size: 12px;">
+        <div class="menubar-panel"></div>
+        <form name="formClonedMatters" novalidate ng-key-pressed>
+            <div class="col-md-12" style="margin-bottom:4px;">
+                <button id="btnApply1" data-toggle="tooltip" ng-click="Apply($event)" title="Copy and Close" class="k-button" style="margin:0px 15px 0px 0px;">
+                    <i class="fa fa-check-circle fa-lg"></i>
+                </button>
+            </div>
+            <div class="col-md-12" style="margin-bottom:4px;">
+                <div kendo-grid="gridClonedMatters" k-options="gridOptionsClonedMatters" id="gridClonedMatters"></div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/MatterInfo/SelectClonesController.js"></script>
+

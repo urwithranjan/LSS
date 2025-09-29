@@ -1,0 +1,137 @@
+﻿<script src="Scripts/Controllers/ClaimDepartmentController.js"></script>
+<div class="panel" lss-page pageName="ECDEP">
+    <div id="lblClaimTitle" class="popup-mpageTitle" ng-cloak></div>
+    <div id="claimDepReportDiv" ng-controller="ClaimDeptCtrl" class="container-fluid k-widget m-matter-side-margins" style="padding-top:2px; height:auto">
+        <div class="menubar-panel"></div>
+        <div class="form-group">
+            <button id="btnNewVersion" data-toggle="tooltip" title={{Labels.lblClaimDeptNewVers}} class="menubar-btn-small" ng-click="CreateNewVersion()" tabindex="9" ng-cloak>
+                <i class="mdi mdi-plus-circle mdicolor1 "></i>
+            </button>
+            <button id="btnSave" data-toggle="tooltip" title={{Labels.lblClaimDeptSave}} class="menubar-btn-small" ng-click="SaveDispositions()" tabindex="10" ng-cloak>
+                <i class="mdi mdi-content-save mdicolor1"></i>
+            </button>
+            <button id="butClose" data-toggle="tooltip" title={{Labels.lblClaimDeptClose}} class="menubar-btn-small" ng-click="CloseMethod()" tabindex="11" ng-cloak>
+                <i class="mdi mdi-arrow-up mdicolor1"></i>
+            </button>
+
+            <button id="btnAddNote1" class="menubar-btn-small" title="Add Note" ng-click="addNotesBtn()">
+                <i class="mdi mdi-file-plus mdicolor1"></i>
+            </button>&nbsp;
+        </div>
+        <span id="sClaimInfo" style="font-weight: 500!important;">Key evaluation amounts are entered and updated on this page.</span>
+        <style>
+            .label-tmplReserve {
+                text-align: left !important;
+                width: 50px;
+                display: inline-block;
+            }
+
+            label {
+                font-weight: 500 !important;
+            }
+
+            legend {
+                font-size: 15px !important;
+                color: #003f59 !important;
+            }
+        </style>
+
+        <div class="k-widget k-content light light1" style="padding:5px; margin-left: 0px; text-align:right; margin-bottom: 0px; margin-right: 0px; " ng-cloak>
+            <label id="lblSubmissionStatus" name="lblSubmissionStatus" ng-bind="SubmissionStatusVal"></label>
+        </div>
+        <div id="panelClaimantInformation" class="k-content col-sm-4 lightborder " style="padding-top: 10px; border-style: solid; border-width: thin; font-size:12px;">
+            <div id="divClaimantInformation" class="k-widget light light1" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px;" ng-cloak>
+                {{Labels.ClaimantInformation}}
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label id="lblClaimant" ng-cloak>{{Labels.Claimant}}&nbsp; &nbsp;</label>
+                <select name="ClaimantComboBox" id="ClaimantComboBox" kendo-combo-box class="select-tmpl" tabindex="1" style="width:250px"
+                        k-data-text-field="'ClaimantName'"
+                        k-data-value-field="'RecDispId'"
+                        k-min-length="3">
+                </select>
+            </div>
+            <div class="k-content col-sm-6 col-lg-4" style="padding-top: 10px; padding-right: initial; padding-left: 5px;">
+                <fieldset>
+                    <legend id="divReserves" style="padding-left:10px;font-size:12px !important">{{Labels.Reserves}}</legend>
+                    <div class="form-group" style="padding-left:10px" ng-hide="parentCompanyhiden">
+                        <label class="label-tmpl" id="lblExpenses" ng-cloak>{{Labels.lblExpenses}}&nbsp;</label><label id="lblClaimExpenses" name="lblClaimExpenses" ng-bind="ClaimExpenses"></label>
+                    </div>
+                    <div class="form-group" style="padding-left:10px" ng-hide="parentCompanyhiden">
+                        <label class="label-tmpl" id="lblIndemnity" ng-cloak>{{Labels.Indemnity}}&nbsp;</label><label id="lblIndemnityVal" name="lblIndemnityVal" ng-bind="IndemnityVal"></label>
+                    </div>
+                    <div class="form-group" style="padding-left:10px" ng-hide="parentCompanySocietyitemHiden">
+                        <label class="label-tmplReserve" id="lblBI" ng-cloak>BI:&nbsp;</label><input id="txtBI" name="txtBI" kendo-numeric-text-box k-options="options" k-spinners="false" k-ng-model="BI" tabindex="2" style="width:100px" />
+                        <label class="label-tmplReserve" id="lblPD" ng-cloak>&nbsp;PD:&nbsp;</label><input id="txtPD" name="txtPD" kendo-numeric-text-box k-options="options" k-spinners="false" k-ng-model="PD" tabindex="3" style="width:100px" />
+                    </div>
+                    <div class="form-group" style="padding-left:10px" ng-hide="parentCompanySocietyitemHiden">
+                        <label class="label-tmplReserve" id="lblMED" ng-cloak>MED:&nbsp;</label><input id="txtMED" name="txtMED" kendo-numeric-text-box k-options="options" k-ng-model="Med" k-spinners="false" tabindex="4" style="width:100px" />
+                        <label class="label-tmplReserve" id="lblOTHER" ng-cloak>&nbsp;OTHER:&nbsp;</label><input id="txtOTHER" name="txtOTHER" kendo-numeric-text-box k-options="options" k-ng-model="Other" k-spinners="false" tabindex="5" style="width:100px" />
+                    </div>
+                </fieldset>
+            </div>
+            <div class="k-content col-sm-6 col-lg-7" style="padding-top: 10px; padding-left: 5px; padding-right: initial; margin-bottom:2px;">
+                <fieldset>
+                    <legend id="divRecDisposition" style="padding-left:10px;font-size:12px !important">{{Labels.RecommendedDisposition}}</legend>
+                    <div class="form-group body" style="padding-left:10px;">
+                        <label id="lblDispos" class="ng-binding">{{Labels.lblDispos}}&nbsp;</label>
+                        <select name="DispositionComboBox" id="DispositionComboBox" kendo-combo-box class="select-tmpl" tabindex="6"
+                                k-data-text-field="'Description'"
+                                k-data-value-field="'Id'"
+                                k-min-length="3" style="width:180px"></select>
+                    </div>
+                    <div class="form-group" style="padding-left: 10px;">
+                        <label class="label-tmpl" id="lblRecRange">{{Labels.RecommendedRange}}&nbsp; &nbsp;</label>
+                        <input id="txtMin" name="txtMin" style="width:140px" kendo-numeric-text-box k-options="options" k-min="0" k-max="1000000000000" k-ng-model="MinVal" tabindex="7" style="width:100px" />&nbsp;<label class="label-tmpl" id="lblMin" style="width:45px;">{{Labels.Min}}</label>
+                        &nbsp;<input id="txtMax" name="txtMax" style="width:140px" kendo-numeric-text-box k-options="options" k-ng-model="MaxVal" k-min="0" k-max="1000000000000" tabindex="8" style="width:100px" />&nbsp;<label class="label-tmpl" id="lblMax" style="width:10px;">{{Labels.Max}}</label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="k-content col-sm-4 lightborder" style="padding-top: 10px; border-style: solid; border-width: thin;">
+            <div id="divLegalCostToDate" class="k-widget light light1" style="padding: 10px; font-size:12px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; " ng-cloak>
+                {{Labels.LegalCostToDate}}
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblLCFees" ng-cloak>{{Labels.Fees}}&nbsp;</label><label id="lblLCFeesVal" name="lblLCFeesVal" ng-bind="LFeesVal"></label>
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblLCExpenses" ng-cloak>{{Labels.Expenses}}&nbsp;</label><label id="lblLCExpenseVal" name="lblLCExpenseVal" ng-bind="LExpenseVal"></label>
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblLCTotal" ng-cloak>{{Labels.Total}}&nbsp;</label><label id="lblLCTotalVal" name="lblLCTotalVal" ng-bind="LTotalVal"></label>
+            </div>
+        </div>
+        <div class="k-content col-sm-4 lightborder" style="padding-top: 10px; border-style: solid; border-width: thin;">
+            <div id="divUnspentLegalBudget" class="k-widget light light1" style="padding: 10px;  font-size:12px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px;" ng-cloak>
+                {{Labels.UnspentLegalBudget}}
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblLBFees" ng-cloak>{{Labels.lblLBFees}}&nbsp;</label><label id="lblLBFeesVal" name="lblLBFeesVal" ng-bind="BFeesVal"></label>
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblLBExpenses" ng-cloak>{{Labels.lblLBExpenses}}&nbsp;</label><label id="lblLBExpenseVal" name="lblLBExpenseVal" ng-bind="BExpenseVal"></label>
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblLBTotal" ng-cloak>{{Labels.lblLBTotal}}&nbsp;</label><label id="lblLBTotalVal" name="lblLBTotalVal" ng-bind="BTotalVal"></label>
+            </div>
+        </div>
+        <div class="k-content col-sm-3 lightborder" style="padding-top: 10px; border-style: solid; border-width: thin; width:440px">
+            <div id="divUnauditedFeesandExpenses" class="k-widget light light1" style="padding: 10px; font-size:12px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; " ng-cloak>
+                {{Labels.UnauditedFeesandExpenses}}
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblFEFees" ng-cloak>{{Labels.lblFEFees}}&nbsp;</label><label id="lblFEFeesVal" name="lblFEFeesVal" ng-bind="UAFeesVal"></label>
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblFEExpenses" ng-cloak>{{Labels.lblFEExpenses}}&nbsp;</label><label id="lblFEExpenseVal" name="lblFEExpenseVal" ng-bind="UAExpenseVal"></label>
+            </div>
+            <div class="form-group body" style="padding-left:10px">
+                <label class="label-tmpl" id="lblFETotal" ng-cloak>{{Labels.lblFETotal}}&nbsp;</label><label id="lblFETotalVal" name="lblFETotalVal" ng-bind="UATotalVal"></label>
+            </div>
+        </div>
+    </div>
+    <div kendo-window="addNotesDialog" id="addNotesDialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+</div>

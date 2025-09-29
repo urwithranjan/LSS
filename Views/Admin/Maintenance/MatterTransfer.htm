@@ -1,0 +1,24 @@
+﻿<div lss-page pageName="MTRAN">
+    <div ng-controller="MatterTransferCtrl" class="col-xs-12">
+        <label id="lblMatterTransferMsg">{{Labels.MatterTransferMsg}}</label>
+
+        <div class="main-area">
+            <label id="lblDivision" style="width:90%;">{{Labels.DivisionLbl}}</label>
+            <select id="division" kendo-combo-box k-data-text-field="'DivisionName'" k-data-value-field="'DivisionID'" tabindex="1" style="width:60%;"></select>
+
+            <br />
+
+            <label id="lblDivisionOffice" style="width: 90%; margin-top: 20px;">{{Labels.DivisionOfficeLbl}}</label>
+            <select id="divisionOffice" kendo-combo-box k-data-text-field="'DivisionOfficeName'" k-data-value-field="'DivisionOfficeID'" tabindex="2" style="width:60%;"></select>
+        </div>
+
+        <button id="btnCancel" data-toggle="tooltip" tabindex="4" title=Cancel kendo-button ng-click="Cancel()" style="float: right; margin:0px 15px 0px 0px;"><span id="btnCancelLabel">{{Labels.Cancel}}</span></button>
+        <button id="btnTransfer" data-toggle="tooltip" tabindex="3" title=Transfer kendo-button style="float: right; margin:0px 15px 0px 0px;"><span id="btnTransferLabel">{{Labels.Transfer}}</span></button>
+    </div>
+</div>
+<style>
+    .main-area {
+        padding: 20px 20px 0 0;
+        height: 180px;
+    }
+</style>

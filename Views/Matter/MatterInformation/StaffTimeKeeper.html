@@ -1,0 +1,318 @@
+﻿<div class="container-fluid k-widget" ng-controller="StaffTKCtrl" style="padding-top:10px;" lss-page pageName="LWPRO">
+    <div kendo-tabstrip class="Lawyertab-details">
+        <ul>
+            <li id ="tabInformation" class="k-state-active">{{Labels.Information}}</li>
+            <li id ="tabApprovedRates">{{Labels.ApprovedRates}}</li>
+            <li id ="tabCredentials">{{Labels.Credentials}}</li>
+            <li id ="tabPerformanceRating01">{{Labels.PerformanceRating01}}</li>
+        </ul>
+        <div>
+            <div id="lawyerInfo-details"  kendo-list-view="lawyerInfo-details" k-data-source="LawyerInfoSource" k-template="listViewTemplateLawyerInfo"></div>
+        </div>
+        <div>
+            <div kendo-tabstrip class="Approvedtab-details">
+                <ul>
+                    <li id ="tabGlobal" class="k-state-active">{{Labels.Global}}</li>
+                    <li id ="tabDivision">{{Labels.Division}}</li>
+                    <li id ="tabDivisionOffice">{{Labels.DivisionOffice}}</li>
+                    <li id ="tabMatter">{{Labels.Matter}}</li>
+                </ul>
+                <div>
+                    <br/>
+                    <div id="lawyerGlobalRatingGrid" kendo-grid="lawyerGlobalRatingGrid" k-data-source="LawyerGlobalRatingSource" k-options="lawyerGlobalRatingGridOptions"></div>
+                    <br/>
+                </div>
+                <div>
+                    <br/>
+                    <div id="lawyerDivisionRatingGrid" kendo-grid="lawyerDivisionRatingGrid" k-data-source="LawyerDivisionRatingSource" k-options="lawyerDivisionRatingGridOptions"></div>
+                    <br/>
+                </div>
+                <div>
+                    <br/>
+                    <div id="lawyerDivisionOffRatingGrid" kendo-grid="lawyerDivisionOffRatingGrid" k-data-source="LawyerDivisionOfficeRatingSource" k-options="lawyerDivisionOffRatingGridOptions"></div>
+                    <br/>
+                </div>
+                <div>
+                    <br/>
+                    <div id="lawyerMatterRatingGrid" kendo-grid="lawyerMatterRatingGrid" k-data-source="LawyerMatterRatingSource" k-options="lawyerMatterRatingGridOptions"></div>
+                    <br/>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div kendo-tabstrip class="credentialstab-details">
+                <ul>
+                    <li id ="tabEducation" class="k-state-active">{{Labels.Education}}</li>
+                    <li id ="tabLicensing">{{Labels.Licensing}}</li>
+                    <li id ="tabPracticeAreas">{{Labels.PracticeAreas}}</li>
+                    <li id ="tabOther">{{Labels.Other}}</li>
+                </ul>
+                <div>
+                    <div id="education-details" kendo-list-view="education-details" k-data-source="LawyerEducSource" k-template="listViewTemplateEducation"></div>
+                </div>
+                <div>
+                    <br />
+                    <div id="lawyerLicensingGrid" kendo-grid="lawyerLicensingGrid" k-data-source="LawyerLicenseSource" k-options="lawyerLicensingGridOptions"></div>
+                    <br />
+                </div>
+                <div>
+                    <br />
+                    <div id="lawyerPracticeGrid" kendo-grid="lawyerPracticeGrid" k-data-source="LawyerPracticeSource" k-options="lawyerPracticeGridOptions"></div>
+                    <br />
+                </div>
+                <div>
+                    <div id="Other-details" kendo-listview="Other-details" k-data-source="LawyerOtherSource" k-template="listViewTemplateOther" data-pull-to-refresh="true"></div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <br />
+            <div id="lawyerPerRatingGrid" kendo-grid="lawyerPerRatingGrid" k-data-source="LawyerPerRatingInfoSource" k-options="lawyerPerRatingGridOptions"></div>
+            <br />
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-tmpl" id="templateLawyerInfo">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <fieldset>
+            <legend id ="lblLawyerInformation" class="labellegend">{{Labels.LawyerInformation}}</legend>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row">
+                    <label id ="lblLawyer01" class="label-tmpl">{{Labels.Lawyer01}}:</label>
+                    <label class="label-tmpl-val">#:(FirstName?FirstName:'')##:(MiddleInitial?', '+MiddleInitial:'')##:(LastName?', '+LastName:'')#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblBillingId" class="label-tmpl">{{Labels.BillingId}}:</label>
+                    <label class="label-tmpl-val">#:EmployeeCd#</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8">
+                <div class="row">
+                    <label id ="lblFirm" class="label-tmpl">{{Labels.Firm}}:</label>
+                    <label class="label-tmpl-val">#:CompanyName#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblProfessionalCategory" class="label-tmpl">{{Labels.ProfessionalCategory}}:</label>
+                    <label class="label-tmpl-val">#:TimekeeperCategoryDesc #</label>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend id ="lblLawyerContact" class="labellegend">{{Labels.LawyerContact}}</legend>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row">
+                    <label id ="lblAddress1" class="label-tmpl">{{Labels.Address1}}:</label>
+                    <label class="label-tmpl-val">#:ADDRESS1#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblAddress2" class="label-tmpl">{{Labels.Address2}}:</label>
+                    <label class="label-tmpl-val">#:ADDRESS2#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblAddress3" class="label-tmpl">{{Labels.Address3}}:</label>
+                    <label class="label-tmpl-val">#:ADDRESS3#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblCity01" class="label-tmpl">{{Labels.City01}}:</label>
+                    <label class="label-tmpl-val">#:City#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblStateProvince" class="label-tmpl">{{Labels.StateProvince}}:</label>
+                    <label class="label-tmpl-val">#:StateCd#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblPostalCode" class="label-tmpl">{{Labels.PostalCode}}:</label>
+                    <label class="label-tmpl-val">#:PostalCd#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblCountry01" class="label-tmpl">{{Labels.Country01}}:</label>
+                    <label class="label-tmpl-val">#:CountryCd#</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8">
+                <div class="row">
+                    <label id ="lblPhone" class="label-tmpl">{{Labels.Phone}}:</label>
+                    <label class="label-tmpl-val">#:PhoneNo#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblFax" class="label-tmpl">{{Labels.Fax}}:</label>
+                    <label class="label-tmpl-val">#:FaxNo#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblEmailAddress" class="label-tmpl">{{Labels.EmailAddress}}:</label>
+                    <label class="label-tmpl-val">#:EmailAddress#</label>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="templateEducationInfo">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <fieldset>
+            <legend id ="lblUndergraduate" class="labellegend">{{Labels.Undergraduate}}</legend>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row">
+                    <label id ="lblUgSchool" class="label-tmpl">{{Labels.UgSchool}}:</label>
+                    <label class="label-tmpl-val">#:UNDERGRADUATE_SCHOOL#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblUgYear" class="label-tmpl">{{Labels.UgYear}}:</label>
+                    <label class="label-tmpl-val">#:UNDERGRADUATE_YEAR #</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8">
+                <div class="row">
+                    <label id ="lblUgDegree" class="label-tmpl">{{Labels.UgDegree}}:</label>
+                    <label class="label-tmpl-val">#:UNDERGRADUATE_DEGREE#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblUgMajorHonors" class="label-tmpl">{{Labels.UgMajorHonors}}:</label>
+                    <label class="label-tmpl-val">#:UNDERGRADUATE_ADDITIONAL_DESC #</label>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend id ="lblLaw" class="labellegend">{{Labels.Law}}</legend>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row">
+                    <label id ="lblLawSchool" class="label-tmpl">{{Labels.LawSchool}}:</label>
+                    <label class="label-tmpl-val">#:LAW_SCHOOL#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblLawYear" class="label-tmpl">{{Labels.LawYear}}:</label>
+                    <label class="label-tmpl-val">#:LAW_YEAR #</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8">
+                <div class="row">
+                    <label id ="lblLawDegree" class="label-tmpl">{{Labels.LawDegree}}:</label>
+                    <label class="label-tmpl-val">#:LAW_DEGREE#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblLawMajorHonors" class="label-tmpl">{{Labels.LawMajorHonors}}:</label>
+                    <label class="label-tmpl-val">#:LAW_ADDITIONAL_DESC #</label>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend id ="lblGraduate" class="labellegend">{{Labels.Graduate}}</legend>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row">
+                    <label id ="lblG1School" class="label-tmpl">{{Labels.G1School}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE1_SCHOOL#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblG1Year" class="label-tmpl">{{Labels.G1Year}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE1_YEAR #</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8">
+                <div class="row">
+                    <label id ="lblG1Degree" class="label-tmpl">{{Labels.G1Degree}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE1_DEGREE#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblG1MajorHonors" class="label-tmpl">{{Labels.G1MajorHonors}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE1_ADDITIONAL_DESC #</label>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend id ="lblGraduate2" class="labellegend">{{Labels.Graduate2}}</legend>
+            <div class="col-xs-12 col-sm-4">
+                <div class="row">
+                    <label id ="lblG2School" class="label-tmpl">{{Labels.G2School}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE2_SCHOOL#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblG2Year" class="label-tmpl">{{Labels.G2Year}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE2_YEAR #</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8">
+                <div class="row">
+                    <label id ="lblG2Degree" class="label-tmpl">{{Labels.G2Degree}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE2_DEGREE#</label>
+                </div>
+                <div class="row">
+                    <label id ="lblG2MajorHonors" class="label-tmpl">{{Labels.G2MajorHonors}}:</label>
+                    <label class="label-tmpl-val">#:GRADUATE2_ADDITIONAL_DESC #</label>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</script>
+
+<script type="text/x-kendo-tmpl" id="templaterOtherInfo">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <div class="row">
+                <label id ="lblHonorsPublicationsOfficesHeld" class="label-tmpl">{{Labels.HonorsPublicationsOfficesHeld}}:</label>
+                <label class="label-tmpl-val">#:attorney_additional_data#</label>
+            </div>
+            <div class="row">
+                <label id ="lblComments" class="label-tmpl">{{Labels.Comments}}:</label>
+                <label class="label-tmpl-val">#:attorney_additional_dataComments#</label>
+            </div>
+        </div>
+    </div>
+</script>
+
+<style>
+    .labellegend {
+            text-align: left !important;
+            font-weight: 700;
+            margin-bottom: 5px;
+            max-width: 246px;
+            color: #003f59;
+            font-size: 14px;
+        }
+
+        fieldset {
+            display: block;
+            margin-left: -0.75em;
+            margin-right: 2px;
+            margin-bottom: 10px;
+            padding-top: 0.35em;
+            padding-bottom: 0.625em;
+            padding-left: 0.75em;
+            padding-right: 0.75em;
+            border: 2px groove !important;
+        }
+
+        .label-tmpl {
+            min-width: 160px;
+        }
+
+        .label-tmpl-val {
+            min-width: 160px;
+            color: #337ab7;
+        }
+
+        .val {
+            text-align: left !important;
+        }
+
+        .lawfirm-details {
+            width: 100%;
+            overflow: auto;
+        }
+
+        .details_header {
+            /*background-color: grey;*/
+        }
+
+        .ram {
+            width: 250% !important;
+        }
+
+        .k-state-selected a {
+            color: white;
+        }
+</style>
+    
+
+<script src="Scripts/Controllers/StaffTimeKeeperController.js" > </script >

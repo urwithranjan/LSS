@@ -1,0 +1,344 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div class="container-fluid" ng-cloak lss-page pageName="INVHM" ng-controller="InvoiceHomeCtrl">
+    <div class="menubar-panel hidden-xs" style="margin:0px;padding:0px;">
+        <div class="row pagetitlehdr page-title h3" style="min-height: 35px;padding-bottom: 3px;padding-top: 3px;">
+            <span style="float:left;padding: 8px 5px 0px 12px;margin-right: 25px;">{{Labels.InvoiceHomeTitle}}</span>
+
+            <span id="divMenuBarPanel" ng-show="((CompanyTypeCode === 'D') && !ShowHomeGrid)" ng-hide="((CompanyTypeCode !== 'D') || ShowHomeGrid)">
+                <button class="menubar-btn-small invbtn" id="divBtnReturnToHomePage" data-toggle="tooltip" title={{Labels.toolTipReturnToHomePage}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-file-document mdi-18px">
+                        <i class="mdicolor mdi mdi-undo adjusticon mdi-rotate-45 adjusticontop"></i>
+                    </i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnViewInvoice" data-toggle="tooltip" title={{Labels.toolTipViewInvoice}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-file-document"></i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnPrelimReport" data-toggle="tooltip" title={{Labels.toolTipPrelimReport}} ng-click="InvoiceMenuClick($event)">
+                    <i class="fa fa-file-o fa-2x mdicolor1">
+                    </i>
+                    <span class="reporttext ng-scope">PR</span>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnRecapLetter" data-toggle="tooltip" title={{Labels.lblInvHmTtlRecapLetter}} ng-click="InvoiceMenuClick($event)">
+                    <i class="fa fa-file-o fa-2x mdicolor1">
+                    </i>
+                    <span class="reporttext ng-scope">R</span>
+                    <i class="fa"></i>
+                    <i class="fa"></i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnRecapWNotes" data-toggle="tooltip" title={{Labels.lblInvHmTtlRecapWNotes}} ng-click="InvoiceMenuClick($event)">
+                    <i class="fa fa-file-o fa-2x mdicolor1">
+                    </i>
+                    <span class="reporttext ng-scope">R </span> <i class="fa fa-comment fa-1x"></i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnReconLetter" data-toggle="tooltip" title={{Labels.toolTipReconLetter}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-email-open-outline"></i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnReconWNotes" data-toggle="tooltip" title={{Labels.lblInvHmTtlReconWNotes}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-email-open"></i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnNotifLetter" data-toggle="tooltip" title={{Labels.toolTipNotifLetter}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-email-alert"></i>
+                </button>
+                <button class="menubar-btn-small invbtn" id="divBtnInvDocuments" data-toggle="tooltip" title={{Labels.toolTipInvDocuments}} ng-click="InvoiceMenuClick($event)">
+                    <i class="fa fa-book fa-2x mdicolor1"></i>
+                </button>
+            </span>
+
+            <span id="LFMenuBarPanel" ng-show="((CompanyTypeCode === 'L') && !ShowHomeGrid)" ng-hide="((CompanyTypeCode !== 'L') || ShowHomeGrid)">
+                <button class="menubar-btn-small" ng-show="false"></button>
+                <button class="menubar-btn-small" id="lfBtnReturnToHomePage" data-toggle="tooltip" title={{Labels.toolTipReturnToHomePage}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-file-document mdi-18px">
+                        <i class="mdicolor mdi mdi-undo adjusticon mdi-rotate-45 adjusticontop"></i>
+                    </i>
+                </button>
+                <button class="menubar-btn-small" id="lfBtnViewInvoice" data-toggle="tooltip" title={{Labels.toolTipViewInvoice}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-file-document"></i>
+                </button>
+                <button class="menubar-btn-small" id="lfBtnRecapLetter" data-toggle="tooltip" title={{Labels.lblInvHmTtlRecapLetter}} ng-click="InvoiceMenuClick($event)">
+                    <i class="fa fa-file-o fa-3x mdicolor">
+                    </i>
+                    <span class="reporttext ng-scope">R</span>
+                    <i class="fa"></i>
+                    <i class="fa"></i>
+                </button>
+                <button class="menubar-btn-small" id="lfBtnReconLetter" data-toggle="tooltip" title={{Labels.toolTipReconLetter}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor mdi mdi-email-open"></i>
+                </button>
+                <button class="menubar-btn-small" id="lfBtnInvDocuments" data-toggle="tooltip" title={{Labels.toolTipInvDocuments}} ng-click="InvoiceMenuClick($event)">
+                    <i class="mdicolor fa fa-book fa-3x"></i>
+                </button>
+            </span>
+            <button class="menubar-btn-small invbtn" id="divBtnInvLineItems" ng-show="!ShowHomeGrid" ng-hide="ShowHomeGrid" data-toggle="tooltip" title={{Labels.toolTipInvLineItems}} ng-disabled="disabled" style="opacity: 0.5;" ng-click="InvoiceMenuClick($event)">
+                <i class="mdicolor mdi mdi-clipboard-list-outline"></i>
+            </button>
+            <button class="menubar-btn-small" type="button" id="filterSortFin" data-toggle="tooltip" title="{{Labels.FilterCriteria}}" ng-click="toggleFilter()" prevent-enter-fireing>
+                <i class="mdi mdicolor mdi-filter"><i class="mdi mdi-18px mdicolor mdi-sort-alphabetical" style="margin-left: -11px;"></i></i><br />
+            </button>
+        </div>
+    </div>
+
+    <form class="row" name="frmInvoicePhasesHome" novalidate ng-key-pressed>
+        <div class="d-flex" id="wrapper">
+            <div class="border-right" id="sidebar-wrapper">
+                <div class="sidebar-heading k-link k-header k-state-selected">
+                    <span>{{Labels.FilterCriteria}}<a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a></span>
+                </div>
+                <div id="style-11" class="list-group" ng-enter="loadInvoiceGrid()">
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <button kendo-button type="submit" ng-click="loadInvoiceGrid()" tabindex="18" style="width:50px;height:27px" title={{Labels.Search}}><i class="fa fa-search fa-lg"></i></button>
+                            <button kendo-button type="button" ng-click="clearFilter()" tabindex="19" style="width:50px;height:27px" title={{Labels.lblInvHmClear}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.lblInvHmSrtCrit}}</label>
+                            <div class="col-sm-9">
+                                <textarea id="txtSortitem" disabled class="k-textbox" style="width:85%"></textarea>
+                                <button class="btn btn-default btn-sm" id="btnSort" ng-click="sortCriteria()" tabindex="1"><span class="glyphicon glyphicon-sort"></span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label ng-bind="Labels.Phase" class="col-sm-3"></label>
+                            <div class="col-sm-9">
+                                <div id="phasecontainerDiv"><div id="phaseitems" tabindex="2"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label ng-bind="Labels.Division" class="col-sm-3"></label>
+                            <div class="col-sm-9">
+                                <div id="divisioncontainerDiv"><div id="divisionitems" tabindex="3"></div></div>
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label ng-bind="Labels.DivOffice" class="col-sm-3"></label>
+                            <div class="col-sm-9">
+                                <div id="DivisionOfficecontainerDiv"><div id="DivisionOfficeitems" tabindex="4"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3" id="lblSelectDataItem">{{Labels.SelectDataItem}}</label>
+                            <div class="col-sm-9"><input id="listDataitem" style="width:100%" tabindex="5" /></div>
+                        </div>
+                        <div class="row no-gutters">
+                            <div class="form-check">
+                                <input id="rdBegin" class="form-check-input" ng-model="filterType" type="radio" value="b" tabindex="6" />
+                                <label id="lblBeginsWith" class="form-check-label">{{Labels.Beginswith}}</label>
+
+                                <input id="rdContain" class="form-check-input" ng-model="filterType" type="radio" value="c" tabindex="7" />
+                                <label id="lblContains" class="form-check-label">{{Labels.Contains}}</label>
+
+                                <input id="rdExact" class="form-check-input" ng-model="filterType" type="radio" value="e" tabindex="8" />
+                                <label id="lblExactMatch" class="form-check-label">{{Labels.ExactMatch}}</label>
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label ng-bind="Labels.Datavalue" class="col-sm-3"></label>
+                            <div class="col-sm-9">
+                                <input id="txtDataitem" type="text" class="k-textbox" style="width:100%;" ng-disabled="dataItemValue" tabindex="9">
+                            </div>
+                        </div>
+                        <div class="row no-gutters"><span id="errmsg"></span></div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.ReceiptDate}}</label>
+                            <div class="col-sm-9">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="receiptFrom" name="receiptFrom" k-options="receiptFromOptions" placeholder="{{MinRecDate}}" tabindex="10" />
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="receiptTo" name="receiptTo" k-options="receiptToOptions" placeholder="{{MaxRecDate}}" tabindex="11" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label class="col-sm-3" id="lblInvoiceDate">{{Labels.InvoiceDate}}</label>
+                            <div class="col-sm-9">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="invoiceFrom" name="invoiceFrom" k-options="invoiceFromOptions" placeholder="{{MinInvDate}}" tabindex="12" />
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="invoiceTo" name="invoiceTo" k-options="invoiceToOptions" placeholder="{{MaxInvDate}}" tabindex="13" />
+                            </div>
+                        </div>
+                        <div class="row no-gutters">
+                            <label class="col-sm-3">{{Labels.FinalizedDate}}</label>
+                            <div class="col-sm-9">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="FinalizationFrom" name="FinalizationFrom" k-options="finalizationFromOptions" placeholder="{{MinFinDate}}" tabindex="14" />
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" id="FinalizationTo" name="FinalizationTo" k-options="finalizationToOptions" placeholder="{{MaxFinDate}}" tabindex="15" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <label>{{Labels.lblInvHmFirmsStart}}</label>
+                        <input id="filterFirms" type="text" class="k-textbox" ng-blur="focusOnFirmGrid()" ng-model="filterForFirms" ng-change="filterFirms()" tabindex="16" />
+                        <div id="firmsgrid" style="margin-top: 10px; height:135px; overflow:auto" tabindex="17"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="page-content-wrapper">
+                <div id="divDivisionInvoiceHome" ng-show="(CompanyTypeCode === 'D') && ShowHomeGrid" ng-hide="CompanyTypeCode === 'L'">
+
+                    <div style="padding-top:0px;">
+                        <div class="form-group">
+                            <div kendo-grid id="DivisionHomeGrid" k-options="DivisionHomeGridOptions" style="font-size:11px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="divLawfirmInvoiceHome" ng-show="((CompanyTypeCode === 'L') && ShowHomeGrid)" ng-hide="CompanyTypeCode === 'D'">
+
+                    <div style="padding-top:10px">
+                        <div class="form-group" ng-init="chkProcess = 'S'">
+                            <input type="radio" value="S" name="chkProcess" id="chkSubmission" ng-model="chkProcess" class="k-radio" />
+                            <label class="k-radio-label" for="chkSubmission" style="padding-top:3px; padding-right:20px; font-weight: 500 !important;">{{Labels.lblFirmSubmission}}</label>
+                            <input type="radio" value="A" name="chkProcess" id="chkApproval" ng-model="chkProcess" class="k-radio" />
+                            <label class="k-radio-label" for="chkApproval" style="padding-top:3px; font-weight: 500 !important;">{{Labels.lblFirmApproval}}</label>
+                        </div>
+                        <div kendo-grid="LFHomeSubmissionGrid" id="LFHomeSubmissionGrid" k-options="LFHomeSubmissionGridOptions" ng-show="ShowSubmissionGrid"></div>
+                        <div kendo-grid="LFHomeApprovalGrid" id="LFHomeApprovalGrid" k-options="LFHomeApprovalGridOptions" ng-show="!ShowSubmissionGrid"></div>
+                    </div>
+                </div>
+
+                <script id="lockTemplate" type="text/x-kendo-tmpl">
+                    #if(LFResponseInd === "Y" && Phase == 'RES'){#
+                    <div custtag="LFRespondInd" title={{Labels.tltpInvRespondedByLF}}>
+                        <img class="lockImage" src="Content/images/appicons/LawFirmAppealIcon.gif" style="margin-left:-4px;margin-top:-6px; width: 11px;height: auto;" />
+                        #}#
+                    </div>
+                </script>
+                <div class="row vwpanel animated hidden">
+                    <div class="vwpanel-header inner-vwpanel" ng-cloak>
+                        <div style="float:right">
+                            <span class="smallText">{{Labels.lblInvHmSelInvoice}} :{{SelectedInvoiceId}}</span>
+                            &nbsp;&nbsp;&nbsp;<i class="fa fa-close fa-1x vwpanel-close"></i>
+
+                        </div>
+                    </div>
+                    <div style="height: inherit;">
+                        <ng-include src="navigateToContentTemplate()" onload="onContentTemplateLoaded()" style="height: inherit;"></ng-include>
+                    </div>
+                </div>
+                <div id="divSearchInvoiceHome" ng-hide="ShowHomeGrid" ng-show="!ShowHomeGrid">
+
+                    <div style="padding-top:0px">
+                        <div kendo-grid id="InvoiceGrid" k-options="InvoiceGridOptions" style="font-size:11px"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+</div>
+
+
+<style>
+    .inner-vwpanel {
+        margin-top: 43px;
+    }
+
+    #InvoiceGrid .k-grid-header {
+        padding-right: 0 !important;
+    }
+
+    .k-grid .k-auto-scrollable {
+        overflow-y: visible !important;
+    }
+
+    label {
+        font-weight: 100;
+    }
+
+    .col-sm-4 .col-sm-3 {
+        padding-left: 10px;
+        padding-right: 5px;
+    }
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 2px;
+        margin-bottom: 10px;
+        padding-top: 0.35em;
+        padding-bottom: 0.625em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        border-radius: 5px 5px;
+        border-width: thin;
+    }
+
+    .k-multiselect-wrap {
+        min-height: 0em !important;
+    }
+
+    .adjusticon {
+        position: absolute;
+        margin-left: -14px;
+    }
+
+    .adjusticontop {
+        margin-top: -5px;
+    }
+
+    .invDoc {
+        font-size: 2.31em;
+    }
+
+    .reporttext {
+        margin-left: -18px;
+        color: white;
+        font-size: 10px;
+        font-family: serif;
+        display:inline-block;
+    }
+
+    .reporttextbig {
+        margin-left: -33px;
+        color: black;
+        font-size: 20px;
+        font-family: serif;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .vwpanel-close {
+        margin-top: -3px;
+    }
+
+    .k-tooltip {
+        text-align: left !important;
+    }
+
+    .fixedTitle {
+        width: 100%;
+        margin: 0px;
+        left: 0px;
+        position: fixed;
+        z-index: 99;
+        top: 44px;
+        padding: 0.4% 0% 0% .4%;
+    }
+    .lockImage {
+        height: 20px;
+        padding-left: 10px;
+    }
+
+</style>
+
+<script src="Scripts/Controllers/Invoice/InvoiceHomeController.js"></script>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/OriginalInvoiceController.js"></script>
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceRecapReportController.js"></script>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/PrevRecapMatterController.js"></script>
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceDocumentsController.js"></script>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceLineItemsController.js"></script>
+

@@ -1,0 +1,14 @@
+﻿<div id="ErosionHistory" class="panel" lss-page pageName="ERHI">
+    <div ng-controller="ErosionHistoryController" class="panel" style="padding-top:2px;font-size:12px; height: auto" id="ErosionHistoryWindow">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.ErosionHistory_ScreenLabel}}</div>
+        <div class="menubar-panel"></div>
+        <div style="overflow-x:auto" ng-if="ShowScreenData == 'Y'">
+            <div kendo-grid="ErosionHistoryGrid" id="ErosionHistoryGrid" class="gridMargin" k-options="ErosionHistoryGridOptions"></div>
+        </div>
+        <h5 ng-if="ShowScreenData == 'N'">{{Labels.msgParentDedNotUsed}}</h5>
+        <h5 ng-if="ShowScreenData == null">{{Labels.msgOldMatter}}</h5>
+    </div>
+</div>
+
+
+<script src="Scripts/Controllers/MatterInfo/ErosionHistoryController.js"></script>

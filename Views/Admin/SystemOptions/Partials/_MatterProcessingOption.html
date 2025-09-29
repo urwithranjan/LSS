@@ -1,0 +1,25 @@
+﻿<div lss-page pageName="AMATP">
+    <div ng-controller="MatterProcessingCtrl">
+        <div>
+            <ul id="panelbar" kendo-panel-bar ng-enter="loadGrid()">
+                <li class="k-state-active">
+                    <span id="lblSearchCriteria">{{Labels.lblSearchCriteria}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+
+                        <div class="col-xs-12 col-sm-3 col-md-3">
+
+                            <div class="form-group">
+                                <label id="lblMatterId" class="label-tmpl" style="padding-right: 10px; font-weight: 500 !important;">{{Labels.lblMatterId}}</label><input id="MatterId" type="text" ng-model="searchMatterId" maxlength="9" class="k-textbox" tabindex="6" />
+                                <button kendo-button type="submit" id="submitButton"  title="{{Labels.Search}}" ng-click="loadGrid()" tabindex="8" style="width:50px; margin:7px -8px 7px 20px">
+                                    <i class="fa fa-search fa-2x"></i></button>
+                            </div>
+
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div kendo-grid="MatterProcessingGrid" id="MatterProcessingGrid" class="gridMargin" k-options="MatterProcessingGridOptions"></div>
+    </div>
+</div>
+

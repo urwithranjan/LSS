@@ -1,0 +1,126 @@
+﻿<div lss-page pageName="INVDC">
+    <div ng-controller="InvoiceDocumentsCtrl" class="container-fluid k-widget" style="padding-top:10px;">
+        <form name="frmInvoiceDocuments" novalidate ng-key-pressed>
+            <div id="InvoiceDocuments" ng-show="showInvDocument">
+                <!--<div class="popup-pageTitle" ng-cloak>{{Labels.HeaderTitle}}</div>-->
+                <h5 id="lblSubheader1">{{Labels.lblSubheader1}}</h5>
+                <h5 id="lblSubheader2" ng-hide="ShowAddReceiptSubHeader">{{Labels.lblSubheader2}} </h5>
+                <h5 id="lblExceptionNotesTitleMsg">{{Labels.ExceptionNotesTitleMsg}}</h5>
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-12 col-sm-12">
+                        <div kendo-grid="InvoiceDocsGrid" id="InvoiceDocsGrid" k-options="InvoiceDocsGridOptions" style="font-size:11px;">
+                        </div>
+                    </div>
+                </div>
+                <div>&nbsp;</div>
+            </div>
+            <div id="AddDocuments" class="col-xs-6 container-fluid k-widget col-lg-12" ng-show="showAddDocument" style="padding:10px;">
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-12">
+                        <i class="mdicolor2 mdi-48px  mdi mdi-file-plus"></i>
+                        <label id="lblAddDocTitle" class="h3" style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;">{{Labels.AddDocTitle}}</label>
+                        <div class="menubar-panel"></div>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="form-group">
+                            <label id="lblDocumentName" class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqDocumentName]">{{Labels.DocumentName}}</label>
+                            <input id="DocumentName" name="DocumentName" ng-disabled="objDisabled" type="text" class="form-control k-textbox" style="width:100%" tabindex="1" />
+                            <span data-for="DocumentName" class="k-DocumentName-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <label id="lblAuthorBy" class="label-tmpl" style="width:100%">{{Labels.AuthorBy}}</label>
+                            <input id="AuthorBy" name="AuthorBy" type="text" class="form-control k-textbox" style="width:100%" tabindex="2" />
+                            <span data-for="AuthorBy" class="k-AuthorBy-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <label id="lblAuthoredDate" class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqAuthoredDate]">{{Labels.AuthoredDate}}</label>
+                            <input kendo-date-picker id="AuthoredDate" name="AuthoredDate" tabindex="3" style="width:100%" />
+                            <span data-for="AuthoredDate" class="k-AuthoredDate-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <label id="lblDescription" class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqDescription]">{{Labels.Description}}</label>
+                            <textarea name="Description" id="Description" type="text" class="form-control large" rows="4" tabindex="4"></textarea>
+                            <span data-for="Description" class="k-Description-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <label id="lblKeywords" class="label-tmpl" style="width:100%">{{Labels.Keywords}}</label>
+                            <textarea name="Keywords" id="Keywords" type="text" class="form-control large" rows="4" tabindex="5"></textarea>
+                            <span data-for="Keywords" class="k-Keywords-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="font-size:.9em; height:155px">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="form-group">
+                            <label id="lblFileName" class="label-tmpl" style="width:100%" ng-class="{true:'requiredFieldLabel'}[RequiredFields.reqFileName]">{{Labels.FileName}}</label>
+                            <input type="file" name="filesExRec" id="filesExRec" tabindex="6" onchange="angular.element(this).scope().setFiles(this)" validationMessage="{{Labels.TitleFile}}" />
+                            <span data-for="files" class="k-files-msg k-invalid-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid" style="padding-left:40px; float:right;">
+                    <button id="btnSave1" data-toggle="tooltip" title="{{Labels.btnSave}}" tabindex="7" ng-click="InvDocSave()" kendo-button>
+                        <i class="mdi mdi-content-save mdicolor2"></i>
+                    </button>
+                    <button id="btnCancel1" data-toggle="tooltip" title="{{Labels.btnCancel}}" tabindex="8" ng-click="InvDocCancel($event)" kendo-button>
+                        <i class="mdi mdi-cancel mdicolor2"></i>
+                    </button>
+                </div>
+            </div>
+            <br />
+            <div id="dialogTemp">&nbsp;</div>
+            <!--<div id="dlgInvSingle"></div>-->
+
+            <div kendo-window="dlgInvSingle" id="dlgInvSingle" k-width="'90%'" k-height="'40%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+        </form>
+    </div>
+</div>
+<script id="addReceiptTemplate" type="text/x-kendo-template">
+    <a id="lblAddReceipt" class="k-button" href="" ng-click="AddReceipt()"><span class="k-icon k-i-plus"></span>{{Labels.AddReceipt}}</a>
+</script>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceDocumentsController.js"></script>
+
+<style>
+    /*.requiredFieldLabel::before {
+        content: '*';
+        color:red;
+    }*/
+    .popup-pageTitle{
+        top: 10px;
+    }
+    .label-letter {
+        text-align: left !important;
+        width: 50%;
+        display: inline-block !important;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        display: inline-block;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+     #InvoiceDocsGrid .k-header-column-menu{
+            margin-right:0.3em !important;
+        }
+</style>

@@ -1,0 +1,175 @@
+﻿<div lss-page pageName="ADMMM">
+    <div class="panel" ng-controller="CaseManagementCtrl" style="overflow-y:hidden; padding-top:1px;padding-left:0px;padding-right:0px;">
+        <div class="panel">
+
+            <div class="page-title h3"><span id="lblcasemanagment">Case Management Admin</span></div><br />
+            <div class="panel-body container-admin">
+                <div ng-show="showParent">
+                    <div class="row" ng-cloak>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="panel panel-primary">
+                                <!-- Default panel contents -->
+                                <div id="PageMaintPanelLbl" class="panel-heading" ng-click="Collapse('PageMaint')" style="cursor:pointer !important">Page Maintenance <i ng-hide="PageMaint" class="fa fa-caret-up"></i><i ng-show="PageMaint" class="fa fa-caret-down"></i></div>
+                                <!--<div ng-click="Collapse('PageMaint')" style="font-size: 13px !important;margin-top:13px !important;margin-bottom:7px !important;background: #175782;color: #fff;padding: 0.8% 0% 0.8% 0.5%;font-weight: 700;" class="h3">Page Maintenance</div>-->
+                                <div class="panel-body" ng-show="PageMaint">
+                                    <ul class="list-group">
+                                        <li class="list-group-item lineheight" ng-if="Screen.key == 'Page Maintenance'" ng-repeat="Screen in CasemanagementScreens"><a href="" ng-click="CaseManagement(Screen.Value)">{{Screen.Text}}</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="panel panel-primary">
+                                <!-- Default panel contents -->
+                                <div id="DocMaintPanelLbl" class="panel-heading" ng-click="Collapse('DocMaint')" style="cursor:pointer !important">Document Maintenance</div>
+                                <div class="panel-body" ng-show="DocMaint">
+                                    <ul class="list-group">
+                                        <li class="list-group-item lineheight" ng-if="Screen.key == 'Document Maintenance'" ng-repeat="Screen in CasemanagementScreens"><a href="" ng-click="CaseManagement(Screen.Value)">{{Screen.Text}}</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" ng-cloak style="padding-top:10px">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="panel panel-primary">
+                                <!-- Default panel contents -->
+                                <div id="MenuMaintPanelLbl" class="panel-heading" ng-click="Collapse('MenuMaint')" style="cursor:pointer !important">Menu Maintenance</div>
+                                <div class="panel-body" ng-show="MenuMaint">
+                                    <ul class="list-group">
+                                        <li class="list-group-item lineheight" ng-if="Screen.key == 'Menu Maintenance'" ng-repeat="Screen in CasemanagementScreens"><a href="" ng-click="CaseManagement(Screen.Value)">{{Screen.Text}}</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="panel panel-primary">
+                                <!-- Default panel contents -->
+                                <div id="SuppMaintPanelLbl" class="panel-heading" ng-click="Collapse('SuppDatamaint')" style="cursor:pointer !important">Support Tables Maintenance</div>
+                                <div class="panel-body" ng-show="SuppDatamaint">
+                                    <ul class="list-group">
+                                        <li class="list-group-item lineheight" ng-if="Screen.key == 'Support Tables Maintenance'" ng-repeat="Screen in CasemanagementScreens"><a href="" ng-click="CaseManagement(Screen.Value)">{{Screen.Text}}</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="row" ng-cloak style="padding-top:10px">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="panel panel-primary">
+                                <!-- Default panel contents -->
+                                <div id="DataExchMaintPanelLbl" class="panel-heading" ng-click="Collapse('DataExchange')" style="cursor:pointer !important"> Data Exchange Entities Maintenance</div>
+                                <div class="panel-body" ng-show="DataExchange">
+                                    <ul class="list-group">
+                                        <li class="list-group-item lineheight" ng-if="Screen.key == 'Data Exchange Entities Maintenance'" ng-repeat="Screen in CasemanagementScreens"><a href="" ng-click="CaseManagement(Screen.Value)">{{Screen.Text}}</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="panel panel-primary">
+                                <!-- Default panel contents -->
+                                <div id="PageFuncMaintPanelLbl" class="panel-heading" ng-click="Collapse('PageFunctionPer')" style="cursor:pointer !important"> Page Functions and Permissions Maintenance</div>
+                                <div class="panel-body" ng-show="PageFunctionPer">
+                                    <ul class="list-group">
+                                        <li class="list-group-item lineheight" ng-if="Screen.key == 'Page Functions and Permissions Maintenance'" ng-repeat="Screen in CasemanagementScreens"><a href="" ng-click="CaseManagement(Screen.Value)">{{Screen.Text}}</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                    </div>
+
+
+                </div>
+                <div class="row vwpanel animated hidden">
+                    <div class="vwpanel-header" ng-cloak>
+                        <span style="vertical-align: sub;" id="NameLbl">{{Name}}</span>
+                        <i class="fa fa-close fa-1x vwpanel-close"></i>
+                        <!--<button aria-hidden="true" class="vwpanel-close" type="button" title="Close">×</button>-->
+                    </div>
+
+
+                    <div>
+                        <ng-include src="navigateToContentTemplate()"></ng-include>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Admin/Case Management/CaseManagementController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageMaintenanceDetailController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageMaintenancePermissionsController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DataDictTableController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DataDictColumnDetailController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/MenuMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/MenuSubMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DataExchageEntitiesController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DefaultFoldersController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/SupportDataMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/SupportDataPermissionMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DocumentHeaderController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DocumentHeaderViewTemplate.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageControlMaintenanceController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageTemplateController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/DocumentTypesController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageFamilyMaintController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PagePermissionUserGrpCodeController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageTemplateRulesController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageTemplateControlpermissionController.js"></script>
+<script src="Scripts/Controllers/Admin/Case Management/PageFxnPermMaintController.js"></script>
+
+<style>
+    .vwpanel {
+        top: 43px !important;
+        height: auto;
+        min-height: 80%;
+        padding-top: 0px;
+        top: unset;
+        margin-right: unset;
+        margin-left: unset;
+        /*
+        padding-bottom:inherit;
+        padding-left:inherit;
+        padding-right:inherit;*/
+    }
+
+    .lineheight {
+        line-height: 0.3 !important;
+    }
+</style>
+
+
+
+
+
+
+
+
+

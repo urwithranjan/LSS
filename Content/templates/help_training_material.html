@@ -1,0 +1,49 @@
+﻿<div class="modal-body">
+    <div ng-controller="HelpTrainingCtrl">
+        <h3 id="lblTitleTraining">{{Labels.lblTitleTraining}}</h3>
+        <span id="lblTitMsg"> {{Labels.lblTitMsg}} </span> <br />
+        <span id="lblTitMsg1"> {{Labels.lblTitMsg1}} </span> <br /><br />
+
+        <div id="divTrainButton" class="menubar-panel"> </div>
+        <br />
+        <h2>
+            <label id="titleHelpTr" />
+        </h2>
+        <br />
+        <div id="containerTraining" style="width:auto;height:auto;"> </div>
+        <br />
+        <div>
+            <h5 id="ConfiMsg" style="padding-left:5px">
+                <!--<b>CSC - Legal Solutions Suite Release 17.1 </b><br />-->
+                {{Labels.ConfiMsg}}
+            </h5>
+        </div>
+    </div>
+</div>
+
+<script>
+    lssMvcApp.controllerProvider.register("HelpTrainingCtrl", ['$scope', 'commonLssService', '$http', '$state', '$sce', function ($scope, commonLssService, $http, $state, $sce) {
+        updateTokens();
+        $scope.Labels = localStorageService.get("commonLabels");
+        //var helpTraining;
+        //helpFiles = localStorageService.get("HelpFiles");
+        if (helpTraining.length > 0)
+            assignTrHelp(helpTraining[0].DocPath, helpTraining[0].Title);
+
+        helpTraining.forEach(assignTrBtn);
+
+        $("#H1 .close").click(function () {
+            $("#videoPlay")[0].pause();
+        });
+        function assignTrBtn(item) {
+            $('#divTrainButton').append('<button class="help menubar-btn" onclick=" return assignTrHelp(' + '\'' + item.DocPath + ' \',\'' + item.Title + '\'' + ');">' + item.Title + '</button>');
+        }
+    }]);
+
+    function assignTrHelp(helpPath, title) {
+        // document.getElementById("containerTraining").innerHTML = '<object data=' + helpPath + '  width="100%" height="300"/>';
+        document.getElementById("titleHelpTr").innerHTML = title;
+        document.getElementById("containerTraining").innerHTML = showVideo(helpPath);
+
+    }
+</script>

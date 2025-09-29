@@ -1,0 +1,64 @@
+﻿<div class="modal-body" lss-page pageName="HLPA" ng-controller="HelpAboutLSSCtrl">
+    <div id="divMenuAbout" class="menubar-panel"></div>
+
+    <div class="row">
+        <div class="container-fluid" style="padding-top:30px;">
+            <div class="form-group col-xs-6">
+                <div class="form-group">
+                    <label class="label-tmpl" id="lblBuild"></label>
+                    <label class="label-tmpl" style="padding-left:10px" id="BuildNo"></label>
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl" id="lblVersion"></label><label class="label-tmpl" style="padding-left:10px" id="VersioNo"></label>
+                </div>
+                <div class="form-group">
+                    <label class="label-tmpl" id="lblReleaseDate"></label><label class="label-tmpl" style="padding-left:10px" id="ReleaseDate"></label>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <h2>
+        <label id="titleHelpAb" />
+    </h2>
+    <br />
+
+    <div id="containerHelpAbout" style="width:100%;height:300px;border:1px solid black;"> </div>
+    <br />
+</div>
+
+<div>
+    <!--<h5 style="padding-left:5px"><b>CSC - Legal Solutions Suite Release 17.1 </b><br />Confidential Information - Limited Distribution to Authorized Persons only</h5>-->
+</div>
+
+<script language="Javascript">
+    lssMvcApp.controllerProvider.register("HelpAboutLSSCtrl", ['$scope', 'commonLssService', '$http', '$state', '$sce', function ($scope, commonLssService, $http, $state, $sce) {
+        updateTokens();
+        $scope.LabelsAbout = commonLssService.getCurrentLabels();
+
+        //var helpAbout;
+        document.getElementById("BuildNo").innerHTML = localStorageService.get("BuildNo").split('|')[0];
+        
+        if (localStorageService.get("BuildNo").split('|').length > 1)
+            document.getElementById("ReleaseDate").innerHTML = localStorageService.get("BuildNo").split('|')[1];
+        else
+            document.getElementById("ReleaseDate").innerHTML = 'Not Available';
+        document.getElementById("VersioNo").innerHTML = localStorageService.get("VersionNo");
+        if (helpAbout.length > 0)
+            assignHelpAbout(helpAbout[0].DocPath, helpAbout[0].Title);
+        helpAbout.forEach(assignBtn);
+        function assignBtn(item) {
+            if (item.Title != 'View License Status' && item.Title != 'View License Terms' && item.Title != 'ViewLicenseTerms' && item.Title != 'ViewLicenseStatus')
+                $('#divMenuAbout').append('<button class="menubar-btn" onclick=" return assignHelpAbout(' + '\'' + item.DocPath + ' \',\'' + item.Title + '\'' + ');">' + item.Title + '</button>');
+        }
+       
+    }]);
+
+    function assignHelpAbout(helpPath, title) {
+        document.getElementById("titleHelpAb").innerHTML = title;
+        document.getElementById("containerHelpAbout").innerHTML = '<object type="type/html"  data=' + helpPath + ' />';
+    }
+
+</script>

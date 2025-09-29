@@ -1,0 +1,26 @@
+﻿{
+  "apiUrl": "http://localhost/API/",
+  "ISMUrl": "ISM/",
+  "VDirectory": "UX/",
+  "InvoiceReportsFolderPath": "C:/GitHub/LSS/CSC.LSS.MVC/CSC.LSS.WebUI/",
+  "performanceDebugging": false,
+  "EmailNotificationPremonition": true,
+  "reportEncryptKeys": "8056483646328763",
+  "apiConfigForCognito": {
+    "CLIENT_ID": "7id3f1h9cbs16jao35mr8a3qfh",
+    "AWSRegion": "us-west-2",
+    "Host": "assure-claims",
+    "IsCognito": false,
+    "scope": "openid+email+phone",
+    "redirect_uri": "http://localhost/",
+    "logout_uri": "http://localhost/",
+    "UseCognitoSignIn": false
+  },
+  "OutlookEventSync": {
+    "IsOutlookEventSync": true,
+    "clientId": "4f559bf0-51f3-4d73-8368-c405cbf3e996",
+    "redirectUri": "http://localhost/UX/"
+  },
+  "IsEncodeingOfAPIURL": false,
+  "SisenseUrl": "http://lssdevapp5.aws2.csc-fsg.com:30845/"
+}

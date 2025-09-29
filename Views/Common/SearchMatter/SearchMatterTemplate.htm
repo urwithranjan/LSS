@@ -1,0 +1,46 @@
+﻿<div lss-page pageName="TPEML">
+    <div ng-controller="SearchMatterCtrl" class="col-xs-12" id="searchMatterWindow">
+        <ul id="mattersearchpanelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <span id="SearchCriteria">{{Labels.SMHeader}}</span>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <select name="searchByComboBox" id="searchByComboBox" kendo-combo-box class="select-tmpl" k-on-change="SearchByComboBoxOnChange()">
+                                <option id="MatterIDKey" value="1">{{Labels.MatterID}}</option>
+                                <option id="MatterNameKey" value="2">{{Labels.MatterName}}</option>
+                                <option id="ClaimNumberKey" value="3">{{Labels.ClaimNumber}}</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="form-group" ng-init="value1.name = 'E'">
+                                <input name="rdoSelectOptions" id="BeginsWith" type="radio" value="B" ng-model="value1.name" ng-cloak tabindex="1">&nbsp;&nbsp;<span class="span-weight" id="BeginswithLabel">{{Labels.lblBegin}}</span>
+                                <input name="rdoSelectOptions" id="Contains" type="radio" value="C" ng-model="value1.name" ng-cloak tabindex="2">&nbsp;&nbsp;<span class="span-weight" id="ContainsLabel">{{Labels.lblContains}}</span>
+                                <input name="rdoSelectOptions" id="ExactMatch" type="radio" value="E" ng-model="value1.name" ng-cloak tabindex="3">&nbsp;&nbsp;<span class="span-weight" id="ExactMatchLabel">{{Labels.lblExactmatch}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input name="searchText" id="searchText" type="text" class="k-textbox" style="width:220px" />
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <button kendo-button type="submit" id="searchMatterBtn" title="{{Labels.Search}}" tabindex="5" style="margin:0px 15px 0px 0px;width:50px;"><i class="fa fa-search fa-lg"></i></button>
+                        <button kendo-button type="reset" id="clearDetailsBtn1" ng-click="ClearDetails()" title="{{Labels.lblClearProfile}}" tabindex="6" style="margin:0px 15px 0px 0px;width:50px;"><i class="fa fa-close fa-lg"></i></button>
+                    </div>
+                    <br />
+                </div>
+            </li>
+        </ul>
+        <br />
+        <div id="alertmsg" name="alertmsg" class="center-block badge alert-info">
+            <span id="DetermineSearchCriteriaKey" class="h4">
+                <span class="glyphicon glyphicon-hand-right"></span>
+                {{Labels.SMAlertMsg}}
+                <span class="glyphicon glyphicon-search"></span>
+            </span>
+        </div>
+        <div kendo-grid id="matterGrid" k-options="matterGridOptions"></div>
+    </div>
+</div>

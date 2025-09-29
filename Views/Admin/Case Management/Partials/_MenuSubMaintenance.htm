@@ -1,0 +1,16 @@
+﻿<div ng-cloak lss-page pageName="SUBMU">
+    <div ng-controller="MenuSubMaintenanceCtrl" class="k-widget">
+        <!--<div><h2 id="lblMenuSubTitle">{{Labels.MenuSubTitle}}</h2></div>-->
+        <div kendo-grid="menuSubGrid" id="menuSubGrid" class="gridMargin" k-options="menuSubGridOptions"></div>
+    </div>
+    <style>
+        /* override absolute positioning styles of the validator messages */
+        .k-tooltip,
+        .k-tooltip-validation,
+        .k-invalid-msg {
+            position: static;
+            display: inline-block;
+        }
+    </style>
+</div>
+

@@ -1,0 +1,165 @@
+﻿<div class="panel" style="padding-top:10px; height: auto" id="exceptionNotesWindow" lss-page pageName="EXECN">
+    <div ng-controller="ExceptionNotesCtrl">
+        <div class="popup-pageTitle" ng-cloak>{{Labels.ExceptionNotesTitle}}</div>
+        <form name="frmExceptionNotes" novalidate ng-key-pressed>
+            <h5 id="lblExceptionNotesTitleMsg" style="font-size:12px;">{{Labels.ExceptionNotesTitleMsg}}</h5>
+            <ul id="searchCriteriaPanelBar" kendo-panel-bar ng-enter="SearchExceptionNotes()" ng-cloak>
+                <li>
+                    <span id="lblInvLineItmExcNotTtl"></span>
+                    <div class="panel" style="font-size:12px;">
+                        <div class="col-md-12">
+                            <div class="form-group col-lg-3">
+                                <label id="lblSearchTab" class="label-tmpl-ext">{{Labels.lblSearchTab}}&nbsp;</label>
+                                <select name="cmbSearchTab" id="cmbSearchTab" tabindex="1"
+                                        k-placeholder="'Search Tab'" ></select>
+                            </div>
+                            <div class="form-group col-lg-3">
+                                <label id="lblSearchCriteria" class="label-tmpl-ext">{{Labels.lblSearchCriteria}}&nbsp;</label>
+                                <select name="cmbSearchCriteria" id="cmbSearchCriteria" tabindex="2"
+                                        k-placeholder="'Search Criteria'"></select>
+                            </div>
+                            <div class="form-group col-lg-3">
+                                <label id="lblSearchText" class="label-tmpl-ext">{{Labels.lblSearchText}}&nbsp;</label>
+                                <input id="txtSearchText" type="text" class="k-textbox" style="width: 68%;" tabindex="3" ng-model="SearchText" />
+                            </div>
+                            <div class="form-group col-lg-3">
+                                <button kendo-button data-toggle="tooltip" title="{{Labels.BtnClear}}" type="reset" ng-click="resetSearch()" tabindex="5" style="float: right; margin:0px 31px 10px 0px;">
+                                    <i class="mdi mdi-filter-remove mdicolor2"></i>
+                                </button>
+                                <button kendo-button data-toggle="tooltip" title="{{Labels.BtnSearch}}" type="submit" id="submitButton" ng-click="SearchExceptionNotes()" tabindex="4" style="float: right; margin:0px 10px 10px 0px;">
+                                    <i class="mdi mdi-magnify mdicolor2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <br />
+            <div class="form-group col-md-12" style="padding-right:0px; padding-left:0px; font-size:12px;">
+                <div class="col-md-6" style="padding-left:0px;">
+                    <input type="checkbox" id="inactiveNotes" name="inactiveNotes" class="k-checkbox" ng-model="checked" ng-change="ShowInactiveNotes()" value="false" />
+                    <label class="k-checkbox-label" id="LblShowInactiveNotes" for="inactiveNotes">{{Labels.LblShowInactiveNotes}}&nbsp;({{InactiveNotesCountNew}})</label>
+                    <button id="btnInactivateNote" style="margin-left: 15px; opacity:0.5;" ng-click="InactivateNote()" data-toggle="tooltip" title={{Labels.lblExcNotesInact}} class="menubar-btn" ng-disabled="!isNotesSelected">
+                        <div class="mdi  mdicolor1 mdi-file">
+                            <i class="mdi mdi-close mdiexceptionnotes "></i>
+                        </div>
+                    </button>
+                </div>
+                <div class="col-md-6" style="padding-right:0px;">
+                    <div class="col-md-offset-10">
+
+                    </div>
+                </div>
+            </div>
+            <div class="k-content col-md-12 tabpaddingleft lightborder " style="padding-top:10px; border-style: solid; border-width: thin;font-size:11px;">
+                <div class="form-group" ng-cloak>
+                    <div kendo-tabstrip class="tab-details">
+                        <ul id="Tabs">
+                            <li id="TabFirm" class="k-state-active k-tabstrip-li-exnotes" ng-click="GetDataItem($event,Labels.TabFirm)">{{Labels.TabFirm}}</li>
+                            <li id="TabMatter" class="k-tabstrip-li-exnotes" ng-click="GetDataItem($event,Labels.TabMatter)">{{Labels.TabMatter}}</li>
+                            <li id="TabCase" class="k-tabstrip-li-exnotes" ng-click="GetDataItem($event,Labels.TabCase)">{{Labels.TabCase}}</li>
+                            <li id="TabBudget" ng-show="ShowBudgetStaffNotes" class="k-tabstrip-li-exnotes" ng-click="GetDataItem($event,Labels.TabBudget)">{{Labels.TabBudget}}</li>
+                            <li id="TabStaffing" ng-show="ShowBudgetStaffNotes" class="k-tabstrip-li-exnotes" ng-click="GetDataItem($event,Labels.TabStaffing)">{{Labels.TabStaffing}}</li>
+                        </ul>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div kendo-grid id="exceptionNotesGrid" k-options="exceptionNotesGridOptions" class="k-grid-excepnotes" style="font-size:11px;"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-1 col-md-offset-7" style="padding-left: 30px;">
+
+                        </div>
+                    </div>
+                    <br /><br /><br />
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- START - Exception Notes editor template -->
+<script type="text/x-kendo-templ" id="exceptionnotes_editor">
+    <div class="col-sm-12 col-lg-12  col-md-12">
+        <div class="container-fluid form-group">
+            <label for="txtNotesSubject" class="label-tmpl" id="LblSubject">{{Labels.LblSubject}}</label>
+            <input type="text" class="k-textbox k-edit-field" id="txtNotesSubject" name="txtNotesSubject" ng-keypress="OnctrlKeyPress()" data-bind="value:NotesSubject"></input>
+        </div>
+        <div class="container-fluid form-group">
+            <label class="label-tmpl" rows="15" id="LblEditNoteText">{{Labels.LblEditNoteText}}</label>
+            <textarea name="txtNoteText" id="txtNoteText" class="k-textbox k-edit-field large" ng-keypress="OnctrlKeyPress()" ng-model="EditNoteText" data-bind="value:NoteText" type="text" spellcheck="true" maxlength="2000" rows="15"></textarea>
+            <label class="k-edit-field grey-color"><span id="lblMaxTextLength" style='float: left; font-style: italic; font-size:12px !important; color: "\\#a8a8a8";'>({{Labels.MaxTextLength}})</span></label>
+        </div>
+    </div>
+
+    <div ng-show="ShowLFCheckBox" class="col-lg-12 col-md-12">
+        <input type="checkbox" id="cbDoNotShowToLF" ng-disabled="DisableDontShowLF" class="k-checkbox" ng-click="OnctrlKeyPress()" ng-model="doNotShowToLF" data-bind="value:DoNotShowToLF" value="false" ></input>
+        <label id="LblShowHideMsgToLawFirm" class="k-checkbox-label k-edit-field" style="padding-left: 20px; width: 35%;" for="cbDoNotShowToLF">{{Labels.LblShowHideMsgToLawFirm}}</label>
+    </div>
+</script>
+<!-- END - Exception Notes editor template -->
+
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ExceptionNotesController.js"></script>
+
+<style>
+    .k-grid-excepnotes table {
+        table-layout: fixed;
+    }
+
+    .k-grid-excepnotes tbody tr {
+        height: 25px;
+    }
+
+    .k-grid-excepnotes td {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .k-tabstrip-li-exnotes {
+        width: 100px;
+        text-align: center;
+    }
+
+    .InactiveExceptionNotes {
+        /*background-color: bisque;*/
+        pointer-events: none;
+        cursor: default;
+    }
+
+    .k-edit-form-container {
+        width: 100% !important;
+    }
+
+    .k-popup-edit-form .k-edit-label {
+        width: 10%;
+        text-align: left;
+    }
+
+    .mdiexceptionnotes {
+        font-size: 16px;
+        color: red !important;
+        margin-left: -20px;
+        top: 1px;
+        position: absolute;
+    }
+
+    .k-popup-edit-form .k-edit-field {
+        width: 80%;
+        resize: vertical;
+    }
+
+    .label-tmpl-ext {
+        width: 81px !important;
+    }
+
+    .grey-color {
+        color: #a8a8a8 !important;
+    }
+
+    #exceptionNotesGrid .k-header-column-menu {
+        margin-right: 0.3em !important;
+    }
+</style>

@@ -1,0 +1,36 @@
+﻿<div lss-page pageName="ADMDT">
+    <div class="container-fluid" style="padding-right:0px; padding-left:0px;" ng-controller="DDTMCtrl">
+        <div>
+            <ul id="panelbar" kendo-panel-bar ng-enter="loadGrid()">
+                <li class="k-state-active">
+                    <span id="SearchCriteriaLbl">Search Criteria</span>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-12 col-md-offset-0" style="padding: 1%;">
+                            <label id="lblTableCat" style="font-weight:500 !important; width:138px !important" class="label-tmpl">{{Labels.lblTableCategory}}</label>
+                            <select name="TableCatDropDown" id="TableCatDropDown" kendo-drop-down-list class="select-tmpl" tabindex="1"
+                                    k-data-text-field="'UserGroupDesc'"
+                                    k-data-value-field="'UserGroupCd'"
+                                    k-min-length="3"
+                                    k-data-source="TableCatDS"></select>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12 col-md-offset-0" style="padding: 1%;">
+                            <button kendo-button type="button" id="submitButton" title="Search" ng-click="search()" tabindex="8" style="float: left;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                            <!--<input type="button"  class="k-button" value="Search" ng-click="search()" />-->
+                          
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div kendo-grid="DDTMGrid" id="DDTMGrid" class="gridMargin" k-options="DDTMGridOptions"></div>
+        <style>
+            /* override absolute positioning styles of the validator messages */
+            .k-tooltip,
+            .k-tooltip-validation,
+            .k-invalid-msg {
+                position: static;
+                display: inline-block;
+            }
+        </style>
+    </div>
+</div>

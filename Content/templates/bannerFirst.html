@@ -1,0 +1,11 @@
+﻿<div ng-controller="BannerFirstCtrl">
+    <p ng-bind-html="bannerFirstTitle"></p>
+</div>
+
+<script>
+    lssMvcApp.controllerProvider.register("BannerFirstCtrl", ['$scope', 'commonLssService', '$http', '$state','$sce', function ($scope, commonLssService, $http, $state, $sce) {
+        updateTokens();
+        $scope.Labels = localStorageService.get("commonLabels");
+        $scope.bannerFirstTitle = $sce.trustAsHtml($scope.Labels.bannerFirstTitle);
+    }]);
+</script>

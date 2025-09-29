@@ -1,0 +1,134 @@
+﻿<div lss-page pageName="APARC">
+    <div ng-controller="ParentCompanyOptionsCtrl" class="k-content">
+        <form name="parentCompForm" novalidate ng-key-pressed>
+            <div class="col-md-12 menubar-panel">
+                <button id="Default1" class="menubar-btn" ng-click="Default()" tabindex="13" title="Default">
+                    <i class="mdi mdicolor mdi-backup-restore"></i>
+                </button>
+
+                <button id="btnParentCompsave" class="menubar-btn" ng-click="Save()" tabindex="14" title="Save">
+                    <i class="mdi mdicolor mdi-content-save"></i>
+                </button>
+                &nbsp;
+            </div>
+            <div class="row form-group" id="parentCompanyForm" style="border:2px solid white;margin-left:0px !important;margin-right:0px !important;margin-top:5px">
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group" style="padding-top:10PX">
+                        <label id="LabelParentCoName" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelParentCoName}}</label>
+                        <input type="text" class="k-textbox" id="txtCompanyName" tabindex="1" ng-model="txtCompanyName" />
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelParentCoType" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelParentCoType}}</label>
+                        <input id="cbCompanyType" style="width:20%" value="" tabindex="2" />
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelParentCoNameRef" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelParentCoNameRef}}</label>
+                        <input type="text" class="k-textbox" id="txtCompanyNameRef" ng-model="txtCompanyNameRef" tabindex="3" />
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelUTBMSCdReqInd" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelUTBMSCdReqInd}}</label>
+                        <input name="radioGroup" id="rbUTBMSReqY" value="Y" type="radio" ng-model="rbUTBMSReq" ng-checked="rbUTBMSReq == 'Y'" tabindex="4">
+                        <label id="lblYes" class="radio-inline">{{Labels.lblYes}} &nbsp;</label>
+                        <input name="radioGroup" id="rbUTBMSReqN" value="N" type="radio" ng-model="rbUTBMSReq" ng-checked="rbUTBMSReq == 'N'" tabindex="5">
+                        <label id="lblNo" class="radio-inline">{{Labels.lblNo}}</label>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelSerFeeRate" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelSerFeeRate}}</label>
+                        <input type="text" class="k-textbox" id="txtServiceFeeRate" name="txtServiceFeeRate" ng-model="txtServiceFeeRate" tabindex="6" />
+                        <span data-for="txtServiceFeeRate" class="k-txtServiceFeeRate-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+
+
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelUTBMRLit" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelUTBMRLit}}</label>
+                        <input type="text" class="k-textbox" id="txtUTBMSLitId" name="txtUTBMSLitId" ng-model="txtUTBMSLitId" tabindex="7" />
+                        <span data-for="txtUTBMSLitId" class="k-txtUTBMSLitId-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelUTBMRAct" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelUTBMRAct}}</label>
+                        <input type="text" class="k-textbox" id="txtUTBMSActId" name="txtUTBMSActId" ng-model="txtUTBMSActId" tabindex="8" />
+                        <span data-for="txtUTBMSActId" class="k-txtUTBMSActId-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelUTBMRExo" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelUTBMRExo}}</label>
+                        <input type="text" class="k-textbox" id="txtUTBMSExpId" name="txtUTBMSExpId" ng-model="txtUTBMSExpId" tabindex="9" />
+                        <span data-for="txtUTBMSExpId" class="k-txtUTBMSExpId-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelUTBMRCon" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelUTBMRCon}}</label>
+                        <input type="text" class="k-textbox" id="txtUTBMSConId" name="txtUTBMSConId" ng-model="txtUTBMSConId" tabindex="10" />
+                        <span data-for="txtUTBMSConId" class="k-txtUTBMSConId-msg k-invalid-msg"></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group" style="padding-top:5PX">
+                        <label id="LabelURL" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelURL}}</label>
+                        <input type="text" class="k-textbox" id="txtUrl" ng-model="txtUrl" tabindex="11" />
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group" style="padding-top:5PX">
+                        <label id="LabelInternalURL" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelInternalURL}}</label>
+                        <input type="text" class="k-textbox" id="txtInternalUrl" ng-model="txtInternalUrl" tabindex="12" />
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelEnableLegalDataAnalytics" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelEnableLegalDataAnalytics}}</label>
+                        <input name="rbEnableLegalDataAnalytics" id="rbEnableLegalDataAnalyticsY" value="Y" type="radio" ng-model="rbEnableLegalDataAnalytics" ng-checked="rbEnableLegalDataAnalytics == 'Y'" tabindex="13" ng-change="OnChangeEnableLegalDataAnalytics('Y')">
+                        <label id="lblYes" class="radio-inline">{{Labels.lblYes}} &nbsp;</label>
+                        <input name="rbEnableLegalDataAnalytics" id="rbEnableLegalDataAnalyticsN" value="N" type="radio" ng-model="rbEnableLegalDataAnalytics" ng-checked="rbEnableLegalDataAnalytics == 'N'" tabindex="14" ng-change="OnChangeEnableLegalDataAnalytics('N')">
+                        <label id="lblNo" class="radio-inline">{{Labels.lblNo}}</label>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left: 100px;">
+                    <div class="form-group">
+                        <label id="LabelLegalDataAnalyticsUsageRate" class="label-tmpl col-lg-4 col-md-4 col-sm-5 col-xs-12" ng-cloak>{{Labels.LabelLegalDataAnalyticsUsageRate}}</label>
+                        <input type="text" class="k-textbox" id="txtLegalDataAnalyticsUsageRate" name="txtLegalDataAnalyticsUsageRate" ng-model="txtLegalDataAnalyticsUsageRate" tabindex="15" ng-disabled="disableEnabletxtLegalDataAnalyticsUsageRate" />
+                        <span data-for="txtLegalDataAnalyticsUsageRate" class="k-invalid-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<style>
+    .label-tmpl {
+        font-weight: 500 !important;
+    }
+
+    .k-textbox {
+        width: 20% !important;
+    }
+
+    .radio-inline {
+        padding-left: 0px !important;
+    }
+</style>

@@ -1,0 +1,44 @@
+﻿<div ng-controller="AdminPageCtrl">
+    <div class="col-lg-12" style="padding-top:12px;">
+        <label class="label-tmpl" style="font-size:15px; font-weight: 500 !important;">Query</label>
+        <textarea id="txtQuery" ng-model="txtQueryVal" style="width:100%; height:150px;"></textarea>
+    </div>
+    <div class="col-lg-12">
+        <kendo-button id="btnGo" ng-click="checkCommand();">GO</kendo-button>
+        <kendo-button id="btnClear" ng-click="Clear();">Clear</kendo-button>
+    </div>
+    <div class="col-lg-12" style="margin-top:10px;" ng-show="lblErrVal != ''">
+        <label id="lblErr" ng-bind="lblErrVal" class="label-tmpl" style="font-size:15px; color:red;"></label>
+    </div>
+
+    <div class="col-lg-12" style="padding-top:10px; padding-bottom:40px;" ng-show="showResultsDiv && lblErrVal == ''">
+        <label class="label-tmpl" style="font-size:15px; font-weight: 500 !important;">Results</label>
+        <table border="1" class="table-hover tableStyle">
+            <tr class="headerRow">
+                <th ng-repeat="column in tables.cols">{{column}}</th>
+            </tr>
+            <tr ng-repeat="row in tables.rows" style="color:#003f59">
+                <td ng-repeat="column in tables.cols">{{row[column]}}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<style>
+    table, th, td {
+        border: 1px solid;
+        border-collapse: collapse;
+        padding: 5px;
+    }
+
+    .headerRow {
+        font-family: Helvetica Neue,Helvetica,Arial,sans-serif;
+        color: #003f59;
+        background-color: #daecf4;
+    }
+
+    .tableStyle {
+        border: 1px solid #94c0d2;
+        font-size: 11px;
+    }
+</style>
+<script src="Scripts/Controllers/Admin/Case Management/AdminPageController.js"></script>

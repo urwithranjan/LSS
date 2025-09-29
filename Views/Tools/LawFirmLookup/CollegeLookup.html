@@ -1,0 +1,47 @@
+﻿<div ng-controller="CollegeLookUpCtrl" class="container-fluid k-widget" style="padding-top:10px;" lss-page pageName="PROFI">
+    <form name="frmCollege" novalidate ng-key-pressed>
+        <fieldset>
+            <legend id ="lblSearchCriteria" class="labellegend">{{Labels.SearchCriteria}}</legend>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label id ="lblCollegeName" class="label-tmpl" style="font-weight:500;">{{Labels.CollegeName}}</label>
+                    <input type="text" class="k-textbox" id="txtCollege" name="txtCollege" style="width:50%;">
+                    <button kendo-button id="btnFind" ng-click="LoadCollegeGrid($event)"><i class="fa fa-search fa-lg"></i></button>
+                    <button kendo-button id="btnClear" ng-click="ClearGrid($event)"><i class="fa fa-close fa-lg"></i></button>
+                </div>
+            </div>
+        </fieldset>
+        <div ng-show="!ShowGrid" class="center-block badge alert-info" ng-cloak>
+            <span class="h4" id ="lblCollegeSearchMsg">
+                <span class="glyphicon glyphicon-hand-right"></span>
+                {{Labels.CollegeSearchMsg}}
+                <span class="glyphicon glyphicon-search"></span>
+            </span>
+        </div>
+        <div kendo-grid="CollegeGrid" id="CollegeGrid" k-options="CollegeGridOptions" ng-show="ShowGrid"></div>
+    </form>
+</div>
+<style>
+    .labellegend {
+            text-align: left !important;
+            font-weight: 500;
+            margin-bottom: 5px;
+            max-width: 246px;
+            color: #003f59;
+            font-size: 14px;
+        }
+
+        fieldset {
+            display: block;
+            margin-left: -0.75em;
+            margin-right: 2px;
+            margin-bottom: 10px;
+            padding-top: 0.35em;
+            padding-bottom: 0.625em;
+            padding-left: 0.75em;
+            padding-right: 0.75em;
+
+            border-radius:10px 10px;
+        }
+</style>
+<script src="Scripts/Controllers/CollegeLookUpController.js"></script>

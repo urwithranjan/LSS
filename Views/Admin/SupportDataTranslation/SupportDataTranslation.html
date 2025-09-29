@@ -1,0 +1,58 @@
+﻿<div class="col-xs-12"  ng-cloak lss-page pageName="TRSD" style="padding:0px;">
+    <div ng-controller="SupportDataTranslationCtrl" class="main-cntlr panel" ng-cloak>
+        <form name="frmSupportDataTrans" id="SupportDataTransWindow" novalidate ng-key-pressed>
+            <div class="page-title h3" ng-cloak>{{Labels.LabelScreenTitle}}</div>           
+            <ul id="panelbar" kendo-panel-bar ng-enter="loadSupportDataTransGrid()">
+                <li class="k-state-active">
+                    <b style="font-weight:500 !important;" id="lblSDFltrCrta">{{Labels.FilterCriteria}}</b>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-xs-4 col-lg-4">
+                            <div class="form-group">
+                                <label id="lblSDSupTbl" class="label-tmpl">{{Labels.SupportTable}}&nbsp;</label>
+                                <select name="lstSupportTable" id="lstSupportTable" kendo-combo-box class="select-tmpl" tabindex="1"
+                                        k-placeholder="'- Select support table to change -'"
+                                        k-data-text-field="'TableNameDesc'"
+                                        k-data-value-field="'TableName'"
+                                        k-min-length="3"
+                                        k-data-source="SupportTableDataSource" style="width:60%"></select>
+                     
+
+                            </div>
+                            <span data-for="lstSupportTable" class="k-lstSupportTable-msg k-invalid-msg"></span>
+                        </div>
+                        <div class="col-xs-12 col-xs-4 col-lg-4">
+                            <div class="form-group">
+                                <label id="lblSDSelCult" class="label-tmpl">{{Labels.SelectCulture}}&nbsp;</label>
+                                <select name="lstSupportCulture" id="lstSupportCulture" kendo-combo-box class="select-tmpl" tabindex="2"
+                                        k-data-text-field="'CultureName'"
+                                        k-data-value-field="'CultureId'"
+                                        k-min-length="3"
+                                        k-data-source="SupportCultureDataSource" 
+                                        k-data-bound="SupportCultureDataBound" style="width:60%"></select>
+                                <span data-for="lstSupportCulture" class="k-lstSupportCulture-msg k-invalid-msg"></span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-8 col-lg-4">
+                            <div class="form-group">
+                                <button kendo-button type="reset"  title="{{Labels.Cancel}}"  ng-click="clearFilter()" tabindex="9" style="float: right;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-close fa-lg"></i></button>
+                                <button kendo-button type="submit"  title="{{Labels.Search}}"  ng-click="loadSupportDataTransGrid()" tabindex="8" style="float: right;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div kendo-grid="SupportDataTransGrid" id="SupportDataTransGrid" k-options="SupportDataTransGridOptions" ng-hide="!ShowTransGrid">
+            </div>
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Admin/SupportDataTranslation/SupportDataTranslationController.js"></script>
+
+<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 120px;
+        display: inline-block !important;
+        font-weight: 500 !important;
+    }
+</style>

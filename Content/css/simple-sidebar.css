@@ -1,0 +1,114 @@
+﻿/*!
+ * Start Bootstrap - Simple Sidebar (https://startbootstrap.com/templates/simple-sidebar)
+ * Copyright 2013-2020 Start Bootstrap
+ * Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-simple-sidebar/blob/master/LICENSE)
+ */
+
+ #wrapper {
+    overflow-x: hidden;
+ }
+
+#sidebar-wrapper {
+  margin-left: -31rem;
+  -webkit-transition: margin .15s ease-out;
+  -moz-transition: margin .15s ease-out;
+  -o-transition: margin .15s ease-out;
+  transition: margin .15s ease-out;
+}
+
+#sidebar-wrapper .sidebar-heading {
+  padding: 0.2rem 0.875rem;
+  /*font-size: 1rem;*/
+}
+
+#sidebar-wrapper .list-group {
+  width: 30rem;
+}
+
+#page-content-wrapper {
+  min-width: 100vw;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+  margin-left: 0;
+}
+
+label {
+  font-weight: 500!important;
+  font-size:11px !important;
+      margin-bottom: 2px;
+}
+
+.list-group-item{
+    padding: 2px 5px;
+}
+#divisioncontainerDiv li{font-size: 10px !important;padding: .1em 1.5em .01em .04em;}
+#divisioncontainerDiv .k-button .k-icon{font-size: 11px;}
+#DivisionOfficecontainerDiv li{font-size: 10px !important;padding: .1em 1.5em .01em .04em;}
+#DivisionOfficecontainerDiv .k-button .k-icon{font-size: 11px;}
+#DivisionOfficeStatescontainerDiv li{font-size: 10px !important;padding: .1em 1.5em .01em .04em;}
+#DivisionOfficeStatescontainerDiv .k-button .k-icon{font-size: 11px;}
+#FirmOfficeStatescontainerDiv li{font-size: 10px !important;padding: .1em 1.5em .01em .04em;}
+#FirmOfficeStatescontainerDiv .k-button .k-icon{font-size: 11px;}
+
+.d-flex{
+   display: flex!important;
+}
+
+.k-datepicker {
+  width: 9em!important;
+}
+
+.no-gutters {
+  margin-right: 0;
+  margin-left: 0;
+  margin-bottom: 2px;
+}
+
+.no-gutters > [class*="col-"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.k-textbox{
+    width:100%;
+}
+#firmsgrid .k-checkbox-label:before{width: 11px;height: 10px;}
+@media (min-width: 768px) {
+  #sidebar-wrapper {
+    margin-left: 0;
+  }
+
+  #page-content-wrapper {
+    min-width: 0;
+    width: 100%;
+    margin-left: auto;
+  }
+
+  #wrapper.toggled #sidebar-wrapper {
+    margin-left: -31rem;
+  }
+
+}
+/**  STYLE 11 */
+
+#style-11::-webkit-scrollbar {
+	width: 1rem;
+	background-color: #F5F5F5;
+}
+#style-11::-webkit-scrollbar-track {
+  background: #F5F5F5;
+  border: 1px solid #bbb;
+}
+#style-11::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.1);
+  border: 1px solid #aaa;
+}
+#style-11::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+#style-11::-webkit-scrollbar-thumb:active {
+  background: #808080;
+}
+
+#firmsgrid table td{font-size: 11px !important;}

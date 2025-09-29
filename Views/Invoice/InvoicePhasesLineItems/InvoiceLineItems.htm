@@ -1,0 +1,47 @@
+﻿<div lss-page pageName="INHLI">
+    <div ng-controller="InvoiceLineItemsCtrl" class="container-fluid k-widget" style="padding-top:10px;">
+        <form name="frmInvoiceLineItems" novalidate ng-key-pressed>
+            <div id="InvoiceLineItems">
+                <div class="row" style="font-size:.9em">
+                    <div class="col-xs-12 col-sm-12">
+                        <div kendo-grid="InvoiceLIGrid" id="InvoiceLIGrid" k-options="InvoiceLIGridOptions" style="font-size:11px;">
+                        </div>
+                    </div>
+                </div>
+                <div>&nbsp;</div>
+            </div>
+           
+        </form>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoiceLineItemsController.js"></script>
+
+<style>
+    /*.requiredFieldLabel::before {
+        content: '*';
+        color:red;
+    }*/
+    .popup-pageTitle{
+        top: 10px;
+    }
+    .label-letter {
+        text-align: left !important;
+        width: 50%;
+        display: inline-block !important;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        display: inline-block;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+     #InvoiceLIGrid .k-header-column-menu{
+            margin-right:0.3em !important;
+        }
+</style>

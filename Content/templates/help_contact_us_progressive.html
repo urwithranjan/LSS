@@ -1,0 +1,149 @@
+﻿<div class="modal-body" lss-page pageName="HLPCO" ng-controller="HelpContactCtrl">
+
+    <style>
+        .xyz {
+            border: 2px solid black;
+            border-collapse: collapse;
+            font-size:initial;
+        }
+    </style>
+
+    <table style="border:solid;border-color:black;" width="100%">
+        <tr>
+            <td>
+                &nbsp;
+            </td>
+            <td colspan="2" style="font-size:medium !important"> <b> LSS system related questions or concerns</b> </td>
+            <td>
+                &nbsp;
+            </td>
+
+        </tr>
+        <tr>
+            <td>
+                &nbsp;
+            </td>
+            <td>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            </td>
+            <td style="font-size:initial!important">
+                LSS Solution Suite Help Desk
+                <br>
+                <u>  <a href="mailto:legalsolutions@csc.com">legalsolutions@csc.com</a> </u> or (866)694-5462
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td>
+                &nbsp;
+            </td>
+            <td colspan="2" style="font-size:medium !important">
+                <b>Progressive Contacts</b>
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td>
+                &nbsp;
+            </td>
+            <td colspan="2">
+
+                <table class="xyz" width="80%">
+                    <tr>
+                        <td class="xyz">NLBRU Manager - Invoice handling questions or concerns</td>
+                        <td class="xyz" valign="top"><u> <a href="mailto:Tiffany_M_Light@progressive.com">Tiffany_M_Light@progressive.com</a> </u></td>
+                    </tr>
+                    <tr>
+                        <td class="xyz">
+                            Firm Name/Contact Information changes <br>
+                            <p style="color:red;">Please do not update the firm name without contacting Progressive </p>
+
+                        </td>
+                        <td valign="top" class="xyz"> <u><a href="mailto:Joseph_S_Maza@progressive.com">Joseph_S_Maza@progressive.com</a> </u></td>
+                    </tr>
+                    <tr>
+                        <td class="xyz"> Timekeeper rate approvals</td>
+                        <td class="xyz" valign="top"> <u><a href="mailto:Tricia_A_Brunton@progressive.com">Tricia_A_Brunton@progressive.com</a> </u></td>
+                    </tr>
+                    <tr>
+                        <td class="xyz">
+                            General payment or invoice status questions<br>
+                            Matter creation or update requests <br>
+                            Remittance advice questions
+                        </td>
+                        <td valign="top" class="xyz"> <u><a href="mailto:NLBRUHelp@progressive.com">NLBRUHelp@progressive.com</a> </u></td>
+                    </tr>
+
+                    <tr>
+                        <td class="xyz">iSupplier EFT enrollment and/or bank account changes</td>
+                        <td valign="top" class="xyz"><u><a href="mailto:isuppliersupport@progressive.com">isuppliersupport@progressive.com</a> </u></td>
+                    </tr>
+                    <tr>
+                        <td class="xyz">W9 questions or updates</td>
+                        <td valign="top" class="xyz"><u><a href="mailto:FINops_W9_Support@progressive.com">FINops_W9_Support@progressive.com</a> </u></td>
+                    </tr>
+
+                </table>
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">&nbsp;
+            <br>
+            </td>
+
+        </tr>
+
+
+    </table>
+
+
+
+
+    <!--<a href="#" onclick=" return webDiv(linkContactUs, 'containerContact');">Click for support</a>
+    <br />
+     <div id="containerContact" ></div>
+     <br />-->
+
+
+    <!--<h3 id="lblTitleContactUsHelp"></h3>
+    {{Labels.lblContactUsMsg}}
+    <br /><br>
+    {{Labels.lblQueryContact}} <br />+1-866-694-5462.<br>
+    {{Labels.lblQueryContactUS1}}<br><br>
+    <h3 id="titleInvoiceContact"></h3>
+    {{Labels.lblQuestionsContact}}
+    <br><br>
+
+    <h3 id="titleInvHeaderContactUs"></h3>
+    {{Labels.LblConcerningMsg}}-->
+
+    <!--Kemi specific change-->
+    <!--<h3>LSS Site Contact Us</h3>
+    <br />
+    <h4>LSS Help Desk –  Assistance on site, Invoice Submission, Appeals, Response to Bill Review Unit: <a>legalsolutions@DXC.com</a> 866-694-5462</h4>
+    <br />
+    <h4>Matters – Contact Shari Hayner  <a>shayner@kemi.com</a> </h4>
+    <br />
+    <h4>Timekeeper Approval – Contact Scott Brown <a>SMBrown@kemi.com</a> </h4>
+    <br />
+    <h4>
+        Payments <br /><br />
+
+        If Invoice RECAP has been received, contact Shari Hayner <a>shayner@kemi.com</a>  <br /><br />
+        If Invoice RECAP has not been received, contact the LSS Help Desk <a>legalsolutions@DXC.com</a> 866-694-5462
+    </h4>
+    <br />-->
+</div>
+<script>
+    lssMvcApp.controllerProvider.register("HelpContactCtrl", ['$scope', 'commonLssService', '$http', '$state', '$sce', function ($scope, commonLssService, $http, $state, $sce) {
+        updateTokens();
+        $scope.Labels = commonLssService.getCurrentLabels();
+    }]);
+</script>

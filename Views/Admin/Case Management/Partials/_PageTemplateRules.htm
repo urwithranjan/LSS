@@ -1,0 +1,47 @@
+﻿<div lss-page pageName="CMPTR">
+    <div ng-controller="PageTemplateRuleCtrl" class="container-fluid k-widget">
+        <div class="row">
+            <div class="col-md-12 menubar-panel" style="padding:5px">
+
+                <button class="menubar-btn" ng-click="Pagetemplatepage()"  id="btnReturnToPageTempMaint1">
+                    <i class="mdicolor mdi mdi-undo-variant"></i>
+                </button>
+                &nbsp;
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 col-sm-12 col-md-offset-0" style="padding: 10px;">
+                <label id="lblDivisionId" class="label-tmpl">{{Labels.lblSelectculture}}</label>&nbsp;
+                <select name="Cultureddl" id="Cultureddl" kendo-drop-down-list class="select-tmpl" tabindex="1"
+                        k-data-text-field="'CULTURE_NAME'"
+                        k-data-value-field="'LOCALE_ID'"
+                        k-min-length="3"
+                        k-data-source="Locale"
+                        k-on-change="CultureddlChange()"
+                        k-on-data-bound="bindcultureddl()"></select>
+            </div>
+            <div class="col-lg-6 col-md-8 col-sm-12  col-md-offset-0" style="padding: 10px;">
+                <label id="lblLOB" class="label-tmpl">{{Labels.lblSelectTemplate}}</label>&nbsp;
+                <select name="Templateddl" id="Templateddl" kendo-drop-down-list class="select-tmpl" tabindex="2" style="width:300px"
+                        k-data-text-field="'NAME'"
+                        k-data-value-field="'ID'"
+                        k-min-length="3"
+                        k-data-source="templateData"
+                        k-on-data-bound="bindtemplateddl()"
+                        k-on-change="templateddlChange()"></select>
+            </div>
+
+        </div>
+
+        <div class="row" style="padding-top:10px">
+            <div kendo-grid="PagetemplateRuleGrid" id="PagetemplateRuleGrid" k-options="PagetemplateRuleGridOptions"></div>
+        </div>
+
+    </div>
+</div>
+<style>
+    .label-tmpl{
+        font-weight: 500 !important;
+    }
+</style>

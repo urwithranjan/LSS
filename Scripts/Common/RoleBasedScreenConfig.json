@@ -1,0 +1,95 @@
+﻿[
+    {
+        "UserRole": "Admin",
+        "ScreenInfo": [
+            {
+                "ScreenName": "LawfirmMaintenance",
+                "ConfigDetails": [
+                    { "FieldName": "AddOffice", "Visible": true },
+                    { "FieldName": "AddEmployee", "Visible": true },
+                    { "FieldName": "AddTimekeeperRate", "Visible": true },
+                    { "FieldName": "AddLawFirm", "Visible": false },
+                    { "FieldName": "ApprovalIndicator", "Value": "N" }
+                ]
+            },
+            {
+                "ScreenName": "SetTimeKeeperRate",
+                "ConfigDetails": [
+                    { "FieldName": "AddGlobalRate", "Visible": true },
+                    { "FieldName": "AddEmployee", "Visible": true },
+                    { "FieldName": "AddTimekeeperRate", "Visible": true },
+                    { "FieldName": "ResetPasswordY", "Disabled": false },
+                    { "FieldName": "ResetPasswordN", "Disabled": false },
+                    { "FieldName": "ApprovalIndicatorY", "Disabled": false },
+                    { "FieldName": "ApprovalIndicatorN", "Disabled": false },
+                    { "FieldName": "ApprovalIndicatorD", "Disabled": false },
+                    { "FieldName": "ApprovalIndicator", "Value": "N" }
+                ]
+            },
+            {
+                "ScreenName": "MatterInfo",
+                "ConfigDetails": [
+                    { "FieldName": "Opts", "Visible": false },
+                    { "FieldName": "Firm", "Disabled": true },
+                    { "FieldName": "LeadAttorney", "Disabled": false },                    
+                    { "FieldName": "LeadAttorneyIcon", "Disabled": false }                    
+                ]
+            },{
+                "ScreenName": "DivisionMaintenance",
+                "ConfigDetails": [
+                    { "FieldName": "AddOffice", "Visible": true },
+                    { "FieldName": "AddEmployee", "Visible": true },
+                    { "FieldName": "AddDivision", "Visible": true },
+                    { "FieldName": "ApprovalIndicator", "Value": "N" }
+                ]
+            }
+        ]
+    },
+    {
+        "UserRole": "NonAdmin",
+        "ScreenInfo": [
+            {
+                "ScreenName": "LawfirmMaintenance",
+                "ConfigDetails": [
+                    { "FieldName": "AddOffice", "Visible": true },
+                    { "FieldName": "AddEmployee", "Visible": true },
+                    { "FieldName": "AddTimekeeperRate", "Visible": true },
+                    { "FieldName": "AddLawFirm", "Visible": true },
+                    { "FieldName": "ApprovalIndicator", "Value": "Y" }
+                ]
+            },
+            {
+                "ScreenName": "SetTimeKeeperRate",
+                "ConfigDetails": [
+                    { "FieldName": "AddGlobalRate", "Visible": true },
+                    { "FieldName": "AddEmployee", "Visible": true },
+                    { "FieldName": "AddTimekeeperRate", "Visible": true },
+                    { "FieldName": "ResetPasswordY", "Disabled": true },
+                    { "FieldName": "ResetPasswordN", "Disabled": false },
+                    { "FieldName": "ApprovalIndicatorY", "Disabled": false },
+                    { "FieldName": "ApprovalIndicatorN", "Disabled": false },
+                    { "FieldName": "ApprovalIndicatorD", "Disabled": false },
+                    { "FieldName": "ApprovalIndicator", "Value": "Y" }
+                ]
+            },
+            {
+                "ScreenName": "MatterInfo",
+                "ConfigDetails": [
+                    { "FieldName": "Opts", "Visible": false },
+                    { "FieldName": "Firm", "Disabled": true },
+                    { "FieldName": "LeadAttorney", "Disabled": false },
+                    { "FieldName": "LeadAttorneyIcon", "Disabled": false }                    
+                ]
+            },
+			{
+                "ScreenName": "DivisionMaintenance",
+                "ConfigDetails": [
+                    { "FieldName": "AddOffice", "Visible": false },
+                    { "FieldName": "AddEmployee", "Visible": false },
+                    { "FieldName": "AddDivision", "Visible": false },
+                    { "FieldName": "ApprovalIndicator", "Value": "Y" }
+                ]
+            }
+        ]
+    }
+]

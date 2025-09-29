@@ -1,0 +1,25 @@
+﻿<script src="Scripts/Controllers/MatterInfo/CloseMatter.js"></script>
+<div ng-controller="CloseMatterCtrl" class="panel" lss-page pageName="MATCL">
+    <div class="popup-mpageTitle" ng-cloak id="lblCLMHeader"></div>
+    <div style="padding:0 1%">
+        <div id="lblCLMTitle" ng-bind="CloseLabels.Title">
+        </div>
+        <br>
+        <div class="form-group">
+            <label id="lblCLMPenClos" class="label-tmpl" ng-cloak>{{CloseLabels.PendingClosure}}</label><input name="PendingClosure" id="PendingClosure" type="checkbox" ng-model="checkboxModel.PendingClosure" ng-change="CheckboxChange('PendingClosure')" />
+            <br />
+            <label id="lblCLMCloMat" class="label-tmpl" ng-cloak>{{CloseLabels.CloseMatter}}</label><input name="CloseMatter" id="CloseMatter" type="checkbox" ng-model="checkboxModel.CloseMatter" ng-change="CheckboxChange('CloseMatter')" />
+            <br />
+            <button data-toggle="tooltip" title={{CloseLabels.lblCloseMatContinue}} class="menubar-btn" id="Continue" ng-click="UpdateMatterStatus()" style="margin-top: 15px;">
+                <!--<span id="lblCloseMatContinue"></span><br>-->
+                <i class="mdi mdicolor mdi-plex"></i>
+            </button>&nbsp;&nbsp;
+            <button data-toggle="tooltip" title={{CloseLabels.lblCloseMatCancel}} class="menubar-btn" id="Cancel" ng-click="CancelMatterStaus()">
+                <!--<span id="lblCloseMatCancel"></span><br>-->
+                <i class="mdi mdi-cancel mdicolor"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+

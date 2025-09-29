@@ -1,0 +1,62 @@
+﻿<div lss-page pageName="TRKCS">
+    <div ng-controller="TrackCodeCtrl" class="container-fluid k-widget" style="padding-top:0px;">
+        <form name="frmTrackCode" novalidate ng-key-pressed>
+            <div class="col-lg-12" style="text-align:left;padding-top:5px;padding-bottom:5px">
+                <button id="btnNew" ng-click="New()" ng-show="ShowNewBtn" class="k-button" style="margin:0px 15px 0px 0px;">
+                    {{Labels.New}}
+                </button>
+                <button id="btnApply1" data-toggle="tooltip" ng-click="Apply()" title={{Labels.lblInvTrackCdApply}} class="k-button" style="margin:0px 15px 0px 0px;">
+                    <i class="fa fa-check-circle fa-lg"></i>
+                </button>
+                <!--<button id="btnCancel1" data-toggle="tooltip" ng-click="Cancel()" title={{Labels.lblInvTrackCdCancel}} class="k-button" style="margin:0px 15px 0px 0px;">
+           <i class="fa fa-close fa-lg"></i>
+        </button>-->
+            </div>
+            <div class="col-lg-12 form-group">
+                <div kendo-grid options="mainGridOptions" id="trackgrid" style="font-size:11px;">
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="dialogTemp"></div>
+    <!--<div id="dialogNewTrackCode"></div>-->
+    <div kendo-window="dialogNewTrackCode" id="dialogNewTrackCode" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+    <div kendo-window="unblockNewTrackCode" id="unblockNewTrackCode" k-width="'90%'" k-height="'90%'"
+         k-visible="false" k-resizable="false" k-modal="true">
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/TrackCodeController.js"></script>
+
+
+<script id="CheckBoxTrk" type="text/x-kendo-template">
+    <input type="checkbox" id="#: TrackCd #" ng-model="checkboxModel" class="checkbox" ng-change="change(dataItem,checkboxModel,'#= TrackId #','#= TrackCd #','')" name="#: TrackId #" />
+</script>
+
+
+<script id="Description" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        #var scope = angular.element($('div[ng-controller="TrackCodeCtrl"]')).scope();#
+        # if(scope.ParentScreen !== "GlobalUpdate")
+        {
+        if (data.TrackLevel === "G") { #
+        <div>#: TrackCdDesc #</div>
+        # } #
+        # if (data.TrackLevel === "M") { #
+        <a class="editTrackCode" ng-click="editTrackCode('#= TrackId #','#= TrackCd #','#= TrackCdDesc #')" style="display: inline-block;cursor:pointer" title="Click here to edit this Track code description">#: TrackCdDesc #</a>
+        # }
+        } else { #
+        <div>#: TrackCdDesc #</div>
+        # } #
+
+    </div>
+</script>
+
+<style>
+    .k-grid td {
+        padding: .05em .2em !important;
+    }
+</style>
+
+

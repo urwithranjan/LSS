@@ -1,0 +1,111 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="CLLST">
+    <div id="claimListDiv" class="panel k-widget" ng-controller="ClaimlistCtrl" ng-cloak>
+        <div class="page-title h3 fixed" ng-cloak style="padding-bottom: 2px;padding-top: 4px;">
+            <span style="margin-right:25px;">{{Labels.HeaderMsg}}</span>
+            <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                <i class="mdi mdicolor1 mdi-filter"><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="position:absolute;margin-left: -11px;"></i></i><br />
+            </button>
+        </div>
+
+        <form name="frmClaim" novalidate ng-key-pressed style="margin-top: 38px;">
+            <!--<ul id="panelbar" kendo-panel-bar ng-enter="LoadCLGrid()" ng-escape="ClearSearch()">
+            <li class="k-state-active" ng-cloak>
+                <span id="SrchCriteriaLabel">{{Labels.SrchCriteria}}</span>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div class="col-xs-12  col-sm-4 col-lg-3">
+                        <div class="form-group" ng-init="rdoSelectOptions = 'B'">
+                            <label><input name="rdoSelectOptions" id="BeginsWith" type="radio" value="B" ng-model="rdoSelectOptions" ng-cloak tabindex="1">&nbsp;&nbsp;<span class="span-weight" id="BeginswithLabel">{{Labels.Beginswith}}</span></label>
+                            <label><input name="rdoSelectOptions" id="Contains" type="radio" value="C" ng-model="rdoSelectOptions" ng-cloak tabindex="2">&nbsp;&nbsp;<span class="span-weight" id="ContainsLabel">{{Labels.Contains}}</span></label>
+                            <label><input name="rdoSelectOptions" id="ExactMatch" type="radio" value="E" ng-model="rdoSelectOptions" ng-cloak tabindex="3">&nbsp;&nbsp;<span class="span-weight" id="ExactMatchLabel">{{Labels.ExactMatch}}</span></label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-lg-3">
+                        <div class="form-group">
+                            <label class="label-tmpl" ng-cloak><span class="span-weight" id="ClaimNumberLabel">{{Labels.ClaimNumber}}</span>&nbsp;</label><input id="ClaimNumber" type="text" class="k-textbox" tabindex="4" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-lg-3">
+                        <div class="form-group" ng-init="rdoMatterOption = ''">
+                            <label><input name="rdoMatterOption" id="WithMatter" type="radio" value="Y" ng-model="rdoMatterOption" ng-cloak tabindex="5">&nbsp;&nbsp;<span class="span-weight" id="WithMatterLabel">{{Labels.WithMatter}}</span></label>
+                            <label><input name="rdoMatterOption" id="WithoutMatter" type="radio" value="N" ng-model="rdoMatterOption" ng-cloak tabindex="6">&nbsp;&nbsp;<span class="span-weight" id="WithoutMatterLabel">{{Labels.WithoutMatter}}</span></label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-lg-3">
+                        <div class="form-group" ng-cloak>
+                            <button kendo-button type="submit" id="submitButton" ng-click="LoadCLGrid()" style="float: left; margin:0px 15px 0px 0px;width:40px;height:27px" tabindex="7" title="{{Labels.SearchButtonText}}"><i class="fa fa-search fa-lg"></i></button>
+                            <button kendo-button type="reset" ng-click="ClearSearch()" style="float: left; margin:0px 55px 10px 0px;width:40px;height:27px" title="{{Labels.ClearButtonText}}" tabindex="8"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>-->
+            <div class="d-flex" id="wrapper">
+                <div class="border-right" id="sidebar-wrapper">
+                    <div class="sidebar-heading k-link k-header k-state-selected">
+                        <span id="FilterCriteriaLbl">{{Labels.SrchCriteria}}</span> <a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                    </div>
+                    <div id="style-11" class="list-group">
+                        <div class="list-group-item">
+                            <div class="row no-gutters">
+                                <button kendo-button type="submit" ng-click="LoadCLGrid()" tabindex="18" style="width:50px;height:27px" title={{Labels.SearchButtonText}}><i class="fa fa-search fa-lg"></i></button>
+                                <button kendo-button type="button" ng-click="ClearSearch()" tabindex="19" style="width:50px;height:27px" title={{Labels.ClearButtonText}}><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="row no-gutters" ng-init="rdoSelectOptions = 'B'">
+                                <label><input name="rdoSelectOptions" id="BeginsWith" type="radio" value="B" ng-model="rdoSelectOptions" ng-cloak tabindex="1">&nbsp;&nbsp;<span class="span-weight" id="BeginswithLabel">{{Labels.Beginswith}}</span></label>
+                                <label><input name="rdoSelectOptions" id="Contains" type="radio" value="C" ng-model="rdoSelectOptions" ng-cloak tabindex="2">&nbsp;&nbsp;<span class="span-weight" id="ContainsLabel">{{Labels.Contains}}</span></label>
+                                <label><input name="rdoSelectOptions" id="ExactMatch" type="radio" value="E" ng-model="rdoSelectOptions" ng-cloak tabindex="3">&nbsp;&nbsp;<span class="span-weight" id="ExactMatchLabel">{{Labels.ExactMatch}}</span></label>
+                            </div>
+
+                            <div class="row no-gutters">
+                                <label class="col-sm-3" ng-cloak><span class="span-weight" id="ClaimNumberLabel">{{Labels.ClaimNumber}}</span>&nbsp;</label>
+                                <div class="col-sm-9">
+                                    <input id="ClaimNumber" type="text" class="k-textbox" tabindex="4" />
+                                </div>
+                            </div>
+                            <div class="row no-gutters" ng-init="rdoMatterOption = ''">
+                                <label><input name="rdoMatterOption" id="WithMatter" type="radio" value="Y" ng-model="rdoMatterOption" ng-cloak tabindex="5">&nbsp;&nbsp;<span class="span-weight" id="WithMatterLabel">{{Labels.WithMatter}}</span></label>
+                                <label><input name="rdoMatterOption" id="WithoutMatter" type="radio" value="N" ng-model="rdoMatterOption" ng-cloak tabindex="6">&nbsp;&nbsp;<span class="span-weight" id="WithoutMatterLabel">{{Labels.WithoutMatter}}</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <!--<div ng-show="!ShowGrid" class="center-block badge alert-info" ng-cloak>
+            <span class="h4">
+                <span class="glyphicon glyphicon-hand-right"></span>
+                <span id="InformationLabel">{{Labels.Information}}</span>
+                <span class="glyphicon glyphicon-search"></span>
+            </span>
+        </div>-->
+                <div id="page-content-wrapper">
+                    <div kendo-grid="ClaimListGrid" id="ClaimListGrid" k-options="ClaimListGridOptions" ng-show="ShowGrid"></div>
+               </div>
+                 </div>
+                 </form>
+    </div>
+</div>
+
+<script id="command-template" type="text/x-kendo-template">
+    # if(matter_id != 0) { #
+    <button kendo-button ng-disabled=true class="k-button" ng-cloak title="{{Labels.Delete}}"><i class="mdi mdicolor2 mdi-close" style="font-size:12px!important"></i></button>
+    # } else { #
+    <button kendo-button ng-click="DeleteClaimData(this)" class="k-button" ng-disabled=false ng-cloak title="{{Labels.Delete}}"><i class="mdi mdicolor2 mdi-close" style="font-size:12px!important"></i></button>
+    # } #
+</script>
+
+<style>
+    .span-weight{
+        font-weight:500!important;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 390px !important;
+    }
+</style>
+
+<script src="Scripts/Controllers/AdminClaimlistController.js"></script>

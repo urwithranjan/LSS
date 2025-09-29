@@ -1,0 +1,41 @@
+﻿<div lss-page pageName="AEVEN">
+    <div ng-controller="EventTypeCtrl">
+        <div>
+            <div class="col-md-12 menubar-panel" style= "padding: 5px 5px 5px 20px !important; z-index:99; top:0px !important">
+
+                <button id="addEvent" class="menubar-btn" ng-click="AddEvent()" title="{{Labels.lblAddNewEvent}}">
+                    <i class="fa fa-plus-circle fa-2x mdicolor"></i>
+                    <i class="mdi mdicolor mdi-calendar-clock"></i>
+                </button>
+
+                <button id="addEventDependency" ng-class="{ 'disabled': Editbutton}" ng-readonly="Editbutton" ng-disabled="Editbutton" class="menubar-btn" ng-click="AddEventDependency()" title="{{Labels.lblAddNewEventDependency}}">
+                    <i class="fa fa-plus-circle fa-2x mdicolor"></i>
+                    <i class="mdi mdicolor mdi-calendar-multiple-check"></i>
+                </button>
+
+                <button id="editEvent" class="menubar-btn" ng-class="{ 'disabled': Editbutton}" ng-click="EditEvent()" ng-readonly="Editbutton" ng-disabled="Editbutton" title="{{Labels.lblAddNewEventType}}">
+                    <i class="mdi mdi-square-edit-outline mdicolor"></i>
+                    <i class="mdi mdicolor mdi-calendar-clock"></i>
+                </button>
+                <button id="editEventDependency" class="menubar-btn" ng-class="{ 'disabled': Editbutton}" ng-readonly="Editbutton" ng-disabled="Editbutton" ng-click="EditEventDependency()" title="{{Labels.lblAddNewEventTypeDependency}}">
+                    <i class="mdi mdi-square-edit-outline mdicolor"></i> 
+                    <i class="mdi mdicolor mdi-calendar-multiple-check"></i>
+                </button>
+
+                &nbsp;
+            </div>
+        </div>
+        <div kendo-grid="EventTypeHomeGrid" id="EventTypeHomeGrid" class="gridMargin" k-options="EventTypeHomeGridOptions"></div>
+    </div>
+</div>
+
+<style>
+    .disabled {
+        opacity: 0.50;
+        cursor: not-allowed;
+    }
+
+    .vwpanel-header {
+        margin-top: 0% !important;
+    }
+</style>

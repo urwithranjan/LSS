@@ -1,0 +1,48 @@
+﻿<div lss-page pageName="ADDEE">
+    <div ng-controller="DataExchageEntitiesCtrl">
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <span id="EntitiesLbl">{{Labels.Entities}}</span>
+                <div kendo-grid="EntitiesGrid" id="EntitiesGrid" class="gridMargin" k-options="EntitiesGridOptions"></div>
+            </li>
+        </ul>
+        <ul id="panelbar" kendo-panel-bar>
+            <!--ng-enter="loadGrid()" ng-escape="clearFilter()"-->
+            <li class="k-state-active">
+                <span id="EntityDivRelLbl">{{Labels.EntityDivRelation}}</span>
+                <div class="row">
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="RelatedEntityDropDownLbl" class="label-tmpl">{{Labels.RelatedEntity}}</label>
+                                <input id="RelatedEntityDropDown" style="white-space:nowrap" />
+                            </div>
+
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="RelatedDivisionDropDownLbl" class="label-tmpl">{{Labels.RelatedDiv}}</label>
+                                <input id="RelatedDivisionDropDown" style="white-space:nowrap" />
+                            </div>
+
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <button kendo-button type="button" id="submitButton" title="{{Labels.Search}}" ng-click="loadGrid()" tabindex="8" style="float: left;width:50px; margin:0px 10px 10px 0px;"><i class="fa fa-search fa-lg"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div kendo-grid="EntityDivisionGrid" id="EntityDivisionGrid" class="gridMargin" k-options="EntityDivisionGridOptions"></div>
+            </li>
+        </ul>
+    </div>
+</div>
+<style>
+    .k-button.k-button-icontext .k-icon, .k-button.k-button-icontext .k-image
+    {
+        vertical-align: inherit;
+    }
+
+    .label-tmpl{
+        font-weight: 500 !important;
+    }
+</style>

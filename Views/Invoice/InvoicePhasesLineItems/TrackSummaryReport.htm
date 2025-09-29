@@ -1,0 +1,342 @@
+﻿<div class="panel" style="padding-top: 3px;height:auto;" lss-page pageName="PLITS">
+    <div ng-controller="TrackSummaryReportCtrl" class="rptPnl container-fluid">
+        <div class="popup-pageTitle" ng-cloak>{{Labels.Header}}</div>
+        <div id="TrackSummary">
+
+            <email-template-directive email-object="emailObject" send-email="sendEmail()" print-report="print()"></email-template-directive>
+            <div id="PdfParentContainer" class="fullsize">
+                <div class="fullsize" id="pdfContainer" style="height:inherit;overflow:auto;">
+                    <div id="RptParent">
+                        <div id="TrackSummaryReportBody" style="padding: 1%; border: 1px solid #3b6186; width: 750px; margin:0 auto; background-color: white; align-content: center; ">
+                            <style>
+                                .label-tmpl-vals {
+                                    text-align: left !important;
+                                    color: #337ab7;
+                                    display: inline-block;
+                                }
+
+                                #TrackSummaryReportBody table, #TrackSummaryReportBody fieldset, #TrackSummaryReportBody label {
+                                    font-size: 10pt;
+                                    font-family: Arial;
+                                }
+                                table tr td{
+                                    padding-left:2px;
+                                }
+                            </style>
+
+                            <div id="heading" style="DISPLAY: block; LEFT: 0px; WIDTH: 100%;">
+                                <table width="735" ng-repeat="report in ReportData.ReportHeader">
+                                    <tr>
+                                        <td colspan="2"></td>
+                                        <td colspan="2" align="right" style="height: 65px;">
+                                            <h2 id="lblHeader" style='font-size: 20px; font-family: Arial; color: #315aad'>{{Labels.Header}}</h2>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td colspan="4" width="100%">
+                                            <span style="border-top:#3b6186 1px solid; width:100%; display:block;padding-bottom:5px"></span>
+                                            <label id="Label0"><u><span id="lblTSInvData" lkey="TrackSummary:" Style="FONT-SIZE:10pt;COLOR:#315aad;FONT-FAMILY:Arial">{{Labels.InvoiceData}}</span> </u></label>
+                                        </td>
+                                    </tr>
+                                    <tr></tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSMatId" class="label-tmpl">{{Labels.MatterID}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.MatterId}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSMatName" class="label-tmpl">{{Labels.MatterName}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.MatterName}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSLOB" class="label-tmpl">{{Labels.LineOfBusiness}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.LineOfBusiness}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSSuitType" class="label-tmpl">{{Labels.SuitType}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.SuitTypeCd}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSDivision" class="label-tmpl">{{Labels.Division}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.Division}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSDivOffice" class="label-tmpl">{{Labels.DivisionOffice}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.DivisionOffice}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSLawfirm" class="label-tmpl">{{Labels.LawFirm}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.Firm}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSFirmOff" class="label-tmpl">{{Labels.FirmOffice}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.FirmOfficeName}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSClaimNo" class="label-tmpl">{{Labels.ClaimNumber}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.ClaimNum}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSClaimRep" class="label-tmpl">{{Labels.ClaimRep}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.ClaimRep}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSInvId" class="label-tmpl">{{Labels.InvoiceID}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.InvoiceID}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSFirmInvNo" class="label-tmpl">{{Labels.FirmInvoiceNo}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.FirmInvoiceNo}}</label>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSInvDate" class="label-tmpl">{{Labels.InvoiceDate}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.InvoiceDt}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSRecDate" class="label-tmpl">{{Labels.ReceiptDate}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.ReceiptDt}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSTaskDates" class="label-tmpl">{{Labels.TaskDates}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.TaskDates}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSInvSeq" class="label-tmpl">{{Labels.InvoiceSeq}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.InvoiceSeq}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSFees" class="label-tmpl">{{Labels.Fees}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.Fees}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSExpenses" class="label-tmpl">{{Labels.Expenses}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.Expenses}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSInvTotal" class="label-tmpl">{{Labels.InvoiceTotal}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.Total}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSTotLis" class="label-tmpl">{{Labels.TotalLineItems}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.TotalLineItems}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="25%">
+                                            <label id="lblTSItemCoded" class="label-tmpl">{{Labels.ItemsCoded}}</label>
+                                        </td>
+                                        <td align="left" width="25%">
+                                            <label class="label-tmpl-vals">{{report.ItemsCoded}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr type="InvoiceData">
+                                        <td colspan="4" style="height:56px;"></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <table>
+                                <tbody ng-repeat="lineItemType in Data">
+
+                                    <tr>
+                                        <td align="Left" colspan="4" id="SummaryHeading" style="FONT-SIZE:10pt;COLOR:#315aad;FONT-FAMILY:Arial">
+                                            <u>
+                                                <span lkey="{@desc}s:">{{lineItemType.LineItemTypeDesc}}s:</span>
+                                            </u>
+                                        </td>
+                                    </tr>
+                                    <tr type="TrackCode_{@desc}">
+                                        <td colspan="4" style="height:4px"></td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td colspan="4">
+                                            <table style="width:100%;background-color :#FFFFFF;border-collapse:collapse;border-style:none;FONT-SIZE:10pt;FONT-FAMILY:Arial;left:0px;top:20px;" id="summaryReviewTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+                                                <tr style="border-style:none;height:24px;FONT-SIZE:10pt;FONT-FAMILY:Arial;">
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;width:25px;text-align:center;" lkey="Code">Code</th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:right;width:10px">
+                                                        <span> </span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:left;width:200px;">
+                                                        <span id="lblTSDescription" lkey="description">{{Labels.Description}}</span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:center;">
+                                                        <span id="lblTSUnits" lkey="units">{{Labels.Units}}</span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:center;">
+                                                        <span id="lblTSAmount" lkey="amt">{{Labels.Amount}}</span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:center;">
+                                                        <span id="lblTSTotal" lkey="Total %">{{Labels.Total}}</span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:right;width:10px">
+                                                        <span> </span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:center;">
+                                                        <span id="lblTSAudUnits" lkey="Audited Units">{{Labels.AudUnits}}</span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:center;">
+                                                        <span id="lblTSAudAmount" lkey="Audited Amount">{{Labels.AudAmount}}</span>
+                                                    </th>
+                                                    <th style="border-bottom-color:#000000;border-left-style:none;border-right-style:none;border-top-style:none;text-align:center;">
+                                                        <span id="lblTSAudTotal" lkey="Audited Total %">{{Labels.AudTotal}}</span>
+                                                    </th>
+                                                </tr>
+                                                <tr ng-if="trackCode.LineItemTypeCode == lineItemType.LineItemTypeCode" ng-repeat="trackCode in ReportData.TrackCodes">
+                                                    <td style="border-style:none;text-align:center;">
+                                                        <label>{{trackCode.TrackCd}}</label>
+                                                    </td>
+                                                    <td style="border-style:none;"></td>
+                                                    <td style="border-style:none;text-align:left;">
+                                                        <label>{{trackCode.TrackCdDesc}}</label>
+                                                    </td>
+                                                    <td style="border-style:none;text-align:right;padding-right:10px">
+                                                        <label>{{trackCode.Units}}</label>
+                                                    </td>
+                                                    <td style="border-style:none;text-align:right;padding-right:10px">
+                                                        <label>{{trackCode.Amount}}</label>
+                                                    </td>
+                                                    <td style="border-style:none;text-align:right;padding-right:10px">
+                                                        <label>{{trackCode.TotalPercentage}}</label>%
+                                                    </td>
+                                                    <td style="border-style:none;"></td>
+                                                    <td style="border-style:none;text-align:center;">
+                                                        <label>{{trackCode.AuditedUnits}}</label>
+                                                    </td>
+                                                    <td style="border-style:none;text-align:right;">
+                                                        <label>{{trackCode.AuditedAmount}}</label>
+                                                    </td>
+                                                    <td style="border-style:none;text-align:right;padding-right:20px">
+                                                        <label>{{trackCode.AuditedTotalPercentage}}</label>%
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4" style="height:28px;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/TrackSummaryReportController.js"></script>
+
+<style>
+
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    label.label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .vwpanel {
+        height: auto;
+    }
+
+</style>

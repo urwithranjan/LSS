@@ -1,0 +1,80 @@
+﻿<div ng-cloak lss-page pageName="NMT"  ng-controller="DupMatterCandidateCtrl" class="container-fluid k-widget" style="padding:10px;">
+
+    <div class="col-sm-12 light" style="padding:5px">
+        <h4 style="font-size:12px">{{Labels.lblDuplicateMatter}}</h4>
+    </div>
+
+    <div class="col-sm-12">
+        <h5 style="font-size:12px">{{Labels.lblMatterList}}:</h5>
+    </div>
+
+
+    <div id="MatterDiv" class="col-sm-12">
+        <table class="table-hover tableStyle col-sm-12" style="padding:10px">
+            <thead>
+                <tr class="headerRow light">
+                    <td>{{Labels.lblSelect}}</td>
+                    <td>{{Labels.lblMatter}}</td>
+                    <td>{{Labels.lblDupDivision}}</td>
+                    <td>{{Labels.grdClaim}}</td>
+                </tr>
+            </thead>
+
+            <tr ng-repeat="record in MatterData" ng-if="record" style="color:#003f59">
+                <td><input type="checkbox" ng-click="MatterChecked($event)" id="{{record.MatterID}}" /></td>
+                <td>{{record.MatterName}}</td>
+                <td>{{record.DivisionName}}</td>
+                <td>{{record.ClaimNumber}}</td>
+
+            </tr>
+
+        </table>
+    </div>
+
+    <div class="col-sm-12">
+        <h5 style="font-size:12px">{{Labels.lblClaimantSave}}</h5>
+    </div>
+
+    <div class="col-sm-12">
+        <h5 style="font-size:12px">{{Labels.lblOr}}</h5>
+    </div>
+
+    <div class="col-sm-12">
+        <h5 style="font-size:12px">{{Labels.lblNewMatter}}</h5>
+    </div>
+
+    <div class="form-group" style="padding:10px">
+        <button id="btnSave" kendo-button ng-click="DupMatterSave()" data-toggle="tooltip" title="Save" style="float: left; margin:0px 15px 0px 0px;">
+            <img src="Content/images/appicons/save_32px.png">
+        </button>
+        <button id="btnClear" kendo-button ng-click="DupMatterCancel()" data-toggle="tooltip" title="Cancel" style="float: left; margin:0px 15px 0px 0px;">
+            <img src="Content/images/appicons/cancel_32px.png">
+        </button>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/MatterInfo/DupMatterCandidateController.js"></script>
+
+<style>
+    table, th, td {
+        border: 1px solid;
+        border-collapse: collapse;
+        padding: 5px;
+    }
+
+    .headerRow {
+        font-family: Helvetica Neue,Helvetica,Arial,sans-serif;
+        color: #003f59;
+       
+    }
+
+    .tableStyle {
+        border: 1px solid #94c0d2;
+        font-size: 11px;
+        width:50%;
+        overflow-x:auto;
+        text-align: center;
+    }
+</style>
+
+

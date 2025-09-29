@@ -1,0 +1,42 @@
+﻿<div class="modal-body" lss-page pageName="HLPCO" ng-controller="HelpContactCtrl">
+    <!--<a href="#" onclick=" return webDiv(linkContactUs, 'containerContact');">Click for support</a>
+    <br />
+     <div id="containerContact" ></div>
+     <br />-->
+
+
+    <h3 id="lblTitleContactUsHelp"></h3>
+    {{Labels.lblContactUsMsg}}
+    <br /><br>
+    {{Labels.lblQueryContact}} <br />+1-866-694-5462.<br>
+    {{Labels.lblQueryContactUS1}}<br><br>
+    <h3 id="titleInvoiceContact"></h3>
+    {{Labels.lblQuestionsContact}}
+    <br><br>
+
+    <h3 id="titleInvHeaderContactUs"></h3>
+    {{Labels.LblConcerningMsg}}
+
+    <!--Kemi specific change-->
+    <!--<h3>LSS Site Contact Us</h3>
+    <br />
+    <h4>LSS Help Desk –  Assistance on site, Invoice Submission, Appeals, Response to Bill Review Unit: <a>legalsolutions@DXC.com</a> 866-694-5462</h4>
+    <br />
+    <h4>Matters – Contact Shari Hayner  <a>shayner@kemi.com</a> </h4>
+    <br />
+    <h4>Timekeeper Approval – Contact Scott Brown <a>SMBrown@kemi.com</a> </h4>
+    <br />
+    <h4>
+        Payments <br /><br />
+
+        If Invoice RECAP has been received, contact Shari Hayner <a>shayner@kemi.com</a>  <br /><br />
+        If Invoice RECAP has not been received, contact the LSS Help Desk <a>legalsolutions@DXC.com</a> 866-694-5462
+    </h4>
+    <br />-->
+</div>
+<script>
+    lssMvcApp.controllerProvider.register("HelpContactCtrl", ['$scope', 'commonLssService', '$http', '$state', '$sce', function ($scope, commonLssService, $http, $state, $sce) {
+        updateTokens();
+        $scope.Labels = commonLssService.getCurrentLabels();
+    }]);
+</script>

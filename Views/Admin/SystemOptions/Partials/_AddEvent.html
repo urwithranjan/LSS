@@ -1,0 +1,85 @@
+﻿<div lss-page pageName="AEVEN">
+    <form id="validateEventtype">
+        <div ng-controller="EventTypeCtrl" style="border:2px solid #94c0d2;">
+
+            <h5 id="lblHeader1" ng-show="Header" style="text-align:left; margin-left:10px;">{{Labels.lblHeader1}}</h5>
+            <h5 id="lblHeader2" ng-hide="Header" style="text-align:left; margin-left:10px;">{{Labels.lblHeader2}}</h5>
+            <hr>
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <div class="form-group">
+                        <label id="lblEventType" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblEventType}}</label>
+                        <input class="form-control k-textbox" type="text" id="txteventtype" name="txteventtype" ng-model="Id" maxlength="4" ng-disabled="Data.txtEventId" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblTODO" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblTODO}}</label>
+                        <input id="ddlToDo" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblRespPartyCd" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblRespPartyCd}}</label>
+                        <input id="ddlPartyCode" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblHistory" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblHistory}}</label>
+                        <input id="ddlHistory" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblClaimantreq" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblClaimantreq}}</label>
+                        <input id="ddlClaimantInd" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblFirmReq" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblFirmReq}}</label>
+                        <input id="ddlFirmInd" />
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <div class="form-group">
+                        <label id="lblEventTypeDesc" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblEventTypeDesc}}</label>
+                        <input class="form-control k-textbox" type="text" id="txtDesc" name="txtDesc" ng-model="Desc" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblTODODesc" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblTODODesc}}</label>
+                        <input class="form-control k-textbox" type="text" ng-model="TodoDesc" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblCalendar" class="label-tmpl  col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblCalendar}}</label>
+                        <input id="ddlcalendar" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblMatterClaimantLevel" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblMatterClaimantLevel}}</label>
+                        <input id="ddlMatterClaimantCd" />
+                    </div>
+                    <div class="form-group">
+                        <label id="lblMatterReq" class="label-tmpl col-lg-6 col-md-6 col-sm-12 col-xs-12">{{Labels.lblMatterReq}}</label>
+                        <input id="ddlMatterInd" />
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div style="padding:10px">
+                        <button id="saveExptask" class="k-button k-button-icontext k-update-button" title="OK" ng-click="Save()">
+                            <span class="k-icon k-update"></span>
+                        </button>
+                        <button id="saveExptask" class="k-button k-button-icontext k-delete-button" title="Delete" ng-show="Data.Delete" ng-click="Delete()">
+                            <span class="k-icon k-delete"></span>
+                        </button>
+                        <button id="closeExptask" title="Cancel" ng-click="EventHome()" class="k-button k-button-icontext k-cancel-button">
+                            <span class="k-icon k-cancel"></span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>
+    <style type="text/css">
+        .k-widget.k-tooltip-validation {
+            float: right;
+        }
+
+        .label-tmpl{
+            font-weight: 500 !important;
+        }
+    </style>

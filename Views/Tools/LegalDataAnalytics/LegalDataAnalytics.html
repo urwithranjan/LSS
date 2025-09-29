@@ -1,0 +1,170 @@
+﻿<div class="panel k-widget m-matter-side-margins" ng-controller="LegalDataAnalyticsCtrl" id="LegalDataAnalyticsWindow" lss-page pageName="LDA">
+    <div id="lblScreenTitle" class="page-title h3 ng-binding">
+        <span>{{Labels.lblTitleLegalDataAnalytics}}</span>
+    </div>
+    <!--<h5 id="lblTitleLegalDataAnalytics" class="col-md-12 header menubar-panel">{{Labels.lblTitleLegalDataAnalytics}}</h5>-->
+
+    <form name="frmLegalDataAnalytics" novalidate ng-key-pressed style="margin-top:1px;">
+        <ul id="panelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <div class="container-fluid" style="padding-top:10px;font-size:12px;">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="Country" id="lblCountry" class="label-tmpl" ng-cloak>{{Labels.lblCountry}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <select name="cmbCountry" id="cmbCountry" kendo-combo-box
+                                        k-data-source="CountryDataSource"
+                                        k-data-text-field="'country_name'" k-data-value-field="'id'"
+                                        k-min-length="3" tabindex="1" k-change="'OnChangeCountry()'" class="input-select-box"></select>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="State" id="lblState" class="label-tmpl" ng-cloak>{{Labels.lblState}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <select name="cmbState" id="cmbState" kendo-combo-box
+                                        k-data-source="StateDataSource"
+                                        k-data-text-field="'state_name'" k-data-value-field="'id'"
+                                        k-min-length="3" tabindex="2" k-change="'OnChangeState()'" class="input-select-box"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label for="Court" id="lblCourt" class="label-tmpl" ng-cloak>{{Labels.lblCourt}}</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select name="cmbCourt" id="cmbCourt" kendo-combo-box
+                                    k-data-source="CourtDataSource"
+                                    k-data-text-field="'court_name'" k-data-value-field="'id'"
+                                    k-min-length="3" tabindex="3" k-change="'OnChangeCourt()'" class="input-select-box"></select>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="Attorney" id="lblAttorney" class="label-tmpl" ng-cloak>{{Labels.lblAttorney}}</label>
+                            </div>
+                            <div class="col-md-11">
+                                <div id="attorneyContainerDiv"><div id="attorneyitems" tabindex="4" class="input-select-box" data-placeholder></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-sm-1">
+                                <label for="CaseType" id="lblCaseType" class="label-tmpl" ng-cloak>{{Labels.lblCaseType}}</label>
+                            </div>
+                            <div class="col-sm-11">
+                                <div id="casetypeContainerDiv"><div id="casetypeitems" tabindex="5" class="input-select-box"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="Type" id="lblType" class="label-tmpl" ng-cloak>{{Labels.lblType}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <select name="cmbType" id="cmbType" kendo-combo-box tabindex="6" class="input-select-box">
+                                    <option value="Plaintiff">Plaintiff</option>
+                                    <option value="Defendant">Defendant</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label for="CaseNumber" id="lblCaseNumber" class="label-tmpl" ng-cloak>{{Labels.lblCaseNumber}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input name="CaseNumber"
+                                       id="CaseNumber"
+                                       type="text"
+                                       class="form-control k-textbox input-select-box"
+                                       placeholder="Search Case Number"
+                                       ng-model="CaseNumber"
+                                       tabindex="7" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <button kendo-button
+                                        ng-click="loadLegalDataAnalyticsGrid()" tabindex="4"
+                                        style="width:50px; margin:0px 10px 10px 0px;height:27px" title={{Labels.btnSearch}}>
+                                    <i class="fa fa-search fa-lg"></i>
+                                </button>
+                                <button kendo-button type="reset"
+                                        ng-click="clearFilter()"
+                                        tabindex="5"
+                                        style="width:50px; margin:0px 10px 10px 0px;height:27px"
+                                        title={{Labels.btnClear}}>
+                                    <i class="mdi mdi-18px saveclass mdi-filter-remove" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </li>
+        </ul>
+    </form>
+    <div class="col-xs-12 col-sm-12" style="margin-bottom: 50px;padding-left: 0;padding-right: 0;">
+        <div id="LegalDataAnayticsGrid"></div>
+    </div>
+    <!--<div class="row vwpanel animated hidden">
+        <div>
+            <ng-include src="navigateToContentTemplate()"></ng-include>
+        </div>
+    </div>-->
+</div>
+
+<style>
+    .label-tmpl {
+        font-weight: 500 !important;
+        padding: 5px 0px 10px;
+        text-align: left;
+        min-width: 93px;
+    }
+
+    @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+        .label-tmpl {
+            font-weight: 500 !important;
+            padding: 5px 5px 10px;
+            text-align: left;
+            min-width: 93px;
+        }
+
+        fieldset {
+            padding-left: 0em;
+            padding-right: 0em;
+            width: 100%;
+        }
+    }
+
+    .outlook-circle {
+        height: 25px;
+        width: 25px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .input-select-box {
+        width: 100% !important;
+    }
+
+    .k-grid-content {
+        min-height: 200px;
+    }
+</style>
+
+<script id="selecttemplate" type="text/x-kendo-template">
+    #var scope = angular.element($('div[ng-controller="LegalDataAnalyticsCtrl"]')).scope();
+</script>
+
+<script src="/UX/Scripts/Controllers/Tools/LegalDataAnalyticsController.js"></script>

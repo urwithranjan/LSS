@@ -1,0 +1,29 @@
+﻿<div lss-page pageName="INDIS">
+    <div ng-controller="InvoiceDiscountCtrl">
+        <form name="frmInvoiceDiscount" novalidate ng-key-pressed>
+            <div class="container-fluid k-widget" style="padding-top:10px;border-width:1px;">
+                <div class="form-group">
+                    <label id="lblDiscountMessage" ng-model="DiscountMessage">
+                    </label>
+                </div>
+            </div>
+            <div class="container-fluid k-widget" style="padding-top:10px;padding-bottom:10px;border:none;">
+                <div>
+
+                </div>
+                <div>
+                    <input type="checkbox" id="DontShowMessageAgain" ng-model="DontShowMessageAgain" />
+                    <label id="lblDoNotShowMsg">{{Labels.lblDoNotShowMsg}}</label>
+                    <button id="btnNo" class="k-button" data-toggle="tooltip" title="No" kendo-button style="float: right; margin:0px 15px 0px 0px;">
+                        <span id="lblNo">{{Labels.lblNo}}</span>
+                    </button>
+                    <button id="btnYes" class="k-button" data-toggle="tooltip" title="Yes" kendo-button style="float: right; margin:0px 15px 0px 0px;">
+                        <span id="lblYes">{{Labels.lblYes}}</span>
+                    </button>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+    <script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/InvoieDiscountPromptController.js"></script>

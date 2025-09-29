@@ -1,0 +1,27 @@
+﻿<div class="container-fluid k-widget" style="padding-top:10px;" lss-page pageName="UPSHP">
+    <div ng-controller="UpdateSharePercentageCtrl">
+        <div class="popup-pageTitle" ng-cloak>{{Labels.ScreenTitle}}</div>
+        <div id="SharePercent">
+            <h3 style="font-size:19px !important; margin-top:6px !important; margin-bottom:3px !important;" id="lblISTitle">{{Labels.ScreenTitleH3}}</h3>
+        </div>
+        <div class="menubar-panel"></div>
+        <div><label id="lblISHeader">{{Labels.ScreenHeaderLable}}</label></div>
+        <div>&nbsp;</div>       
+            <label><span style="margin-left:4px; font-weight:500 !important" id="BeginswithLbl">{{Labels.Beginswith}}</span><input id="sharePct" ng-model="sharePct" type="text" tabindex="4" /></label>
+            <div>&nbsp;</div>
+        <div class="container-fluid" style="padding-left:0px;">
+            <button id="btnSave" data-toggle="tooltip" title="{{Labels.btnSave}}" kendo-button ng-click="SharePercentageSave()" style="width:50px">
+                <i class="mdi saveclass mdi-24px mdi-content-save"></i>
+            </button>&nbsp;
+        </div>
+            <div>&nbsp;</div>
+        </div>
+    </div>
+<style type="text/css">
+        .k-state-default > .k-select {
+        height: auto !important;
+        top: auto !important;
+        right: auto !important;
+    }
+</style>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/UpdateSharePercentageController.js"></script>

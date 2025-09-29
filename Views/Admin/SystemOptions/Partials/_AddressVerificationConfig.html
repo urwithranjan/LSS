@@ -1,0 +1,28 @@
+﻿<div lss-page pageName="AVCNF">
+    <div ng-controller="AddressVerifyConfigCtrl">
+        <div class="container-fluid" style="padding-top:5px; padding-bottom: 10px;">
+            <div id="addressVeriyTabstrip" kendo-tabstrip>
+                <ul id="tabstripCounselInfo">
+                    <li class="k-state-active" id="liAPIProviders">API Providers</li>
+                    <li id="liConfigureAPI">Configure API</li>
+                    <li id="liResultCodeMapping">Result Code Mapping</li>
+                    <!--<li id="liHowToUseAPI">How to consume API (Info)</li>-->
+                </ul>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div kendo-grid="APIProvidersGrid" class="gridMargin" id="APIProvidersGrid" k-options="APIProvidersGridOptions"></div>
+                </div>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div kendo-grid="AddressAPIConfigGrid" class="gridMargin" id="AddressAPIConfigGrid" k-options="AddressAPIConfigGridOptions"></div>
+                </div>
+                <div class="container-fluid" style="padding-top:10px;">
+                    <div kendo-grid="APIResultCodeGrid" class="gridMargin" id="APIResultCodeGrid" k-options="APIResultCodeGridOptions"></div>
+                </div>
+                <!--<div class="container-fluid" style="padding-top:10px;">
+                    <h4>How to consume third party API</h4>
+                </div>-->
+            </div>
+        </div>
+    </div>
+</div>
+
+

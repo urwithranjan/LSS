@@ -1,0 +1,60 @@
+﻿<div class="container-fluid" style="overflow-y:hidden" lss-page pageName="LET">
+    <label  class="h3"></label>
+    <div ng-controller="LetterFormatCtrl" class="row" ng-cloak>
+        <form name="frmLetterFormat" novalidate ng-key-pressed>
+            <div class="col-md-4 col-md-offset-4">
+                <div class="panel panel-primary">
+                    <!-- Default panel contents -->
+                    <div class="panel-heading" id="lblLetterFormattingHeader">{{Labels.Header}}</div>
+                    <div class="panel-body">
+                        <ul class="list-group">
+                            <li class="list-group-item" ng-repeat="LetterName in letter"><a  href="" ng-click="LetterFormat(LetterName.Name,LetterName.Text)">{{LetterName.Text}}</a><br /></li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row vwpanel animated hidden">
+                <div class="vwpanel-header" ng-cloak>
+                    {{LText}}
+                    <i class="fa fa-close fa-1x vwpanel-close"></i>
+                    <!--<button aria-hidden="true" class="vwpanel-close" type="button" title="Close">×</button>-->
+                </div>
+
+
+                <div >
+                    <ng-include src="navigateToContentTemplate()"></ng-include>
+                </div>
+
+            </div>
+        </form>
+    </div>  
+    </div>
+        <script src="Scripts/Controllers/Admin/Letter Format/LetterFormatController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/MatterManagerAssignmentController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/ApprovalPhraseController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/MatterManagerViewParaController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/ExternalAddressesController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/InvoiceRecapFormatController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/InvoiceRecapFormatEditNewController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/NotificationLetterFormatEditNewController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/CommonDivisionLobSearchController.js"></script>
+        <script src="Imported/jquery/v1.10.2/jquery.bootstrap-duallistbox.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/NotificationCommentController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/MatterManagerAssignLetterElementController.js"></script>
+        <script src="Scripts/Controllers/Admin/Letter Format/MatterAssignAcceptDeclineController.js"></script>
+        <script src="Scripts/Controllers/Admin/System Options/MatterSummaryDataConfigController.js"></script>
+        
+    <style>
+        .vwpanel {
+           top: 43px !important;
+        height: auto;
+        min-height: 80%;
+         padding-top:inherit;
+         top: unset;
+         margin-right:unset;
+         margin-left: unset;
+        }
+        /*.vwpanel-header {margin-top: .8%;margin-bottom: .8%;}*/
+    </style>

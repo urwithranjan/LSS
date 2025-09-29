@@ -1,0 +1,440 @@
+﻿<div class="panel" lss-page pageName="DIR" id="DIR">
+
+    <div ng-controller="SearchDirCtrl">
+        <div class="h3 page-title" style="padding-bottom: 2px;padding-top: 2px;">
+            <span id=DirectorySearchTitle style="margin-right:25px;"></span>
+            <button id="addDirBtn" type="button" prevent-enter-fireing class="menubar-btn-small" title="{{Labels.lblAddDirTemp}}" ng-disabled="RMXFirmInd">
+                <i class="fa fa-address-book fa-2x mdicolor"></i><br />
+                <i class="fa fa-plus-square plus-sign"></i>
+            </button>
+        </div>
+
+        <ul id="sdPanelbar" kendo-panel-bar>
+            <li class="k-state-active">
+                <span id="lblFilterCriteria" class="invsearchCriteria">{{Labels.FilterCriteria}}</span>
+                <div>
+                    <div class="container-fluid row" style="padding-top:10px;border-bottom:none">
+                        <div class="col-xs-12 col-sm-6">
+                            <fieldset class="form-group">
+                                <legend style="margin:0;" id="lblEmailAddresses">{{Labels.lblEmailAddresses}}</legend>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblDivisionInfo">{{Labels.lblDivisionInfo}}</label>
+                                    <div class="col-sm-9">
+                                        <input name="divisionInfo" id="divisionInfo" tabindex="14" style="width:100%;" />
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblLawfirmInfo">{{Labels.lblLawfirmInfo}}</label>
+                                    <div class="col-sm-9">
+                                        <input name="lawfirmInfo" id="lawfirmInfo" tabindex="14" style="width:100%;" />
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblDefaultAddress">{{Labels.lblDefaultAddress}}</label>
+                                    <div class="col-sm-9">
+                                        <input name="defaultAddress" id="defaultAddress" tabindex="14" style="width:100%;" />
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <fieldset class="form-group">
+                                <legend style="margin:0;" id="lblSearchCriteria">{{Labels.lblSearchCriteria}}</legend>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input id="rdDivEmp" class="form-check-input" ng-model="filterType" type="radio" value="D" tabindex="4" />
+                                            <label id="lblDivEmp" for="rdDivEmp" class="form-check-label">
+                                                {{Labels.lblDivEmp}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input id="rdLFEmp" class="form-check-input" ng-model="filterType" type="radio" value="L" tabindex="5" />
+                                            <label id="lblLFEmp" for="rdLFEmp" class="form-check-label">
+                                                {{Labels.lblLFEmp}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <label class="col-sm-2 col-form-label" id="lblFirstName">{{Labels.FirstName}}</label>
+                                    <div class="col-sm-4">
+                                        <input id="txtFirstName" type="text" class="k-textbox" style="width:100%;margin-right:5px;" tabindex="6">
+                                    </div>
+                                    <label class="col-sm-2 col-form-label" id="lblLastName">{{Labels.LastName}}</label>
+                                    <div class="col-sm-4">
+                                        <input id="txtLastName" type="text" class="k-textbox" style="width:100%;margin-right:5px;" tabindex="7">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="container-fluid row" style="padding-top:10px;padding-bottom:10px;border-top:none">
+                        <div class="col-xs-12 col-sm-4">
+
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group" style="padding-top:9px;">
+                                <button kendo-button type="submit" ng-click="assignBtnClick();" id="assignBtn" tabindex="17" style="height:27px" title="{{Labels.Assign}}"><i class="mdi mdi-18px mdi-account mdicolor2"></i></button>
+                                <button kendo-button type="submit" ng-click="loadGridBtnClick();" tabindex="17" style="height:27px" title={{Labels.Search}}><i class="mdi mdi-18px mdi-magnify mdicolor2"></i></button>
+                                <button kendo-button type="button" ng-click="clearFilter();" tabindex="18" style="height:27px" title={{Labels.Clear}}><i class="mdi mdi-18px mdicolor2 mdi-filter-remove"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+
+        <div kendo-tabstrip class="addDirectoryHeader" style="display: none;">
+            <ul>
+                <li id="liHeadingInAddMode" class="k-state-active" ng-bind="Labels.HeadingInAddMode"></li>
+            </ul>
+            <div>
+                <div id="addDirListView" kendo-list-view="addDirListView" k-data-source="directoryDetailSourceNew"
+                     k-template="listViewTemplateDirectory" k-edit-template="listViewTemplateDirectoryEdit"></div>
+            </div>
+        </div>
+        <!--<div id="employeesGrid"></div>-->
+        <div kendo-grid="empGrid" id="employeesGrid" k-options="'EmployeeGridOptions'" class="k-invgrid-header k-invheader k-invgrid td">
+            <!--<div kendo-grid="empGrid" id="employeesGrid" k-options="EmployeeGridOptions(dataItem)">-->
+            <!--ng-show="showGrid && !showMessage"-->
+            <div k-detail-template>
+                <div kendo-tabstrip class="tab-details">
+                    <ul>
+                        <li id="liDynamicHeader" class="k-state-active directoryHeader" ng-bind="Labels.DynamicHeader"></li>
+                    </ul>
+                    <div>
+                        <div kendo-listview class="directory-details" k-template="listViewTemplateDirectory" k-edit-template="listViewTemplateDirectoryEdit"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="addressDialog" style="padding-top: 10px;">
+            <span style="font-weight: bold;">Given Address:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul>
+                            <li ng-click="SelectGivenAddress(GivenFormattedAddressModel,controlObj,ExistingAddressList)" id="liGivenFormattedAddress">{{GivenFormattedAddressModel.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <span id="spnTitle" style="font-weight: bold;">Address Suggestions:</span>
+            <div class="address-list-content-box">
+                <div class="address-list-auto-level">
+                    <div class="address-list">
+                        <ul ng-repeat="addressLine in responseAddress.Records">
+                            <li title="{{addressLine.RecordStatusToolTip}}" ng-click="SelectMelissaAddress(addressLine,controlObj,ExistingAddressList)">{{addressLine.FormattedAddress}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="hdnAddressVerifiedByMelissa" />
+    </div>
+</div>
+<style>
+    /*Button disabled - CSS color class*/
+    .btn-disable {
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+        .btn-disable > span {
+            color: #c0c0c0 !important;
+        }
+
+    .k-autocomplete.k-state-hover > .k-i-close {
+        top: 80% !important;
+    }
+
+    .k-autocomplete > .k-icon {
+        top: 80% !important;
+    }
+
+    .addr-font-capitalize {
+        text-transform: lowercase;
+    }
+
+        .addr-font-capitalize::first-line {
+            text-transform: capitalize;
+        }
+
+    .editClass {
+        color: #003f59 !important;
+        font-size: 18px !important;
+        line-height: 1.2 !important;
+    }
+
+    .viewClass {
+        color: #003f59 !important;
+        font-size: 19px !important;
+        line-height: 1.2 !important;
+    }
+
+    .edit-buttons {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-height: 80px;
+        padding: 2px 2px 0 3px;
+        z-index: 1;
+    }
+
+    /*.requiredFieldLabel::before {
+        content: '*';
+        color:red;
+    }*/
+
+    .search-dir-panel {
+        padding: 0px;
+        background-color: #daecf4;
+        border: 1px solid #7ec6e3;
+        border-bottom: 3px solid #337ab7;
+        margin-bottom: 2px;
+        box-shadow: 1px 1px 20px 23px #99cde1 inset;
+    }
+
+    .removeRightPadding {
+        padding-right: 0 !important;
+    }
+
+    .label-search-dir {
+        text-align: left !important;
+        width: 100px;
+        /*display: inline-block;*/
+        font-weight: 500 !important;
+    }
+
+    .Save {
+        color: #003f59 !important;
+        line-height: 1 !important;
+    }
+
+    .label-tmpl-edit {
+        text-align: left !important;
+        width: 100px;
+        display: block;
+        font-weight: 500 !important;
+    }
+
+    .input-width {
+        width: 100% !important;
+    }
+
+    .k-grid-header {
+        padding-right: 15px;
+    }
+</style>
+<script type="text/x-kendo-tmpl" id="dir-detail-template">
+    <!--<div id="directoryListView" class="directory-details"></div>-->
+</script>
+<script type="text/x-kendo-tmpl" id="templateListview" ng-model="templateListviewRead">
+    <div class="container-fluid k-widget" ng-hide="templateListviewRead" id="directoryid">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-edit-button" tabindex="22"><span title="Edit" class="mdi mdi-18px saveclass mdi-pencil-outline"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" ng-click="CollapseCurrentRow();" tabindex="23"><span title="Cancel" class="mdi mdi-18px mdi-cancel saveclass"></span></a>
+        </div>
+
+
+        <div class="col-xs-6 col-sm-3">
+            <div class="row">
+                <label id="lblName" class="label-search-dir" ng-bind="Labels.Name"></label>
+                <label id="lblNameValue" class="label-tmpl-val">#:LastName #, #:FirstName #</label>
+            </div>
+            <div class="row">
+                <label id="lblCompany" class="label-search-dir" ng-bind="Labels.Company"></label>
+                <label id="lblCompanyValue" class="label-tmpl-val">#:CompanyName #</label>
+            </div>
+            <div class="row">
+                <label id="lblAddress" class="label-search-dir" ng-bind="Labels.Address"></label>
+                <label id="lblAddressValue" class="label-tmpl-val">#:Address1 #</label>
+            </div>
+            <div class="row">
+                <label id="lblPhone" class="label-search-dir" ng-bind="Labels.Phone"></label>
+                <label id="lblPhoneValue" class="label-tmpl-val">#:Phone #</label>
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-sm-3">
+            <div class="row">
+                <label id="lblCity" class="label-search-dir" ng-bind="Labels.City"></label>
+                <label id="lblCityValue" class="label-tmpl-val">#:City #</label>
+            </div>
+            <div class="row">
+                <label id="lblState" class="label-search-dir" ng-bind="Labels.State"></label>
+                <label id="lblStateValue" class="label-tmpl-val">#:StateCd #</label>
+            </div>
+            <div class="row">
+                <label id="lblZip" class="label-search-dir" ng-bind="Labels.Zip"></label>
+                <label id="lblZipValue" class="label-tmpl-val">#:PostalCode #</label>
+            </div>
+            <div class="row">
+                <label id="lblCountry" class="label-search-dir" ng-bind="Labels.Country"></label>
+                <label id="lblCountryValue" class="label-tmpl-val">#:CountryCd #</label>
+            </div>
+
+        </div>
+
+        <div class="col-xs-6 col-sm-3">
+            <div class="row">
+                <label id="lblCategory" class="label-search-dir" ng-bind="Labels.Category"></label>
+                <label id="lblCategoryValue" class="label-tmpl-val">#:CategoryDescription #</label>
+            </div>
+            <div class="row">
+                <label id="lblSubcategory" class="label-search-dir" ng-bind="Labels.Subcategory"></label>
+                <label id="lblSubcategoryValue" class="label-tmpl-val">#:SUB_CATEGORY_DESC #</label>
+            </div>
+            <div class="row">
+                <label id="lblCellPhone" class="label-search-dir" ng-bind="Labels.CellPhone"></label>
+                <label id="lblCellPhoneValue" class="label-tmpl-val">#:CellPhone #</label>
+            </div>
+
+
+        </div>
+
+        <div class="col-xs-6 col-sm-3">
+            <div class="row">
+                <label id="lblVendor" class="label-search-dir" ng-bind="Labels.Vendor"></label>
+                <label id="lblVendorValue" class="label-tmpl-val">#:VendorId #</label>
+            </div>
+            <div class="row">
+                <label id="lblTax" class="label-search-dir" ng-bind="Labels.Tax"></label>
+                <label id="lblTaxValue" class="label-tmpl-val">#:TaxId #</label>
+            </div>
+            <div class="row">
+                <label id="lblEmail" class="label-search-dir" ng-bind="Labels.Email"></label>
+                <label id="lblEmailValue" class="label-tmpl-val">#:Email #</label>
+            </div>
+
+        </div>
+    </div>
+</script>
+<script type="text/x-kendo-tmpl" id="editTemplateListview">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" tabindex="22" href="\\#"><span title="Save" class="mdi saveclass mdi-content-save mdi-18px"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" tabindex="23"><span title="Cancel" class="mdi mdi-18px saveclass mdi-cancel"></span></a>
+        </div>
+        <div>
+            <label class="label-tmpl-radio">
+
+                <label style="font-weight: 500 !important;" id="rdoPerson" ng-bind="Labels.radioPerson"></label>
+                <input name="TypeCd" id="directoryTypeP" type="radio" value="P" tabindex="1" />
+
+                <label style="font-weight: 500 !important;" id="rdoCompany" ng-bind="Labels.radioCompany"></label>
+                <input name="TypeCd" id="directoryTypeC" type="radio" value="C" tabindex="2" />
+
+            </label>
+        </div>
+        <div class="col-md-12 col-lg-8">
+            <div class="row">
+                <div class="col-xs-12 col-sm-4 form-group">
+                    <label id="lblFirstName" class="label-tmpl-edit" ng-class="{true:'requiredFieldLabel'}[RequiredFields.FirstName]">{{Labels.lblFirstName}}</label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:FirstName" name="FirstName" id="FirstName" tabindex="3"
+                           required="required" validationmessage="First Name is required" style="width:100%" />
+                </div>
+                <div class="col-xs-12 col-sm-4 form-group">
+                    <label id="lblMiddleName" class="label-tmpl-edit" ng-bind="Labels.MiddleName"></label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:MiddleName" name="MiddleName" id="MiddleName" tabindex="4" style="width:100%" />
+                </div>
+                <div class="col-xs-12 col-sm-4 form-group">
+                    <label id="lblLastName" class="label-tmpl-edit" ng-class="{true:'requiredFieldLabel'}[RequiredFields.LastName]">{{Labels.lblLastName}}</label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:LastName" name="LastName" id="LastName" tabindex="5"
+                           required="required" validationmessage="Last Name is required" style="width:100%" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 form-group">
+                    <label class="label-tmpl-edit" id="CompanyNamelbl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.Company]">{{Labels.Company}}</label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:CompanyName" name="CompanyName" id="CompanyName" tabindex="6"
+                           required="required" validationmessage="Company Name is required" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 form-group input-Address1">
+                    <label id="lblAddressEdit" class="label-tmpl-edit" ng-bind="Labels.Address"></label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:Address1" name="Address1" id="Address1" tabindex="7" ng-blur="EnableVerAddressBtn()" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 form-group">
+                    <input type="text" class="k-textbox input-width" data-bind="value:Address2" name="Address2" id="Address2" tabindex="8" ng-blur="EnableVerAddressBtn()" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 form-group">
+                    <input type="text" class="k-textbox input-width" data-bind="value:Address3" name="Address3" id="Address3" tabindex="9" ng-blur="EnableVerAddressBtn()" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-3 col-sm-3 form-group">
+                    <label id="lblCountryEdit" class="label-tmpl-edit" ng-class="{true:'requiredFieldLabel'}[RequiredFields.Country]">{{Labels.Country}}</label>
+                    <input class="country" name="country" id="country" required="required" validationmessage="Country is required" tabindex="10" k-placeholder="'Selection required'" />
+                </div>
+                <div class="col-xs-3 col-sm-3 form-group">
+                    <label id="lblStateEdit" class="label-tmpl-edit" ng-bind="Labels.State"></label>
+                    <input class="state" name="state" id="state" tabindex="11" />
+                </div>
+                <div class="col-xs-3 col-sm-3 form-group">
+                    <label id="lblCityEdit" class="label-tmpl-edit" ng-bind="Labels.City"></label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:City" name="City" id="City" tabindex="12" ng-blur="EnableVerAddressBtn()" />
+                </div>
+                <div class="col-xs-3 col-sm-3 form-group">
+                    <label id="lblZipEdit" class="label-tmpl-edit" ng-bind="Labels.Zip"></label>
+                    <input type="text" class="k-textbox input-width" data-bind="value:PostalCode" name="PostalCode" id="PostalCode" tabindex="13" ng-blur="EnableVerAddressBtn()" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblCategoryEdit" class="label-tmpl-edit" ng-class="{true:'requiredFieldLabel'}[RequiredFields.Category]">{{Labels.Category}}</label>
+                    <input class="cat" name="cat" id="cat" tabindex="14" required="required"
+                           validationmessage="Category is required" k-placeholder="'Selection required'" />
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblSubCategoryEdit" class="label-tmpl-edit" ng-class="{true:'requiredFieldLabel'}[RequiredFields.Category]" ng-bind="Labels.Subcategory"></label>
+                    <input class="subCategory" name="subCategory" required="required"
+                           validationmessage="Sub Category is required" k-placeholder="'Selection required'" id="subCategory" tabindex="15" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblPhoneEdit" class="label-tmpl-edit" ng-bind="Labels.Phone"></label>
+                    <input id="phone" class="k-textbox input-width" data-bind="value:Phone" tabindex="16" />
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblCellPhone" class="label-tmpl-edit" ng-bind="Labels.CellPhone"></label>
+                    <input id="cellphone" class="k-textbox input-width" tabindex="17" data-bind="value:CellPhone" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblEmailEdit" class="label-tmpl-edit" ng-bind="Labels.Email"></label>
+                    <input id="Email" name="Email" type="email" class="k-textbox input-width" data-bind="value:Email" tabindex="18" data-email-msg="Email format is not valid" />
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblFaxEdit" class="label-tmpl-edit" ng-bind="Labels.Fax"></label>
+                    <input id="fax" class="k-textbox input-width" data-bind="value:Fax" tabindex="19" style="width:100%;" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblVendorEdit" class="label-tmpl-edit" ng-bind="Labels.Vendor"></label>
+                    <input id="divVendorId" name="VendorId" type="text" class="k-textbox input-width" data-bind="value:VendorId" tabindex="20" disabled="disabled" />
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group">
+                    <label id="lblTaxEdit" class="label-tmpl-edit" ng-bind="Labels.Tax"></label>
+                    <input id="divTaxrId" name="TaxId" type="text" class="k-textbox input-width" data-bind="value:TaxId" tabindex="21" disabled="disabled" />
+                </div>
+            </div>
+        </div>
+    </div>
+</script>

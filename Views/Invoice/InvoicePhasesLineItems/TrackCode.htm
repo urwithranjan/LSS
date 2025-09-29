@@ -1,0 +1,100 @@
+﻿<div ng-controller="TrackCodeCtrl" class="container-fluid k-widget" style="padding-top:10px;">
+    <div class="col-lg-12 form-group">
+        <kendo-grid options="mainGridOptions" id="trackgrid">
+        </kendo-grid>
+        <div class="col-md-12" style="border:1px solid #94c0d2;text-align:right;padding-top:5px;padding-bottom:5px">
+            <button id="New" ng-click="New()" class="menubar-btn">
+                New
+            </button>
+            <button id="Apply" ng-click="Apply()" class="menubar-btn">
+                Apply
+            </button>
+            <button id="Cancel" ng-click="Cancel()" class="menubar-btn">
+                Cancel
+            </button>
+
+        </div>
+
+        <div class="col-md-12 bordertree" id="NewTrackCode">
+
+            <div class="col-md-12" style="border:1px solid #94c0d2;">
+                <h4 id="addTrackCd" class="col-md-12">To create a new Track Code,select a global code and enter a description.</h4>
+                <h4 id="editTrackCd" class="col-md-12">To edit the Track Code change the description and press the OK button.</h4>
+
+                <hr class="col-md-12" />
+
+                <div class="form-group">
+                    <label class="label-tmpl">Select Type:</label>
+                    <input type="checkbox" id="chkMatter" name="matter" checked /> Matter
+
+                </div>
+
+                <div class="form-group">
+                    <label class="label-tmpl">Global:</label>
+                    <input id="Global" />
+
+                </div>
+
+                <div class="form-group">
+                    <label class="label-tmpl">Description:</label>
+                    <input class="k-textbox" id="trackDescription" type="text" />
+                </div>
+
+
+
+
+
+                <hr class="col-md-12" />
+                <div class="col-md-12" style="text-align:right;padding-bottom:10px">
+
+                    <button id="CancelNewTrackCode" class="menubar-btn">
+                        Cancel
+                    </button>
+                    <button id="SaveNewTrackCode" class="menubar-btn">
+                        OK
+                    </button>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script id="CheckBox" type="text/x-kendo-template">
+
+    <input type="checkbox" id="#: TrackCd #" ng-model="checkboxModel" class="checkbox" ng-change="change(dataItem,checkboxModel,'#= TrackId #','#= TrackCd #','#= TrackCdDesc #')" name="#: TrackId #" />
+
+    <!--# if (data.PaidRate === data.OrginalRate) { #
+    <div class='document'
+         style='background-image: url(UX/Content/images/appicons/Lock.png);'></div>
+    # } #-->
+</script>
+
+
+<script id="Description" type="text/x-kendo-template">
+    <div style="display: inline-block">
+        # if (data.TrackLevel === "G") { #
+        <div>#: TrackCdDesc #</div>
+
+        # } #
+
+        # if (data.TrackLevel === "M") { #
+        <a class="editTrackCode" ng-click="editTrackCode('#= TrackId #','#= TrackCd #','#= TrackCdDesc #')" style="display: inline-block;cursor:pointer" title="Click here to edit this Track code description">#: TrackCdDesc #</a>
+        # } #
+    </div>
+
+
+</script>
+
+<style>
+    /*Class for page border*/
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    div.bootbox.modal.fade.in {
+        z-index: 99999 !important;
+    }
+</style>

@@ -1,0 +1,71 @@
+﻿<div lss-page pageName="LET" class="panel">
+    <div ng-controller="MatterSummaryDataConfigController">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <p id="headerDocPermission" style="padding-top:5px;">{{HelpMaintPermissionLabel.headerDocPermission}}</p>
+            <button id="btnReturn" style="float:right;" kendo-button="" ng-click="close()" class="k-button" title="{{HelpMaintPermissionLabel.ReturnMsg}}" data-role="button" role="button" aria-disabled="false">
+                <span title="Return" class="mdi saveclass mdi-18px mdi-keyboard-return"></span>
+            </button>
+        </div>
+        <div class="row">
+            <div class="col-lg-10">
+                <div class="col-lg-4 col-md-6 col-sm-12 col-md-offset-0" style="padding: 10px 10px 10px 32px">
+                    <label id="lblMDivisionId" class="label-tmpl" style="width:138px !important;">{{Labels.lblDivisionId}}</label>
+                    <select name="DivisionIdMDropDown" id="DivisionIdMDropDown" kendo-drop-down-list class="select-tmpl" tabindex="1"
+                            k-data-text-field="'Division'"
+                            k-data-value-field="'DivisionID'"
+                            k-min-length="3"
+                            k-data-source="DivisionIdDataSource"
+                            k-data-bound="DivisionIdDataBound"></select>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12  col-md-offset-0" style="padding: 10px 10px 10px 25px;">
+                    <label id="lblMLOB" class="label-tmpl" style="width:138px !important;">{{Labels.lblLOB}}</label>
+                    <select name="LOBMDropDown" id="LOBMDropDown" kendo-drop-down-list class="select-tmpl" tabindex="2"
+                            k-data-text-field="'LawFirmLOBTypeDesc'"
+                            k-data-value-field="'LawFirmLOBTypeId'"
+                            k-min-length="3"
+                            k-data-bound="LOBDropDownDataBound"></select>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12  col-md-offset-0" style="padding: 10px 10px 10px 25px;">
+                    <label id="lblMDivOffice" class="label-tmpl" style="width:138px !important;">{{Labels.lblDivisionOffice}}</label>
+                    <select name="DOMfficeDropDown" id="DOMfficeDropDown" kendo-drop-down-list class="select-tmpl" tabindex="3"
+                            k-data-text-field="'Office'"
+                            k-data-value-field="'OfficeID'"
+                            k-min-length="3"
+                            k-data-bound="DOfficeDropDownDataBound"></select>
+                </div>
+
+            </div>
+
+
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12" style="padding-left:0px !important;">
+                <label class="select-tmpl" id="AvailableUG">Available Fields</label>
+                <select id="sourceid" class="select-toggle form-control select-tmpl" multiple="multiple" style="height:300px !important;width:100%">
+                    <option ng-repeat="SourceData in MainDataArray" id="{{SourceData.ControlId}}">{{SourceData.Name}}</option>
+                </select>
+            </div>
+            <div class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align:center;padding-top:8% !important">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="margin-bottom:4px;"><input type="button" class="k-button" ng-click="movedata()" ng-value="buttondest" /></div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"><input type="button" class="k-button" ng-click="moveDataSource()" ng-value="buttonsrc" /></div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12" style="padding-right:0px !important;">
+                <label id="ProductOverviewUG">Selected Fields</label>
+                <select id="destid" class="select-toggle select-tmpl" multiple="multiple" style="height:300px !important;width:100%">
+                    <option ng-repeat="SourceDataPer in MainDatapermission" id="{{SourceDataPer.LabelId}}">{{SourceDataPer.LabelName}}</option>
+
+                </select>
+
+            </div>
+        </div>
+        <div class="col-lg-2 col-sm-6">
+            <div class="col-lg-3 col-md-6 col-sm-12 col-md-offset-0" style="padding: 10px;">
+                <button class="k-button" tabindex="4" ng-click="Save()" title="Search"><i class="fa fa-save fa-lg"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

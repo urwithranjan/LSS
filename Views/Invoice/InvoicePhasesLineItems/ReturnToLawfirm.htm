@@ -1,0 +1,82 @@
+﻿<div class="container-fluid k-widget" style="padding-top:3px;" id="returnInvoiceWindow" lss-page pageName="PLIRL">
+    <div ng-controller="RtrnToLawfirmCtrl">
+        <div class="popup-pageTitle" ng-cloak id="lblRLTitle"></div>     
+       
+        <div class="menubar-panel"></div>
+        <div id="InvoiceSelectionDiv" ng-model="InvoiceSelectionDiv" class="col-xs-12 col-sm-4" ng-show="ShowInvoiceSelectionDiv">
+            <div class="k-block">
+                <div>
+                    <label id="lblRLSelectInv">{{Labels.SelectInvoice}}</label>
+                    <br />
+                </div>
+                <div class="form-group">
+                    <ul style="list-style-type: none;">
+                        <li ng-repeat="inv in invoices">
+                            <label>
+                                <input type="radio" ng-model="$parent.invoicevm" name="name" value="{{inv.invoiceId}}" required />
+                                {{inv.invoiceId}}
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <br />
+                <div>
+                    <button id="btnOkay" ng-click="ShowReturnInvoiceDiv()" style="float:right; width:50px; margin:0px 10px 10px 0px;">
+                        <span id="lblRLOk">{{Labels.Okay}}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="ReturnInvoiceDiv" ng-model="ReturnInvoiceDiv" ng-hide="ShowInvoiceSelectionDiv">
+            <div>
+                <label id="lblRLHeader">{{Labels.Header}}</label>
+            </div>
+            <br />
+            <div class="form-group">
+                <label id="lblRLInvId" class="label-tmpl">{{Labels.InvoiceId}}</label>
+                <input name="invoiceId" id="invoiceId" ng-model="InvoiceId" type="text" style="margin-left:7px; width:15.6%;" class="form-control k-textbox" disabled="disabled" />
+            </div>
+            <div class="form-group">
+                <label id="lblRLReason" style="width:190px !important;" class="label-tmpl requiredFieldLabel">{{Labels.Reason}}</label>
+                <select name="ReasonComboBox" id="ReasonComboBox" kendo-combo-box class="select-tmpl"
+                            k-data-text-field="'Desc'"
+                            k-data-value-field="'Code'"
+                            k-data-source="getReturnReasons"
+                            required
+                            validationmessage="Reason is required"></select>
+            </div>
+            <div class="form-group">
+                <label id="lblRLNotes" class="label-tmpl" style="vertical-align:top">{{Labels.Notes}}</label>
+                <textarea name="notestext" id="notestext" type="text" style="margin-left:7px; width:16%;" class="form-control k-textbox large" spellcheck="true"  rows="10" placeholder="{{Labels.NotesPlaceHldr}}"></textarea>
+            </div>
+            <div class="form-group">
+                <button kendo-button ng-click="returnInvoice()" data-toggle="tooltip" title="{{Labels.lblRetLFTtlRet}}" style="float:left; margin:20px 10px 10px 20px;">
+                    <i class="fa fa-check-circle fa-2x"></i>
+                </button>
+                <!--<button kendo-button ng-click="cancelRetInv()" data-toggle="tooltip" title="{{Labels.lblRetLFTtlCancel}}" style="float:left; margin:20px 10px 10px 20px;">
+                   <i class="fa fa-close fa-2x"></i>
+                </button>-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .requiredSpan {
+        color: red;
+        font-size: 23px;
+        vertical-align: -webkit-baseline-middle;
+        width: 100px;
+    }
+
+    .label-tmpl {
+        text-align: left !important;
+        width: 180px !important;
+        display: inline-block;
+    }
+
+    .select-tmpl {
+        margin-left: -4px;
+        width: 220px;
+    }
+</style>

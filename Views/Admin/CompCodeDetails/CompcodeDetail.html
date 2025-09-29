@@ -1,0 +1,66 @@
+﻿<div lss-page pageName="COMCD">
+    <div ng-controller="CompCodeDetailsCtrl" class="k-widget">
+        <form name="frmCompCodeDetail" novalidate ng-key-pressed>
+            <div class="menubar-panel">{{CompCodeTitle}} </div>
+            <!--<br />-->
+            <div class="row no-gutters">
+                <label id="lblHeaderContent"><img src={{Image}} />{{CCHeader}}</label>
+            </div>
+            <div id="CompCodeDtls" class="container-fluid">
+                <div class="col-xs-12">
+                    <div class="row no-gutters">
+                        <label id="lblCompCode" class="col-sm-3">{{Labels.lblCompCode}}</label>
+                        <div class="col-sm-3">
+                            <input id="txtCompCode" name="txtCompCode" type="text" class="k-textbox" maxlength="5" tabindex="1" ng-model="CompCodeData.CompCode">
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label id="lblCompTypeCode" class="col-sm-3">{{Labels.lblCompTypeCode}}</label>
+                        <div class="col-sm-3">
+                            <input id="cboLIType" tabindex="2" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label id="lblCompDesc" class="col-sm-3">{{Labels.lblCompDesc}}</label>
+                        <div class="col-sm-3">
+                            <textarea id="txtCompDesc" name="txtCompDesc" type="text" tabindex="3" ng-model="CompCodeData.CompCodeDesc" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label id="lblStatusCode" class="col-sm-3">{{Labels.lblStatusCode}}</label>
+                        <div class="col-sm-3">
+                            <input type="checkbox" id="chkActiveStatus" ng-model="CompCodeData.StatusCode" tabindex="4" ng-true-value="'A'" ng-false-value="'I'" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label id="lblHrlyRateInd" class="col-sm-3">{{Labels.lblHrlyRateInd}}</label>
+                        <div class="col-sm-3">
+                            <input id="cboHourlyRate" tabindex="5" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <label id="lblCompDtlDesc" class="col-sm-3">{{Labels.lblCompDtlDesc}}</label>
+                        <div class="col-sm-3">
+                            <textarea name="txtCompDetailDesc" ng-model="CompCodeData.DetailedDesc" id="txtCompDetailDesc"
+                                      tabindex="6" type="text" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="padding-bottom:10px">
+                    <div class="col-xs-12 col-sm-12">
+                        <button id="btnCompCodeCancel" class="k-button" ng-click="CancelClick($event)" tabindex="7" data-toggle="tooltip" title="Cancel" kendo-button style="margin:0px 14px 0px 14px;"><i class="fa fa-times"></i></button>
+                        <button id="btnCompCodeDelete" class="k-button" ng-show="ShowDeleteBtn" ng-click="DeleteCompCode($event)" tabindex="8" data-toggle="tooltip" title="Delete" kendo-button style="margin:0px 15px 0px 0px;"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                        <button id="btnCompCodeSave" class="k-button" ng-click="SaveCompCode($event)" tabindex="9" data-toggle="tooltip" title="Save" kendo-button style="margin:0px 15px 0px 0px;"><i class="fa fa-floppy-o" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<style>
+    .label-tmpl {
+        text-align: left !important;
+        width: 60px;
+        display: inline-block;
+    }
+</style>

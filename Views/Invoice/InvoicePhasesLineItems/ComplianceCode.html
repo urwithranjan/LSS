@@ -1,0 +1,45 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="ICCS" ng-controller="ComplianceCodeCtrl">
+    <form name="frmComplianceCode" novalidate ng-key-pressed>
+        <div>
+            <div class="col-md-12" style="text-align:left;padding-bottom:0px">
+                <!--<button id="btnCCCancel" data-toggle="tooltip" data-role="button" class="k-button" role="button" title={{Labels.lblInvComCdCancel}} kendo-button="" ng-click="Cancel()" style="float: right; margin:0px 5px 0px 0px;">
+                   <i class="fa fa-close fa-lg"></i>
+                </button>-->
+                <button id="btnCCApply" data-toggle="tooltip" title={{Labels.lblInvComCdApply}} kendo-button ng-click="Apply()" style="margin-bottom:5px;">
+                    <i class="fa fa-check-circle fa-lg"></i>
+                </button>
+
+                <div style="text-align:left !important;">
+                    <kendo-grid options="CompCodeGridOptions" id="CompCodeGrid" style="font-size:11px;">
+                    </kendo-grid>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ComplianceCodeController.js"></script>
+
+<script id="CheckBox" type="text/x-kendo-template">
+    <input style="margin:0 auto;" type="checkbox" id="#: ComplianceCd #" ng-model="checkboxModel" class="checkbox" ng-change="change(dataItem,checkboxModel,'#= ComplianceCd #','#= RedTypeCD #')" name="#: ComplianceCd #" />
+</script>
+
+<style>
+    /*Class for page border*/
+    .bordertree {
+        border: 2px solid #13688c;
+    }
+
+    div.bootbox.modal.fade.in {
+        z-index: 99999 !important;
+    }
+
+    .k-grid td {
+        padding: .05em .2em !important;
+    }
+
+    div[pagename="ICCS"] .modal-body {
+        padding: 0px !important;
+    }
+</style>

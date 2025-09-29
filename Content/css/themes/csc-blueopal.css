@@ -1,0 +1,16 @@
+﻿html {
+    background-color: rgb(0, 63, 89);;
+}
+
+body {
+    color: rgb(0, 63, 89);
+}
+
+.ux_toolbar
+{
+	background-color: rgb(218, 236, 244);
+	border-bottom: 1px solid rgb(148, 192, 210);
+	border-right: 1px solid rgb(148, 192, 210);
+	border-top: 1px solid rgb(148, 192, 210);
+	border-left: 1px solid rgb(148, 192, 210);
+}

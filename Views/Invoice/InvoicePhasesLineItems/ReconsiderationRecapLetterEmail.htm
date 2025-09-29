@@ -1,0 +1,64 @@
+﻿<div id="PrevRecapMatter" class="panel" style="height: inherit;" lss-page pageName="PLIPR">
+    <div ng-controller="ReconsiderationRecapCtrl" class="container-fluid rptPnl">
+        <div class="pageTitle" ng-cloak>Reconsideration Recap</div>
+        <div id="RecapReport" class="reportArea">
+            <email-template-directive email-object="emailObject" send-email="sendEmail()" print-report="print()"></email-template-directive>
+
+            <div id="PdfParentContainer" class="fullsize" style="background:gray;">
+                <div id="pdfContainer" class="fullsize" style="height:inherit; overflow:auto;">
+                    <div id="ReportContent" ng-model="ReportBody" style="border:1px solid black;min-width:620px;margin:5px auto;align-content:center;width:750px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/ReconsiderationRecapLetterEmail.js"></script>
+<!--<script src="Scripts/Controllers/SearchDirectoryController.js"></script>-->
+<style>
+   
+    .label-letter-title {
+        text-align: left !important;
+        width: 65px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 50%;
+        display: inline-block !important;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+     .pageTitle{
+   top: -33px;
+   position: relative;
+   z-index: 99;
+   width: 30%;
+   color: white;
+   }
+     .col-form-control{
+        width: 100%;
+    }
+    .label-tmpl {
+        text-align: left !important;
+        display: inline-block;
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+</style>

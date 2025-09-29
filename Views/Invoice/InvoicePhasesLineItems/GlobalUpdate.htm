@@ -1,0 +1,819 @@
+﻿<div class="container-fluid k-widget" style="padding-top:3px;" lss-page pageName="GLOB">
+    <div ng-controller="GlobalUpdateCtrl">
+        <div ng-show="hideLoading" class="divShield modal-backdrop" style="z-index:99999;position:absolute !important; background-color:transparent;"> <div class="loaderImg"><div class="k-loading-mast k-loading-image k-loading-color" style="opacity:.7"></div></div></div>
+        <div class="popup-pageTitle" ng-cloak>{{Labels.Header}}</div>
+
+        <div style="font-size:11px;">
+            <label id="lblHeaderContent">
+                {{Labels.HeaderContent}}
+            </label>
+        </div>
+        <br />
+
+        <div>
+            <button id="btnUpdate" class="menubar-btn" data-toggle="tooltip" title={{Labels.lblGlobUpdCont}} ng-disabled="DisableUpdatebtn" ng-show="true" style="float: left; margin:0px 15px 0px 0px;">
+                <!--<span id="lblGupCont">{{btnGlobalUpdate}}</span><br>-->
+                <i class="mdi mdicolor mdi-plex"></i>
+            </button>
+            <button id="btnClear" class="menubar-btn" data-toggle="tooltip" title="{{Labels.lblGlobUpdClre}}" ng-show="ShowClearbtn" style="float: left; margin:0px 15px 0px 0px;">
+                <!--<span id="lblGupClear">{{btnGlobalClear}}</span><br>-->
+                <i class="mdi mdicolor mdi-filter-remove"></i>
+            </button>
+            <button id="btnBack" class="menubar-btn" data-toggle="tooltip" title="{{Labels.lblGlobUpdBck}}" ng-show="ShowBackButton" style="float: left; margin:0px 15px 0px 0px;">
+                <!--<span id="lblGupBack">{{btnGlobalBack}}</span><br>-->
+                <i class="mdi mdicolor mdi-undo-variant"></i>
+            </button>
+            <button id="btnClose" class="menubar-btn" data-toggle="tooltip" title="{{Labels.lblGlobUpdClose}}" ng-show="ShowCloseButton" style="float: left; margin:0px 15px 0px 0px;">
+                <i class="mdi mdicolor mdi-close"></i>
+            </button>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <input type="checkbox" id="DismissChkBox" style="padding:30px 0px 0px 0px" checked>
+                <label id="lblGupDisDlg" for="DismissChkBox" style="padding:10px 10px 0px 0px; font-size:11px;">{{Labels.DismissDialogText}}</label>
+            </div>
+        </div>
+
+        <div id="GUDetailsEntryPage" ng-show="ShowGUDetailsEntryPage && PhaseCode !=='IRE'" style="font-size:11px;">
+            <ul id="CodingPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupConfNotes" class="spanHeader100">{{Labels.CodingNotes}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="form-group" ng-init="chkCCNApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkCCNApplyRemove" id="chkCNApply" ng-model="chkCCNApplyRemove" class="k-radio" />
+                                <label id="lblGupApply" class="k-radio-label" for="chkCNApply" style="padding-top:3px">{{Labels.Apply}}</label>
+                                <input type="radio" value="R" name="chkCCNApplyRemove" id="chkCNRemove" ng-model="chkCCNApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove" class="k-radio-label" for="chkCNRemove" style="padding-top:3px">{{Labels.Remove}}</label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblCodingContent">
+                                    {{Labels.CodingContent}}
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblCodingNotes"><i class="mdi mdicolor mdi-folder-plus"></i> {{Labels.AddCCNotes}}</label>
+                                <br />
+                                <textarea name="txtCodingNotes" id="txtCodingNotes1" ng-model="CodingNotes" type="text" style="width:100%" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4"></textarea>
+                                <br />
+                                <label><span id="lblGupNotesCount" style="float:left;font-style:italic;color:#a8a8a8;">{{Labels.MaxNotesCount}}</span>&nbsp;&nbsp;<span id="lblGupNotesLen" style="padding-left:1000px;font-style:italic;color:#a8a8a8;">{{Labels.NotesTxtLngth}}{{TextLengthVal}}</span></label>
+                                <label><span id="lblCodingNotesAlert" style="font-style: italic; color: #FF0000;">Notes: {{Labels.lblCodingNotesAlert}}</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul id="ExternalPanelbar" kendo-panel-bar ng-show="PhaseCode == 'RES' || PhaseCode == 'ANA' || PhaseCode == 'RVW'">
+                <li>
+                    <span id="lblGupConfNotes" class="spanHeader100">{{Labels.lblExtNotes}}<!--External Notes--></span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="form-group" ng-init="chkExNApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkExNApplyRemove" id="chkENApply" ng-model="chkExNApplyRemove" class="k-radio" />
+                                <label id="lblGupApply" class="k-radio-label" for="chkENApply" style="padding-top:3px">{{Labels.Apply}}</label>
+                                <input type="radio" value="R" name="chkExNApplyRemove" id="chkENRemove" ng-model="chkExNApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove" class="k-radio-label" for="chkENRemove" style="padding-top:3px">{{Labels.Remove}}</label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblExternalContent">
+                                    {{Labels.GlobalRemoveEXT}}
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblExternalNotes">{{Labels.GlobAdExtLbl}}</label>
+                                <br />
+                                <textarea ng-disabled="chkExNApplyRemove == 'R'" name="txtExternalNotes" id="txtExternalNotes1" ng-model="ExternalNotes" type="text" style="width:100%" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4"></textarea>
+                                <br />
+                                <label>
+                                    <span id="lblGExNotesCount" style="float:left;font-style:italic;color:#a8a8a8;">
+                                        {{Labels.MaxNotesCount}}
+                                    </span><span id="lblGupNotesLen" style="padding-left:1000px;font-style:italic;color:#a8a8a8;">{{Labels.NotesTxtLngth}}{{ExternalNotes.length || 0}}</span>
+                                </label>
+                                <label><span id="lblGExNotesAlert" style="font-style: italic; color: #FF0000;">Notes: {{Labels.lblGExNotesAlert}}</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul id="CompliancePanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupCompcode" class="spanHeader100">{{Labels.ComplianceCodes}}({{ComplianceCodesInfo.length?ComplianceCodesInfo.length:0}})</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group" ng-init="chkCCApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkCCApplyRemove" id="chkCCApply" ng-model="chkCCApplyRemove" class="k-radio" />
+                                <label id="lblGupApply1" class="k-radio-label" for="chkCCApply" style="padding-top:3px">{{Labels.Apply1}}</label>
+                                <input type="radio" value="R" name="chkCCApplyRemove" id="chkCCRemove" ng-model="chkCCApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove1" class="k-radio-label" for="chkCCRemove" style="padding-top:3px">{{Labels.Remove1}}</label>
+                            </div>
+                            <div class="form-group" ng-init="chkCCDollarPercent = 'D'">
+                                <fieldset style="width:150px;">
+                                    <input type="radio" value="D" name="chkCCDollarPercent" id="chkCCDollar" ng-model="chkCCDollarPercent" class="k-radio" />
+                                    <label id="lblGupDollar" class="k-radio-label" for="chkCCDollar" style="padding-top:3px">{{Labels.Dollar}}</label>
+                                    <br />
+                                    <input type="radio" value="P" name="chkCCDollarPercent" id="chkCCPercent" ng-model="chkCCDollarPercent" class="k-radio" />
+                                    <label id="lblGupPercent" class="k-radio-label" for="chkCCPercent" style="padding-top:3px">{{Labels.Percent}}</label>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <a id="lblGuplink" class="text_underline" href="#" ng-click="LoadComplianceCodes($event)">{{Labels.CCLink}}</a>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12">
+                                        <input name="txtCompCode" id="txtCompCode" ng-model="CompCodeVal" type="text" ng-keydown="AddCompCodeByKey($event)" class="k-textbox" />
+                                        <button id="btnCCAdd" class="k-button" data-toggle="tooltip" title="{{Labels.lblGlobUpdAddTtl}}" ng-show="true" ng-click="AddCompCode(true, false)" kendo-button style="margin:0px 15px 0px 0px;">
+                                            <span id="lblGupAdd">{{Labels.Add}}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblRate">{{RateLabel}}&nbsp;</label>
+                                <input name="txtRate" id="txtRate" ng-enter="return false;" />
+                            </div>
+                            <div class="form-group">
+                                <label id="lblUnit">{{UnitsLabel}}</label>
+                                <input name="txtUnit" id="txtUnit" ng-enter="return false;" />
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul id="TrackPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupTrackCodes" class="spanHeader100">{{Labels.TrackCodes}}({{TrackCodesInfo.length?TrackCodesInfo.length:0}})</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-sm-4">
+                            <div class="form-group" ng-init="chkTrkApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkTrkApplyRemove" id="chkTrkApply" ng-model="chkTrkApplyRemove" class="k-radio" />
+                                <label id="lblGupApply2" class="k-radio-label" for="chkTrkApply" style="padding-top:3px">{{Labels.Apply2}}</label>
+                                <input type="radio" value="R" name="chkTrkApplyRemove" id="chkTrkRemove" ng-model="chkTrkApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove2" class="k-radio-label" for="chkTrkRemove" style="padding-top:3px">{{Labels.Remove2}}</label>
+                            </div>
+                            <div class="form-group">
+                                <a id="lblGupTrlink" class="text_underline" href="#" ng-click="LoadTrackCodes($event)">{{Labels.TRKLink}}</a>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12">
+                                        <input name="txtTrackCode" id="txtTrackCode" ng-model="TrackCodeVal" ng-enter="AddTrackCode(true,false)" type="text" class="k-textbox" />
+                                        <button id="btnTrkAdd" class="k-button" data-toggle="tooltip" title={{Labels.lblGlobUpdAddTtl}} ng-show="true" ng-click="AddTrackCode(true,false)" kendo-button style="margin:0px 15px 0px 0px;">
+                                            <span id="lblGupAdd1">{{Labels.Add1}}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul id="NotificationPanelbar" kendo-panel-bar ng-show="PhaseCode !== 'RES'">
+                <li>
+                    <span id="lblGupNotCmnts" class="spanHeader100">{{Labels.NotificationComments}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-sm-4">
+                            <div class="form-group" ng-init="chkNCApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkNCApplyRemove" id="chkNCApply" ng-model="chkNCApplyRemove" class="k-radio" />
+                                <label id="lblGupApply3" class="k-radio-label" for="chkNCApply" style="padding-top:3px">{{Labels.Apply3}}</label>
+                                <input type="radio" value="R" name="chkNCApplyRemove" id="chkNCRemove" ng-model="chkNCApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove3" class="k-radio-label" for="chkNCRemove" style="padding-top:3px">{{Labels.Remove3}}</label>
+                            </div>
+                            <div class="form-group">
+                                <a id="lblGupNCLink" class="text_underline" href="#" ng-click="LoadNCCodes($event)">{{Labels.NCLink}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul id="ReductionPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupFlatAmtRed" class="spanHeader100">{{Labels.FlatAmntRdctn}}</span>
+                    <div class="container-fluid k-widget" id="ReductionInfo" style="padding-top:10px;">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <a id="lblGupRDCNLink" class="text_underline" href="#" ng-click="FlatAmntReduction($event)">{{Labels.RDCNLink}}</a>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblGupFeeRDCN">{{Labels.FeeRDCN}}&nbsp;</label>
+                                <label>{{FeeReductionVal}}</label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblGupExpRDCN">{{Labels.EXPRDCN}}&nbsp;</label>
+                                <label>{{ExpReductionVal}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div id="GURCODetailsEntryPage" ng-show="ShowGUDetailsEntryPage && PhaseCode ==='IRE'">
+            <ul id="RCOCodingPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupRecNotes" class="spanHeader100">{{Labels.ReconNotes}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="form-group" ng-init="chkRCONotesApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkRCONotesApplyRemove" id="chkRCONotesApply" ng-model="chkRCONotesApplyRemove" class="k-radio" />
+                                <label id="lblGupApply4" class="k-radio-label" for="chkRCONotesApply" style="padding-top:3px">{{Labels.Apply4}}</label>
+                                <input type="radio" value="R" name="chkRCONotesApplyRemove" id="chkRCONotesRemove" ng-model="chkRCONotesApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove4" class="k-radio-label" for="chkRCONotesRemove" style="padding-top:3px">{{Labels.Remove4}}</label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblRCOCodingContent">
+                                    {{Labels.RCOCodingContent}}
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblRCOCodingNotes"><i class="mdi mdicolor mdi-folder-plus"></i>{{Labels.AddRECONNotes}}</label>
+                                <br />
+                                <textarea name="txtRCOCodingNotes" id="txtRCOCodingNotes" ng-model="RCOCodingNotes" type="text" style="width:100%" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4"></textarea>
+                                <br />
+                                <label><span id="lblGupNotesCount1" style="float:left;font-style:italic;color:#a8a8a8;">{{Labels.MaxNotesCount1}}</span><span id="lblGupNotesLen1" style="padding-left:1000px;font-style:italic;color:#a8a8a8;">{{Labels.NotesTxtLngth1}}</span><span style="padding-left:1000px;font-style:italic;color:#a8a8a8;">{{RCOTextLengthVal}}</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <br />
+            <ul id="RCOGiveBackPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupGiveBack" class="spanHeader100">{{Labels.GiveBack}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-2 col-sm-2">
+                            <div class="form-group" ng-init="chkRCORateUnits = 'R'">
+                                <input type="radio" value="R" name="chkRCORateUnits" id="chkRCORate" ng-model="chkRCORateUnits" class="k-radio" />
+                                <label id="lblGupRdoRate" class="k-radio-label" for="chkRCORate" style="padding-top:3px">{{Labels.rdoRate}}</label>
+                                <input type="radio" value="U" name="chkRCORateUnits" id="chkRCOUnits" ng-model="chkRCORateUnits" class="k-radio" />
+                                <label id="lblGupRdoUnits" class="k-radio-label" for="chkRCOUnits" style="padding-top:3px">{{Labels.rdoUnits}}</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4">
+                            <div class="form-group">
+                                <label id="lblAdjustments" style="font-size:large;">{{Labels.Adjustments}}</label>
+                            </div>
+                            <div class="form-group" style="padding-left:10px;">
+                                <div class="row">
+                                    <label id="lblIncreased">{{Labels.IncreasedBy}}</label>
+                                    <input name="txtIncByPercentage" id="txtIncByPercentage" ng-model="IncByPercenttxtbox" />
+                                    <label id="lblPercentage">{{Labels.Percentage}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <br />
+            <ul id="RCODetailRowPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblGupReconDetRow" class="spanHeader100">{{Labels.ReconDetailRow}}</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="form-group" style="padding-left:10px;">
+                                <div class="row">
+                                    <label id="lblRCODetailAmnt">{{Labels.DetailRowAmnt}}</label>
+                                    <input name="txtRCODetailAmnt" id="txtRCODetailAmnt" ng-model="RCODetailAmttxtbox" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <br />
+            <ul id="RCOReductionPanelbar" kendo-panel-bar>
+                <li>
+                    <span id="lblRCOGupFlatAmtRed" class="spanHeader100">{{Labels.FlatAmntRdctn}}</span>
+                    <div class="container-fluid k-widget" id="RCOReductionInfo" style="padding-top:10px;">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <a id="lblRCOGupRDCNLink" class="text_underline" href="#" ng-click="FlatAmntReduction($event)">{{Labels.RDCNLink}}</a>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblRCOGupFeeRDCN">{{Labels.FeeRDCN}}&nbsp;</label>
+                                <label>{{FeeReductionVal}}</label>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblRCOGupExpRDCN">{{Labels.EXPRDCN}}&nbsp;</label>
+                                <label>{{ExpReductionVal}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <br />
+            <ul id="TrackPanelbar" kendo-panel-bar ng-show="AllowReconTrackCodes ==='Y'">
+                <li>
+                    <span id="lblGupTrackCodes" class="spanHeader100">{{Labels.TrackCodes}}({{TrackCodesInfo.length?TrackCodesInfo.length:0}})</span>
+                    <div class="container-fluid" style="padding-top:10px;">
+                        <div class="col-sm-4">
+                            <div class="form-group" ng-init="chkTrkApplyRemove = 'A'">
+                                <input type="radio" value="A" name="chkTrkApplyRemoveRecon" id="chkTrkApply" ng-model="chkTrkApplyRemove" class="k-radio" />
+                                <label id="lblGupApply2" class="k-radio-label" for="chkTrkApply" style="padding-top:3px">{{Labels.Apply2}}</label>
+                                <input type="radio" value="R" name="chkTrkApplyRemoveRecon" id="chkTrkRemove" ng-model="chkTrkApplyRemove" class="k-radio" />
+                                <label id="lblGupRemove2" class="k-radio-label" for="chkTrkRemove" style="padding-top:3px">{{Labels.Remove2}}</label>
+                            </div>
+                            <div class="form-group">
+                                <a id="lblGupTrlink" class="text_underline" href="#" ng-click="LoadTrackCodes($event)">{{Labels.TRKLink}}</a>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12">
+                                        <input name="txtTrackCode" id="txtTrackCode" ng-model="TrackCodeVal" ng-enter="AddTrackCode(true,false)" type="text" class="k-textbox" />
+                                        <button id="btnTrkAdd" class="k-button" data-toggle="tooltip" title={{Labels.lblGlobUpdAddTtl}} ng-show="true" ng-click="AddTrackCode(true,false)" kendo-button style="margin:0px 15px 0px 0px;">
+                                            <span id="lblGupAdd1">{{Labels.Add1}}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div id="GUDetailsViewPage" ng-show="!ShowGUDetailsEntryPage && PhaseCode !=='IRE'">
+            <div class="container-fluid" style="padding-top:10px;">
+                <h4 id="lblGupCodConfirm">{{Labels.CodingConfirmation}}</h4>
+                <fieldset>
+                    <ul>
+                        <li>
+                            <label id="lblGupCNNC" style="font:bolder">{{Labels.CNNC}}</label>
+                            <fieldset class="k-block">
+                                <div ng-show="true">
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!CodingNotesData">
+                                        <label id="lblGupNOCNChanges">{{Labels.NOCNChanges}}</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="CodingNotesData && GobalUpdateApplied">
+                                        <label id="lblCodingSavedMsg">{{Labels.CodingSavedMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="CodingNotesData && !GobalUpdateApplied">
+                                        <div class="row" style="padding-left:10px;padding-top:10px;">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupAction">{{Labels.Action}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <label>{{chkCCNApplyRemove === "A" ? Labels.ApplyCN : Labels.RemoveCN }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="padding-left:10px" ng-show="chkCCNApplyRemove === 'A'">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupNote">{{Labels.Note}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <div>{{CodingNotes}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-show="PhaseCode == 'RES' || PhaseCode == 'ANA' || PhaseCode == 'RVW'">
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!ExternalNotesData">
+                                        <label id="lblGupNOENChanges">{{Labels.GlobNoChngExtLbl}}</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="ExternalNotesData && GobalUpdateApplied">
+                                        <label id="lblExternalSavedMsg">{{Labels.ExternalSavedMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="ExternalNotesData && !GobalUpdateApplied">
+                                        <div class="row" style="padding-left:10px;padding-top:10px;">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupAction">{{Labels.Action}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <label>{{chkExNApplyRemove === "A" ? Labels.GlobAppExtLbl : Labels.GlobRemoveExtLbl }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="padding-left:10px" ng-show="chkExNApplyRemove === 'A'">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupNote">{{Labels.Note}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <div>{{ExternalNotes}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-show="PhaseCode !== 'RES'">
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!NotificationCommentsData">
+                                        <label id="lblGupNONCChanges">{{Labels.NONCChanges}}</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="NotificationCommentsData && GobalUpdateApplied">
+                                        <label id="lblNLSavedMsg">{{Labels.NLSavedMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="NotificationCommentsData && !GobalUpdateApplied">
+                                        <div class="row" style="padding-left:10px;padding-top:10px;">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupAction1">{{Labels.Action1}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <label>{{chkNCApplyRemove === "A" ? Labels.ApplyNC : Labels.RemoveNC }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" ng-show="NLComments !== ''" style="padding-left:10px">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupNote1">{{Labels.Note1}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <label>{{NLComments}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li>
+                            <label style="font:bolder">{{Labels.ComplianceCodes}}({{ComplianceCodesInfo.length?ComplianceCodesInfo.length:0}})</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!ComplianceCodeData">
+                                    <label id="lblGupNoChanges">{{Labels.NoChanges}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="ComplianceCodeData && GobalUpdateApplied">
+                                    <span>&nbsp;<label id="lblLineItemsUpdated">{{Labels.LineItemUpdatedCount}}</label>&nbsp;{{LIUpdatedCount}}</span><br />
+                                    <span><label id="lblAvailableLineItems">{{Labels.LineItemTotalCount}}</label>&nbsp;{{LITotalCount}}</span>
+                                </div>
+                                <div ng-show="ComplianceCodeData && !GobalUpdateApplied">
+                                    <ul style="list-style-type:none;">
+                                        <li ng-repeat="CC in ComplianceCodesInfo">
+                                            <div class="row" style="padding-top:10px;">
+                                                <div class="col-xs-2 col-sm-2">
+                                                    <div class="form-group">
+                                                        <label id="lblGupAction2">{{Labels.Action2}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{CC.Action == "I" ? Labels.ApplyCC : Labels.RemoveCC}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-xs-2 col-sm-2">
+                                                    <div class="form-group">
+                                                        <label id="lblGupNote2">{{Labels.Note2}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{CC.Code}}-{{CC.Desc}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-xs-2 col-sm-2">
+                                                    <div class="form-group">
+                                                        <label>{{CC.RateIndicator == "D" ? Labels.AuditedRate : Labels.CCRate}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{CC.AuditedRate}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-xs-2 col-sm-2">
+                                                    <div class="form-group">
+                                                        <label>{{CC.RateIndicator == "D" ? Labels.AuditedUnits : Labels.CCUnits}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{CC.AuditedUnits}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li>
+                            <label id="lblGupTrackCodes1" style="font:bolder">{{Labels.TrackCodes1}}</label><label style="font:bolder">({{TrackCodesInfo.length?TrackCodesInfo.length:0}})</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!TrackCodeData">
+                                    <label id="lblGupNoChanges1">{{Labels.NoChanges1}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="TrackCodeData && GobalUpdateApplied">
+                                    <label id="lblTKSavedMsg">{{Labels.TKSavedMsg}}</label>
+                                </div>
+                                <div ng-show="TrackCodeData && !GobalUpdateApplied">
+                                    <ul style="list-style-type:none;">
+                                        <li ng-repeat="TC in TrackCodesInfo">
+                                            <div class="row" style="padding-top:10px;">
+                                                <div class="col-xs-1 col-sm-1">
+                                                    <div class="form-group">
+                                                        <label id="lblGupAction3">{{Labels.Action3}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{TC.Action == "I" ? Labels.ApplyTRK : Labels.RemoveTRK}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-xs-1 col-sm-1">
+                                                    <div class="form-group">
+                                                        <label id="lblGupNote3">{{Labels.Note3}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{TC.Code}}-{{TC.Desc}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li>
+                            <label id="lblGupFlatRedAmts" style="font:bolder">{{Labels.FlatReductionAmts}}</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-6 col-sm-6" style="padding:10px 10px">
+                                    <div class="form-group" ng-show="!FeeReductionAmts">
+                                        <label id="lblGupNoChanges4">{{Labels.NoChanges4}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="FeeReductionAmts && GobalUpdateApplied">
+                                        <label id="lblFeeSavedMsg">{{Labels.FeeRedSaveMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="FeeReductionAmts && !GobalUpdateApplied">
+                                        <label id="lblGupFees">{{Labels.Fees}}&nbsp;&nbsp;</label>
+                                        <label>{{FeeReductionVal}}</label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-sm-6" style="padding:10px 10px">
+                                    <div class="form-group" ng-show="!ExpenseReductionAmts">
+                                        <label id="lblGuNoChanges5">{{Labels.NoChanges5}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="ExpenseReductionAmts && GobalUpdateApplied">
+                                        <label id="lblGupExpenseSavedMsg">{{Labels.ExpenseRedSaveMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="ExpenseReductionAmts && !GobalUpdateApplied">
+                                        <label id="lblGupExpense">{{Labels.Expense}}&nbsp;&nbsp;</label>
+                                        <label>{{ExpReductionVal}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </li>
+                    </ul>
+                </fieldset>
+            </div>
+        </div>
+
+        <div id="GURCODetailsViewPage" ng-show="!ShowGUDetailsEntryPage && PhaseCode ==='IRE'">
+            <div class="container-fluid" style="padding-top:10px;">
+                <h4 id="lblGupCodConfirm1">{{Labels.CodingConfirmation1}}</h4>
+                <fieldset>
+                    <ul>
+                        <li>
+                            <label id="lblGupRecNotes1" style="font:bolder">{{Labels.ReconNotes1}}</label>
+                            <fieldset class="k-block">
+                                <div ng-show="true">
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!RCOCodingNotesData">
+                                        <label id="lblGupNoReconChg">{{Labels.NoReconChanges}}</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="RCOCodingNotesData && GobalUpdateApplied">
+                                        <label id="lblReconNoteSavedMsg">{{Labels.ReconNoteSavedMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="RCOCodingNotesData && !GobalUpdateApplied">
+                                        <div class="row" style="padding-left:10px;padding-top:10px;">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupAction4">{{Labels.Action4}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <label>{{chkRCONotesApplyRemove === "A" ? Labels.ApplyRECON : Labels.RemoveRECON }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="padding-left:10px" ng-show="chkRCONotesApplyRemove === 'A'">
+                                            <div class="col-xs-1 col-sm-1">
+                                                <div class="form-group">
+                                                    <label id="lblGupNote4">{{Labels.Note4}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-8 col-sm-8">
+                                                <div class="form-group">
+                                                    <label>{{RCOCodingNotes}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li>
+                            <label id="lblGupGiveBack1" style="font:bolder">{{Labels.GiveBack1}}</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!RCOGiveBackData">
+                                    <label id="lblGupNoChanges2">{{Labels.NoChanges2}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="RCOGiveBackData && GobalUpdateApplied">
+                                    <label id="lblReconNoteSavedMsg">{{Labels.GiveBackSavedMsg}}</label>
+                                </div>
+                                <div class="form-group" ng-show="RCOGiveBackData && !GobalUpdateApplied">
+                                    <div class="row" style="padding-left:10px;padding-top:10px;">
+                                        <div class="col-xs-1 col-sm-1">
+                                            <div class="form-group">
+                                                <label id="lblGupApplyTo">{{Labels.ApplyTo}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-8 col-sm-8">
+                                            <div class="form-group">
+                                                <label>{{chkRCORateUnits === "R" ? Labels.ApplyToRate : Labels.ApplyToUnits }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-left:10px">
+                                        <div class="col-xs-1 col-sm-1">
+                                            <div class="form-group">
+                                                <label id="lblGupPercInc">{{Labels.PercentageIncrease}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-8 col-sm-8">
+                                            <div class="form-group">
+                                                <label>{{IncByPercenttxtbox.value()}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li>
+                            <label id="lblGupReconDetRow1" style="font:bolder">{{Labels.ReconDetailRow1}}</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!RCODetailRowData">
+                                    <label id="lblGupNoChanges3">{{Labels.NoChanges3}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="RCODetailRowData && GobalUpdateApplied">
+                                    <label id="lblReconNoteSavedMsg">{{Labels.ReconDetailsRow}}</label>
+                                </div>
+                                <div class="form-group" ng-show="RCODetailRowData && !GobalUpdateApplied">
+                                    <div class="row" style="padding-left:10px;padding-top:10px;">
+                                        <div class="col-xs-12 col-sm-12">
+                                            <div class="form-group">
+                                                <label id="lblGupDetRowWithAmt">{{Labels.DetailRowWithAmnt}}</label>
+                                                <label>{{RCODetailAmttxtbox.value()}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li>
+                            <label id="lblRCOGupFlatRedAmts" style="font:bolder">{{Labels.FlatReductionAmts}}</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-6 col-sm-6" style="padding:10px 10px">
+                                    <div class="form-group" ng-show="!FeeReductionAmts">
+                                        <label id="lblGupNoChanges4">{{Labels.NoChanges4}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="FeeReductionAmts && GobalUpdateApplied">
+                                        <label id="lblFeeSavedMsg">{{Labels.FeeRedSaveMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="FeeReductionAmts && !GobalUpdateApplied">
+                                        <label id="lblRCOGupFees">{{Labels.Fees}}&nbsp;&nbsp;</label>
+                                        <label>{{FeeReductionVal}}</label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-sm-6" style="padding:10px 10px">
+                                    <div class="form-group" ng-show="!ExpenseReductionAmts">
+                                        <label id="lblGupNoChanges5">{{Labels.NoChanges5}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="ExpenseReductionAmts && GobalUpdateApplied">
+                                        <label id="lblGupExpenseSavedMsg">{{Labels.ExpenseRedSaveMsg}}</label>
+                                    </div>
+                                    <div class="form-group" ng-show="ExpenseReductionAmts && !GobalUpdateApplied">
+                                        <label id="lblRCOGupExpense">{{Labels.Expense}}&nbsp;&nbsp;</label>
+                                        <label>{{ExpReductionVal}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </li>
+                        <li ng-show="AllowReconTrackCodes ==='Y'">
+                            <label id="lblGupTrackCodes1" style="font:bolder">{{Labels.TrackCodes1}}</label><label style="font:bolder">({{TrackCodesInfo.length?TrackCodesInfo.length:0}})</label>
+                            <fieldset class="k-block">
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="!TrackCodeData">
+                                    <label id="lblGupNoChanges1">{{Labels.NoChanges1}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12" style="padding:10px 10px" ng-show="TrackCodeData && GobalUpdateApplied">
+                                    <label id="lblTKSavedMsg">{{Labels.TKSavedMsg}}</label>
+                                </div>
+                                <div ng-show="TrackCodeData && !GobalUpdateApplied">
+                                    <ul style="list-style-type:none;">
+                                        <li ng-repeat="TC in TrackCodesInfo">
+                                            <div class="row" style="padding-top:10px;">
+                                                <div class="col-xs-1 col-sm-1">
+                                                    <div class="form-group">
+                                                        <label id="lblGupAction3">{{Labels.Action3}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{TC.Action == "I" ? Labels.ApplyTRK : Labels.RemoveTRK}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-xs-1 col-sm-1">
+                                                    <div class="form-group">
+                                                        <label id="lblGupNote3">{{Labels.Note3}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-8">
+                                                    <div class="form-group">
+                                                        <label>{{TC.Code}}-{{TC.Desc}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </fieldset>
+                        </li>
+                    </ul>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="dialog1"></div>
+<!--<div id="dialogCompCode1"></div>-->
+<!--<div id="dialogTrackCode1"></div>-->
+<!--<div id="dlgFlatAmntReduction"></div>-->
+<div kendo-window="dlgFlatAmntReduction" id="dlgFlatAmntReduction" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true">
+</div>
+<!--<div id="dlgInvSingle"></div>-->
+<div kendo-window="dialogCompCode1" id="dialogCompCode1" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true">
+</div>
+<div kendo-window="dialogTrackCode1" id="dialogTrackCode1" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true">
+</div>
+<div kendo-window="dlgInvSingle" id="dlgInvSingle" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true">
+</div>
+<!--<div id="dialogNotice"></div>-->
+<div kendo-window="dialogNotice" id="dialogNotice" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false" k-modal="true">
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/GlobalUpdateController.js"></script>
+<style>
+    .spanHeader100 {
+        width: 100%;
+        display: inline-block;
+    }
+
+    fieldset {
+        display: block;
+        margin-left: -0.75em;
+        margin-right: 2px;
+        margin-bottom: 10px;
+        padding-top: 0.35em;
+        padding-bottom: 0.625em;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+        /*border: 2px solid #7ec6e3;  LSS-1997*/
+        border-radius: 10px 10px;
+    }
+
+    .lbl_disabled {
+        color: #909090;
+    }
+
+    .text_underline {
+        text-decoration: underline !important;
+    }
+</style>
+

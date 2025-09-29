@@ -1,0 +1,403 @@
+﻿<div class="panel" style="padding-top: 3px;height:auto;" lss-page pageName="PLITK">
+    <div ng-controller="TimekeeperReportCtrl" class="rptPnl container-fluid">
+        <div class="popup-pageTitle" ng-cloak>{{LabelsTimekeeper.Header}}</div>
+        <div id="TimekeeperReport">
+
+            <email-template-directive email-object="emailObject" send-email="sendEmail()" print-report="print()"></email-template-directive>
+            <div id="PdfParentContainer" class="fullsize">
+                <div class="fullsize" id="pdfContainer" style="height:inherit;overflow:auto;">
+                    <div id="RptParent">
+                        <div id="TimekeeperReportBody" style="padding: 5px;border: 1px solid #3b6186; width: 750px; margin:0 auto; background-color: white; align-content: center; ">
+                            <style>
+                                .label-tmpl-vals {
+                                    text-align: left !important;
+                                    color: #337ab7;
+                                    display: inline-block;
+                                }
+
+                                #TimekeeperReportBody table, #TimekeeperReportBody fieldset, #TimekeeperReportBody label {
+                                    font-size: 10pt;
+                                    font-family: Arial;
+                                }
+
+                                #TimekeeperReportBody .label-tmpl-vals {
+                                    text-align: left !important;
+                                    color: #337ab7;
+                                    display: inline-block;
+                                }
+                                table tr td{
+                                    padding-left:2px;
+                                }
+                            </style>
+                            <table>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td colspan="2" align="right" style="height: 65px;">
+                                        <h2 id="lblHeader" style="font-size: 20px; font-family: Arial; color: #315aad">{{LabelsTimekeeper.Header}}</h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" width="100%">
+                                        <span style="border-top:#3b6186 1px solid; width:100%; display:block;padding-bottom:5px;"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" align="left" width="100%"><label id="Label0"><u><span id="lblTKInvData" lkey="invoicesummary:" Style="FONT-SIZE:10pt;COLOR:#315aad;FONT-FAMILY:Arial">{{LabelsTimekeeper.InvoiceData}}</span></u></label></td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKMatId" class="label-tmpl">{{LabelsTimekeeper.MatterID}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.MatterId}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKMatName" class="label-tmpl">{{LabelsTimekeeper.MatterName}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.MatterName}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKLOB" class="label-tmpl">{{LabelsTimekeeper.LineOfBusiness}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.LineOfBusiness}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKSuitType" class="label-tmpl">{{LabelsTimekeeper.SuitType}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.SuitTypeCd}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKDivision" class="label-tmpl">{{LabelsTimekeeper.Division}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.Division}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKDivOffice" class="label-tmpl">{{LabelsTimekeeper.DivisionOffice}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.DivisionOffice}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKLawfirm" class="label-tmpl">{{LabelsTimekeeper.LawFirm}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.Firm}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKFirmOff" class="label-tmpl">{{LabelsTimekeeper.FirmOffice}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.FirmOfficeName}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKClaimNo" class="label-tmpl">{{LabelsTimekeeper.ClaimNumber}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.ClaimNum}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKClaimRep" class="label-tmpl">{{LabelsTimekeeper.ClaimRep}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.ClaimRep}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKInvId" class="label-tmpl">{{LabelsTimekeeper.InvoiceID}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.InvoiceID}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKFirmInvNo" class="label-tmpl">{{LabelsTimekeeper.FirmInvoiceNo}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.FirmInvoiceNo}}</label>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKInvDate" class="label-tmpl">{{LabelsTimekeeper.InvoiceDate}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.InvoiceDt}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKRecDate" class="label-tmpl">{{LabelsTimekeeper.ReceiptDate}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.ReceiptDt}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKTaskDate" class="label-tmpl">{{LabelsTimekeeper.TaskDates}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.TaskDates}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKInvSeq" class="label-tmpl">{{LabelsTimekeeper.InvoiceSeq}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.InvoiceSeq}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKFees" class="label-tmpl">{{LabelsTimekeeper.Fees}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportSummary.Fees[0].Subamt | number: 2}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKExpense" class="label-tmpl">{{LabelsTimekeeper.Expenses}}</label>
+                                    </td>
+                                    <td align="left" width="25%" ng-if="ReportData.ReportSummary.Fees.length==2">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportSummary.Fees[1].Subamt | number: 2}}</label>
+
+                                    </td>
+                                    <td align="left" width="25%" ng-if="ReportData.ReportSummary.Fees.length==1">
+                                        <label class="label-tmpl-vals">{{0}}</label>
+                                    </td>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKInvTot" class="label-tmpl">{{LabelsTimekeeper.InvoiceTotal}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{InvoiceTotal | number: 2}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKTotLI" class="label-tmpl">{{LabelsTimekeeper.TotalLineItems}}</label>
+                                    </td>
+                                    <td align="left" width="25%">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.TotalLineItems}}</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="25%">
+                                        <label id="lblTKItemCode" class="label-tmpl">{{LabelsTimekeeper.ItemsCoded}}</label>
+                                    </td>
+                                    <td align="left" colspan="3">
+                                        <label class="label-tmpl-vals">{{ReportData.ReportHeader.ItemsCoded }}</label>
+                                    </td>
+                                </tr>
+                                <tr></tr>
+                            </table>
+                            <div id="TKDetails" ng-repeat="tkDetail in ReportData.ReportTKSummary">
+                                <table style="width:100%;background-color :#FFFFFF;border-collapse:collapse;border-style:none;font-family:Arial;FONT-SIZE:10pt;left:0px;top:20px;" id="summaryReviewTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td colspan="4" width="100%" style="border-style:none;text-align:left;">
+                                                <div id="Timekeeper_Text" style="height:20px;line-height:1.8;FONT-SIZE:10pt;COLOR:#000000;FONT-FAMILY:Arial">
+                                                    <span id="lblTKTkeeper" lkey="Timekeeper:">{{LabelsTimekeeper.Timekeeper}}: </span>
+                                                    <font color="#A90A08">
+                                                        <span>
+                                                            {{tkDetail.Timekeeper}}
+                                                        </span>
+                                                    </font>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" width="100%" style="border-style:none;text-align:left;">
+                                                <div id="Category_Text" style="height:16px;line-height:1.2;FONT-SIZE:10pt;COLOR:#000000;FONT-FAMILY:Arial">
+                                                    <span id="lblTKCategory" lkey="Category:">
+                                                        {{LabelsTimekeeper.Category}}:
+                                                    </span>
+                                                    <span>
+                                                        <font color="#A90A08">
+                                                            {{tkDetail.Category}}
+                                                        </font>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr type="Line">
+                                            <td colspan="4" width="100%" style="border-style:none;text-align:left;">
+                                                <span style="WIDTH:100%;height:15px"></span>
+                                            </td>
+                                        </tr>
+
+
+
+                                        <tr>
+                                            <td colspan="4" align="right" style="border-style:none;">
+
+                                                <table style="width:100%;background-color :#FFFFFF;border-collapse:collapse;border-style:none;font-family:Arial;FONT-SIZE:10pt;left:0px;top:20px;" id="timeKeeperDetailTable" border="1" rules="all" cellpadding="2" cellspacing="0" bordercolor="black">
+                                                    <thead id="lineItemsTable_Thead">
+                                                        <tr style="border-style:none;height:24px;FONT-SIZE:10pt;FONT-FAMILY:Arial;">
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; width: 20px; text-align: center;"></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><span>{{LabelsTimekeeper.ComplianceCode}}</span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center; width: 295px"></td>
+
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><span>{{LabelsTimekeeper.InvHrsBilled}}</span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><nobr></nobr></td>
+
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><span>{{LabelsTimekeeper.InvAmtBilled}}</span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center; width: 5px"><span></span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><nobr><span>{{LabelsTimekeeper.InvRedAmt}}</span></nobr></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center; width: 5px"><span></span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><span>{{LabelsTimekeeper.CaseHrsBilled}}</span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center; width: 5px"><span></span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><nobr><span>{{LabelsTimekeeper.CaseAmtBilled}}</span></nobr></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center; width: 5px"><span></span></td>
+                                                            <td style="border-bottom-color: #000000; border-left-style: none; border-right-style: none; border-top-style: none; text-align: center;"><span>{{LabelsTimekeeper.CaseRedAmt}}</span></td>
+                                                        </tr>
+
+                                                    </thead>
+
+                                                    <tbody>
+                                                        <tr type="detail" style="border-style:none;height:25px;" ng-repeat="rowDetail in tkDetail.TKDetails">
+                                                            <td style="width:20px;border-style:none;"></td>
+
+                                                            <td style="border-style:none;text-align:center;">{{rowDetail.ComplianceCode}}</td>
+                                                            <td style="border-style:none;"></td>
+
+                                                            <td style="border-style:none;text-align:center;">{{rowDetail.InvHrsBilled}}</td>
+                                                            <td style="border-style:none;"></td>
+
+                                                            <td style="border-style: none; text-align: center; PADDING-RIGHT: 10px">{{rowDetail.InvAmtBilled}}</td>
+                                                            <td style="border-style:none;"></td>
+
+                                                            <td style="border-style: none; text-align: center; PADDING-RIGHT: 10px">{{rowDetail.InvRedAmt}}</td>
+                                                            <td style="border-style:none;"></td>
+
+                                                            <td style="border-style:none;text-align:center;">{{rowDetail.CaseHrsBilled}}</td>
+                                                            <td style="border-style:none;"></td>
+
+                                                            <td style="border-style: none; text-align: center; PADDING-RIGHT: 5px">{{rowDetail.CaseAmtBilled}}</td>
+                                                            <td style="border-style:none;"></td>
+
+                                                            <td style="border-style: none; text-align: center; PADDING-RIGHT: 5px">{{rowDetail.CaseRedAmt}}</td>
+
+                                                        </tr>
+                                                        <tr type="detail" ng-if="!tkDetail.TKDetails.length" style="border-style:none;height:25px;">
+                                                            <td style="border-style:none;" colspan="3"></td>
+                                                            <td id="lblTKNoComp" style="width:15px;border-style:none;" colspan="10">{{LabelsTimekeeper.NoCompliance}}</td>
+                                                        </tr>
+                                                    </tbody>
+
+                                                    <tr type="Summary" style="border-style:none;height:25px;">
+
+                                                        <td colspan="2" style="FONT-SIZE:10pt;COLOR:#315aad;FONT-FAMILY:Arial;border-style:none;text-align:right;">
+                                                            <span>
+                                                                <span id="lblTKTotal" lkey="Total">{{LabelsTimekeeper.Total}}</span> ({{ReportData.ReportSummary.CurrencyCode}})
+                                                            </span>
+                                                        </td>
+                                                        <td style="border-style:none;"></td>
+
+                                                        <td style="border-top-color: #000000; border-left-style: none; border-right-style: none; border-bottom-style: none; text-align: center;">
+                                                            {{tkDetail.SubTotals.InvHrsBilled}}
+                                                        </td>
+                                                        <td style="border-style:none;"></td>
+
+                                                        <td style="border-top-color: #000000; border-left-style: none; border-right-style: none; border-bottom-style: none; text-align: center; PADDING-RIGHT: 10px">
+                                                            {{tkDetail.SubTotals.InvAmtBilled}}
+                                                        </td>
+                                                        <td style="border-style:none;"></td>
+
+                                                        <td style="border-top-color: #000000; border-left-style: none; border-right-style: none; border-bottom-style: none; text-align: center; PADDING-RIGHT: 10px">
+                                                            {{tkDetail.SubTotals.InvRedAmt}}
+                                                        </td>
+                                                        <td style="border-style:none;"></td>
+
+                                                        <td style="border-top-color: #000000; border-left-style: none; border-right-style: none; border-bottom-style: none; text-align: center;">
+                                                            {{tkDetail.SubTotals.CaseHrsBilled}}
+                                                        </td>
+                                                        <td style="border-style:none;"></td>
+
+                                                        <td style="border-top-color: #000000; border-left-style: none; border-right-style: none; border-bottom-style: none; text-align: center; PADDING-RIGHT: 5px">
+                                                            {{tkDetail.SubTotals.CaseAmtBilled}}
+                                                        </td>
+                                                        <td style="border-style:none;"></td>
+
+                                                        <td style="border-top-color: #000000; border-left-style: none; border-right-style: none; border-bottom-style: none; text-align: center; PADDING-RIGHT: 5px">
+                                                            {{tkDetail.SubTotals.CaseRedAmt}}
+                                                        </td>
+
+                                                    </tr>
+
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/TimekeeperReportController.js"></script>
+
+
+<style>
+    .label-letter-title {
+        text-align: left !important;
+        width: 100px;
+        display: inline-block !important;
+    }
+
+    .label-letter {
+        text-align: left !important;
+        width: 91.3%;
+        display: inline-block !important;
+    }
+
+    label.label-tmpl {
+        text-align: left !important;
+        width: 160px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+    }
+
+    .label-tmpl-vals {
+        text-align: left !important;
+        color: #337ab7;
+        display: inline-block;
+    }
+
+    .toCCDiv {
+        padding-top: 20px;
+        height: 135px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .textAreaDiv {
+        padding-top: 10px;
+        border-bottom: 0px;
+    }
+
+    .menubar-btn {
+        height: 28px;
+    }
+
+    .vwpanel {
+        height: auto;
+    }
+
+</style>

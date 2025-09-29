@@ -1,0 +1,730 @@
+﻿<!DOCTYPE html>
+<html ng-app="lssMvc">
+<head ng-controller="layoutHeadController">
+    <link rel="shortcut icon" href="favicon.png">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LegalSolutionsSuite {{title() === "" ? "" : " - " + title()}}</title>
+    <base target="_self">
+    <script type="text/javascript">
+        var hitURL = window.location.href;
+        if (hitURL.indexOf('#') == -1) {
+            if (hitURL.charAt(hitURL.length - 1) != '/')
+                window.location.href = hitURL + '/#';
+            else
+                window.location.href = hitURL + '#';
+        }
+    </script>
+
+    <!--<link rel="stylesheet" type="text/css" href="Imported/bootstrap/v4.4.0/css/bootstrap.min.css">-->
+    <link rel="stylesheet" type="text/css" href="Imported/bootstrap/v3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/bootstrap/v4.4.0/css/bootstrap-notify.css">
+    <link rel="stylesheet" type="text/css" href="Imported/bootstrap/v4.4.0/css/bootstrap-submenu.css">
+
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.common.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.blueopal.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.dataviz.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.dataviz.blueopal.min.css">
+    <link rel="stylesheet" type="text/css" href="Imported/kendo/2017.1.223/kendo.mobile.all.min.css">
+
+    <link rel="stylesheet" type="text/css" href="Content/css/layout-base.css">
+    <link rel="stylesheet" type="text/css" href="Content/css/materialdesignicons.min.css">
+    <link rel="stylesheet" type="text/css" href="Content/css/font-awesome.min.css">
+
+    <link rel="stylesheet" type="text/css" href="Content/css/translateelement.css">
+
+    <script src="Imported/jquery/v3.6.0/jquery-3.6.0.min.js"></script>
+    <script src="Imported/jquery/v3.6.0/jquery.cookie.js"></script>
+
+    <script src="Imported/angular/v1.5.3/angular.js"></script>
+    <script src="Imported/angular/v1.5.3/angular-route.js"></script>
+    <script src="Imported/angular/v1.5.3/angular-ui-router.js"></script>
+    <script src="Imported/angular/v1.5.3/ocLazyLoad.min.js"></script>
+
+    <script src="Imported/kendo/2017.1.223/kendo.all.min.js"></script>
+    <script src="Imported/kendo/2017.1.223/jszip.min.js"></script>
+
+    <script src="Scripts/Custom/others/modernizr-2.6.2.js"></script>
+    <script src="Scripts/Custom/others/aes.js"></script>
+
+    <script src="Imported/bootstrap/v3.4.1/js/bootstrap.min.js"></script>
+    <script src="Imported/bootstrap/v4.4.0/js/bootbox.min.js"></script>
+    <script src="Imported/bootstrap/v4.4.0/js/bootstrap-notify.min.js"></script>
+    <!--<script src="Imported/bootstrap/v4.4.0/js/bootstrap.min.js"></script>-->
+    <script src="Imported/bootstrap/v4.4.0/js/ui-bootstrap-tpls-2.5.0.min.js"></script>
+    <script src="Scripts/Common/LssConfig.js"></script>
+    <script src="Scripts/Common/LssSystem.js"></script>
+    <script src="Scripts/Common/LssCommon.js"></script>
+    <script src="Scripts/Common/LssTimeout.js"></script>
+
+    <script src="Scripts/Controllers/LayoutController.js"></script>
+    <script src="Scripts/Controllers/UserProfileController.js"></script>
+    <script src="Scripts/Directives/EmailTemplateDirective.js"></script>
+    <link id="cssSwitcher" rel="stylesheet" type="text/css" href="Content/css/themes/layout-azure.css" />
+
+    <style>
+        .navbar-fixed-bottom .navbar-collapse, .navbar-fixed-top .navbar-collapse {
+            max-height: inherit;
+        }
+
+        .k-pdf-export .k-grid-toolbar, .k-pdf-export .k-grouping-header, .k-pdf-export .k-grid-pager {
+            display: none;
+        }
+
+        .k-loading-mask {
+            z-index: 99999;
+        }
+
+        .submenuprofile {
+            width: 250px;
+        }
+
+        .dropdown-menu {
+            font-size: small !important;
+        }
+
+        .belliconcolor {
+            color: #fff;
+        }
+        /*.modal-dialog {
+                  width: 80%;
+                 }*/
+
+        /*.modal-content {
+                  height: 99%;
+                }*/
+        .image-preview {
+            position: relative;
+            vertical-align: top;
+            min-height: 200px;
+        }
+
+        .k-upload-button {
+            align-content: center;
+        }
+
+        .k-upload-status {
+            display: none;
+        }
+
+        .dxc-logo {
+            background-image: url(Content/images/csc_logo/dxc-logo-new.png);
+            background-repeat: no-repeat;
+           padding:5px;
+            background-size: 138px 28px;
+            background-color: #fff;
+            width: 21.3%;
+            height: 35px;
+        }
+        .logo_text {
+            color: gray;
+            margin-left: 3%;
+            font-size: small;
+            font-weight: 500;
+        }
+        /* Smartphones (portrait and landscape) ----------- */
+        @media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+            .imageclass {
+                width: 25%;
+                border: 1px solid;
+                height: 200px;
+            }
+
+            .adminheading {
+                color: white;
+                font-weight: 200;
+                padding-top: 10px;
+            }
+
+            .change-img {
+                padding-left: 25px;
+                width: 100%;
+                cursor: pointer;
+                font-weight: 300;
+                color: white;
+            }
+
+            .dxc-logo {
+                width: 50%;
+            }
+
+
+            .navbar-toggle {
+                margin-top: 16px;
+            }
+
+            .nav > li span {
+                font-size: 17px;
+            }
+
+            .carousel-caption {
+                position: unset;
+                font-size: 16px;
+            }
+        }
+
+        /* Smartphones (landscape) ----------- */
+        @media only screen and (min-width : 321px) {
+            .imageclass {
+                width: 100%;
+                border: 1px solid;
+                height: 200px;
+            }
+        }
+
+        /* Smartphones (portrait) ----------- */
+        @media only screen and (max-width : 320px) {
+            .imageclass {
+                width: 100%;
+                border: 1px solid;
+                height: 200px;
+            }
+        }
+
+        @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : landscape) and (-webkit-min-device-pixel-ratio : 2) {
+            .imageclass {
+                width: 25%;
+                border: 1px solid;
+                height: 200px;
+            }
+        }
+
+        @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : portrait) and (-webkit-min-device-pixel-ratio : 2) {
+            .imageclass {
+                width: 25%;
+                border: 1px solid;
+                height: 200px;
+            }
+        }
+        /* Desktops and laptops ----------- */
+        @media only screen and (min-width : 1224px) {
+            .imageclass {
+                width: 25%;
+                border: 1px solid;
+                height: 200px;
+            }
+        }
+
+        /* Large screens ----------- */
+        @media only screen and (min-width : 728px) {
+            .imageclass {
+                width: 25%;
+                border: 1px solid;
+                height: 200px;
+            }
+        }
+
+        .badge2 {
+            display: inline-block !important;
+            padding: 0px 0px !important;
+            font-size: 8px !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+            color: #fff !important;
+            padding-top: 0px !important;
+            padding-bottom: 2px !important;
+            white-space: nowrap !important;
+            vertical-align: baseline !important;
+            background-color: red !important;
+            border-radius: 100%;
+        }
+
+
+        .main-nav {
+            text-align: center;
+            /*position: static;*/
+            z-index: 30;
+            /*background: #f5f5f5;*/
+            /*padding: 1rem 0 0 0;*/
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            padding-top: 5%;
+            padding-left: 0%;
+            padding-right: 13%;
+        }
+
+            .main-nav > ul > li > a {
+                font-family: "'Open Sans', sans-serif; font-weight: 500; letter-spacing: 0.04rem; padding: 0.75rem 0.5rem; text-transform: uppercase;
+                position: relative;
+                display: inline-block;
+                font-size: 100%;
+                color: #55585e;
+            }
+
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+            .sidenav a {
+                padding: 8px 8px 8px 32px;
+                text-decoration: none;
+                color: #f1f1f1;
+                display: block;
+                transition: 0.3s;
+            }
+
+                .sidenav a:hover {
+                    color: #818181;
+                }
+
+            .sidenav .closebtn {
+                position: absolute;
+                top: 0;
+                right: 25px;
+                font-size: 36px;
+                margin-left: 50px;
+            }
+        /*@media screen and (max-height: 450px) {
+          .sidenav {padding-top: 15px;}
+          .sidenav a {font-size: 18px;}
+        }*/
+        .sideNavHeader {
+            position: absolute;
+            display: inline-block;
+            top: 0px;
+            font-size: large;
+            padding: 20px 0px 10px 15px;
+        }
+
+        .remove-sublink {
+            position: relative !important;
+            display: inline-block !important;
+            padding: 0px 5px 0px 15px !important;
+        }
+
+        .follow-sublink {
+            display: inline-block !important;
+            padding: unset !important;
+        }
+    </style>
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="Scripts/Custom/others/html5shiv.min.js"></script>
+        <script src="Scripts/Custom/others/respond.min.js"></script>
+    <![endif]-->
+</head>
+<body ng-controller="layoutController">
+    <!--<div data-languages="@Json.Encode(HttpContext.Current.Request.UserLanguages)"></div>-->
+    <!--Header Area Start here-->
+    <div id="divShield" class="divShield modal-backdrop" style="z-index:99999; display:none; background-color:transparent;">
+        <div class="loaderImg">
+            <div class="k-loading-mast k-loading-image k-loading-color" style="margin:-25px 0px 0px -25px;">
+            </div>
+        </div>
+    </div>
+    <header ng-hide="hideHeader" ng-cloak>
+        <div class="container-fluid topnavBar" ng-cloak id="layoutHeader">
+            <div class="navbar navbar navbar-fixed-top navbar-absolute bs-docs-nav topnavBar" id="top" role="banner">
+                <div>
+                    <nav class="nav-pills">
+                        <div id="brandCaption">
+                            <div id="mySidenav" class="sidenav">
+                                <div class="sideNavHeader">Recent History</div>
+                                <a href="javascript:void(0)" class="closebtn" ng-click="closeNav()">&times;</a>
+                                <ul id="quickAccessUL" class="nav flex-column">
+                                    <li ng-repeat="link in quickAccessHeaderData.links" class="nav-link">
+                                        <a href="" data-toggle="collapse" role="button" aria-expanded="true"
+                                           data-target="#{{'idCollapse-'+link.name}}"
+                                           aria-controls="{{'idCollapse-'+link.name}}" class="collapseControll">
+                                            <b class="collapseControll">{{link.name}}</b>
+                                            <b ng-show="link.sub.length>0" class="caret"></b>
+                                        </a>
+                                        <div id="{{'idCollapse-'+link.name}}" class="collapse multi-collapse in">
+                                            <ul class="nav flex-column"
+                                                ng-show="link.sub">
+                                                <li ng-repeat="sublink in link.sub">
+                                                    <a href="" class="remove-sublink" ng-click="QuickAccessHeaderDataRemove(sublink, $event)" title="remove">x</a>
+                                                    <a href="{{sublink.url}}" class="follow-sublink" ng-click="getMenuName(sublink.name, $event)" title="{{sublink.name}}">{{sublink.name.length <= 37?sublink.name:sublink.name.substr(0,34)+'...'}}</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div style="background-color:white;">
+                                <div class="navbar-brand dxc-logo"><span style="color:black; margin-left:45%; font-size:small;">|</span><span class="logo_text">Assure Legal Dashboard</span></div>
+                             
+                                
+                                <a href="http://www.csc.com/" target="_blank"></a>
+                            </div>
+                        </div>
+                        <div class="navbar-header lss-text">
+                            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-controls="navbar">
+                                <span class="sr-only label-info">Toggle navigation</span>
+                                <span class="icon-bar label-info"></span>
+                                <span class="icon-bar label-info"></span>
+                                <span class="icon-bar label-info"></span>
+                            </button>
+
+                        </div>
+
+                        <div id="navbar" class="navbar-collapse collapse">
+                            <ul class="nav navbar-nav lss-menutext">
+                                <li><span id="quickMenu" ng-click="openNav()" title="Recent History">&#9776;</span></li>
+                                <li><a href="#/"><span>Home</span></a></li>
+                                <li ng-repeat="link in headerData.links" class="{{link.className}}">
+                                    <span href="{{link.url}}" class="{{link.sub && 'dropdown-toggle' || ''}}" data-toggle="{{link.sub && 'dropdown' || ''}}">
+                                        {{link.name}}
+                                        <b ng-show="link.sub" class="caret"></b>
+                                    </span>
+                                    <ul class="dropdown-menu" ng-show="link.sub">
+                                        <!--<li ng-if="link.name=='Tools' && EnableLegalFeatures=='Y'" class="dropdown-submenu">
+                                            <a href="#">Legal Insights</a>
+                                            <ul class="dropdown-menu">
+
+                                                <li>
+                                                    <a href="#" ng-click="getMenuName('Legal Insights', $event)">Metrics</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" ng-click="getMenuName('Courts', $event)">Courts</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>-->
+                                        <li ng-if="sublink.name =='Legal Insights' && ( EnableLegalFeatures=='Y'||EnableCourt=='Y') " ng-repeat="sublink in link.sub" class="dropdown-submenu">
+                                            <a href="#">{{sublink.name}}</a>
+                                            <ul class="dropdown-menu">
+
+                                                <li ng-if="EnableLegalFeatures=='Y'">
+                                                    <a href="#" ng-click="getMenuName('Legal Insights', $event)">Metrics</a>
+                                                </li>
+                                                <li ng-if="EnableCourt=='Y'">
+                                                    <a href="#" ng-click="getMenuName('Courts', $event)">Courts</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li ng-if="sublink.name!='Legal Insights'" ng-repeat="sublink in link.sub">
+                                            <a href="{{sublink.url}}" ng-click="getMenuName(sublink.name, $event)">{{sublink.name}}</a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                            </ul>
+                            <ul class="nav navbar-nav navbar-right" style="margin:0.5% 0% 0% 0%;">
+                                <li>
+                                    <div class="searchbox" ng-enter="GlobalSearch()">
+                                        <input type="search" name="search" id="GlobalSearchTextbox" class="searchbox-input" ng-model="searchlens" ng-model-options="{ debounce: 100000 }"  required>
+                                        <span class="searchbox-icon"><i class="fa fa-search" aria-hidden="true"></i></span>
+                                    </div>
+                                    <ul class="dropdown-menu" id="GlobalSearchResults" role="menu" aria-labelledby="dropdownMenu">
+                                        <div role="presentation" ng-repeat-start="sr in SearchResult">
+                                        <li role="presentation">
+                                            <div id="nav-help-link-icon" title="{{sr.Title}} ({{sr.Count}})"></div> {{sr.Title}} ({{sr.Count}})
+                                        </li>
+                                        <li role="presentation" class="searchItems" ng-if="sr.Count==0">
+                                            <div ng-switch="sr.Title">
+                                                <div ng-switch-when="Claim">
+                                                    {{CommonLabels.NoClaims}}
+                                                </div>
+                                                <div ng-switch-when="Invoices">
+                                                    {{CommonLabels.NoInvoices}}
+                                                </div>
+                                                <div ng-switch-when="Matters">
+                                                    {{CommonLabels.NoMatters}}
+                                                </div>
+                                                <div ng-switch-when="People">
+                                                    {{CommonLabels.NoPerson}}
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li role="presentation" class="searchItems" ng-repeat="rd in sr.ResultData | limitTo:3">
+                                            <a role="menuitem" tabindex="-1" href="#" ng-click="ResultClick($event, rd.Type, rd.Id,rd.Phase,rd.Milestone)" title="{{rd.Title}}">
+                                                {{rd.Title}}
+                                            </a>
+                                        </li>
+                                        <li role="presentation" class="searchShowMore" ng-hide="sr.Count<=3">
+                                            <a role="menuitem" tabindex="-1" href="#" ng-click="ResultClick($event, sr.Title, 'showMore')">
+                                                {{CommonLabels.ShowMore}}
+                                            </a>
+                                        </li>
+                        </div>
+                        <li role="presentation" class="divider" ng-repeat-end></li>
+                        <div role="presentation">
+                            <li role="presentation" class="searchShowMore">
+                                <a role="menuitem" tabindex="-1" href="#" ng-click="ResultClick($event, '#', 'showMore')">
+                                    Advance Search <!--Globalization Needed here-->
+                                </a>
+                            </li>
+                        </div>
+                        </ul>
+                        </li>
+                        <li>
+                            <div style="margin:6px">
+                                <img src="Content/images/English.png" />
+                            </div>
+                        </li>
+                        <li>
+                            <a id="nav-help-link" class="dropdown-toggle top-padding7" data-toggle="dropdown" href="" onclick="return false;">
+                                <i class="fa fa-question" style="font-size:16px"></i>
+                            </a>
+                            <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+                                <li role="presentation" ng-repeat="hd in helpDetails">
+                                    <a role="menuitem" tabindex="-1" href="#" data-toggle="modal" data-target="#{{hd.HelpID}}" onclick="return false;">
+                                        <span class="{{hd.SpanClass}}">&nbsp;</span>
+                                        {{hd.Title}}
+                                    </a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="{{OutlookInstallerPath}}">
+                                        <span class="glyphicon glyphicon-download-alt">&nbsp;</span>
+                                        Download Outlook Add-ins
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a id="nav-help-link" class="dropdown-toggle top-padding7" data-toggle="dropdown" href="" onclick="return false;" ng-click="GoToDo()" style="cursor:pointer">
+                                <span class="adminheading belliconcolor">
+                                    <div id="nav-user-info-icon" class="glyphicon glyphicon-bell"><span class="badge badge2">{{Notificationcount}}</span></div>
+                                </span>
+
+                            </a>
+
+                            <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu" ng-show="Isactivity">
+                                <li role="presentation">
+                                    <span style="padding-left:2px"> No Activity Available</span>
+                                </li>
+                            </ul>
+
+
+                        </li>
+                        <li>
+                            <a id="nav-user-link" class="nav-user">
+                                <div id="nav-user-link-icon" aria-expanded="true" title="First Name: {{headerData.UserDetails.FirstName}}&#13;Last Name: {{headerData.UserDetails.LastName}}&#13;Group: {{headerData.UserDetails.UserGroupCode}}">
+                                    <img class="ProfileImage" src="Content/images/appicons/OC_employee.png" style="width: 26px;height: 22px;border-radius: 50%;" />
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="profile-name dropdown-toggle" data-toggle="dropdown" href="" onclick="return false;">
+                                <span class="collapseControll">{{headerData.UserDetails.FirstName}}&nbsp;{{headerData.UserDetails.LastName}}</span>
+                                <b class="caret"></b>
+                            </a>
+                            <ul class="dropdown-menu submenuprofile" role="menu" aria-labelledby="dropdownMenu">
+                                <li role="presentation">
+                                    <div class="row m-font-color">
+                                        <div class="col-lg-4 col-sm-6">
+                                            <div style="width: 70px;background-color: gray; border-radius:100%; height: 60px;margin: 5px;">
+
+                                                <img class="ProfileImage" src="Content/images/appicons/OC_employee.png" style="width: 100%;height: 100%;border-radius: 50%;" />
+                                            </div>
+                                            <div>
+                                                <div class="change-img">
+                                                    <span data-toggle="modal" data-target="#uploadsection">{{CommonLabels.lblChange}} </span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-7 col-sm-5">
+                                            <div class="adminheading">
+                                                <span role="menuitem" tabindex="-1">
+                                                    <div id="nav-user-info-icon" class="glyphicon glyphicon-info-sign"></div>&nbsp;{{headerData.UserDetails.FirstName}}&nbsp;{{headerData.UserDetails.LastName}}
+                                                </span>
+                                            </div>
+                                            <div class="adminheading">
+                                                <span role="menuitem" tabindex="-1"><div id="nav-user-role-icon" class="glyphicon glyphicon-eye-open"></div>&nbsp;{{headerData.UserDetails.UserGroupCode}}</span>
+                                            </div>
+
+                                            <div class="adminheading" style="cursor:pointer" ng-click="Viewprofile()">
+                                                <span role="menuitem" tabindex="-1"><div id="nav-user-role-icon" class="glyphicon glyphicon-eye-open"></div>&nbsp; {{CommonLabels.lblViewProfile}}</span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                <li role="presentation" class="divider"></li>
+
+                                <li role="presentation" class="dropdown-submenu pull-left">
+                                    <a id="nav-help-link" class="dropdown-toggle" data-toggle="dropdown" href="" onclick="return false;">
+                                        <div id="nav-help-link-icon" class="aui-nav-link glyphicon glyphicon-picture" title="{{CommonLabels.ChangeTheme}}"></div> {{CommonLabels.ChangeTheme}}
+                                    </a>
+                                    <ul class="dropdown-menu profile-menu">
+                                        <li role="presentation" ng-repeat="css in cssThemes">
+                                            <a role="menuitem" tabindex="-1" href="#" ng-click="SwitchTheme($event, css.CssThemesId, css.CssThemesPath)">
+                                                {{css.CssThemesName}}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li role="presentation" class="clearfix"></li>
+                                <li role="presentation" class="divider"></li>
+                                <li role="presentation">
+                                    <a role="menuitem" title="Logout" tabindex="-1" href="#" onclick="signout(); return false;">
+                                        <span class="glyphicon glyphicon-log-out">&nbsp;</span>{{CommonLabels.lblSignOut}}
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+
+                            <a href="#" title="Logout" onclick="signout(); return false;" style="font-size: 10px;padding-top: 7px;padding-left: 0;">
+                                <i class="fa fa-sign-out" style="font-size: 20px;" aria-hidden="true"></i>
+                            </a>
+                        </li>
+
+
+                        </ul>
+
+                </div>
+                </nav>
+            </div>
+
+
+        </div>
+        <div class="navbar-brand" style="margin-top: 13px !important">
+
+        </div>
+
+        </div>
+        <!--Help Details-->
+        <div class="modal fade" id="{{hd.HelpID}}" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" ng-repeat="hd in helpDetails">
+            <div class="modal-dialog modal-lg" style="width:98%;height:98%;margin:20px auto;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="myModalHelpLabel">{{hd.Title}}</h4>
+                    </div>
+                    <div ng-include="hd.DocPath"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Help Details-->
+    </header>
+    <!--Header Area End here-->
+
+    <script type="text/javascript">
+
+        var config = {
+            contextPath: "~"
+        };
+
+        var helpFilesComp;
+        helpFilesComp = localStorageService.get("HelpFiles");
+        helpFiles = $.grep(helpFilesComp, function (helpFile) {
+            return helpFile.Category == 'Help_Manual';
+
+        });
+        helpTraining = $.grep(helpFilesComp, function (helpFile) {
+            return helpFile.Category == 'Training';
+
+        });
+        helpAbout = $.grep(helpFilesComp, function (helpFile) {
+            return helpFile.Category == 'Help_LSS';
+
+        });
+    </script>
+
+    <route-loading-indicator></route-loading-indicator>
+
+    <section ng-if="!(Data.isRouteLoading)" id="lss-content">
+
+
+
+        <ng-view></ng-view>
+
+    </section>
+
+    <footer id="footer">
+        <div class="site-footer" id="layoutFooter">
+            <center style="padding-top: 5px">
+                <div class="spacer">&nbsp;</div>
+                {{CommonLabels.Copyright}}
+                <!--&nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp; <a href="http://www.csc.com/privacy" target="_blank">Privacy</a>
+                &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;
+                <a href=" http//www.csc.com/legal" data-toggle="tooltip" data-placement="top" target="_blank" title="Click this button to see terms.">Terms</a>-->
+            </center>
+        </div>
+    </footer>
+
+    <div id="uploadsection" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-lg" style="width: 70%; height: 70%; margin: 20px auto;">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">{{CommonLabels.lblProfPhoto}}</h4>
+                </div>
+                <div class="modal-body">
+                    <div id="DocUpload" class="container-fluid k-widget" style="padding-top: 10px;">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-push-4  col-sm-12">
+                                <div class="form-group" style="padding-top: -20px;">
+                                    <div class="imageclass">
+                                        <img class="image-preview1" src="Content/images/appicons/OC_employee.png" width="100%" height="100%" />
+                                        <div class="k-loading-mask" ng-show="loadingshow" style="width: 23%; height: 25%; z-index: 1000; padding-top: 50px">
+                                            <div class="k-loading-image">
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+
+
+                        <div class="col-xs-12 col-lg-12 col-sm-12">
+                            <input type="file" name="files" id="files" onchange="angular.element(this).scope().setFiles(this)" />
+                            <span style="font: 400">{{CommonLabels.fileexeednoteTitle}}</span><span>{{CommonLabels.fileexeednote}}</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <a href="#"><span class="back-to-top noselect"><span class="glyphicon glyphicon-circle-arrow-up">&nbsp;</span>Back to top</span></a>
+
+    <script src="Scripts/Custom/tflayout.js"></script>
+
+   <a href="#" id="go" style="display: none;"></a>
+
+    <ul kendo-context-menu k-filter="'.exportMenuTargetNull'" id="context-menu">
+        <li>
+            <span class="k-i-excel k-icon">Export</span> to excel
+            <ul>
+                <li>
+                    <span class="lssExcelCurrent"></span>Current page
+                </li>
+                <li>
+                    <span class="lssExcelAll"></span>All pages
+                </li>
+            </ul>
+        </li>
+        <li>
+            <span class="k-i-pdf k-icon">Export</span> to pdf
+            <ul>
+                <li>
+                    <span class="lssPdfCurrent"></span>Current page
+                </li>
+                <li>
+                    <span class="lssPdfAll"></span>All pages
+                </li>
+            </ul>
+        </li>
+    </ul>
+    <script src="Scripts/Common/msal-browser.js"></script>
+    <script src="Scripts/Common/popper.min.js"></script>
+    <script src="Scripts/Common/azureAuthConfig.js"></script>
+</body>
+</html>

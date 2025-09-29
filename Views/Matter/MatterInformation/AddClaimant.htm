@@ -1,0 +1,15 @@
+﻿<div class="container-fluid k-widget">
+    <h5 ng-if="ClaimInterfaceExists == 'N'">{{Labels.AddClaimant}}</h5>
+    <h5 ng-if="ClaimInterfaceExists == 'Y'" style="font-size: 12px;">{{Labels.MsgClaimantsLst}}</h5>
+    <!--<div ng-switch="ClaimInterfaceExists">-->
+        <div ng-show="ClaimInterfaceExists == 'Y'">
+            <button data-toggle="tooltip" title={{Labels.MsgSaveClaimant}} class="menubar-btn" id="btnAddExistingClmnt" ng-click="AddExistingClaimants()" style="margin-bottom:2px;">
+                <i class="fa fa-check-circle fa-2x"></i>
+            </button>
+            <div kendo-grid="addExistingClaimantsGrid" id="addExistingClaimantsGrid" k-options="addExistingClaimantsGridOptions"></div>
+        </div>
+        <div ng-show="ClaimInterfaceExists == 'N'" class="col-lg-12 form-group" style="padding-top:10px; height:200px">
+            <div id="addClaimantListView" kendo-list-view="addClaimantListView" k-data-source="newClaimantsDataSource" k-template="listViewTemplateClaimant" k-edit-template="listViewEditTemplateClaimant" style="font-size:12px;"></div>
+        </div>
+    <!--</div>-->
+</div>

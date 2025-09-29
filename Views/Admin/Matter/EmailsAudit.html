@@ -1,0 +1,116 @@
+﻿﻿
+<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="ADMEA">
+    <div class="panel" ng-controller="EmailsAuditCtrl">
+
+        <div class="">
+            <div class="page-title h3 fixed" style="padding-top:2px;padding-bottom:2px;">
+                <span style="margin-right:25px;">Emails Audit</span>
+                <button class="menubar-btn-small" type="button" data-toggle="tooltip" title="Filter Criteria" ng-click="toggleFilter()" prevent-enter-fireing>
+                    <i class="mdi mdicolor1 mdi-filter"></i><i class="mdi mdi-18px mdicolor1 mdi-sort-alphabetical" style="margin-left: -11px;"></i><br />
+                </button>
+            </div>
+        </div>
+
+        <form name="formEmailsAudit" novalidate ng-key-pressed style="margin-top: 38px;">
+            <div class="d-flex" id="wrapper">
+                <div class="border-right" id="sidebar-wrapper">
+                    <div class="sidebar-heading k-link k-header k-state-selected">
+                        <span id="FilterCriteriaLbl">Search Criteria</span><a style="float:right;vertical-align:central;" ng-click="closeFilter()">X</a>
+                    </div>
+                    <div id="FilterDiv">
+                        <div id="style-11" class="list-group">
+                            <div class="list-group-item">
+                                <div class="row no-gutters">
+                                    <button kendo-button type="button" ng-click="SearchEmails()" tabindex="5" style="width:50px;height:27px" title="Search"><i class="fa fa-search fa-lg"></i></button>
+                                    <button kendo-button ng-click="ClearSerachFilter()" tabindex="6" style="width:50px;height:27px" title="Clear"><i class="mdi mdi-18px saveclass mdi-filter-remove"></i></button>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="row  no-gutters">
+                                    <div class="col-sm-3"><label id="lblMatterName">Matter Name</label></div>
+                                    <div class="col-sm-9"><input id="txtMatterName" type="text" class="k-textbox" tabindex="1" autocomplete="off" /></div>
+                                </div>
+                                <div class="row  no-gutters">
+                                    <div class="col-sm-3"><label id="lblMatterId">Matter ID</label></div>
+                                    <div class="col-sm-9"><input id="txtMatterId" ng-key-pressed="Numeric" type="text" class="k-textbox" tabindex="2" /></div>
+                                </div>
+                                <div class="row  no-gutters">
+                                    <div class="col-sm-3"><label id="lblInvoiceId">Invoice ID</label></div>
+                                    <div class="col-sm-9"><input id="txtInvoiceId" ng-key-pressed="Numeric" type="text" class="k-textbox" tabindex="3" /></div>
+                                </div>
+                                <div class="row  no-gutters">
+                                    <div class="col-sm-3"><label id="lblLawFirm">Law Firm</label></div>
+                                    <div class="col-sm-9">
+                                        <select name="LawFirmComboBox" id="LawFirmComboBox" kendo-combo-box style="width:100%;" tabindex="4"
+                                                k-data-text-field="'VendorName'"
+                                                k-data-value-field="'VendorId'"
+                                                k-min-length="1"
+                                                k-data-source="SearchLawFirmDataSource"
+                                                k-animation="false">
+                                        </select>
+                                    </div>
+                                </div>
+                                <!--<div class="row  no-gutters">
+                                    <div class="col-sm-3">&nbsp;</div>
+                                    <div class="col-sm-1">
+                                        <input name="ChooseOpts" id="rd_Ebilling" type="radio" ng-model="Option" value="E" tabindex="14" />
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <label id="rd_EbillingLbl" class="label-tmpl" style="width:160px"> E-billing</label>
+                                    </div>
+                                    <div class="col-sm-1">
+                                        <input name="ChooseOpts" id="rd_ManagedMatter" type="radio" ng-model="Option" tabindex="15" value="M" />&nbsp;
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label id="rd_ManagedMatterLbl" class="label-tmpl"> Managed</label>
+                                    </div>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-content-wrapper">
+                    <div kendo-grid="EmailsAuditGrid" id="EmailsAuditGrid" class="gridFont" k-options="EmailsAuditGridOptions"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Admin/EmailsAudit.js"></script>
+
+<style>
+    .gridFont {
+        font-size: small;
+    }
+
+    .menubar-panel {
+        padding: 1px !important;
+    }
+
+    .label-tmpl {
+        font-weight: 500 !important;
+        text-align: left !important;
+        width: 100px;
+        display: inline-block;
+    }
+
+    .label-tmpl1 {
+        font-weight: 500 !important;
+        text-align: left !important;
+        width: 85px;
+        display: inline-block;
+    }
+
+    .highlight {
+        color: #fff;
+        background-color: #13688c;
+        border-color: #13688c;
+    }
+
+    .k-grid-content {
+        min-height: 80px;
+        max-height: 390px !important;
+    }
+</style>

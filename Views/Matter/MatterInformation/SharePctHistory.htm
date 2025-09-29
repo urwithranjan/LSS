@@ -1,0 +1,18 @@
+﻿
+<div id="SharePct" class="panel" lss-page pageName="SHPCT">
+    <div ng-controller="SharePctHistoryCtrl" class="panel" style="padding-top:2px;font-size:12px; height: auto" id="SharePctWindow">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.SHPCT_ScreenLabel}}</div>            
+        <div class="menubar-panel"></div>
+        <div style="overflow-x:auto">
+            <div kendo-grid="SharePctGrid" id="SharePctGrid" class="gridMargin" k-options="SharePctGridOptions"></div>
+        </div>
+
+        <!--<button id="btnCancel" data-toggle="tooltip" title="Cancel" class="menubar-btn" ng-click="CancelClick()" style="float: right; margin:0px 10px 10px 0px;">
+            <i class="k-icon k-cancel"></i>
+        </button>-->
+
+    </div>
+</div>
+
+
+<script src="Scripts/Controllers/MatterInfo/SharePctHistoryController.js"></script>

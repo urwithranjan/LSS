@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <style type="text/css">
+         .label-tmpl {
+            min-width: 145px;         
+             font-weight: 500 !important;
+        }
+        .deletepanel {padding:6px 0px 6px 10px;overflow:hidden;border: 0px solid ; border-bottom:0px; }
+        @media only screen and (min-device-width : 320px) and (max-device-width : 786px) {
+            .label-tmpl { text-align: left !important; padding-top: 10px; font-weight: 500 !important; }
+            #btnSave {margin-top:10px;}
+            #btndeleteall {    margin: -5px 0px 3px 12px;}
+            .tophead {display:none;}
+            .slideInLeft {overflow: overlay; }           
+        }
+
+        @media only screen and (min-device-width : 700px) and (max-device-width : 1024px){
+             #btnSave {margin: 28px 0px 0px 20px;}
+
+        }
+    </style>
+</head>
+<body class="lob">
+    <div style="margin:0px;padding:0px;color: #003f59;" lss-page pageName="ALOB">
+        <div ng-controller="DivLOBMaintenanceCtrl" ng-cloak>
+            <div class="col-xs-12 col-sm-12">
+                <div style="border:0px solid ;overflow: auto;padding: 8px 0px 8px 0px;">
+                    <div class="col-xs-12  col-sm-4">
+                        <label id="lblDivision" class="label-tmpl" ng-cloak>{{Label.lblDivision}}&nbsp;</label>
+                        <select name="divisionComboBox" id="divisionComboBox" kendo-combo-box class="select-tmpl" style="width:250px"
+                                k-data-text-field="'Division'"
+                                k-data-value-field="'DivisionID'"
+                                k-data-source="sourceDivision"
+                                required
+                                validationmessage="A Division must be selected."
+                                k-placeholder="'Division'"></select>
+                    </div>
+                    <div class="col-xs-12  col-sm-4">
+                        <label id="lblLOB" class="label-tmpl" ng-cloak> {{Label.lblLOB}}&nbsp;</label>
+
+                        <select name="LineOfBusinessdivisionComboBox" id="LineOfBusinessdivisionComboBox" kendo-combo-box class="select-tmpl" style="width:250px"
+                                k-data-text-field="'LineOfBusinessDESC'"
+                                k-data-value-field="'LineOfBusinessCD'"
+                                k-data-source="sourceLineOfBusiness"
+                                required
+                                validationmessage="A Line Of Business must be selected."
+                                k-placeholder="'Line Of Business'"></select>
+                    </div>
+                    <div class="col-xs-12  col-sm-4">
+                        <button id="btnSave1" data-toggle="tooltip" title={{Save}} value="Save" ng-click="AddDivLOB()" class="k-button menubar-btn" style="float: left;"><i class="mdi mdicolor mdi-content-save"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-12">
+                <div class="deletepanel">
+                    <button id="btndeleteall" data-toggle="tooltip" title={{Delete}} ng-click="DeleteAll()" value="Show selected IDs" class="k-button" style="font-size: 12px;float: left;"><i class="fa fa-trash-o"></i></button>
+                </div>
+                <div  kendo-grid="divLOBGrid" id="divLOBGrid" class="gridMargin" k-options="divLOBGridOptions"></div>
+
+                <br />
+            </div>
+                 
+        </div>   
+        </div>
+</body>
+</html>

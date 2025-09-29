@@ -1,0 +1,72 @@
+﻿<div lss-page pageName="INRES">
+    <div ng-controller="ResetInvPrevPhaseCtrl" k-width="'100%'" k-height="'100%'" style="padding-top: 0px; padding-left: 0px; padding-right: 0px;">
+        <form name="frmResetInvToPrevPhase" novalidate ng-key-pressed>
+            <div class="container-fluid" style="padding-top:10px;font-size:12px;">
+                <div id="phaseSelection" ng-show="showPhaseSelection">
+                    <div class="col-xs-12 col-sm-4 col-md-12">
+                        <h4 ng-bind="Labels.ResetPhase"></h4>
+                        <div class="form-group">
+                            <img class="menuimg" src="Content/images/appicons/ResetInvoiceModelMsg.png">
+                            <label ng-bind="Labels.ResetPhaseUserMsg" class="label-tmpl200"></label>
+                            <label id="lblInvId" class="label-tmpl">
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <ul style="list-style-type: none;">
+                                <li ng-repeat="phase in phases">
+                                    <label>
+                                        <input type="radio" ng-model="$parent.phasevm" name="name" value="{{phase.Code}}" required />
+                                        {{phase.Desc}}
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <br />
+                        <div class="form-group">
+                            <label class="checkboxLabel-tmpl">
+                                <input id="chkBoxViewInvInAnalysis" name="chkBoxViewInvInAnalysis" type="checkbox" ng-model="viewInvInAnalysis" value="test" />
+                                <span id="chkBoxViewInvInAnalysisLbl">{{Labels.chkBoxViewInvInAnalysis}}</span>
+                            </label>
+                        </div>
+                        <div class="form-group" style="padding-top:15px;">
+                            <button kendo-button type="submit" ng-click="btnPhaseOK()" style="float: right;width:50px; margin:0px 10px 10px 0px;">{{Labels.lblOk}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="invSelection" ng-show="showInvSelection">
+                    <h4 ng-bind="Labels.InvSelection"></h4>
+                    <div class="col-xs-12">
+                        <div class="form-group">
+                            <img class="menuimg" src="Content/images/appicons/ResetInvoiceModelMsg.png">
+                            <label ng-bind="Labels.InvSelUserMsg" class="label-tmpl" style="width:750px">
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <ul style="list-style-type: none;">
+                                <li ng-repeat="inv in invoices">
+                                    <label>
+                                        <input type="radio" ng-model="$parent.invoicevm" name="name" value="{{inv.invoiceId}}" required />
+                                        {{inv.invoiceId}}
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="form-group" style="padding-top:15px;">
+                            <button ng-bind="Labels.Ok" kendo-button type="submit" ng-click="btnInvOK()" style="float: right;width:50px; margin:0px 10px 10px 0px;"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="Scripts/Controllers/Invoice/ResetInvoiceToPrevPhaseController.js"></script>
+
+<style>
+    .label-tmpl250 {
+        text-align: left !important;
+        width: 250px;
+        display: inline-block;
+    }
+</style>

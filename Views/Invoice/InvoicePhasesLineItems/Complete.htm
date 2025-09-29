@@ -1,0 +1,81 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="ICND">
+    <div ng-controller="CompleteProcessCtrl">
+        <div class="container-fluid k-widget" style="padding-top:10px;">
+            <div class="container-fluid k-widget" style="padding-top:10px;border-width:1px;font-size:12px">
+                <div>
+                    <i class="mdicolor2 mdi-48px  mdi mdi-clipboard-check"></i>
+                    <h3 style="font-size:16px !important; margin-top:6px !important; margin-bottom:3px !important;" id="HeadingNavigation">{{Labels.Navigation}}</h3>
+                    <div class="menubar-panel"></div>
+                </div>
+                <br />
+                <div>
+                    <label id="lblHeaderContent">
+                        {{HeaderMsg}}
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-12 paddingleft" style="padding-top:20px;padding-bottom:20px">
+                    <div class="form-group">
+                        <ul style="list-style-type: none;" class="paddingleft">
+                            <li ng-repeat="Inv in CompleteInvDetails1">
+                                <div class="col-sm-7">
+                                    <label id="lbl{{Inv.InvoiceId}}">
+                                        <input type="radio" id="{{Inv.InvoiceId1}}" ng-disabled={{Inv.diable}} ng-model="$parent.chkInvOptions" name="chkInvOptions" value="{{Inv.InvoiceId1}}" required />
+                                        {{Inv.CompletionText}}
+                                    </label>
+                                    <img src="Content/images/appicons/SentnotificationEmail1.gif" id="NOT{{Inv.InvoiceId}}" ng-show="false" />
+                                    <img src="Content/images/appicons/SentNotificationEmail2.gif" id="FIN{{Inv.InvoiceId}}" ng-show="false" />
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid k-widget" style="padding-top:10px;padding-bottom:10px;border-width:1px;">
+                <div class="row">
+                    <div style="float:left;padding-left:10px; font-size:11px;" ng-show="HasNot">
+                        <img src="Content/images/appicons/SentNotificationEmailHelp.gif" />
+                        <label id="lblSentNotLetterMsg">{{Labels.SentNotLetterMsg}}</label>
+                        <br />
+                        <img src="Content/images/appicons/lineItemsOrangeCheckLarge.gif" />
+                        <label id="lblMovedInvToResolutionMsg">{{Labels.MovedInvToResolutinMsg}}</label>
+                    </div>
+                    <div style="float:left;padding-left:10px;" ng-show="HasFin">
+                        <img src="Content/images/appicons/SentFinalizationEmailHelp.gif" />
+                        <label id="lblSentRecapLetterMsg">{{Labels.SentRecapLetterMsg}}</label>
+                        <br />
+                        <img src="Content/images/appicons/lineItemsRedCheckLarge.gif" />
+                        <label id="lblMovedInvToFinMsg">{{Labels.MovedInvToFinMsg}}</label>
+                    </div>
+                    <div style="float: right;">
+                        <button id="btnOK" class="k-button" data-toggle="tooltip" title="{{Labels.BtnOk}}" kendo-button style="float: right; margin:0px 15px 0px 0px;">
+                            {{Labels.BtnOk}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!--<div id="dialogApproval"></div>-->
+            <!--<div id="dialog"></div>-->
+            <!--<div kendo-window="dialog" id="dialog" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>-->
+            <!--<div id="dlgMsgBox"></div>-->
+            <div id="dialogContainer"></div>
+
+
+            <!--<div kendo-window="dialog" id="dialog" style="min-height:100px !important" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>-->
+
+
+            <div kendo-window="dlgMsgBox" id="dlgMsgBox" k-width="'90%'" k-height="'90%'"
+                 k-visible="false" k-resizable="false" k-modal="true">
+            </div>
+
+        </div>
+    </div>
+</div>
+<style>
+    .lbl_disabled {
+        color: #909090;
+    }
+</style>

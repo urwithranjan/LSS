@@ -1,0 +1,54 @@
+﻿<link rel="stylesheet" type="text/css" href="Content/css/simple-sidebar.css">
+<div lss-page pageName="TRKCD">
+    <div class="container-fluid k-widget" ng-controller="TrackCodeMaintenanceAddCtrl" style="padding-top:10px; overflow-x:auto" ng-cloak>
+        <style>
+            .label-tmpl {
+                text-align: left !important;
+                width: 160px;
+                display: inline-block !important;
+            }
+        </style>
+        <div class="col-xs-12" ng-cloak>  <h5><b><span style="font-weight:500 !important;" id="LabelTrackCode">{{Labels.LabelTrackCode}}</span></b></h5> </div><br />
+
+        <div class="col-xs-12 col-sm-4 ">
+            <div class="row no-gutters">
+                <label id="LabelCode" class="col-sm-3">{{Labels.LabelCode}} </label>
+                <div class="col-sm-9">
+                    <input type="text" class="k-textbox" id="txtCodeAdd" ng-readonly="true" tabindex="1" ng-disabled="true" ng-model="AddTrackCode" name="txtCodeAdd" background-color:lightgray" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 ">
+            <div class="row no-gutters" ng-show="ShowParentTrackCode">
+                <label id="LabelParentDesc" class="col-sm-3">{{Labels.LabelParentDesc}} &nbsp; </label>
+                <div class="col-sm-9">
+                    <input type="text" class="k-textbox" id="txtParentDescAdd" ng-readonly="true" tabindex="2" ng-disabled="true" ng-model="AddParentTrackCodeDesc" name="txtParentDescAdd" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 ">
+            <div class="row no-gutters">
+                <label id="LabelDescription" class="col-sm-3">{{Labels.LabelDescription}} </label>
+                <div class="col-sm-9">
+                    <input type="text" class="k-textbox" id="txtDescAdd" ng-model="AddTrackCodeDesc" tabindex="3" name="txtDescAdd" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 ">
+            <div class="row no-gutters">
+                <label id="LabelStatus" class="col-sm-3">{{Labels.LabelStatus}} :</label>
+                <div class="col-sm-9">
+                    <input id="ddlStatusAdd" name="ddlStatusAdd" style="width:100%" tabindex="4" />
+                </div>
+            </div>
+        </div>
+        <div class="row no-gutters col-xs-12" style="padding-top:5px">
+            <button id="btnSave" kendo-button ng-click="Save()" class="k-button menubar-btn" title="Save" tabindex="5" ng-disabled=false><i class="mdi mdicolor mdi-content-save"></i></button>
+            <button id="btnReturn" kendo-button ng-click="ReturnToHome()" tabindex="6" class="k-button menubar-btn" title="Return" ng-disabled=false><i title="Return" class="mdi mdicolor mdi-18px mdi-keyboard-return"></i></button>
+        </div>
+        <div class="col-xs-12 " ng-show="Action != 'Add'" style="overflow-x:auto; border:0px; min-width:400px">
+            <div class="h5" ng-cloak ng-if="AffctdTrackCode"><span id="LabelAffctdTrackCode">{{Labels.LabelAffctdTrackCode}}  </span></div>
+            <div kendo-grid="ChildTrackCodeGrid" id="ChildTrackCodeGrid" k-options="ChildTrackCodeGridOptions"></div>
+        </div>
+    </div>
+</div>

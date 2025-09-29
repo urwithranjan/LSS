@@ -1,0 +1,154 @@
+﻿<script type="text/x-kendo-tmpl" id="editTemplateRate">
+    <div class="container-fluid k-widget" style="padding-top:10px;">
+        <div class=" k-widget" ng-show="showNewRate" style="padding: 10px; margin-top: -10px; margin-left: -15px; margin-bottom: 5px; margin-right: -15px; background-color: rgb(218, 236, 244); ">
+            {{editTemplatesTitles.RateTemplate}}
+        </div>
+        <div class="edit-buttons">
+            <a class="k-button k-button-icontext k-update-button" tabindex="19" href=""><span title="Update" class="k-icon k-update"></span></a>
+            <a class="k-button k-button-icontext k-cancel-button" tabindex="20" href=""><span title="Cancel" class="k-icon k-cancel"></span></a>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateLawFirm]">{{LabelsTK.LawFirm}}:</label>
+                    <input id="rateLawFirmComboBox" name="rateLawFirmComboBox" required="required" validationmessage="Selection required" ng-disabled="disableLawfirm" ng-class="disableclass" tabindex="1" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateOffice]">{{LabelsTK.Office}}:&nbsp;</label>
+                    <select id="rateOfficeComboBox" name="rateOfficeComboBox" kendo-combo-box
+                            k-placeholder="'Must Select Law Firm First'"
+                            k-data-text-field="'Office'"
+                            k-data-value-field="'OfficeID'"
+                            k-min-length="3"
+                            k-auto-bind="false"
+                            required="required"
+                            validationmessage="Selection required" tabindex="2"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateEmployee]">{{LabelsTK.Employee}}:</label>
+                    <select id="rateEmployeeComboBox" name="rateEmployeeComboBox" kendo-combo-box
+                            k-placeholder="'No Selection'"
+                            k-data-text-field="'EmployeeName'"
+                            k-data-value-field="'EmployeeID'"
+                            k-min-length="3"
+                            k-auto-bind="false"
+                            required="required"
+                            validationmessage="Selection required" tabindex="3"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateDivision]">{{LabelsTK.Division}}:</label>
+                    <select id="rateDivision" kendo-combo-box k-data-text-field="'DivisionName'" k-data-value-field="'DivisionID'" k-placeholder="'All'"
+                            k-data-source="sourceDivision" tabindex="4"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateDivOffice]">{{LabelsTK.TemplateRateDivOffice}}</label>
+                    <select id="rateDivisionOffice" kendo-combo-box k-data-text-field="'OfficeName'" k-data-value-field="'OfficeID'" k-placeholder="'All'"
+                            k-data-source="sourceDivisionOffice" tabindex="5"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateLOBDesc]">{{LabelsTK.TemplateRateLOBDesc}}</label>
+                    <select id="rateLOB"
+                            kendo-combo-box k-data-text-field="'LineOfBusinessDesc'" k-data-value-field="'LineOfBusinessCode'" k-placeholder="'All'"
+                            k-data-source="sourceLOBDescription" tabindex="6"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateMatterId]">{{LabelsTK.MatterId}}:</label>
+                    <input id="rateMatterID" name="rateMatterID" type="number" data-bind="value:MatterID" name="MatterID" value="0"
+                           required="required" validationmessage="Selection required" tabindex="7" />
+                    <span data-for="rateMatterID" class="k-ratemattervalidation-msg"></span>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateTKName]">{{LabelsTK.TemplateRateTKName}}</label>
+                    <input id="TimekeeperName" type="text" disabled="disabled" class="k-textbox" tabindex="8" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateTKInitials]">{{LabelsTK.TKInitials}}:</label>
+                    <input id="TimekeeperInitials" type="text" disabled="disabled" class="k-textbox" maxlength="{{timekeeperInitialsSize}}" tabindex="9" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateHourly]">{{LabelsTK.TemplateRateHourly}}</label>
+                    <input id="rateHourlyRate" type="number" data-bind="value:HourlyRate" name="HourlyRate" value="0.0000" required="required" validationmessage="Selection required" tabindex="10" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateEffectiveDate]">{{LabelsTK.TemplateRateEffectiveDate}}</label>
+                    <input kendo-date-picker id="rateEffectiveDate" name="rateEffectiveDate" ng-model="EffectiveDate" tabindex="11" validationmessage="Effective date is required" />
+                    <span data-for="rateEffectiveDate" class="k-effectivedatevalidation-msg k-invalid-msg"></span>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateApprovalInd]">{{LabelsTK.TemplateRateApproval}}</label>
+                    <label class="label-tmpl-radio">
+                        <label><input id="ApprovalIndicatorY" name="ApprovalIndicator" ng-disabled="disableLawfirm" type="radio" ng-model="TKApprovalIndicator" ng-change="approvalIndicatorChange()" value="Y" tabindex="12" /> {{LabelsTK.Yes}}</label>
+                        <label><input id="ApprovalIndicatorN" name="ApprovalIndicator" ng-disabled="disableLawfirm" type="radio" ng-model="TKApprovalIndicator" ng-change="approvalIndicatorChange()" value="N" tabindex="13" /> {{LabelsTK.No}}</label>
+                        <label><input id="ApprovalIndicatorD" name="ApprovalIndicator" ng-disabled="disableLawfirm" type="radio" ng-model="TKApprovalIndicator" ng-change="approvalIndicatorChange()" ng-click="approvalIndicatorClick()" value="D" tabindex="14" /> {{LabelsTK.Decline}}</label>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group" ng-init="ExpirationDate='12/31/2049'">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateExpDate]">{{LabelsTK.TemplateRateExpDate}}</label>
+                    <input type="text" disabled="disabled" name="ExpirationDate" data-bind="value:ExpirationDate" class="k-textbox" tabindex="15" />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateTKCatCd]">{{LabelsTK.TemplateRateTKCatCd}}</label>
+                    <select id="rateTKCategoryCode" name="rateTKCategoryCode"
+                            kendo-combo-box k-data-text-field="'TimekeeperCategoryDesc'" k-data-value-field="'TimekeeperCategoryCode'" k-placeholder="'Selection required'"
+                            k-data-source="sourceTKCatCode" validationmessage="Selection required" tabindex="15"></select>
+                    <span data-for="rateTKCategoryCode" class="k-tkcatvalidation-msg"></span>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4" ng-hide="disableLawfirm">
+                <div class="form-group">
+                    <label class="label-tmpl" ng-class="{true:'requiredFieldLabel'}[RequiredFields.TemplateRateLOBType]">{{LabelsTK.TemplateRateLOBType}}</label>
+                    <select id="rateLOBType" name="rateLOBType" ng-disabled="disableLawfirm"
+                            kendo-combo-box k-data-text-field="'LawFirmLOBTypeDesc'" k-data-value-field="'LawFirmLOBTypeId'" k-placeholder="'No Selection'"
+                            k-data-source="sourceLOBTypeCodes" validationmessage="Selection required" tabindex="16"></select>
+                    <span data-for="rateLOBType" class="k-folobvalidation-msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="checkboxLabel-tmpl">{{LabelsTK.TemplateAddAnotherRates}} <input name="AddTkRates" id="AddTkRates" type="checkbox" ng-model="checkboxModel.AddTkRates" ng-change="CheckboxChange('AddTkRates')" tabindex="17" /></label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <label class="checkboxLabel-tmpl">{{LabelsTK.TemplateAddNewEmpl}} <input name="AddAnotherEmployee" id="AddAnotherEmployee" type="checkbox" ng-model="checkboxModel.AddAnotherEmployee" ng-change="CheckboxChange('AddAnotherEmployee')" tabindex="18" /></label>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>

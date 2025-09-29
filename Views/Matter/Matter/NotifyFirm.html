@@ -1,0 +1,87 @@
+﻿<div class="panel" ng-cloak lss-page pageName="NOTE">
+    <div ng-controller="NotifyFirm" k-width="'100%'" k-height="'100%'" style="padding-top: 0px; padding-left: 0px; padding-right: 0px;">
+        <form name="frmNotes" novalidate ng-key-pressed>
+            <div class="col-xs-12">
+                <div id="notesWindow">
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <button id="btnSaveNotes" class="menubar-btn-small" ng-click="saveNotes()" data-toggle="tooltip" title="Send Email" tabindex="9" style="width:40px;">
+                                <i class="mdi mdi-send mdicolor1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label id="lblEmailTo" class="label-tmpl "></label>
+                                <input name="emailto" id="emailto" type="text" tabindex="2" ng-model="EmailTo" placeholder="your@email.com" class="form-control k-textbox" style="width:396px" />
+                                <button id="btnEmailTo" kendo-button class="directoryBtn" tabindex="3" ng-click="SearchDirectory('D00', 'EmailTo')"><span class="glyphicon glyphicon-user"></span></button>
+                                <span data-for="emailto" class="k-mailTo-msg k-invalid-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblEmailCc" class="label-tmpl"></label>
+                                <input name="emailcc" id="emailcc" type="text" tabindex="4" ng-model="EmailCc" placeholder="your@email.com" class="form-control k-textbox" style="width:396px" />
+                                <button id="btnEmailCc" kendo-button class="directoryBtn" tabindex="5" ng-click="SearchDirectory('D00', 'EmailCc')"><span class="glyphicon glyphicon-user"></span></button>
+                                <span data-for="emailcc" class="k-mailCC-msg k-invalid-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblSubject" class="label-tmpl requiredFieldLabel"></label>
+                                <input name="subject" id="subject" type="text" tabindex="6" class="form-control k-textbox" maxlength="200" placeholder="{{Labels.matNoteSubReqMsg}}" style="width:424px" />
+                                <span data-for="subject" class="k-subject-msg k-invalid-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label id="lblnotestext" class="label-tmpl requiredFieldLabel" style="vertical-align:top"></label>
+                                <textarea name="notestext" id="notestext" type="text" class="form-control k-textbox large" spellcheck="true" maxlength="2000" rows="4" validationmessage="Email body is required" tabindex="8" required style="width: 424px; height: 206px;"></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <style>
+                .menubar-btn-small {
+                    width: 23px;
+                    height: 26px;
+                    border-top: 2px solid #0096BB;
+                }
+
+                    .menubar-btn-small img {
+                        width: 20px;
+                        height: 20px;
+                    }
+
+                .label-tmpl {
+                    text-align: left !important;
+                    width: 80px;
+                    display: inline-block;
+                    font-weight: 500 !important;
+                }
+
+                .select-tmpl {
+                    margin-left: 0px;
+                    width: 216px;
+                }
+
+                label {
+                    font-weight: 500 !important;
+                }
+
+                h4 {
+                    margin-top: 0px;
+                    margin-bottom: 0px;
+                }
+            </style>
+        </form>
+    </div>
+</div>
+
+<div kendo-window="directoryWindow" k-width="'90%'" k-height="'90%'"
+     k-visible="false" k-resizable="false"
+     k-content="{ url: 'Views/Common/SearchDirectory/SearchDirectoryTemplate.htm' }">
+</div>
+
+<script src="Scripts/Controllers/SearchDirectoryController.js"></script>
+<script src="Scripts/Controllers/NotifyFirmController.js"></script>
+

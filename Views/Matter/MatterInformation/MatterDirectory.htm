@@ -1,0 +1,44 @@
+﻿<script src="Scripts/Controllers/MatterInfo/MatterDirectory.js"></script>
+<div class="panel " ng-cloak lss-page pageName="MDPO">
+    <div ng-controller="MatterDirectoryCtrl" class="panel" style="padding-top:2px; height:auto;font-size:12px;">
+        <div class="popup-mpageTitle" ng-cloak>{{Labels.lblTitleMatterDirectroy}}</div> 
+      
+        <div class="menubar-panel"></div>
+        <div class="form-group col-md-12">
+            <label id="lblnotes">{{Labels.lblnotes}}</label>
+        </div>
+        <div class="form-group col-md-12" style="border:1px thin">
+            <label id="lblCategory" class="label-tmpl" ng-cloak>{{Labels.Category}}</label>
+            <select id="MatterCategory" kendo-combo-box k-data-source="MDCategorySource"
+                    k-data-text-field="'MatterDirectoryCategoryDesc'" k-data-value-field="'MatterDirectoryCategoryCode'"
+                    k-min-length="3" k-placeholder="'{{Labels.MatDirSelectPH}}'" tabindex="1" style="width:250px" ng-change="CategoryOnChange()" ng-model="CatCode"></select>
+            <button id="btnMatterCategory1" kendo-button ng-disabled="DisableAddButton" title="{{Labels.MatDirAddToolTip}}" ng-click="DirectorySearchData(CatCode);" tabindex="2" ng-cloak>
+                <i class="fa fa-plus-circle mdicolor2"></i>
+            </button>
+        </div>
+        <div class="form-group col-md-12">
+            <div kendo-grid="MatterDirGrid" id="MatterDirectoryGrid" k-options="MDGridOptions"></div>
+        </div>
+        <div class="form-group col-md-1 col-md-offset-11">
+            <span class="pull-right">
+                <!--<button id="btnCloseMatterDirectory" class="menubar-btn" data-toggle="tooltip" title={{Labels.lblMatDirCancel}} ng-click="CloseMatterDirectory()" tabindex="3" ng-cloak>
+                    <span id="lblMatDirCancel"></span><br>
+                    <i class="fa fa-ban fa-2x"></i>
+                </button>-->
+            </span>
+        </div>
+        <div class="form-group col-md-12">&nbsp;</div>
+    </div>
+</div>
+<style>
+    .no-scroll {
+        overflow: hidden;
+    }
+    .form-group{
+        padding-left:0px !important;
+    }
+
+    label{
+        font-weight: 500 !important;
+    }
+</style>

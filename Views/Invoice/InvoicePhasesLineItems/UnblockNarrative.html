@@ -1,0 +1,74 @@
+﻿<div class="col-xs-12" ng-cloak lss-page pageName="UNBLK">
+    <div ng-controller="UnblockNarrativeCtrl">
+        <div class="container-fluid">
+            <div class="k-header" style="width:100%;">
+                <span class="spanHeader">&nbsp;&nbsp;&nbsp;<label id="lblMatter">{{Labels.Matter}}:</label>&nbsp; {{getLIdetails.MatterName}} &nbsp;</span>
+            </div>
+            <div id="UnblockEdit">
+                
+                <div class="col-xs-12"><label id="lblUnblockTopMsg" class="label-tmpl" style="width:100%">{{Labels.UnblockTopMsg}}</label></div>
+                <div style="padding:4px">
+                    <div class="container-fluid">
+                        <button id="btnUBSave" class="light" ng-disabled="btnUnblockSave" data-toggle="tooltip" title="{{Labels.Save}}" kendo-button ng-click="UnblockSaveChanges()" style="width:100px">{{Labels.Save}}</button>&nbsp;
+                        <button id="btnUBCancel" class="light" data-toggle="tooltip" title="{{Labels.Cancel}}" kendo-button ng-click="UnblockCancel()" style="width:100px">{{Labels.Cancel}}</button>
+                    </div>
+                    <div id="divError" class="col-xs-12" ng-show="showError"><div style="float:right;"><label id="UnblockErrlbl" class="label-tmpl" style="width:100%; color:red;">{{UnblockErrorMsg}}</label></div></div>
+                  
+                    <ul id="originalPanel" kendo-panel-bar style="margin-top: 5px;">
+                        <li class="k-state-active">
+                            <span><span class="spanHeader100"><img src="Content/images/appicons/ReblockNarrative.gif" /> <label id="lblOriginalLineItem">{{Labels.OriginalLineItem}}</label></span></span>
+                            <div class="container-fluid" style="padding-top:4px;">
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <label class="label-tmpl125">&nbsp;&nbsp;&nbsp;{{Labels.ID}}</label>
+                                        <label id="lblUBDate" class="label-tmpl125">&nbsp;&nbsp;{{Labels.Date}}</label>
+                                        <label id="lblTKeeper" class="label-tmpl125">&nbsp;&nbsp;{{Labels.TKeeper}}</label>
+                                        <label id="lblOrigUnits" class="label-tmpl125">&nbsp;&nbsp;{{Labels.OrigUnits}}</label>
+                                        <label id="lblOrigRate" class="label-tmpl125">&nbsp;{{Labels.OrigRate}}</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input id="LineItemId" type="text" class="form-control k-textbox" ng-model="getLIdetails.Id" disabled="disabled" style="width:125px" />
+                                        <input id="LineItemDate" type="text" class="form-control k-textbox" ng-model="getLIdetails.Date" disabled="disabled" style="width:125px" />
+                                        <input id="LineItemTKeeper" type="text" class="form-control k-textbox" ng-model="getLIdetails.Timekeeper" disabled="disabled" style="width:125px" />
+                                        <input id="OriginalUnit" type="text" class="form-control k-textbox" ng-model="getLIdetails.Units" disabled="disabled" style="width:125px" />
+                                        <input id="OriginalRate" type="text" class="form-control k-textbox" ng-model="getLIdetails.Rate" disabled="disabled" style="width:125px" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label-tmpl">{{Labels.Narrative}}</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea name="Nattative" id="Nattative" type="text" style="height: 50px;margin-bottom: 3px;" class="form-control large" ng-model="getLIdetails.Narrative" maxlength="2000" rows="4" tabindex="6" required placeholder="Text is required (max 2000 characters)"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                   
+                    <ul id="unblockPanel" kendo-panel-bar>
+                        <li class="k-state-active">
+                            <span><span class="spanHeader100"><img src="Content/images/appicons/unblocknarrative.gif" /> <label id="lblUnblockedLineItems">{{Labels.UnblockedLineItems}}</label>&nbsp;<span style="margin:40px"> <label id="lblRemainingUnits">{{Labels.RemainingUnits}}:</label>&nbsp;<input id="RemainingUnits" type="text" ng-model="ReUnits" class="form-control k-textbox" disabled="disabled" style="width: 100px" /></span><label id="lblUnitsEntered">{{Labels.UnitsEntered}}:</label>&nbsp;<input id="UnitsEntered" type="text" class="form-control k-textbox" ng-model="EnUnits" disabled="disabled" style="width: 100px" />&nbsp;</span></span>
+                            <div class="container-fluid" style="padding-top:5px;">
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <div id="UnblockLIgrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <br />
+                    <div class="col-xs-12"><label id="lblUnblockBottomMsg" class="label-tmpl" style="width:100%">{{Labels.UnblockBottomMsg}}</label></div>
+                    <br />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="Scripts/Controllers/Invoice/InvoicePhasesLineItems/UnblockNarrativeController.js"></script>
+
+<style>
+    .k-grid td {
+        padding: .05em .2em !important;
+    }
+</style>
+
